@@ -100,9 +100,6 @@ See [BRAND.md](./BRAND.md) for the full guide.
 9. **SEO**: `prerender.mjs` routes, `sitemap.xml`, `llms.txt`, noscript fallback, OG image, JSON-LD
 10. **Browser QA**: Hub card, all story sections, explorer, methodology, glossary, mobile, search
 
-## QA Protocol
+## QA
 
-**"Build passing" is NOT a product check.** After any visual/interaction change:
-1. Browser-verify the changed page (navigate, interact, screenshot)
-2. Check mobile layout
-3. Full sanity = build + browser inspection + interaction test
+A passing build is not a product check. After a visual or interaction change, open the changed page in a browser, use it, and check the mobile layout.
