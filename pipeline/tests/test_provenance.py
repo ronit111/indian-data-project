@@ -81,7 +81,10 @@ def test_chain_never_claims_api_provenance():
 
 def test_afs_url_is_year_scoped():
     # The unscoped /doc/AFS/ URL is overwritten every Budget Day.
-    s_reg = open("pipeline/src/publish/provenance_registry.py").read()
+    # Read the module's own file so the test passes from any working
+    # directory (CI runs pytest from pipeline/, not the repo root).
+    with open(reg.__file__, encoding="utf-8") as f:
+        s_reg = f.read()
     assert "budget2025-26" in s_reg
 
 
