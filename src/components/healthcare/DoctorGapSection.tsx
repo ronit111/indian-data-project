@@ -58,6 +58,7 @@ export function DoctorGapSection({ data }: DoctorGapSectionProps) {
                 legendLabel="Doctors per 10K"
                 isVisible={isVisible}
                 nationalAvg={whoTarget}
+                avgLabel="WHO norm"
               />
             </ChartActionsWrapper>
           </div>

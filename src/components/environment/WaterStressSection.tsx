@@ -137,8 +137,6 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `${v}%`}
                 unit=""
-                labelWidth={80}
-                barHeight={32}
               />
             </ChartActionsWrapper>
           </div>

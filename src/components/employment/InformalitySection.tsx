@@ -60,8 +60,6 @@ export function InformalitySection({ data }: InformalitySectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""
-              labelWidth={140}
-              barHeight={28}
             />
             </ChartActionsWrapper>
           </div>

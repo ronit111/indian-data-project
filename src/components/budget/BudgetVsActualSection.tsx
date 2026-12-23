@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { scaleLinear } from 'd3-scale';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
-import { useTooltip } from '../../hooks/useTooltip.ts';
+import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
+import { formatRsCrore } from '../../lib/format.ts';
 import type { BudgetVsActualData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
@@ -145,7 +144,19 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
             Actual vs Budget Estimate — % deviation
           </p>
           <ChartActionsWrapper registryKey="budget/budget-vs-actual" data={data}>
-            <DeviationChart items={deviations} isVisible={isVisible} />
+            <HorizontalBarChart
+              items={deviations.map((d) => ({
+                id: d.id, label: d.name, value: d.deviation, color: d.color,
+                details: [
+                  { label: 'Planned', value: formatRsCrore(d.be) },
+                  { label: 'Spent', value: formatRsCrore(d.actual) },
+                ],
+              }))}
+              isVisible={isVisible}
+              formatValue={(v) => (v > 0 ? `+${v}` : `${v}`)}
+              primaryLabel="Difference"
+              ariaLabel={`Spending against plan by ministry, ${selectedYear}`}
+            />
           </ChartActionsWrapper>
         </motion.div>
 
@@ -184,132 +195,6 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
         </p>
       </div>
     </section>
-  );
-}
-
-
-// ─── Deviation Chart (inline SVG) ──────────────────────────────────
-function DeviationChart({ items, isVisible }: { items: DeviationItem[]; isVisible: boolean }) {
-  const tooltip = useTooltip<DeviationItem>();
-  const LABEL_W = 180;
-  const CHART_W = 420;
-  const BAR_H = 32;
-  const GAP = 4;
-  const totalH = items.length * (BAR_H + GAP);
-  const svgW = LABEL_W + CHART_W + 80;
-
-  const maxAbs = useMemo(() => {
-    const max = Math.max(...items.map((d) => Math.abs(d.deviation)));
-    return Math.max(max, 10); // minimum 10% range
-  }, [items]);
-
-  const xScale = useMemo(
-    () => scaleLinear().domain([-maxAbs, maxAbs]).range([0, CHART_W]),
-    [maxAbs],
-  );
-
-  const zeroX = xScale(0);
-
-  return (
-    <div className="w-full overflow-x-auto">
-      <svg
-        viewBox={`0 0 ${svgW} ${totalH + 16}`}
-        className="w-full"
-        style={{ minWidth: 360 }}
-      >
-        {/* Zero line */}
-        <line
-          x1={LABEL_W + zeroX}
-          x2={LABEL_W + zeroX}
-          y1={0}
-          y2={totalH}
-          stroke="var(--text-muted)"
-          strokeWidth={1}
-          opacity={isVisible ? 0.4 : 0}
-          style={{ transition: 'opacity 0.5s ease' }}
-        />
-
-        {items.map((item, i) => {
-          const y = i * (BAR_H + GAP);
-          const barX = item.deviation >= 0 ? LABEL_W + zeroX : LABEL_W + xScale(item.deviation);
-          const barW = Math.abs(xScale(item.deviation) - zeroX);
-          const delay = 0.4 + i * 0.05;
-
-          return (
-            <g key={item.id}>
-              {/* Ministry label */}
-              <text
-                x={LABEL_W - 8}
-                y={y + BAR_H / 2}
-                dy="0.35em"
-                textAnchor="end"
-                fontSize={11}
-                fontFamily="var(--font-body)"
-                fill="var(--text-secondary)"
-                opacity={isVisible ? 1 : 0}
-                style={{ transition: `opacity 0.4s ease ${delay}s` }}
-              >
-                {item.name}
-              </text>
-
-              {/* Bar */}
-              <motion.rect
-                x={barX}
-                y={y + 2}
-                height={BAR_H - 4}
-                rx={3}
-                fill={item.color}
-                initial={{ width: 0 }}
-                animate={isVisible ? { width: barW } : { width: 0 }}
-                transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay }}
-                onMouseEnter={(e) => tooltip.show(item, e as unknown as React.MouseEvent)}
-                onMouseMove={tooltip.move as unknown as React.MouseEventHandler<SVGRectElement>}
-                onMouseLeave={tooltip.hide}
-                style={{ cursor: 'crosshair' }}
-              />
-
-              {/* Value label — inside bar when negative bar is wide enough to prevent label/name overlap */}
-              {(() => {
-                const insideBar = item.deviation < 0 && barW > 60;
-                return (
-                  <motion.text
-                    x={insideBar ? barX + barW - 6 : item.deviation >= 0 ? barX + barW + 6 : barX - 6}
-                    y={y + BAR_H / 2}
-                    dy="0.35em"
-                    textAnchor={insideBar ? 'end' : item.deviation >= 0 ? 'start' : 'end'}
-                    fontSize={11}
-                    fontFamily="var(--font-mono)"
-                    fontWeight={600}
-                    fill={insideBar ? 'var(--bg-void)' : item.color}
-                    initial={{ opacity: 0 }}
-                    animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
-                    transition={{ delay: delay + 0.3 }}
-                  >
-                    {item.deviation > 0 ? `+${item.deviation}%` : `${item.deviation}%`}
-                  </motion.text>
-                );
-              })()}
-            </g>
-          );
-        })}
-      </svg>
-
-      <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>{tooltip.data.name}</TooltipTitle>
-              <TooltipRow label="Budget Estimate" value={`₹${(tooltip.data.be / 1000).toFixed(0)}K Cr`} />
-              <TooltipRow label="Actual" value={`₹${(tooltip.data.actual / 1000).toFixed(0)}K Cr`} />
-              <TooltipRow label="Deviation" value={`${tooltip.data.deviation > 0 ? '+' : ''}${tooltip.data.deviation}%`} />
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
-      />
-    </div>
   );
 }
 

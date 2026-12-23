@@ -61,8 +61,6 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""
-              labelWidth={140}
-              barHeight={24}
             />
             </ChartActionsWrapper>
           </div>

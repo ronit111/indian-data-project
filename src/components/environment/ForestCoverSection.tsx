@@ -128,8 +128,6 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                         isVisible={isVisible}
                         formatValue={(v) => `+${v} km²`}
                         unit=""
-                        labelWidth={120}
-                        barHeight={20}
                       />
                     </div>
                   )}
@@ -143,8 +141,6 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                         isVisible={isVisible}
                         formatValue={(v) => `−${v} km²`}
                         unit=""
-                        labelWidth={120}
-                        barHeight={20}
                       />
                     </div>
                   )}

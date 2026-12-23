@@ -237,8 +237,6 @@ export default function CrimeExplorerPage() {
                     isVisible={true}
                     formatValue={(v) => formatIndicatorValue(v, activeIndicator.unit)}
                     unit=""
-                    labelWidth={180}
-                    barHeight={22}
                   />
                 </>
               )}

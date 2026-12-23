@@ -84,8 +84,6 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `₹${Math.round(v).toLocaleString('en-IN')}`}
                 unit=""
-                labelWidth={120}
-                barHeight={22}
               />
             </div>
           </div>

@@ -1,271 +1,141 @@
-import { useMemo, useState, useRef, useEffect } from 'react';
-import {
-  sankey as d3Sankey,
-  sankeyLinkHorizontal,
-  type SankeyGraph,
-  type SankeyNode as D3SankeyNode,
-  type SankeyLink as D3SankeyLink,
-} from 'd3-sankey';
+import { useState } from 'react';
 import type { SankeyData } from '../../lib/data/schema.ts';
 import { formatRsCrore } from '../../lib/format.ts';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
+import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { CHART_FONT, LABEL, TABULAR, TICK, textWidth, wrapText } from '../../lib/chartText.ts';
 
 interface SankeyDiagramProps {
   data: SankeyData;
-  width?: number;
-  height?: number;
   isVisible: boolean;
   ariaLabel?: string;
 }
 
-interface NodeExtra {
-  id: string;
-  name: string;
-  group: string;
+interface Row { id: string; name: string; value: number }
+
+const LINE_H = 17;
+const BAR = 12;
+const MIN_GAP = 10;
+/** Below this the two halves stack: money in on top, money out underneath */
+const SIDE_BY_SIDE = 720;
+
+/** One half of the flow: labelled bars on the outside, joined to the pot on the inside. */
+function half(rows: Row[], total: number, labelW: number, potH: number, height: number) {
+  const k = potH / total;
+  const boxes = rows.map((r) => {
+    const lines = wrapText(r.name, labelW, LABEL, 600);
+    const h = Math.max(1.5, r.value * k);
+    return { ...r, lines, h, slot: Math.max(h, (lines.length + 1) * LINE_H) };
+  });
+  const used = boxes.reduce((s, b) => s + b.slot, 0);
+  const gap = boxes.length > 1 ? Math.max(MIN_GAP, (height - used) / (boxes.length - 1)) : 0;
+  let y = 0;
+  let pot = 0;
+  return boxes.map((b) => {
+    const mid = y + b.slot / 2;
+    const potMid = pot + (b.value * k) / 2;
+    y += b.slot + gap;
+    pot += b.value * k;
+    return { ...b, mid, potMid };
+  });
 }
 
-type SNode = D3SankeyNode<NodeExtra, object>;
-type SLink = D3SankeyLink<NodeExtra, object>;
+/**
+ * Where the money comes from and where it goes, through one pot.
+ * The two halves share one scale, so a band's thickness means the same on both sides.
+ */
+export function SankeyDiagram({ data, isVisible, ariaLabel }: SankeyDiagramProps) {
+  const [ref, width] = useChartWidth();
+  const [hovered, setHovered] = useState<string | null>(null);
+  const tooltip = useTooltip<Row & { side: 'in' | 'out' }>();
 
-const GROUP_COLORS: Record<string, string> = {
-  revenue: '#3B82F6',
-  center: '#FF6B35',
-  expenditure: '#4AEADC',
-};
+  const centre = data.nodes.find((n) => n.group === 'center');
+  const nodes = new Map(data.nodes.map((n) => [n.id, n]));
+  const rowsFor = (side: 'in' | 'out'): Row[] => data.links
+    .filter((l) => (side === 'in' ? l.target : l.source) === centre?.id)
+    .map((l) => {
+      const id = side === 'in' ? l.source : l.target;
+      return { id, name: nodes.get(id)?.name ?? id, value: l.value };
+    })
+    .sort((a, b) => Number(a.id.startsWith('other')) - Number(b.id.startsWith('other')) || b.value - a.value);
+  const money = { in: rowsFor('in'), out: rowsFor('out') };
+  const total = Math.max(...(['in', 'out'] as const).map((s) => money[s].reduce((sum, r) => sum + r.value, 0)), 1);
 
-/** Truncate long node names to prevent SVG overflow */
-function truncateLabel(name: string, maxLen = 22): string {
-  return name.length > maxLen ? name.slice(0, maxLen - 1).trimEnd() + '…' : name;
-}
+  const wide = width >= SIDE_BY_SIDE;
+  const longest = Math.max(...[...money.in, ...money.out].map((r) => textWidth(r.name, LABEL, 600)));
+  const labelW = Math.round(Math.min(longest + 4, wide ? 210 : width * 0.46));
+  const heightOf = (rows: Row[]) => rows.reduce(
+    (s, r) => s + Math.max((r.value / total) * potH, (wrapText(r.name, labelW, LABEL, 600).length + 1) * LINE_H) + MIN_GAP, -MIN_GAP,
+  );
+  const potH = wide ? 420 : 300;
+  const halfH = { in: heightOf(money.in), out: heightOf(money.out) };
+  const tall = Math.max(halfH.in, halfH.out, potH);
+  const headH = 34;
+  const H = wide ? tall + headH + 8 : headH * 2 + Math.max(halfH.in, potH) + Math.max(halfH.out, potH) + 44;
 
-export function SankeyDiagram({ data, width = 900, height = 600, isVisible, ariaLabel }: SankeyDiagramProps) {
-  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [pathLengths, setPathLengths] = useState<Map<number, number>>(new Map());
-  const pathRefs = useRef<Map<number, SVGPathElement>>(new Map());
-  const tooltip = useTooltip<{ name: string; value: number; type: 'node' | 'link'; from?: string; to?: string }>();
+  const potW = wide ? 18 : BAR;
+  const potX = (width - potW) / 2;
 
-  const graph = useMemo(() => {
-    const nodeIds = new Set(data.nodes.map((n) => n.id));
-    const nodes: NodeExtra[] = data.nodes.map((n) => ({
-      id: n.id,
-      name: n.name,
-      group: n.group,
-    }));
-    const links = data.links
-      .filter((l) => nodeIds.has(l.source) && nodeIds.has(l.target))
-      .map((l) => ({ source: l.source, target: l.target, value: l.value }));
-
-    const layout = d3Sankey<NodeExtra, object>()
-      .nodeId((d: SNode) => (d as unknown as NodeExtra).id)
-      .nodeWidth(14)
-      .nodePadding(22)
-      .extent([
-        [160, 20],
-        [width - 220, height - 20],
-      ]);
-
-    return layout({ nodes, links } as SankeyGraph<NodeExtra, object>);
-  }, [data, width, height]);
-
-  const pathGen = sankeyLinkHorizontal();
-
-  useEffect(() => {
-    const lengths = new Map<number, number>();
-    // Only measure refs for current links; prune stale entries from previous layouts
-    for (let i = 0; i < graph.links.length; i++) {
-      const el = pathRefs.current.get(i);
-      if (el) lengths.set(i, el.getTotalLength());
-    }
-    for (const key of pathRefs.current.keys()) {
-      if (key >= graph.links.length) pathRefs.current.delete(key);
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- DOM measurement requires setState in effect
-    setPathLengths(lengths);
-  }, [graph]);
-
-  const isConnected = (nodeId: string) => {
-    if (!hoveredNode) return true;
-    if (nodeId === hoveredNode) return true;
-    return graph.links.some((l) => {
-      const src = (l.source as SNode) as unknown as NodeExtra;
-      const tgt = (l.target as SNode) as unknown as NodeExtra;
-      return (
-        (src.id === hoveredNode && tgt.id === nodeId) ||
-        (tgt.id === hoveredNode && src.id === nodeId)
-      );
-    });
-  };
-
-  const isLinkConnected = (link: SLink) => {
-    if (!hoveredNode) return true;
-    const src = (link.source as SNode) as unknown as NodeExtra;
-    const tgt = (link.target as SNode) as unknown as NodeExtra;
-    return src.id === hoveredNode || tgt.id === hoveredNode;
-  };
-
-  /** Unique gradient IDs for link gradients */
-  const gradientId = (i: number) => `sankey-grad-${i}`;
+  const sides = (['in', 'out'] as const).map((side) => {
+    const h = wide ? tall : Math.max(halfH[side], potH);
+    const y0 = wide || side === 'in' ? headH : headH * 2 + Math.max(halfH.in, potH) + 36;
+    // Wide: labels on the outer edges, pot in the middle. Phone: labels always on the left.
+    const outer = wide && side === 'out' ? width - labelW - 10 - BAR : labelW + 10;
+    const inner = wide ? (side === 'in' ? potX : potX + potW) : width - BAR;
+    const textX = wide && side === 'out' ? width - labelW : wide ? labelW : 0;
+    const anchor: 'start' | 'end' = wide && side === 'in' ? 'end' : 'start';
+    const potTop = (h - potH) / 2;
+    return { side, y0, h, outer, inner, textX, anchor, potTop, rows: half(money[side], total, labelW, potH, h) };
+  });
+  const colour = { in: 'var(--flow-in)', out: 'var(--flow-out)' };
+  const title = { in: 'Where it comes from', out: 'Where it goes' };
 
   return (
-    <div className="w-full overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full" style={{ minWidth: 420 }} role="img" aria-label={ariaLabel || 'Sankey flow diagram'}>
-        <defs>
-          {graph.links.map((link, i) => {
-            const srcColor =
-              GROUP_COLORS[((link.source as SNode) as unknown as NodeExtra).group] || '#6B7280';
-            const tgtColor =
-              GROUP_COLORS[((link.target as SNode) as unknown as NodeExtra).group] || '#6B7280';
-            return (
-              <linearGradient key={i} id={gradientId(i)} gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor={srcColor} />
-                <stop offset="100%" stopColor={tgtColor} />
-              </linearGradient>
-            );
-          })}
-        </defs>
-
-        {/* Links with gradients */}
-        {graph.links.map((link, i) => {
-          const pathD = pathGen(link as never) || '';
-          const pLen = pathLengths.get(i) || 1000;
-          const connected = isLinkConnected(link);
-          const src = (link.source as SNode) as unknown as NodeExtra;
-          const tgt = (link.target as SNode) as unknown as NodeExtra;
-          const isRevenue = src.group === 'revenue';
-          const waveDelay = isRevenue ? i * 0.04 : 0.8 + i * 0.04;
-
-          return (
-            <path
-              key={i}
-              ref={(el) => {
-                if (el) pathRefs.current.set(i, el);
-              }}
-              d={pathD}
-              fill="none"
-              stroke={`url(#${gradientId(i)})`}
-              strokeWidth={Math.max(1, (link as unknown as { width?: number }).width || 1)}
-              strokeOpacity={connected ? (hoveredNode ? 0.65 : 0.45) : 0.06}
-              style={
-                isVisible
-                  ? {
-                      strokeDasharray: pLen,
-                      strokeDashoffset: 0,
-                      transition: `stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1) ${waveDelay}s, stroke-opacity 0.3s ease`,
-                    }
-                  : {
-                      strokeDasharray: pLen,
-                      strokeDashoffset: pLen,
-                    }
-              }
-              onMouseEnter={(e) =>
-                tooltip.show({ name: `${src.name} → ${tgt.name}`, value: link.value || 0, type: 'link', from: src.name, to: tgt.name }, e)
-              }
-              onMouseMove={tooltip.move}
-              onMouseLeave={tooltip.hide}
-            />
-          );
-        })}
-
-        {/* Nodes */}
-        {graph.nodes.map((node, nodeIdx) => {
-          const n = node as SNode;
-          const extra = n as unknown as NodeExtra;
-          const x0 = (n as unknown as { x0: number }).x0 || 0;
-          const x1 = (n as unknown as { x1: number }).x1 || 0;
-          const y0 = (n as unknown as { y0: number }).y0 || 0;
-          const y1 = (n as unknown as { y1: number }).y1 || 0;
-          const nodeHeight = y1 - y0;
-          const connected = isConnected(extra.id);
-          const nodeValue = (n as unknown as { value?: number }).value || 0;
-          // Slide direction: revenue from left, expenditure from right, center from below
-          const slideX = extra.group === 'revenue' ? -20 : extra.group === 'expenditure' ? 20 : 0;
-          const slideY = extra.group === 'center' ? 15 : 0;
-          const nodeDelay = extra.group === 'revenue' ? nodeIdx * 0.04 : extra.group === 'center' ? 0.5 : 0.7 + nodeIdx * 0.04;
-
-          return (
-            <g
-              key={extra.id}
-              onMouseEnter={(e) => {
-                setHoveredNode(extra.id);
-                tooltip.show({ name: extra.name, value: nodeValue, type: 'node' }, e);
-              }}
-              onMouseMove={tooltip.move}
-              onMouseLeave={() => {
-                setHoveredNode(null);
-                tooltip.hide();
-              }}
-              style={{ cursor: 'pointer' }}
-            >
-              <rect
-                x={x0}
-                y={y0}
-                width={x1 - x0}
-                height={y1 - y0}
-                fill={GROUP_COLORS[extra.group] || '#6B7280'}
-                rx={2}
-                opacity={isVisible ? (connected ? 1 : 0.15) : 0}
-                style={{
-                  transition: `opacity 0.3s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${nodeDelay}s`,
-                  transform: isVisible ? 'translate(0, 0)' : `translate(${slideX}px, ${slideY}px)`,
-                }}
-              />
-              {/* Node label */}
-              <text
-                x={extra.group === 'revenue' ? x0 - 6 : x1 + 6}
-                y={(y0 + y1) / 2 - 4}
-                dy="0.35em"
-                textAnchor={extra.group === 'revenue' ? 'end' : 'start'}
-                fill={connected ? 'var(--text-secondary)' : 'var(--text-muted)'}
-                fontSize={12}
-                fontWeight={600}
-                fontFamily="var(--font-body)"
-                opacity={isVisible ? 1 : 0}
-                style={{ transition: 'opacity 0.6s ease, fill 0.3s ease' }}
-              >
-                {truncateLabel(extra.name)}
-              </text>
-              {/* Value below label */}
-              {nodeValue > 0 && nodeHeight >= 20 && (
-                <text
-                  x={extra.group === 'revenue' ? x0 - 6 : x1 + 6}
-                  y={(y0 + y1) / 2 + 10}
-                  dy="0.35em"
-                  textAnchor={extra.group === 'revenue' ? 'end' : 'start'}
-                  fill="var(--text-muted)"
-                  fontSize={10}
-                  fontFamily="var(--font-mono)"
-                  opacity={isVisible ? (connected ? 0.8 : 0.3) : 0}
-                  style={{ transition: 'opacity 0.6s ease' }}
+    <div ref={ref} className="w-full">
+      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || 'Money flow diagram'}>
+        {sides.map(({ side, y0, outer, inner, textX, anchor, potTop, rows }) => (
+          <g key={side} transform={`translate(0, ${y0})`}>
+            <text x={wide && side === 'out' ? width : 0} y={-16} textAnchor={wide && side === 'out' ? 'end' : 'start'} fontSize={16} fontWeight={700} fontFamily={CHART_FONT} fill="var(--text-primary)">{title[side]}</text>
+            {rows.map((r, i) => {
+              const from = inner > outer ? outer + BAR : outer;
+              const mid = (from + inner) / 2;
+              const dim = hovered !== null && hovered !== r.id;
+              const share = Math.round((r.value / total) * 1000) / 10;
+              return (
+                <g
+                  key={r.id}
+                  onPointerEnter={(e) => { setHovered(r.id); tooltip.show({ ...r, side }, e); }}
+                  onPointerMove={tooltip.move}
+                  onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+                  style={{ opacity: !isVisible ? 0 : dim ? 0.35 : 1, transition: `opacity 400ms ease ${hovered ? 0 : i * 30}ms` }}
                 >
-                  {formatRsCrore(nodeValue)}
-                </text>
-              )}
-            </g>
-          );
-        })}
+                  <path
+                    d={`M${from},${r.mid} C${mid},${r.mid} ${mid},${potTop + r.potMid} ${inner},${potTop + r.potMid}`}
+                    fill="none" stroke={colour[side]} strokeWidth={r.h} strokeOpacity={0.38}
+                  />
+                  <rect x={outer} y={r.mid - r.h / 2} width={BAR} height={r.h} fill={colour[side]} />
+                  <text textAnchor={anchor} fontFamily={CHART_FONT} fontSize={LABEL} fontWeight={600} fill="var(--text-primary)">
+                    {r.lines.map((l, k) => <tspan key={k} x={textX} y={r.mid - ((r.lines.length + 1) * LINE_H) / 2 + 13 + k * LINE_H}>{l}</tspan>)}
+                    <tspan x={textX} dy={LINE_H} fontSize={TICK} fontWeight={400} fill="var(--text-secondary)" style={TABULAR}>{`${formatRsCrore(r.value)}, ${share}%`}</tspan>
+                  </text>
+                </g>
+              );
+            })}
+            {(!wide || side === 'in') && <rect x={wide ? potX : inner} y={potTop} width={potW} height={potH} fill="var(--text-primary)" />}
+          </g>
+        ))}
       </svg>
 
       <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>
-                {tooltip.data.type === 'link' ? `${tooltip.data.from} → ${tooltip.data.to}` : tooltip.data.name}
-              </TooltipTitle>
-              <TooltipRow label="Amount" value={formatRsCrore(tooltip.data.value)} />
-              {tooltip.data.value > 0 && (
-                <TooltipRow
-                  label="Share"
-                  value={`${((tooltip.data.value / (data.nodes.find(n => n.id === 'central-govt')?.value || 1)) * 100).toFixed(1)}%`}
-                />
-              )}
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
+        content={tooltip.data && (
+          <>
+            <TooltipTitle>{tooltip.data.name}</TooltipTitle>
+            <TooltipRow label="Amount" value={formatRsCrore(tooltip.data.value)} />
+            <TooltipRow label={tooltip.data.side === 'in' ? 'Of all money in' : 'Of all spending'} value={`${((tooltip.data.value / total) * 100).toFixed(1)}%`} />
+          </>
+        )}
+        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
       />
     </div>
   );

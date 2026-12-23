@@ -75,7 +75,7 @@
   --text-stat:        1.75rem;
   --text-body:        1rem;
   --text-annotation:  0.9375rem;
-  --text-caption:     0.75rem;
+  --text-caption:     0.8125rem;
   --text-section-num: 0.6875rem;
 
   /* Spacing — 4px base grid */
@@ -103,6 +103,13 @@
   --duration-slow:   600ms;
   --duration-viz:    800ms;
   --duration-reveal: 600ms;
+
+  /* Charts */
+  --chart-grid: color-mix(in srgb, var(--text-primary) 13%, transparent);
+  --map-base: var(--bg-raised);
+  --map-line: var(--bg-void);
+  --flow-in:  var(--gold);
+  --flow-out: var(--cyan);
 
   /* Borders */
   --border-subtle: 1px solid rgba(255, 255, 255, 0.06);
@@ -211,6 +218,40 @@
     line-height: 1.4;
     letter-spacing: 0.02em;
   }
+
+  /* Charts are drawn in real pixels, so the SVG is as big as its viewBox says */
+  .chart-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+  .chart-key {
+    display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0 0 0.75rem; padding: 0;
+    list-style: none; font-size: 0.875rem; line-height: 1.35; color: var(--text-secondary);
+  }
+  .chart-key li { display: flex; align-items: center; gap: 0.5rem; }
+  .chart-key strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .chart-key-line { width: 18px; border-top-width: 3px; flex: none; }
+  .chart-key-box { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+
+  .treemap-box:focus { outline: none; }
+  .treemap-box.is-open { cursor: pointer; }
+  .treemap-box:focus-visible > rect { stroke: var(--text-primary); stroke-width: 2; }
+  .treemap-path { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--text-secondary); }
+  .treemap-path button {
+    padding: 0.35rem 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  .state-map { display: grid; gap: 1.25rem; width: 100%; container-type: inline-size; }
+  .state-map-frame { width: 100%; max-width: 620px; margin-inline: auto; aspect-ratio: 600 / 690; }
+  .state-map-svg { display: block; width: 100%; height: 100%; }
+  .state-map-key { font-size: 0.875rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .state-map-title { margin: 0 0 0.5rem; font-weight: 600; color: var(--text-primary); }
+  .state-map-key ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .state-map-key li { display: flex; align-items: center; gap: 0.5rem; }
+  .state-map-key li span { width: 20px; height: 14px; border-radius: 2px; flex: none; outline: 1px solid var(--chart-grid); }
+  .state-map-key .is-missing { background: repeating-linear-gradient(45deg, var(--text-muted) 0 1.5px, transparent 1.5px 5px); }
+  .state-map-avg { margin: 0.75rem 0 0; }
+  .state-map-avg strong { color: var(--text-primary); }
+  .state-map-list summary { padding: 0.65rem 0; cursor: pointer; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
+  .state-map-list[open] summary { margin-bottom: 0.75rem; }
 
   .text-section-num {
     font-size: var(--text-section-num);

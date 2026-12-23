@@ -244,8 +244,6 @@ export function LokSabha2024Section({ data }: LokSabha2024SectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `${v}`}
                 unit="seats"
-                labelWidth={80}
-                barHeight={22}
               />
             </ChartActionsWrapper>
           </div>

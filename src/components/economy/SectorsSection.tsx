@@ -61,7 +61,6 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
           showSecondary
           primaryLabel="Current Growth"
           secondaryLabel="5-Year Average"
-          labelWidth={150}
         />
         </ChartActionsWrapper>
 

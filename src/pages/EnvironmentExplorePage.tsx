@@ -211,8 +211,6 @@ export default function EnvironmentExplorePage() {
                     isVisible={true}
                     formatValue={(v) => formatIndicatorValue(v, activeIndicator.unit)}
                     unit=""
-                    labelWidth={160}
-                    barHeight={22}
                   />
 
                   <p className="source-attribution mt-4">

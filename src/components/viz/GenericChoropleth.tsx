@@ -1,13 +1,12 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { geoMercator, geoPath } from 'd3-geo';
-import { scaleSequential, scaleDiverging, scaleOrdinal } from 'd3-scale';
-import { interpolateRgb } from 'd3-interpolate';
 import * as topojson from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
+import type { FeatureCollection, Geometry } from 'geojson';
 import { TOPO_NAME_TO_STATE_CODE } from '../../lib/stateMapping.ts';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
-import type { Topology, GeometryCollection } from 'topojson-specification';
-import type { FeatureCollection, Feature, Geometry } from 'geojson';
+import { HorizontalBarChart } from './HorizontalBarChart.tsx';
 
 export interface ChoroplethDataPoint {
   id: string;
@@ -27,262 +26,166 @@ interface GenericChoroplethProps {
   legendLabel?: string;
   isVisible: boolean;
   nationalAvg?: number;
+  /** What nationalAvg is, when it isn't the national average (e.g. a WHO norm) */
+  avgLabel?: string;
+  /** Strongest colour on the lowest values */
   invertScale?: boolean;
+  /** Map name to data id, for data that doesn't use state codes */
+  codeFor?: (stateName: string) => string | undefined;
+  noDataLabel?: string;
+  extraRows?: (d: ChoroplethDataPoint) => { label: string; value: string }[];
   ariaLabel?: string;
 }
 
-interface StateProperties {
-  st_nm: string;
-  st_code: string;
-}
-
+type StateProperties = { st_nm: string; st_code: string };
 type TopoData = Topology<{ states: GeometryCollection<StateProperties> }>;
 
 let cachedTopo: TopoData | null = null;
 let topoPromise: Promise<TopoData> | null = null;
-
 function loadTopo(): Promise<TopoData> {
-  if (cachedTopo) return Promise.resolve(cachedTopo);
-  if (topoPromise) return topoPromise;
-  topoPromise = fetch('/data/geo/india-states.topo.json')
+  topoPromise ??= fetch('/data/geo/india-states.topo.json')
     .then((r) => r.json())
-    .then((data: TopoData) => {
-      cachedTopo = data;
-      return data;
-    });
+    .then((d: TopoData) => (cachedTopo = d));
   return topoPromise;
 }
 
+const W = 600;
+const H = 690;
+const STEPS = 5;
+
+interface Step { color: string; label: string; has: (d: ChoroplethDataPoint) => boolean }
+
+const mix = (color: string, pct: number) => `color-mix(in oklab, ${color} ${pct}%, var(--map-base))`;
+
+/** Five groups with the same number of states in each, labelled with the values they really hold. */
+function groupsOf(data: ChoroplethDataPoint[], count: number): [number, number][] {
+  const sorted = data.map((d) => d.value).sort((a, b) => a - b);
+  const groups: [number, number][] = [];
+  let start = 0;
+  for (let k = 1; k <= count && start < sorted.length; k++) {
+    let end = Math.max(start + 1, Math.round((k * sorted.length) / count));
+    // Equal values always land in the same group
+    while (end < sorted.length && sorted[end] === sorted[end - 1]) end++;
+    if (k === count) end = sorted.length;
+    groups.push([sorted[start], sorted[end - 1]]);
+    start = end;
+  }
+  return groups;
+}
+
 export function GenericChoropleth({
-  data,
-  colorScaleType,
-  accentColor = 'var(--saffron)',
-  divergingLow = '#4AEADC',
-  divergingHigh = '#FF6B35',
-  colorMap,
-  formatValue,
-  legendLabel,
-  isVisible,
-  nationalAvg,
-  invertScale = false,
-  ariaLabel,
+  data, colorScaleType, accentColor = 'var(--saffron)', divergingLow = 'var(--negative)', divergingHigh = 'var(--positive)',
+  colorMap, formatValue, legendLabel, isVisible, nationalAvg, avgLabel = 'National average', invertScale = false,
+  codeFor = (n) => TOPO_NAME_TO_STATE_CODE[n], noDataLabel = 'No data', extraRows, ariaLabel,
 }: GenericChoroplethProps) {
-  const [topoData, setTopoData] = useState<TopoData | null>(cachedTopo);
-  const [hoveredState, setHoveredState] = useState<string | null>(null);
-  const tooltip = useTooltip<ChoroplethDataPoint & { topoName: string }>();
+  const [topo, setTopo] = useState<TopoData | null>(cachedTopo);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+  const tooltip = useTooltip<{ name: string; d?: ChoroplethDataPoint }>();
+  const hatch = `no-data-${useId().replace(/[^a-z0-9]/gi, '')}`;
 
-  useEffect(() => {
-    // If another instance resolved the topo data between our useState init and this effect,
-    // sync up and skip the fetch.
-    if (cachedTopo) {
-      if (!topoData) setTopoData(cachedTopo);
-      return;
-    }
-    loadTopo().then(setTopoData);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only runs on mount
-  }, []);
+  useEffect(() => { if (!topo) loadTopo().then(setTopo); }, [topo]);
 
-  const dataMap = useMemo(
-    () => new Map(data.map((d) => [d.id, d])),
-    [data]
-  );
+  const shapes = useMemo(() => {
+    if (!topo) return null;
+    const geo = topojson.feature(topo, topo.objects.states) as FeatureCollection<Geometry, StateProperties>;
+    const path = geoPath(geoMercator().fitExtent([[4, 4], [W - 4, H - 4]], geo));
+    return geo.features.map((f) => ({ name: f.properties.st_nm, d: path(f) ?? '' }));
+  }, [topo]);
 
-  const { features, pathGenerator } = useMemo(() => {
-    if (!topoData) return { features: [] as Feature<Geometry, StateProperties>[], pathGenerator: null };
-    const geoJSON = topojson.feature(topoData, topoData.objects.states) as FeatureCollection<Geometry, StateProperties>;
-    const width = 600;
-    const height = 700;
-    const proj = geoMercator().fitSize([width, height], geoJSON);
-    const path = geoPath(proj);
-    return { features: geoJSON.features, pathGenerator: path };
-  }, [topoData]);
+  const byId = useMemo(() => new Map(data.map((d) => [d.id, d])), [data]);
 
-  const values = useMemo(() => data.map((d) => d.value), [data]);
-  const minVal = useMemo(() => Math.min(...values), [values]);
-  const maxVal = useMemo(() => Math.max(...values), [values]);
-
-  // Resolve CSS custom property to actual color
-  const resolvedAccent = useMemo(() => {
-    if (!accentColor.startsWith('var(')) return accentColor;
-    const prop = accentColor.slice(4, -1);
-    return getComputedStyle(document.documentElement).getPropertyValue(prop).trim() || '#FF6B35';
-  }, [accentColor]);
-
-  const resolvedDivLow = useMemo(() => {
-    if (!divergingLow.startsWith('var(')) return divergingLow;
-    const prop = divergingLow.slice(4, -1);
-    return getComputedStyle(document.documentElement).getPropertyValue(prop).trim() || '#4AEADC';
-  }, [divergingLow]);
-
-  const resolvedDivHigh = useMemo(() => {
-    if (!divergingHigh.startsWith('var(')) return divergingHigh;
-    const prop = divergingHigh.slice(4, -1);
-    return getComputedStyle(document.documentElement).getPropertyValue(prop).trim() || '#FF6B35';
-  }, [divergingHigh]);
-
-  const getColor = useMemo(() => {
+  const steps: Step[] = useMemo(() => {
     if (colorScaleType === 'categorical' && colorMap) {
-      const scale = scaleOrdinal<string, string>()
-        .domain(Object.keys(colorMap))
-        .range(Object.values(colorMap));
-      return (_value: number, category?: string) => category ? scale(category) : '#1a2230';
+      return Object.entries(colorMap).map(([cat, color]) => ({ color, label: cat, has: (d) => d.category === cat }));
     }
-
+    const range = ([lo, hi]: [number, number]) => (lo === hi ? formatValue(lo) : `${formatValue(lo)} to ${formatValue(hi)}`);
+    const inside = ([lo, hi]: [number, number]) => (d: ChoroplethDataPoint) => d.value >= lo && d.value <= hi;
     if (colorScaleType === 'diverging') {
-      const mid = (minVal + maxVal) / 2;
-      const scale = scaleDiverging<string>()
-        .domain([minVal, mid, maxVal])
-        .interpolator((t: number) => {
-          if (t <= 0.5) return interpolateRgb(resolvedDivLow, '#1a2230')(t * 2);
-          return interpolateRgb('#1a2230', resolvedDivHigh)((t - 0.5) * 2);
-        });
-      return (value: number) => scale(value);
+      const down = groupsOf(data.filter((d) => d.value < 0), 2).map((g, i) => ({ g, color: mix(divergingLow, i === 0 ? 100 : 55) }));
+      const up = groupsOf(data.filter((d) => d.value > 0), 2).map((g, i) => ({ g, color: mix(divergingHigh, i === 0 ? 55 : 100) }));
+      const flat = data.some((d) => d.value === 0) ? [{ g: [0, 0] as [number, number], color: mix('var(--text-muted)', 45) }] : [];
+      return [...down, ...flat, ...up].map(({ g, color }) => ({ color, label: range(g), has: inside(g) }));
     }
+    const groups = groupsOf(data, STEPS);
+    return groups.map((g, i) => {
+      const t = groups.length > 1 ? i / (groups.length - 1) : 1;
+      return { color: mix(accentColor, 22 + 78 * (invertScale ? 1 - t : t)), label: range(g), has: inside(g) };
+    });
+  }, [data, colorScaleType, colorMap, accentColor, divergingLow, divergingHigh, invertScale, formatValue]);
 
-    // Sequential
-    const lowColor = '#1a2230';
-    const highColor = resolvedAccent;
-    const scale = scaleSequential<string>()
-      .domain(invertScale ? [maxVal, minVal] : [minVal, maxVal])
-      .interpolator(interpolateRgb(lowColor, highColor));
-    return (value: number) => scale(value);
-  }, [colorScaleType, colorMap, minVal, maxVal, resolvedAccent, resolvedDivLow, resolvedDivHigh, invertScale]);
-
-  function getStateData(stName: string): ChoroplethDataPoint | undefined {
-    const stateCode = TOPO_NAME_TO_STATE_CODE[stName];
-    if (!stateCode) return undefined;
-    return dataMap.get(stateCode);
-  }
-
-  if (!topoData || !pathGenerator) {
-    return (
-      <div className="w-full aspect-[4/5] md:aspect-[6/7] flex items-center justify-center">
-        <div className="skeleton w-full h-full rounded-lg" />
-      </div>
-    );
-  }
-
-  const sortedFeatures = [...features].sort((a, b) => {
-    const centA = pathGenerator.centroid(a);
-    const centB = pathGenerator.centroid(b);
-    return (centA[1] || 0) - (centB[1] || 0);
-  });
+  const colorOf = (d: ChoroplethDataPoint) => steps.find((s) => s.has(d))?.color ?? `url(#${hatch})`;
+  const missing = shapes?.some((s) => !byId.has(codeFor(s.name) ?? '')) ?? false;
+  const ranked = useMemo(() => [...data].sort((a, b) => b.value - a.value), [data]);
+  const lead = hovered && shapes?.find((s) => s.name === hovered);
 
   return (
-    <div className="w-full">
-      <div className="relative w-full" style={{ aspectRatio: '6/7' }}>
-        <svg viewBox="0 0 600 700" className="absolute inset-0 w-full h-full" role="img" aria-label={ariaLabel || `Choropleth map: ${legendLabel || 'state comparison'}`}>
-          {sortedFeatures.map((feature, i) => {
-            const stName = feature.properties.st_nm;
-            const d = pathGenerator(feature) || '';
-            const stateData = getStateData(stName);
-            const fill = stateData
-              ? getColor(stateData.value, stateData.category)
-              : 'var(--bg-raised)';
-            const hasData = !!stateData;
-            const isHovered = hoveredState === stName;
-
-            return (
-              <path
-                key={stName}
-                d={d}
-                fill={fill}
-                stroke={isHovered ? 'white' : 'var(--bg-void)'}
-                strokeWidth={isHovered ? 1.5 : 0.5}
-                opacity={isVisible ? (hasData ? (hoveredState && !isHovered ? 0.5 : 1) : 0.4) : 0}
-                style={{
-                  transition: `opacity 0.5s ease ${i * 0.03}s, stroke 0.15s ease, stroke-width 0.15s ease, filter 0.2s ease`,
-                  cursor: hasData ? 'pointer' : 'default',
-                  filter: isHovered
-                    ? 'drop-shadow(0 0 10px rgba(255,255,255,0.2)) brightness(1.1)'
-                    : 'none',
-                }}
-                onMouseEnter={(e) => {
-                  setHoveredState(stName);
-                  if (stateData) {
-                    tooltip.show({ ...stateData, topoName: stName }, e);
-                  }
-                }}
-                onMouseMove={tooltip.move}
-                onMouseLeave={() => {
-                  setHoveredState(null);
-                  tooltip.hide();
-                }}
-              />
-            );
-          })}
-        </svg>
+    <div className="state-map">
+      <div className="state-map-frame">
+        {shapes ? (
+          <svg viewBox={`0 0 ${W} ${H}`} className="state-map-svg" role="img" aria-label={ariaLabel || `Map of India by state: ${legendLabel || 'comparison'}`}>
+            <defs>
+              <pattern id={hatch} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="var(--text-muted)" strokeOpacity="0.55" strokeWidth="2" />
+              </pattern>
+            </defs>
+            <g style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 600ms ease' }}>
+              {shapes.map(({ name, d }) => {
+                const point = byId.get(codeFor(name) ?? '');
+                return (
+                  <path
+                    key={name} d={d} fill={point ? colorOf(point) : `url(#${hatch})`} stroke="var(--map-line)" strokeWidth={0.8} strokeLinejoin="round" pointerEvents="all"
+                    onPointerEnter={(e) => { setHovered(name); tooltip.show({ name, d: point }, e); }}
+                    onPointerMove={tooltip.move}
+                    onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+                  />
+                );
+              })}
+              {lead && <path d={lead.d} fill="none" stroke="var(--text-primary)" strokeWidth={2.5} strokeLinejoin="round" pointerEvents="none" />}
+            </g>
+          </svg>
+        ) : <div className="skeleton w-full h-full rounded-lg" />}
       </div>
 
-      {/* Legend */}
-      {colorScaleType === 'categorical' && colorMap ? (
-        <div className="flex flex-wrap items-center gap-3 mt-4 justify-center">
-          {Object.entries(colorMap).map(([cat, color]) => (
-            <div key={cat} className="flex items-center gap-1.5">
-              <div className="w-3 h-3 rounded-sm" style={{ background: color }} />
-              <span className="text-caption">{cat}</span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="flex items-center gap-2 mt-4 justify-center">
-          <span className="text-caption">
-            {colorScaleType === 'diverging'
-              ? formatValue(minVal)
-              : formatValue(invertScale ? maxVal : minVal)}
-          </span>
-          <div className="relative h-2 rounded-full flex-1 max-w-48">
-            <div
-              className="w-full h-full rounded-full"
-              style={{
-                background: colorScaleType === 'diverging'
-                  ? `linear-gradient(to right, ${resolvedDivLow}, #1a2230, ${resolvedDivHigh})`
-                  : `linear-gradient(to right, #1a2230, ${resolvedAccent})`,
-              }}
-            />
-            {nationalAvg !== undefined && (
-              <div
-                className="absolute top-0 h-full w-0.5"
-                style={{
-                  left: `${((nationalAvg - minVal) / (maxVal - minVal)) * 100}%`,
-                  background: 'var(--text-primary)',
-                }}
-                title={`National avg: ${formatValue(nationalAvg)}`}
-              >
-                <div
-                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption whitespace-nowrap"
-                  style={{ fontSize: '0.625rem' }}
-                >
-                  avg
-                </div>
-              </div>
-            )}
-          </div>
-          <span className="text-caption">
-            {colorScaleType === 'diverging'
-              ? formatValue(maxVal)
-              : formatValue(invertScale ? minVal : maxVal)}
-          </span>
-          {legendLabel && <span className="text-caption ml-1">({legendLabel})</span>}
-        </div>
-      )}
+      <div className="state-map-key">
+        {legendLabel && <p className="state-map-title">{legendLabel}</p>}
+        <ul>
+          {[...steps].reverse().map((s) => <li key={s.label}><span style={{ background: s.color }} />{s.label}</li>)}
+          {missing && <li><span className="is-missing" />{noDataLabel}</li>}
+        </ul>
+        {nationalAvg !== undefined && <p className="state-map-avg">{avgLabel}: <strong>{formatValue(nationalAvg)}</strong></p>}
+      </div>
+
+      <details className="state-map-list" onToggle={(e) => setListOpen(e.currentTarget.open)}>
+        <summary>{`See all ${ranked.length} as a ranked list`}</summary>
+        {listOpen && (
+          <HorizontalBarChart
+            items={ranked.map((d) => ({ id: d.id, label: d.name, value: d.value, color: accentColorFor(d), annotation: colorScaleType === 'categorical' ? d.category : undefined }))}
+            isVisible formatValue={formatValue} unit="" ariaLabel={`${legendLabel || 'Values'} by state, highest first`}
+          />
+        )}
+      </details>
 
       <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>{tooltip.data.topoName || tooltip.data.name}</TooltipTitle>
-              <TooltipRow label={legendLabel || 'Value'} value={formatValue(tooltip.data.value)} />
-              {tooltip.data.category && (
-                <TooltipRow label="Category" value={tooltip.data.category} />
-              )}
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
+        content={tooltip.data && (
+          <>
+            <TooltipTitle>{tooltip.data.d?.name ?? tooltip.data.name}</TooltipTitle>
+            {tooltip.data.d ? (
+              <>
+                <TooltipRow label={legendLabel || 'Value'} value={formatValue(tooltip.data.d.value)} />
+                {tooltip.data.d.category && <TooltipRow label="Category" value={tooltip.data.d.category} />}
+                {extraRows?.(tooltip.data.d).map((r) => <TooltipRow key={r.label} {...r} />)}
+              </>
+            ) : <p className="text-caption">{noDataLabel}</p>}
+          </>
+        )}
+        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
       />
     </div>
   );
+
+  function accentColorFor(d: ChoroplethDataPoint) {
+    if (colorScaleType === 'sequential') return accentColor;
+    return colorOf(d);
+  }
 }

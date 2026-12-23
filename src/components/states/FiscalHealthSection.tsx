@@ -66,12 +66,6 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
             xFormat={(v) => `${v.toFixed(1)}%`}
             yFormat={(v) => `${v.toFixed(0)}%`}
             xReferenceLine={{ value: 3, label: 'FRBM 3%', color: 'var(--saffron)' }}
-            quadrantLabels={{
-              topLeft: 'Low deficit, high debt',
-              topRight: 'Stressed',
-              bottomLeft: 'Fiscally healthy',
-              bottomRight: 'High deficit, low debt',
-            }}
             isVisible={isVisible}
           />
         </ChartActionsWrapper>

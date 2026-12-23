@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
-import { FunnelChart, type FunnelStage } from '../viz/FunnelChart.tsx';
-import { BulletChart } from '../viz/BulletChart.tsx';
+import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import type { JusticeData } from '../../lib/data/schema.ts';
 
@@ -15,13 +14,13 @@ interface JusticeSectionProps {
 export function JusticeSection({ data }: JusticeSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
-  const funnelStages: FunnelStage[] = useMemo(() => [
+  const funnelStages: BarItem[] = useMemo(() => [
     { label: 'Cases for Investigation', value: data.funnel.totalForInvestigation },
     { label: 'Investigated', value: data.funnel.investigated },
     { label: 'Chargesheeted (accused in court filing)', value: data.funnel.chargesheeted },
     { label: 'Trials Completed (incl. earlier years\u2019 cases)', value: data.funnel.trialCompleted },
     { label: 'Convicted', value: data.funnel.convicted },
-  ], [data]);
+  ].map((s, i) => ({ id: `stage-${i}`, color: 'var(--crimson)', ...s })), [data]);
 
   return (
     <section ref={ref} id="justice-pipeline" className="composition">
@@ -52,11 +51,11 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             How cases drain away — 2023 police and court disposals (same-year cross-section, not one cohort)
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
-            <FunnelChart
-              stages={funnelStages}
+            <HorizontalBarChart
+              items={funnelStages}
               isVisible={isVisible}
-              accentColor="var(--crimson)"
-              ariaLabel="Justice pipeline funnel: from investigation to conviction"
+              unit=""
+              ariaLabel="Justice pipeline: from investigation to conviction"
               formatValue={(v) => `${(v / 100000).toFixed(1)}L`}
             />
           </ChartActionsWrapper>
@@ -73,14 +72,11 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             Conviction rate — India vs reasonable benchmark
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
-            <BulletChart
-              value={data.funnel.convictionRate}
-              target={50}
-              ranges={{ good: 50, satisfactory: 35, max: 100 }}
-              label="Conviction rate %"
-              formatValue={(v) => `${v}%`}
-              accentColor="var(--crimson)"
+            <HorizontalBarChart
+              items={[{ id: 'conviction', label: 'Conviction rate', value: data.funnel.convictionRate, color: 'var(--crimson)' }]}
+              target={{ value: 50, label: 'Benchmark 50%', color: 'var(--text-primary)' }}
               isVisible={isVisible}
+              ariaLabel={`Conviction rate ${data.funnel.convictionRate}% against a benchmark of 50%`}
             />
           </ChartActionsWrapper>
         </div>

@@ -62,8 +62,6 @@ export function RevenueSection({ data }: RevenueSectionProps) {
           secondaryLabel="Central Transfers"
           formatValue={(v) => `₹${Math.round(v).toLocaleString('en-IN')} Cr`}
           unit=""
-          labelWidth={140}
-          barHeight={24}
         />
         </ChartActionsWrapper>
 

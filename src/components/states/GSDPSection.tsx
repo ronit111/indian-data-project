@@ -77,8 +77,6 @@ export function GSDPSection({ data }: GSDPSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `₹${(v / 100000).toFixed(2)}L Cr`}
                 unit=""
-                labelWidth={120}
-                barHeight={22}
               />
             </div>
           </div>

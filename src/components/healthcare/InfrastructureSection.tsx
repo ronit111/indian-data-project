@@ -110,8 +110,6 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
               isVisible={isVisible}
               formatValue={(v) => v.toFixed(0)}
               unit="per lakh"
-              labelWidth={140}
-              barHeight={24}
             />
             </ChartActionsWrapper>
           </div>

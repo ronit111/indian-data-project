@@ -97,8 +97,6 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${(v / 1000).toFixed(1)}K`}
               unit=""
-              labelWidth={200}
-              barHeight={26}
             />
           </ChartActionsWrapper>
         </div>

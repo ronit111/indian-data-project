@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
-import { BulletChart } from '../viz/BulletChart.tsx';
+import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
 import { SmallMultiples } from '../viz/SmallMultiples.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import type { PoliceData } from '../../lib/data/schema.ts';
@@ -50,14 +50,12 @@ export function PoliceSection({ data }: PoliceSectionProps) {
             Police-population ratio: India vs UN recommendation
           </p>
           <ChartActionsWrapper registryKey="crime/police" data={data}>
-            <BulletChart
-              value={data.actualRatePerLakh}
-              target={data.unRecommended}
-              ranges={{ good: data.unRecommended, satisfactory: data.unRecommended * 0.75, max: Math.round(data.unRecommended * 1.3) }}
-              label="Police per lakh"
-              formatValue={(v) => `${v}`}
-              accentColor="var(--crimson)"
+            <HorizontalBarChart
+              items={[{ id: 'police', label: 'Police per lakh people', value: data.actualRatePerLakh, color: 'var(--crimson)' }]}
+              target={{ value: data.unRecommended, label: `UN recommends ${data.unRecommended}`, color: 'var(--text-primary)' }}
               isVisible={isVisible}
+              unit=""
+              ariaLabel={`${data.actualRatePerLakh} police per lakh people. The UN recommends ${data.unRecommended}`}
             />
           </ChartActionsWrapper>
         </div>

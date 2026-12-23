@@ -1,224 +1,107 @@
-import { useMemo, useState, useCallback } from 'react';
-import * as d3 from 'd3-hierarchy';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useMemo, useState } from 'react';
+import { hierarchy, treemap } from 'd3-hierarchy';
 import type { TreemapNode } from '../../lib/data/schema.ts';
 import { formatRsCrore, formatPercent } from '../../lib/format.ts';
 import { Tooltip, TooltipTitle, TooltipRow, TooltipHint } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
+import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { CHART_FONT, LABEL, TABULAR, TICK, textWidth, wrapText } from '../../lib/chartText.ts';
+import { HorizontalBarChart } from './HorizontalBarChart.tsx';
 
 interface TreemapChartProps {
   root: TreemapNode;
-  width?: number;
-  height?: number;
   isVisible: boolean;
   ariaLabel?: string;
 }
 
-/**
- * Deterministic color map: warm saffron tints for domestic spending,
- * cool teal for transfers/interest. Children inherit parent tint.
- */
-const NODE_COLORS: Record<string, string> = {
-  'transfers-to-states': '#3BA5A0',
-  'interest-payments': '#4AAAA5',
-  'defence': '#FF6B35',
-  'road-transport': '#FF8C5A',
-  'railways': '#FF9E70',
-  'subsidies': '#E0813C',
-  'home-affairs': '#FFB088',
-  'rural-development': '#C75E28',
-  'agriculture': '#D47040',
-  'education': '#E8844A',
-  'health': '#F09555',
-  'pensions': '#5BBFB5',
-};
+/** Below this, boxes are too small to name, so the same data becomes a ranked list. */
+const LIST_BELOW = 640;
 
-const DEFAULT_COLOR = '#FF8C5A';
+const valueOf = (n: TreemapNode): number => (n.children?.length ? n.children.reduce((s, c) => s + valueOf(c), 0) : n.value || 0);
 
-function getNodeColor(id: string, parentId?: string): string {
-  return NODE_COLORS[id] || NODE_COLORS[parentId || ''] || DEFAULT_COLOR;
-}
+/** Areas in proportion to spending. Open a box to see what is inside it. */
+export function TreemapChart({ root, isVisible, ariaLabel }: TreemapChartProps) {
+  const [ref, width] = useChartWidth();
+  const [path, setPath] = useState<TreemapNode[]>([]);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const tooltip = useTooltip<TreemapNode>();
+  const here = path[path.length - 1] ?? root;
+  const H = Math.round(Math.min(560, width * 0.52));
 
-export function TreemapChart({ root, width = 960, height = 600, isVisible, ariaLabel }: TreemapChartProps) {
-  const [drillPath, setDrillPath] = useState<TreemapNode[]>([]);
-  const activeRoot = drillPath.length > 0 ? drillPath[drillPath.length - 1] : root;
-  const tooltip = useTooltip<{ name: string; value: number; pct?: number; hasChildren: boolean }>();
+  const boxes = useMemo(() => {
+    const tree = hierarchy(here).sum((d) => (d.children ? 0 : d.value || 0)).sort((a, b) => (b.value || 0) - (a.value || 0));
+    return treemap<TreemapNode>().size([width, H]).paddingInner(3).round(true)(tree).children ?? [];
+  }, [here, width, H]);
 
-  const layout = useMemo(() => {
-    const hierarchy = d3
-      .hierarchy(activeRoot)
-      .sum((d) => (d.children ? 0 : d.value || 0))
-      .sort((a, b) => (b.value || 0) - (a.value || 0));
-
-    d3.treemap<TreemapNode>()
-      .size([width, height])
-      .paddingInner(2)
-      .paddingOuter(3)
-      .round(true)(hierarchy);
-
-    // Show one level at a time — direct children, not all leaves
-    return hierarchy.children || [];
-  }, [activeRoot, width, height]);
-
-  const handleClick = useCallback(
-    (node: TreemapNode) => {
-      // Only drill into nodes that themselves have children
-      if (!node.children || node.children.length === 0) return;
-      setDrillPath((prev) => [...prev, node]);
-    },
-    []
-  );
-
-  const handleBreadcrumb = useCallback((index: number) => {
-    setDrillPath((prev) => prev.slice(0, index));
-  }, []);
+  const total = valueOf(root) || 1;
+  const share = (n: TreemapNode) => formatPercent(n.percentOfTotal ?? (valueOf(n) / total) * 100);
+  const open = (n: TreemapNode) => { if (n.children?.length) { tooltip.hide(); setHovered(null); setPath((p) => [...p, n]); } };
+  const ranked = [...(here.children ?? [])].sort((a, b) => valueOf(b) - valueOf(a));
 
   return (
-    <div className="w-full">
-      {/* Breadcrumb */}
-      {drillPath.length > 0 && (
-        <div className="flex items-center gap-1 mb-3 text-sm">
-          <button
-            onClick={() => handleBreadcrumb(0)}
-            className="text-caption hover:text-[var(--text-secondary)] transition-colors cursor-pointer bg-transparent border-none p-0"
-          >
-            All Spending
-          </button>
-          {drillPath.map((node, i) => (
-            <span key={node.id} className="flex items-center gap-1">
-              <span className="text-caption">&rsaquo;</span>
-              <button
-                onClick={() => handleBreadcrumb(i + 1)}
-                className="text-caption hover:text-[var(--text-secondary)] transition-colors cursor-pointer bg-transparent border-none p-0"
-              >
-                {node.name}
-              </button>
+    <div ref={ref} className="w-full">
+      <nav className="treemap-path" aria-label="Spending level">
+        {path.length === 0
+          ? <span>All spending. Open a group to see what is inside.</span>
+          : [root, ...path].map((n, i, all) => (
+            <span key={n.id}>
+              {i < all.length - 1
+                ? <button type="button" onClick={() => setPath((p) => p.slice(0, i))}>{i === 0 ? 'All spending' : n.name}</button>
+                : <strong>{n.name}</strong>}
+              {i < all.length - 1 && <span aria-hidden="true"> › </span>}
             </span>
           ))}
-        </div>
+      </nav>
+
+      {width < LIST_BELOW ? (
+        <HorizontalBarChart
+          items={ranked.map((n) => ({ id: n.id, label: n.name, value: valueOf(n), annotation: `${share(n)} of all spending` }))}
+          isVisible={isVisible} formatValue={formatRsCrore} unit="" ariaLabel={ariaLabel || `Spending, largest first: ${here.name}`}
+          canSelect={(id) => !!ranked.find((n) => n.id === id)?.children?.length}
+          onSelect={(id) => { const n = ranked.find((v) => v.id === id); if (n) open(n); }}
+        />
+      ) : (
+        <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `Spending by area: ${here.name}`}>
+          {boxes.map((b, i) => {
+            const w = b.x1 - b.x0;
+            const h = b.y1 - b.y0;
+            const n = b.data;
+            const canOpen = !!n.children?.length;
+            const lines = w > 64 && h > 30 ? wrapText(n.name, w - 20, LABEL, 600, Math.max(1, Math.min(3, Math.floor((h - 26) / 17)))) : [];
+            const money = `${share(n)}  ${formatRsCrore(b.value || 0)}`;
+            const second = lines.length && h > 34 + lines.length * 17 ? (textWidth(money, TICK) < w - 20 ? money : share(n)) : '';
+            return (
+              <g
+                key={n.id} className={canOpen ? 'treemap-box is-open' : 'treemap-box'} tabIndex={canOpen ? 0 : undefined} role={canOpen ? 'button' : undefined}
+                aria-label={canOpen ? `${n.name}: ${formatRsCrore(b.value || 0)}. Open` : undefined}
+                onClick={() => open(n)}
+                onKeyDown={(e) => { if (canOpen && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n); } }}
+                onPointerEnter={(e) => { setHovered(n.id); tooltip.show(n, e); }}
+                onPointerMove={tooltip.move}
+                onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+                style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${i * 25}ms` }}
+              >
+                <rect x={b.x0} y={b.y0} width={w} height={h} rx={2} fill="var(--saffron)" fillOpacity={hovered === n.id ? 0.42 : 0.26} style={{ transition: 'fill-opacity 150ms ease' }} />
+                <text fontFamily={CHART_FONT} fontSize={LABEL} fontWeight={600} fill="var(--text-primary)" pointerEvents="none">
+                  {lines.map((l, k) => <tspan key={k} x={b.x0 + 10} y={b.y0 + 22 + k * 17}>{l}</tspan>)}
+                  {second && <tspan x={b.x0 + 10} y={b.y0 + 24 + lines.length * 17} fontSize={TICK} fontWeight={400} fill="var(--text-secondary)" style={TABULAR}>{second}</tspan>}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
       )}
 
-      <div className="relative w-full overflow-hidden rounded-lg" style={{ aspectRatio: `${width}/${height}` }}>
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full" role="img" aria-label={ariaLabel || `Treemap: ${root.name}`}>
-          <AnimatePresence mode="wait">
-            {layout.map((child, i) => {
-              const x0 = (child as unknown as { x0: number }).x0;
-              const y0 = (child as unknown as { y0: number }).y0;
-              const x1 = (child as unknown as { x1: number }).x1;
-              const y1 = (child as unknown as { y1: number }).y1;
-              const w = x1 - x0;
-              const h = y1 - y0;
-              const color = getNodeColor(
-                child.data.id,
-                drillPath.length > 0 ? activeRoot.id : undefined
-              );
-              const showLabel = w > 60 && h > 28;
-              const showValue = w > 80 && h > 48;
-              const hasChildren = !!(child.data.children && child.data.children.length > 0);
-              const maxChars = Math.floor(w / 7.5);
-
-              return (
-                <motion.g
-                  key={child.data.id}
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ delay: i * 0.03, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  style={{ transformOrigin: `${x0 + w / 2}px ${y0 + h / 2}px` }}
-                >
-                  <rect
-                    className="treemap-rect"
-                    x={x0}
-                    y={y0}
-                    width={w}
-                    height={h}
-                    fill={color}
-                    rx={3}
-                    tabIndex={hasChildren ? 0 : undefined}
-                    role={hasChildren ? 'button' : undefined}
-                    aria-label={`${child.data.name}: ${formatRsCrore(child.value || 0)}${hasChildren ? ' — press Enter to drill down' : ''}`}
-                    onClick={() => handleClick(child.data)}
-                    onKeyDown={(e) => {
-                      if (hasChildren && (e.key === 'Enter' || e.key === ' ')) {
-                        e.preventDefault();
-                        handleClick(child.data);
-                      }
-                    }}
-                    onMouseEnter={(e) =>
-                      tooltip.show(
-                        {
-                          name: child.data.name,
-                          value: child.value || 0,
-                          pct: child.data.percentOfTotal,
-                          hasChildren,
-                        },
-                        e
-                      )
-                    }
-                    onMouseMove={tooltip.move}
-                    onMouseLeave={tooltip.hide}
-                    style={{ cursor: hasChildren ? 'pointer' : 'default', outline: 'none' }}
-                    onFocus={(e) => {
-                      if (hasChildren) (e.target as SVGRectElement).setAttribute('stroke', 'var(--text-primary)');
-                    }}
-                    onBlur={(e) => {
-                      (e.target as SVGRectElement).removeAttribute('stroke');
-                    }}
-                  />
-                  {showLabel && (
-                    <text
-                      x={x0 + 6}
-                      y={y0 + 18}
-                      fill="white"
-                      fontSize={w > 120 ? 12 : 10}
-                      fontWeight={600}
-                      fontFamily="var(--font-body)"
-                      style={{ pointerEvents: 'none' }}
-                    >
-                      {child.data.name.length > maxChars
-                        ? child.data.name.slice(0, maxChars) + '...'
-                        : child.data.name}
-                    </text>
-                  )}
-                  {showValue && (
-                    <text
-                      x={x0 + 6}
-                      y={y0 + 34}
-                      fill="rgba(255,255,255,0.7)"
-                      fontSize={10}
-                      fontFamily="var(--font-mono)"
-                      style={{ pointerEvents: 'none' }}
-                    >
-                      {child.data.percentOfTotal
-                        ? formatPercent(child.data.percentOfTotal)
-                        : formatRsCrore(child.value || 0)}
-                    </text>
-                  )}
-                </motion.g>
-              );
-            })}
-          </AnimatePresence>
-        </svg>
-      </div>
-
       <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>{tooltip.data.name}</TooltipTitle>
-              {tooltip.data.pct && (
-                <TooltipRow label="Share" value={formatPercent(tooltip.data.pct)} />
-              )}
-              <TooltipRow label="Amount" value={formatRsCrore(tooltip.data.value)} />
-              {tooltip.data.hasChildren && (
-                <TooltipHint>Click to drill down</TooltipHint>
-              )}
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
+        content={tooltip.data && (
+          <>
+            <TooltipTitle>{tooltip.data.name}</TooltipTitle>
+            <TooltipRow label="Share" value={share(tooltip.data)} />
+            <TooltipRow label="Amount" value={formatRsCrore(valueOf(tooltip.data))} />
+            {!!tooltip.data.children?.length && <TooltipHint>Open to see what is inside</TooltipHint>}
+          </>
+        )}
+        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
       />
     </div>
   );

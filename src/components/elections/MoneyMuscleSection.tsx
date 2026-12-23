@@ -112,8 +112,6 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `₹${v.toLocaleString('en-IN')} Cr`}
                 unit=""
-                labelWidth={180}
-                barHeight={22}
               />
             </ChartActionsWrapper>
           </div>
@@ -131,8 +129,6 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `${v} cases`}
                 unit=""
-                labelWidth={200}
-                barHeight={22}
               />
             </ChartActionsWrapper>
           </div>

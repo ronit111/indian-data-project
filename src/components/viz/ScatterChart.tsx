@@ -1,7 +1,9 @@
-import { useMemo, useState, useRef, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
+import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { CHART_FONT, NARROW, TABULAR, TICK, pickTicks, textWidth } from '../../lib/chartText.ts';
 
 export interface ScatterDataPoint {
   id: string;
@@ -13,11 +15,7 @@ export interface ScatterDataPoint {
   annotation?: string;
 }
 
-interface ReferenceLine {
-  value: number;
-  label: string;
-  color: string;
-}
+interface ReferenceLine { value: number; label: string; color: string }
 
 interface ScatterChartProps {
   data: ScatterDataPoint[];
@@ -28,262 +26,108 @@ interface ScatterChartProps {
   accentColor?: string;
   xReferenceLine?: ReferenceLine;
   yReferenceLine?: ReferenceLine;
-  quadrantLabels?: { topLeft?: string; topRight?: string; bottomLeft?: string; bottomRight?: string };
   isVisible: boolean;
   ariaLabel?: string;
 }
 
-const MARGIN = { top: 20, right: 30, bottom: 50, left: 60 };
+const oneDecimal = (v: number) => v.toFixed(1);
 
 export function ScatterChart({
-  data,
-  xLabel,
-  yLabel,
-  xFormat = (v) => v.toFixed(1),
-  yFormat = (v) => v.toFixed(1),
-  accentColor = 'var(--saffron)',
-  xReferenceLine,
-  yReferenceLine,
-  quadrantLabels,
-  isVisible,
-  ariaLabel,
+  data, xLabel, yLabel, xFormat = oneDecimal, yFormat = oneDecimal, accentColor = 'var(--saffron)',
+  xReferenceLine, yReferenceLine, isVisible, ariaLabel,
 }: ScatterChartProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(600);
-  const height = 400;
+  const [ref, width] = useChartWidth();
   const tooltip = useTooltip<ScatterDataPoint>();
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const narrow = width < NARROW;
+  const H = narrow ? 380 : 480;
+  const top = 34;
+  const innerH = H - top - 54;
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const observer = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width;
-      if (w) setWidth(w);
+  const extent = (vals: number[]) => {
+    const pad = (Math.max(...vals) - Math.min(...vals)) * 0.08 || 1;
+    return [Math.min(...vals) - pad, Math.max(...vals) + pad];
+  };
+  const y = scaleLinear().domain(extent([...data.map((d) => d.y), ...(yReferenceLine ? [yReferenceLine.value] : [])])).range([innerH, 0]).nice();
+  const yTicks = y.ticks(narrow ? 5 : 6);
+  const left = Math.ceil(Math.max(...yTicks.map((t) => textWidth(yFormat(t), TICK)))) + 10;
+  const innerW = width - left - 8;
+  const x = scaleLinear().domain(extent([...data.map((d) => d.x), ...(xReferenceLine ? [xReferenceLine.value] : [])])).range([0, innerW]).nice();
+  const xTicks = x.ticks(narrow ? 4 : 7);
+  const xShown = pickTicks(xTicks.map(xFormat), xTicks.map((t) => x(t)));
+
+  // Annotated points are named where the name has clear space
+  const names = useMemo(() => {
+    const boxes: [number, number, number, number][] = [];
+    return data.filter((d) => d.annotation).sort((a, b) => b.y - a.y).flatMap((d) => {
+      const w = textWidth(d.label, TICK, 600);
+      const px = x(d.x);
+      const py = y(d.y);
+      for (const start of [px + 11, px - 11 - w]) {
+        const box: [number, number, number, number] = [start, py - 9, start + w, py + 9];
+        const free = start >= 0 && start + w <= innerW && boxes.every((b) => box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]);
+        if (free) { boxes.push(box); return [{ id: d.id, x: start, y: py, text: d.label }]; }
+      }
+      return [];
     });
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the scales change only with data and width
+  }, [data, width]);
 
-  const resolvedAccent = useMemo(() => {
-    if (!accentColor.startsWith('var(')) return accentColor;
-    const prop = accentColor.slice(4, -1);
-    return getComputedStyle(document.documentElement).getPropertyValue(prop).trim() || '#FF6B35';
-  }, [accentColor]);
-
-  const innerW = width - MARGIN.left - MARGIN.right;
-  const innerH = height - MARGIN.top - MARGIN.bottom;
-
-  const xScale = useMemo(() => {
-    const xs = data.map((d) => d.x);
-    const pad = (Math.max(...xs) - Math.min(...xs)) * 0.1 || 1;
-    return scaleLinear()
-      .domain([Math.min(...xs) - pad, Math.max(...xs) + pad])
-      .range([0, innerW])
-      .nice();
-  }, [data, innerW]);
-
-  const yScale = useMemo(() => {
-    const ys = data.map((d) => d.y);
-    const pad = (Math.max(...ys) - Math.min(...ys)) * 0.1 || 1;
-    return scaleLinear()
-      .domain([Math.min(...ys) - pad, Math.max(...ys) + pad])
-      .range([innerH, 0])
-      .nice();
-  }, [data, innerH]);
-
-  const xTicks = xScale.ticks(6);
-  const yTicks = yScale.ticks(6);
-
-  // Only show labels for outlier points on md+ to avoid collision
-  const showLabels = width >= 600;
+  const refHalf = xReferenceLine ? textWidth(xReferenceLine.label, TICK, 600) / 2 : 0;
 
   return (
-    <div ref={containerRef} className="w-full">
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="w-full"
-        style={{ fontFamily: 'var(--font-mono)', fontSize: '0.625rem' }}
-        role="img"
-        aria-label={ariaLabel || `Scatter chart: ${xLabel} vs ${yLabel}`}
-      >
-        <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
-          {/* Grid lines */}
+    <div ref={ref} className="w-full">
+      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `Scatter chart: ${xLabel} against ${yLabel}`}>
+        <text x={0} y={13} fontSize={TICK} fontFamily={CHART_FONT} fill="var(--text-secondary)">{`↑ ${yLabel}`}</text>
+        <g transform={`translate(${left}, ${top})`}>
           {yTicks.map((t) => (
-            <line
-              key={`yg-${t}`}
-              x1={0} y1={yScale(t)} x2={innerW} y2={yScale(t)}
-              stroke="var(--bg-raised)" strokeWidth={0.5}
-            />
+            <g key={t}>
+              <line x1={0} x2={innerW} y1={y(t)} y2={y(t)} stroke="var(--chart-grid)" />
+              <text x={-10} y={y(t)} dy="0.35em" textAnchor="end" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{yFormat(t)}</text>
+            </g>
           ))}
-          {xTicks.map((t) => (
-            <line
-              key={`xg-${t}`}
-              x1={xScale(t)} y1={0} x2={xScale(t)} y2={innerH}
-              stroke="var(--bg-raised)" strokeWidth={0.5}
-            />
+          {xShown.map((i) => (
+            <text key={xTicks[i]} x={x(xTicks[i])} y={innerH + 21} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{xFormat(xTicks[i])}</text>
           ))}
+          <text x={innerW} y={innerH + 44} textAnchor="end" fontSize={TICK} fontFamily={CHART_FONT} fill="var(--text-secondary)">{`${xLabel} →`}</text>
 
-          {/* Quadrant labels */}
-          {quadrantLabels && xReferenceLine && yReferenceLine && (
-            <>
-              {quadrantLabels.topLeft && (
-                <text
-                  x={xScale(xReferenceLine.value) / 2}
-                  y={yScale(yReferenceLine.value) / 2}
-                  textAnchor="middle" fill="var(--text-muted)" opacity={0.4}
-                  style={{ fontSize: '0.6rem' }}
-                >{quadrantLabels.topLeft}</text>
-              )}
-              {quadrantLabels.topRight && (
-                <text
-                  x={xScale(xReferenceLine.value) + (innerW - xScale(xReferenceLine.value)) / 2}
-                  y={yScale(yReferenceLine.value) / 2}
-                  textAnchor="middle" fill="var(--text-muted)" opacity={0.4}
-                  style={{ fontSize: '0.6rem' }}
-                >{quadrantLabels.topRight}</text>
-              )}
-              {quadrantLabels.bottomLeft && (
-                <text
-                  x={xScale(xReferenceLine.value) / 2}
-                  y={yScale(yReferenceLine.value) + (innerH - yScale(yReferenceLine.value)) / 2}
-                  textAnchor="middle" fill="var(--text-muted)" opacity={0.4}
-                  style={{ fontSize: '0.6rem' }}
-                >{quadrantLabels.bottomLeft}</text>
-              )}
-              {quadrantLabels.bottomRight && (
-                <text
-                  x={xScale(xReferenceLine.value) + (innerW - xScale(xReferenceLine.value)) / 2}
-                  y={yScale(yReferenceLine.value) + (innerH - yScale(yReferenceLine.value)) / 2}
-                  textAnchor="middle" fill="var(--text-muted)" opacity={0.4}
-                  style={{ fontSize: '0.6rem' }}
-                >{quadrantLabels.bottomRight}</text>
-              )}
-            </>
-          )}
-
-          {/* Reference lines */}
           {xReferenceLine && (
             <g>
-              <line
-                x1={xScale(xReferenceLine.value)} y1={0}
-                x2={xScale(xReferenceLine.value)} y2={innerH}
-                stroke={xReferenceLine.color} strokeWidth={1} strokeDasharray="4,3" opacity={0.7}
-              />
-              <text
-                x={xScale(xReferenceLine.value) + 4} y={12}
-                fill={xReferenceLine.color} style={{ fontSize: '0.6rem' }}
-              >{xReferenceLine.label}</text>
+              <line x1={x(xReferenceLine.value)} x2={x(xReferenceLine.value)} y1={0} y2={innerH} stroke={xReferenceLine.color} strokeWidth={1.5} strokeDasharray="5 4" />
+              <text x={Math.min(innerW - refHalf, x(xReferenceLine.value))} y={-7} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill={xReferenceLine.color}>{xReferenceLine.label}</text>
             </g>
           )}
           {yReferenceLine && (
             <g>
-              <line
-                x1={0} y1={yScale(yReferenceLine.value)}
-                x2={innerW} y2={yScale(yReferenceLine.value)}
-                stroke={yReferenceLine.color} strokeWidth={1} strokeDasharray="4,3" opacity={0.7}
-              />
-              <text
-                x={innerW - 4} y={yScale(yReferenceLine.value) - 4}
-                textAnchor="end" fill={yReferenceLine.color} style={{ fontSize: '0.6rem' }}
-              >{yReferenceLine.label}</text>
+              <line x1={0} x2={innerW} y1={y(yReferenceLine.value)} y2={y(yReferenceLine.value)} stroke={yReferenceLine.color} strokeWidth={1.5} strokeDasharray="5 4" />
+              <text x={innerW} y={y(yReferenceLine.value) - 6} textAnchor="end" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill={yReferenceLine.color}>{yReferenceLine.label}</text>
             </g>
           )}
 
-          {/* Data points */}
-          {data.map((d, i) => {
-            const cx = xScale(d.x);
-            const cy = yScale(d.y);
-            const r = d.size || 6;
-            const fill = d.color || resolvedAccent;
-            const isHovered = hoveredId === d.id;
-
-            return (
-              <g key={d.id}>
-                <circle
-                  cx={cx} cy={cy}
-                  r={isHovered ? r + 2 : r}
-                  fill={fill}
-                  opacity={isVisible ? (hoveredId && !isHovered ? 0.3 : 0.85) : 0}
-                  style={{
-                    transition: `opacity 0.5s ease ${i * 0.02}s, r 0.15s ease`,
-                    cursor: 'pointer',
-                  }}
-                  onMouseEnter={(e) => {
-                    setHoveredId(d.id);
-                    tooltip.show(d, e);
-                  }}
-                  onMouseMove={tooltip.move}
-                  onMouseLeave={() => {
-                    setHoveredId(null);
-                    tooltip.hide();
-                  }}
-                />
-                {/* Label for annotated or outlier points */}
-                {showLabels && d.annotation && (
-                  <text
-                    x={cx + r + 4} y={cy + 3}
-                    fill="var(--text-secondary)"
-                    opacity={isVisible ? 0.8 : 0}
-                    style={{ fontSize: '0.6rem', transition: `opacity 0.5s ease ${i * 0.02}s` }}
-                  >{d.label}</text>
-                )}
-              </g>
-            );
-          })}
-
-          {/* X axis */}
-          <g transform={`translate(0,${innerH})`}>
-            <line x1={0} y1={0} x2={innerW} y2={0} stroke="var(--text-muted)" strokeWidth={0.5} />
-            {xTicks.map((t) => (
-              <text
-                key={`xt-${t}`}
-                x={xScale(t)} y={20}
-                textAnchor="middle" fill="var(--text-muted)"
-              >{xFormat(t)}</text>
-            ))}
-            <text
-              x={innerW / 2} y={40}
-              textAnchor="middle" fill="var(--text-secondary)"
-              style={{ fontSize: '0.6875rem', fontFamily: 'var(--font-body)' }}
-            >{xLabel}</text>
-          </g>
-
-          {/* Y axis */}
-          <g>
-            <line x1={0} y1={0} x2={0} y2={innerH} stroke="var(--text-muted)" strokeWidth={0.5} />
-            {yTicks.map((t) => (
-              <text
-                key={`yt-${t}`}
-                x={-8} y={yScale(t) + 3}
-                textAnchor="end" fill="var(--text-muted)"
-              >{yFormat(t)}</text>
-            ))}
-            <text
-              x={-MARGIN.left + 12} y={innerH / 2}
-              textAnchor="middle" fill="var(--text-secondary)"
-              transform={`rotate(-90, ${-MARGIN.left + 12}, ${innerH / 2})`}
-              style={{ fontSize: '0.6875rem', fontFamily: 'var(--font-body)' }}
-            >{yLabel}</text>
-          </g>
+          {data.map((d, i) => (
+            <circle
+              key={d.id} cx={x(d.x)} cy={y(d.y)} r={(d.size || 6.5) + (hovered === d.id ? 2 : 0)} fill={d.color || accentColor}
+              stroke={hovered === d.id ? 'var(--text-primary)' : 'var(--bg-void)'} strokeWidth={hovered === d.id ? 2 : 1}
+              style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${i * 15}ms` }}
+              onPointerEnter={(e) => { setHovered(d.id); tooltip.show(d, e); }}
+              onPointerMove={tooltip.move}
+              onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+            />
+          ))}
+          {names.map((n) => (
+            <text key={n.id} x={n.x} y={n.y} dy="0.35em" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--bg-void)" strokeWidth={3} paintOrder="stroke" pointerEvents="none">{n.text}</text>
+          ))}
         </g>
       </svg>
-
       <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>{tooltip.data.label}</TooltipTitle>
-              <TooltipRow label={xLabel} value={xFormat(tooltip.data.x)} />
-              <TooltipRow label={yLabel} value={yFormat(tooltip.data.y)} />
-              {tooltip.data.annotation && (
-                <TooltipRow label="Note" value={tooltip.data.annotation} />
-              )}
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
+        content={tooltip.data && (
+          <>
+            <TooltipTitle>{tooltip.data.label}</TooltipTitle>
+            <TooltipRow label={xLabel} value={xFormat(tooltip.data.x)} />
+            <TooltipRow label={yLabel} value={yFormat(tooltip.data.y)} />
+          </>
+        )}
+        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
       />
     </div>
   );

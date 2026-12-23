@@ -222,8 +222,6 @@ export default function EducationExplorePage() {
                     isVisible={true}
                     formatValue={(v) => formatIndicatorValue(v, activeIndicator.unit)}
                     unit=""
-                    labelWidth={140}
-                    barHeight={24}
                   />
 
                   <p className="source-attribution mt-4">

@@ -78,8 +78,6 @@ export function DropoutSection({ data }: DropoutSectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""
-              labelWidth={140}
-              barHeight={28}
             />
             </ChartActionsWrapper>
           </div>
@@ -96,8 +94,6 @@ export function DropoutSection({ data }: DropoutSectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""
-              labelWidth={140}
-              barHeight={24}
             />
             </ChartActionsWrapper>
           </div>

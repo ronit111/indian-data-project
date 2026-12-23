@@ -100,8 +100,6 @@ export function TeacherSection({ data }: TeacherSectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(0)}`}
               unit=""
-              labelWidth={140}
-              barHeight={24}
             />
             </ChartActionsWrapper>
           </div>

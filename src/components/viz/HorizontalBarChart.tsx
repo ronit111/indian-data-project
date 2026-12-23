@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
+import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { CHART_FONT, LABEL, NARROW, TABULAR, TICK, textWidth, withUnit, wrapText } from '../../lib/chartText.ts';
 
-// ─── Types ───────────────────────────────────────────────────────────
 export interface BarItem {
   id: string;
   label: string;
@@ -13,15 +13,14 @@ export interface BarItem {
   secondaryColor?: string;
   /** Optional annotation (e.g. "Target", "Budget estimate") */
   annotation?: string;
+  /** Extra lines for the tooltip */
+  details?: { label: string; value: string }[];
 }
 
 interface HorizontalBarChartProps {
   items: BarItem[];
   /** Target/reference line (e.g. FRBM target) */
   target?: { value: number; label: string; color: string };
-  width?: number;
-  /** Height per bar */
-  barHeight?: number;
   isVisible: boolean;
   formatValue?: (v: number) => string;
   unit?: string;
@@ -29,274 +28,152 @@ interface HorizontalBarChartProps {
   showSecondary?: boolean;
   secondaryLabel?: string;
   primaryLabel?: string;
-  /** Left margin for labels (default 100) */
-  labelWidth?: number;
-  /** Accessible label for screen readers */
   ariaLabel?: string;
+  /** Makes rows open something. canSelect limits which. */
+  onSelect?: (id: string) => void;
+  canSelect?: (id: string) => boolean;
 }
 
-// ─── Constants ───────────────────────────────────────────────────────
-const DEFAULT_MARGIN = { top: 8, right: 60, bottom: 8 };
-const BAR_GAP = 6;
 const DEFAULT_COLOR = 'var(--saffron)';
 const DEFAULT_SECONDARY_COLOR = 'var(--cyan)';
+const LINE_H = 17;
 
-/** Truncate label to fit within labelWidth (approximate: ~5.8px per char at 11px font-body) */
-const truncateLabel = (label: string, maxPx: number): string => {
-  const maxChars = Math.floor((maxPx - 12) / 5.8);
-  return label.length > maxChars ? label.slice(0, maxChars - 1).trimEnd() + '…' : label;
-};
-
+/**
+ * Ranked bars. Wide screens put the label beside the bar; phones put it above, so the
+ * bar gets the full width. Labels wrap to a second line and are never cut to fit.
+ */
 export function HorizontalBarChart({
-  items,
-  target,
-  width = 600,
-  barHeight = 28,
-  isVisible,
-  formatValue = (v) => `${v}`,
-  unit = '%',
-  showSecondary = false,
-  secondaryLabel,
-  primaryLabel,
-  labelWidth = 100,
-  ariaLabel,
+  items, target, isVisible, formatValue = (v) => `${v}`, unit = '%',
+  showSecondary = false, secondaryLabel, primaryLabel, ariaLabel, onSelect, canSelect = () => true,
 }: HorizontalBarChartProps) {
+  const [ref, width] = useChartWidth();
   const tooltip = useTooltip<BarItem>();
+  const narrow = width < NARROW;
+  const show = (v: number) => withUnit(formatValue(v), unit);
 
-  const hasAnnotations = items.some((i) => i.annotation);
-  const MARGIN = { ...DEFAULT_MARGIN, left: labelWidth, right: hasAnnotations ? 160 : DEFAULT_MARGIN.right };
-  const innerW = width - MARGIN.left - MARGIN.right;
-  const rowHeight = showSecondary ? barHeight * 2 + BAR_GAP + 12 : barHeight + 12;
-  const totalH = MARGIN.top + items.length * rowHeight + MARGIN.bottom;
+  const values = items.flatMap((i) => (showSecondary && i.secondaryValue !== undefined ? [i.value, i.secondaryValue] : [i.value]));
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values, target?.value ?? 0);
+  const diverging = min < 0;
 
-  const hasDiverging = items.some((i) => i.value < 0);
+  const valueW = Math.ceil(Math.max(0, ...values.map((v) => textWidth(show(v), LABEL, 700)))) + 10;
+  const noteW = narrow ? 0 : Math.ceil(Math.max(0, ...items.map((i) => (i.annotation ? textWidth(i.annotation, TICK) + 14 : 0))));
+  const labelW = narrow
+    ? 0
+    : Math.min(Math.ceil(Math.max(0, ...items.map((i) => textWidth(i.label, LABEL)))) + 14, Math.round(Math.min(width * 0.32, 300)));
 
-  const xScale = useMemo(() => {
-    let max = 0;
-    let min = 0;
-    for (const item of items) {
-      if (item.value > max) max = item.value;
-      if (item.value < min) min = item.value;
-      if (showSecondary && item.secondaryValue !== undefined && item.secondaryValue > max) {
-        max = item.secondaryValue;
-      }
-    }
-    if (target && target.value > max) max = target.value;
-    if (hasDiverging) {
-      // Symmetric domain for clean zero line
-      const extent = Math.max(Math.abs(min), Math.abs(max)) * 1.15;
-      return scaleLinear().domain([-extent, extent]).range([0, innerW]);
-    }
-    return scaleLinear()
-      .domain([0, Math.max(max * 1.15, 1)])
-      .range([0, innerW]);
-  }, [items, target, innerW, showSecondary, hasDiverging]);
+  // Values sit at the end of the bar; a phone's single bar carries its value on the label line
+  const inlineValue = !narrow || showSecondary;
+  const barLeft = labelW + (diverging && inlineValue ? valueW : 0);
+  const barRight = width - (inlineValue ? valueW : 0) - noteW;
+  const x = scaleLinear().domain([min, max || 1]).range([barLeft, Math.max(barLeft + 40, barRight)]);
+  const zero = x(0);
+
+  const barH = narrow ? 12 : showSecondary ? 16 : 20;
+  const step = barH + (narrow ? 8 : 4);
+  const gap = narrow ? 18 : 12;
+  const top = target ? 26 : 4;
+
+  const rows = items.map((item) => {
+    const lines = wrapText(item.label, narrow ? width - (inlineValue ? 0 : valueW + 8) : labelW - 14, LABEL);
+    const bars = showSecondary && item.secondaryValue !== undefined ? [item.value, item.secondaryValue] : [item.value];
+    const barsH = bars.length * step - (step - barH);
+    const labelH = lines.length * LINE_H;
+    const head = narrow ? labelH + 5 : 0;
+    const note = narrow && item.annotation ? LINE_H + 3 : 0;
+    return { item, lines, bars, barsH, labelH, head, note, h: narrow ? head + barsH + note : Math.max(barsH, labelH) };
+  });
+  const tops = rows.reduce<number[]>((acc, _, i) => [...acc, i === 0 ? top : acc[i - 1] + rows[i - 1].h + gap], []);
+  const H = rows.length ? tops[tops.length - 1] + rows[rows.length - 1].h + 6 : 40;
+
+  const fade = (i: number) => ({ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${Math.min(i, 12) * 35}ms` });
 
   return (
-    <div className="w-full overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${totalH}`} className="w-full" style={{ minWidth: 320, overflow: 'visible' }} role="img" aria-label={ariaLabel || `Bar chart: ${items.length} items`}>
-        <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
-          {/* Target reference line */}
-          {target && (
-            <>
-              <line
-                x1={xScale(target.value)}
-                x2={xScale(target.value)}
-                y1={-4}
-                y2={items.length * rowHeight + 4}
-                stroke={target.color}
-                strokeWidth={1.5}
-                strokeDasharray="4 3"
-                opacity={isVisible ? 0.6 : 0}
-                style={{ transition: 'opacity 0.6s ease 0.5s' }}
-              />
-              <text
-                x={xScale(target.value)}
-                y={-8}
-                textAnchor="middle"
-                fontSize={9}
-                fontFamily="var(--font-mono)"
-                fill={target.color}
-                opacity={isVisible ? 0.8 : 0}
-                style={{ transition: 'opacity 0.6s ease 0.5s' }}
-              >
-                {target.label}
+    <div ref={ref} className="w-full">
+      {showSecondary && primaryLabel && secondaryLabel && (
+        <ul className="chart-key">
+          <li><span className="chart-key-box" style={{ background: items[0]?.color || DEFAULT_COLOR }} />{primaryLabel}</li>
+          <li><span className="chart-key-box" style={{ background: items[0]?.secondaryColor || DEFAULT_SECONDARY_COLOR }} />{secondaryLabel}</li>
+        </ul>
+      )}
+      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `Bar chart: ${items.length} items`}>
+        {rows.map(({ item, lines, bars, barsH, labelH, head, note, h }, i) => {
+          const y = tops[i];
+          const barsTop = narrow ? y + head : y + (h - barsH) / 2;
+          const colors = [item.color || DEFAULT_COLOR, item.secondaryColor || DEFAULT_SECONDARY_COLOR];
+          const labelTop = narrow ? y : y + (h - labelH) / 2;
+          const opens = !!onSelect && canSelect(item.id);
+          return (
+            <g
+              key={item.id} className={opens ? 'treemap-box is-open' : undefined} role={opens ? 'button' : undefined} tabIndex={opens ? 0 : undefined}
+              aria-label={opens ? `${item.label}: ${show(item.value)}. Open` : undefined}
+              onClick={opens ? () => onSelect(item.id) : undefined}
+              onKeyDown={opens ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(item.id); } } : undefined}
+              onPointerEnter={(e) => tooltip.show(item, e)} onPointerMove={tooltip.move} onPointerLeave={tooltip.hide}
+            >
+              <rect x={0} y={y - gap / 2} width={width} height={h + gap} fill="transparent" />
+              <text x={narrow ? 0 : labelW - 14} textAnchor={narrow ? 'start' : 'end'} fontSize={LABEL} fontFamily={CHART_FONT} fill="var(--text-secondary)" style={fade(i)}>
+                {lines.map((l, k) => <tspan key={k} x={narrow ? 0 : labelW - 14} y={labelTop + 13 + k * LINE_H}>{opens && k === lines.length - 1 ? `${l} ›` : l}</tspan>)}
               </text>
-            </>
-          )}
-
-          {/* Zero reference line for diverging bars */}
-          {hasDiverging && (
-            <line
-              x1={xScale(0)}
-              x2={xScale(0)}
-              y1={-4}
-              y2={items.length * rowHeight + 4}
-              stroke="var(--text-muted)"
-              strokeWidth={1}
-              opacity={isVisible ? 0.4 : 0}
-              style={{ transition: 'opacity 0.6s ease 0.3s' }}
-            />
-          )}
-
-          {items.map((item, i) => {
-            const y = i * rowHeight;
-            const barColor = item.color || DEFAULT_COLOR;
-            const secColor = item.secondaryColor || DEFAULT_SECONDARY_COLOR;
-            const delay = i * 0.08;
-
-            // Diverging: bars extend from zero line
-            const zeroX = hasDiverging ? xScale(0) : 0;
-            const valX = xScale(item.value);
-            const barX = item.value >= 0 ? zeroX : valX;
-            const barW = Math.abs(valX - zeroX);
-            const secBarW = item.secondaryValue !== undefined ? xScale(item.secondaryValue) : 0;
-
-            // Value label positioning — place inside bar when negative bar is wide enough
-            const isNeg = item.value < 0;
-            const negLabelInside = isNeg && barW > 60;
-            const valLabelX = isNeg
-              ? (negLabelInside ? barX + 8 : barX - 8)
-              : barX + barW + 8;
-            const valAnchor = isNeg && !negLabelInside ? 'end' : 'start';
-            const valFill = negLabelInside ? 'var(--bg-void)' : 'var(--text-primary)';
-
-            return (
-              <g key={item.id}>
-                {/* Label */}
-                <text
-                  x={-8}
-                  y={y + (showSecondary ? barHeight : barHeight / 2)}
-                  dy="0.35em"
-                  textAnchor="end"
-                  fontSize={11}
-                  fontFamily="var(--font-body)"
-                  fill="var(--text-secondary)"
-                  opacity={isVisible ? 1 : 0}
-                  style={{ transition: `opacity 0.4s ease ${delay}s` }}
-                >
-                  {truncateLabel(item.label, labelWidth)}
-                </text>
-
-                {/* Primary bar */}
-                <rect
-                  x={isVisible ? barX : zeroX}
-                  y={y}
-                  width={isVisible ? barW : 0}
-                  height={barHeight}
-                  rx={3}
-                  fill={barColor}
-                  opacity={0.85}
-                  style={{ transition: `width 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, x 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s` }}
-                  onMouseEnter={(e) => tooltip.show(item, e)}
-                  onMouseMove={tooltip.move}
-                  onMouseLeave={tooltip.hide}
-                />
-
-                {/* Primary value */}
-                <text
-                  x={isVisible ? valLabelX : zeroX + 8}
-                  y={y + barHeight / 2}
-                  dy="0.35em"
-                  textAnchor={valAnchor}
-                  fontSize={12}
-                  fontFamily="var(--font-mono)"
-                  fontWeight={600}
-                  fill={valFill}
-                  opacity={isVisible ? 1 : 0}
-                  style={{ transition: `opacity 0.4s ease ${delay + 0.5}s, x 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s` }}
-                >
-                  {formatValue(item.value)}{unit ? ` ${unit}` : ''}
-                </text>
-
-                {/* Annotation */}
-                {item.annotation && (
-                  <text
-                    x={isVisible ? barX + barW + 8 : 8}
-                    y={y + barHeight / 2 + 14}
-                    fontSize={9}
-                    fontFamily="var(--font-mono)"
-                    fill="var(--text-muted)"
-                    opacity={isVisible ? 0.7 : 0}
-                    style={{ transition: `opacity 0.4s ease ${delay + 0.6}s` }}
-                  >
-                    {item.annotation}
-                  </text>
-                )}
-
-                {/* Secondary bar (grouped mode) */}
-                {showSecondary && item.secondaryValue !== undefined && (
-                  <>
+              {!inlineValue && (
+                <text x={width} y={y + 13} textAnchor="end" fontSize={LABEL} fontWeight={700} fontFamily={CHART_FONT} fill="var(--text-primary)" style={{ ...TABULAR, ...fade(i) }}>{show(item.value)}</text>
+              )}
+              {bars.map((v, k) => {
+                const by = barsTop + k * step;
+                const w = Math.abs(x(v) - zero);
+                return (
+                  <g key={k}>
                     <rect
-                      x={0}
-                      y={y + barHeight + BAR_GAP}
-                      width={isVisible ? secBarW : 0}
-                      height={barHeight}
-                      rx={3}
-                      fill={secColor}
-                      opacity={0.6}
-                      style={{ transition: `width 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay + 0.1}s` }}
-                      onMouseEnter={(e) => tooltip.show(item, e)}
-                      onMouseMove={tooltip.move}
-                      onMouseLeave={tooltip.hide}
+                      x={Math.min(zero, x(v))} y={by} width={w} height={barH} rx={2} fill={colors[k]}
+                      style={{
+                        transformOrigin: `${zero}px 0`, transform: `scaleX(${isVisible ? 1 : 0})`,
+                        transition: `transform 700ms var(--ease-out-quart) ${Math.min(i, 12) * 35}ms`,
+                      }}
                     />
-                    <text
-                      x={isVisible ? secBarW + 8 : 8}
-                      y={y + barHeight + BAR_GAP + barHeight / 2}
-                      dy="0.35em"
-                      fontSize={12}
-                      fontFamily="var(--font-mono)"
-                      fontWeight={500}
-                      fill="var(--text-secondary)"
-                      opacity={isVisible ? 0.8 : 0}
-                      style={{ transition: `opacity 0.4s ease ${delay + 0.6}s` }}
-                    >
-                      {formatValue(item.secondaryValue)}{unit ? ` ${unit}` : ''}
-                    </text>
-                  </>
-                )}
-              </g>
-            );
-          })}
-        </g>
+                    {inlineValue && (
+                      <text
+                        x={v < 0 ? x(v) - 7 : x(v) + 7} y={by + barH / 2} dy="0.35em" textAnchor={v < 0 ? 'end' : 'start'}
+                        fontSize={LABEL} fontWeight={k === 0 ? 700 : 400} fontFamily={CHART_FONT}
+                        fill={k === 0 ? 'var(--text-primary)' : 'var(--text-secondary)'} style={{ ...TABULAR, ...fade(i) }}
+                      >
+                        {show(v)}
+                        {k === 0 && item.annotation && !narrow && <tspan dx={10} fontSize={TICK} fontWeight={400} fill="var(--text-muted)">{item.annotation}</tspan>}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+              {note > 0 && <text x={0} y={barsTop + barsH + LINE_H} fontSize={TICK} fontFamily={CHART_FONT} fill="var(--text-muted)" style={fade(i)}>{item.annotation}</text>}
+            </g>
+          );
+        })}
+        {diverging && <line x1={zero} x2={zero} y1={top - 4} y2={H} stroke="var(--text-muted)" />}
+        {target && (() => {
+          const tx = x(target.value);
+          const half = textWidth(target.label, TICK, 600) / 2;
+          return (
+            <g pointerEvents="none">
+              <line x1={tx} x2={tx} y1={20} y2={H} stroke={target.color} strokeWidth={1.5} strokeDasharray="5 4" />
+              <text x={Math.min(Math.max(tx, half), width - half)} y={13} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill={target.color}>{target.label}</text>
+            </g>
+          );
+        })()}
       </svg>
 
       <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>{tooltip.data.label}</TooltipTitle>
-              <TooltipRow label={primaryLabel || 'Value'} value={`${formatValue(tooltip.data.value)} ${unit}`} />
-              {showSecondary && tooltip.data.secondaryValue !== undefined && (
-                <TooltipRow
-                  label={secondaryLabel || 'Secondary'}
-                  value={`${formatValue(tooltip.data.secondaryValue)} ${unit}`}
-                />
-              )}
-              {tooltip.data.annotation && (
-                <TooltipRow label="Note" value={tooltip.data.annotation} />
-              )}
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
+        content={tooltip.data && (
+          <>
+            <TooltipTitle>{tooltip.data.label}</TooltipTitle>
+            <TooltipRow label={primaryLabel || 'Value'} value={show(tooltip.data.value)} />
+            {showSecondary && tooltip.data.secondaryValue !== undefined && (
+              <TooltipRow label={secondaryLabel || 'Secondary'} value={show(tooltip.data.secondaryValue)} />
+            )}
+            {tooltip.data.annotation && <TooltipRow label="Note" value={tooltip.data.annotation} />}
+            {tooltip.data.details?.map((d) => <TooltipRow key={d.label} {...d} />)}
+          </>
+        )}
+        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
       />
-
-      {/* Legend for grouped mode */}
-      {showSecondary && primaryLabel && secondaryLabel && (
-        <div className="flex flex-wrap gap-4 mt-3 px-2">
-          <div className="flex items-center gap-1.5">
-            <span className="inline-block w-3 h-2 rounded-sm" style={{ background: items[0]?.color || DEFAULT_COLOR, opacity: 0.85 }} />
-            <span className="text-caption">{primaryLabel}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="inline-block w-3 h-2 rounded-sm" style={{ background: items[0]?.secondaryColor || DEFAULT_SECONDARY_COLOR, opacity: 0.6 }} />
-            <span className="text-caption">{secondaryLabel}</span>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
