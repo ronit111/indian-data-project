@@ -73,8 +73,8 @@ export default function BudgetPage() {
       transition={{ duration: 0.3 }}
     >
       <SEOHead
-        title="Union Budget 2025-26 — Where Your Tax Money Goes"
-        description="Interactive visual breakdown of India's Union Budget 2025-26. Revenue sources, ministry-wise spending, state transfers, and your personal tax share."
+        title={`Union Budget ${year} — Where Your Tax Money Goes`}
+        description={`Interactive visual breakdown of India's Union Budget ${year}. Revenue sources, ministry-wise spending, state transfers, and your personal tax share.`}
         path="/budget"
         image="/og-budget.png"
       />
@@ -93,7 +93,7 @@ export default function BudgetPage() {
             { value: `₹${Math.round(summary.perCapitaDailyExpenditure)}/day`, label: 'What govt. spends on you, daily', sectionId: 'percapita' },
             { value: `${paisaBorrowed} paise`, label: 'Of every rupee spent, borrowed', sectionId: 'deficit' },
             { value: `₹${lakhCr}L Cr`, label: 'The whole budget, in one number', sectionId: 'flow' },
-            { value: `₹${formatIndianNumber(perCapitaTax)}/yr`, label: 'Your average tax contribution', sectionId: 'revenue' },
+            { value: `₹${formatIndianNumber(perCapitaTax)}/yr`, label: 'What govt. earns per person', sectionId: 'revenue' },
           ] as TakeawayPill[];
         })()}
       />
@@ -101,8 +101,8 @@ export default function BudgetPage() {
       {/* 01 Per Capita — open with the personal hook */}
       <div className="composition-divider" />
       <NarrativeBridge
-        text={`The government spends ₹${Math.round(summary.perCapitaDailyExpenditure)} on every Indian, every single day. That's more than the daily wage of a rural labourer. This is your money story.`}
-        highlights={{ [`₹${Math.round(summary.perCapitaDailyExpenditure)}`]: 'var(--saffron)', wage: 'var(--gold)', money: 'var(--cyan)' }}
+        text={`The government spends ₹${Math.round(summary.perCapitaDailyExpenditure)} on every Indian, every single day. Over a year, that adds up to ₹${formatIndianNumber(summary.perCapitaExpenditure)}. This is your money story.`}
+        highlights={{ [`₹${Math.round(summary.perCapitaDailyExpenditure)}`]: 'var(--saffron)', year: 'var(--gold)', money: 'var(--cyan)' }}
       />
       <div className="composition-divider" />
 
@@ -128,7 +128,7 @@ export default function BudgetPage() {
 
       <DeficitSection summary={summary} />
 
-      {/* 04 Trends — 20-year perspective */}
+      {/* 04 Trends — the long view */}
       {trends && (
         <>
           <div className="composition-divider" />
@@ -174,12 +174,12 @@ export default function BudgetPage() {
       />
       <div className="composition-divider" />
 
-      <FlowSection sankey={sankey} />
+      <FlowSection sankey={sankey} statewise={statewise} totalSpending={summary.totalExpenditure} />
 
       {/* 08 Map — where it lands geographically */}
       <div className="composition-divider" />
       <NarrativeBridge
-        text="Finally, this money doesn't stay in Delhi. Nearly one in four rupees flows directly to states — and where it lands is far from uniform."
+        text="Finally, this money doesn't stay in Delhi. States get a 41% share of the central taxes the Centre must split with them — and where it lands is far from uniform."
         highlights={{ delhi: 'var(--saffron)', states: 'var(--cyan)', uniform: 'var(--gold)' }}
       />
       <div className="composition-divider" />

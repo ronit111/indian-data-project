@@ -70,7 +70,7 @@ export function RevenueSection({ receipts }: RevenueSectionProps) {
             </motion.div>
 
             <p className="source-attribution mt-8">
-              {'Source: Union Budget 2025-26, Receipt Budget'}
+              {`Source: Union Budget ${receipts.year}, Receipt Budget`}
             </p>
           </div>
 

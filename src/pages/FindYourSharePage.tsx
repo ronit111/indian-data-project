@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useCalculatorStore } from '../store/calculatorStore.ts';
@@ -64,8 +65,8 @@ export default function FindYourSharePage() {
       className="min-h-screen"
     >
       <SEOHead
-        title="Income Tax Calculator FY 2025-26 — Where Your Tax Rupees Go"
-        description="Calculate your income tax under Old and New regimes for FY 2025-26. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries."
+        title={`Income Tax Calculator FY ${BUDGET_YEAR} — Where Your Tax Rupees Go`}
+        description={`Calculate your income tax under Old and New regimes for FY ${BUDGET_YEAR}. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries.`}
         path="/budget/calculator"
         image="/og-budget.png"
       />
@@ -191,7 +192,7 @@ export default function FindYourSharePage() {
         </div>
 
         <p className="text-xs text-center mt-12" style={{ color: 'var(--text-muted)' }}>
-          Source: Income Tax Act slab rates AY 2026-27 (FY 2025-26), Union Budget 2025-26
+          Source: Income-tax Act 2025 rates for tax year {BUDGET_YEAR}, Union Budget {BUDGET_YEAR}
         </p>
       </div>
     </motion.div>

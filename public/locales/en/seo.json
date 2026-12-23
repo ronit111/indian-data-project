@@ -4,16 +4,16 @@
     "description": "Interactive visualizations of Indian government data. Budget breakdowns, spending analysis, and tax calculators. Real data from official sources, made accessible for every citizen."
   },
   "home": {
-    "title": "Union Budget 2025-26 — Indian Data Project",
-    "description": "Interactive visualization of India's Union Budget 2025-26. See where Rs 50 lakh crore goes — revenue breakdown, ministry-wise spending, state allocations, and a personal tax calculator."
+    "title": "Union Budget 2026-27 — Indian Data Project",
+    "description": "Interactive visualization of India's Union Budget 2026-27. See where Rs 53 lakh crore goes — revenue breakdown, ministry-wise spending, state allocations, and a personal tax calculator."
   },
   "explore": {
     "title": "Budget Data Explorer — Ministry-wise Spending | Indian Data Project",
-    "description": "Explore India's Union Budget 2025-26 ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV."
+    "description": "Explore India's Union Budget 2026-27 ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV."
   },
   "calculator": {
-    "title": "Income Tax Calculator FY 2025-26 — Where Your Tax Rupees Go",
-    "description": "Calculate your income tax under Old and New regimes for FY 2025-26. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries."
+    "title": "Income Tax Calculator FY 2026-27 — Where Your Tax Rupees Go",
+    "description": "Calculate your income tax under Old and New regimes for FY 2026-27. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries."
   },
   "methodology": {
     "title": "Methodology — Indian Data Project",

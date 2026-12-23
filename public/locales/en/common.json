@@ -3,7 +3,7 @@
   "nav": {
     "hub": "Hub",
     "home": "Home",
-    "budget": "Budget 2025-26",
+    "budget": "Budget 2026-27",
     "story": "Story",
     "explore": "Explore",
     "calculator": "Your Share",
@@ -16,10 +16,10 @@
   },
   "footer": {
     "dataFrom": "Data from",
-    "openBudgetsIndia": "Open Budgets India",
+    "openBudgetsIndia": "Union Budget documents",
     "godl": "GODL",
     "notAffiliated": "Not affiliated with GoI",
-    "budgetYear": "Union Budget 2025-26",
+    "budgetYear": "Union Budget 2026-27",
     "hubTagline": "Open-source civic tech. Real government data, made accessible.",
     "license": "AGPL-3.0 · Open Source"
   },

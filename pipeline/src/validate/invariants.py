@@ -128,6 +128,19 @@ def check_receipts_equals_expenditure(receipts: dict, expenditure: dict) -> list
     return errors
 
 
+def check_no_overlap(expenditure: dict) -> list[str]:
+    """Named heads must not double count: each fits its ministry and the total."""
+    errors = []
+    named = sum(m["budgetEstimate"] for m in expenditure["ministries"])
+    if named > expenditure["total"]:
+        errors.append(f"Named heads ({named:,.0f}) exceed total expenditure ({expenditure['total']:,.0f})")
+    for m in expenditure["ministries"]:
+        parts = sum(s["amount"] for s in m.get("schemes", []))
+        if parts > m["budgetEstimate"] + 1:
+            errors.append(f"{m['id']}: schemes ({parts:,.0f}) exceed the ministry ({m['budgetEstimate']:,.0f})")
+    return errors
+
+
 def run_all_invariants(
     treemap: dict,
     expenditure: dict,
@@ -143,4 +156,5 @@ def run_all_invariants(
     errors.extend(check_receipts_percentages(receipts))
     errors.extend(check_receipts_equals_expenditure(receipts, expenditure))
     errors.extend(check_statewise_transfers(statewise))
+    errors.extend(check_no_overlap(expenditure))
     return errors

@@ -1,0 +1,15 @@
+{
+  "year": "2026-27",
+  "totalExpenditure": 5347315,
+  "totalReceipts": 3651547,
+  "revenueReceipts": 3533150,
+  "capitalReceipts": 118397,
+  "fiscalDeficit": 1695768,
+  "fiscalDeficitPercentGDP": 4.3,
+  "population": 1426907000,
+  "perCapitaExpenditure": 37475.0,
+  "perCapitaDailyExpenditure": 102.67,
+  "gdp": 39300393,
+  "lastUpdated": "2026-12-23",
+  "source": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf"
+}

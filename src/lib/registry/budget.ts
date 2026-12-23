@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../budgetYear.ts';
 import { registerChart } from '../chartRegistry.ts';
 import type {
   ReceiptsData,
@@ -12,14 +13,13 @@ import type {
 
 const DOMAIN = 'budget';
 const ACCENT = '#FF6B35';
-const YEAR = '2025-26';
-const base = `/data/budget/${YEAR}`;
+const base = `/data/budget/${BUDGET_YEAR}`;
 
 registerChart({
   domain: DOMAIN,
   sectionId: 'revenue',
   title: 'Revenue & Receipts',
-  source: 'Union Budget 2025-26, indiabudget.gov.in',
+  source: `Union Budget ${BUDGET_YEAR}, indiabudget.gov.in`,
   accentColor: ACCENT,
   dataFiles: [`${base}/receipts.json`],
   chartType: 'waffle',
@@ -44,7 +44,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'expenditure',
   title: 'Ministry-wise Expenditure',
-  source: 'Union Budget 2025-26, indiabudget.gov.in',
+  source: `Union Budget ${BUDGET_YEAR}, indiabudget.gov.in`,
   accentColor: ACCENT,
   dataFiles: [`${base}/treemap.json`],
   chartType: 'treemap',
@@ -66,7 +66,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'deficit',
   title: 'Fiscal Deficit — The Borrowed Rupee',
-  source: 'Union Budget 2025-26, Budget at a Glance',
+  source: `Union Budget ${BUDGET_YEAR}, Budget at a Glance`,
   accentColor: ACCENT,
   dataFiles: [`${base}/summary.json`],
   chartType: 'custom',
@@ -100,7 +100,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'flow',
   title: 'Revenue to Expenditure Flow',
-  source: 'Union Budget 2025-26, indiabudget.gov.in',
+  source: `Union Budget ${BUDGET_YEAR}, indiabudget.gov.in`,
   accentColor: ACCENT,
   dataFiles: [`${base}/sankey.json`],
   chartType: 'sankey',
@@ -120,15 +120,15 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'map',
-  title: 'State-wise Budget Allocation',
-  source: 'Union Budget 2025-26, indiabudget.gov.in',
+  title: 'Share of Central Taxes by State',
+  source: `Union Budget ${BUDGET_YEAR}, indiabudget.gov.in`,
   accentColor: ACCENT,
   dataFiles: [`${base}/statewise.json`],
   chartType: 'choropleth',
   toTabular: (data) => {
     const d = data as StatewiseData;
     return {
-      headers: ['State', 'Allocation (Rs Cr)', 'Per Capita (Rs)'],
+      headers: ['State', 'Share of central taxes (Rs Cr)', 'Per Capita (Rs)'],
       rows: d.states.map((s) => [s.name, s.transfer, s.perCapita]),
     };
   },
@@ -137,7 +137,7 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'trends',
-  title: '20-Year Budget Trends',
+  title: 'Budget Trends Since 2005-06',
   source: 'Budget at a Glance, indiabudget.gov.in',
   accentColor: ACCENT,
   dataFiles: [`${base}/trends.json`],
@@ -145,8 +145,8 @@ registerChart({
   toTabular: (data) => {
     const d = data as BudgetTrendsData;
     return {
-      headers: ['Year', 'Expenditure (Rs Cr)', 'Receipts (Rs Cr)', 'Fiscal Deficit (% GDP)', 'Revenue Deficit (% GDP)'],
-      rows: d.series.map((p) => [p.year, p.expenditure, p.receipts, p.fiscalDeficitPctGDP, p.revenueDeficitPctGDP]),
+      headers: ['Year', 'Estimate', 'Expenditure (Rs Cr)', 'Receipts (Rs Cr)', 'Fiscal Deficit (% GDP)', 'Revenue Deficit (% GDP)'],
+      rows: d.series.map((p) => [p.year, p.estimate, p.expenditure, p.receipts, p.fiscalDeficitPctGDP, p.revenueDeficitPctGDP]),
     };
   },
   heroStat: (data) => {
@@ -165,7 +165,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'budget-vs-actual',
   title: 'Budget vs Actual Spending',
-  source: 'Budget at a Glance, indiabudget.gov.in',
+  source: 'Expenditure Profile, Statement 3A, indiabudget.gov.in',
   accentColor: ACCENT,
   dataFiles: [`${base}/budget-vs-actual.json`],
   chartType: 'custom',
@@ -185,7 +185,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'percapita',
   title: 'Per Capita Budget Breakdown',
-  source: 'Union Budget 2025-26, indiabudget.gov.in',
+  source: `Union Budget ${BUDGET_YEAR}, indiabudget.gov.in`,
   accentColor: ACCENT,
   dataFiles: [`${base}/expenditure.json`],
   chartType: 'horizontal-bar',

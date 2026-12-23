@@ -5,31 +5,37 @@
       "id": "income-tax",
       "name": "Income Tax",
       "group": "revenue",
-      "value": 930198
+      "value": 908026
     },
     {
       "id": "corporate-tax",
       "name": "Corporate Tax",
       "group": "revenue",
-      "value": 699954
+      "value": 684805
     },
     {
       "id": "gst",
       "name": "GST",
       "group": "revenue",
-      "value": 762100
-    },
-    {
-      "id": "excise",
-      "name": "Excise Duty",
-      "group": "revenue",
-      "value": 205157
+      "value": 763890
     },
     {
       "id": "customs",
       "name": "Customs Duty",
       "group": "revenue",
-      "value": 240000
+      "value": 174528
+    },
+    {
+      "id": "excise",
+      "name": "Excise Duty",
+      "group": "revenue",
+      "value": 303398
+    },
+    {
+      "id": "other-taxes",
+      "name": "Other Taxes (net)",
+      "group": "revenue",
+      "value": 2762
     },
     {
       "id": "non-tax-revenue",
@@ -53,7 +59,7 @@
       "id": "interest-payments",
       "name": "Interest Payments",
       "group": "expenditure",
-      "value": 1080000
+      "value": 1276338
     },
     {
       "id": "defence",
@@ -65,92 +71,98 @@
       "id": "rural-development",
       "name": "Rural Development",
       "group": "expenditure",
-      "value": 178482
+      "value": 190406
     },
     {
       "id": "agriculture",
       "name": "Agriculture & Farmers Welfare",
       "group": "expenditure",
-      "value": 135580
+      "value": 137757
     },
     {
       "id": "education",
       "name": "Education",
       "group": "expenditure",
-      "value": 125638
+      "value": 128650
     },
     {
       "id": "health",
       "name": "Health & Family Welfare",
       "group": "expenditure",
-      "value": 90959
+      "value": 99859
     },
     {
       "id": "railways",
       "name": "Railways",
       "group": "expenditure",
-      "value": 265200
+      "value": 255445
     },
     {
       "id": "home-affairs",
       "name": "Home Affairs",
       "group": "expenditure",
-      "value": 221049
+      "value": 233211
     },
     {
       "id": "road-transport",
       "name": "Road Transport & Highways",
       "group": "expenditure",
-      "value": 278000
+      "value": 287333
     },
     {
       "id": "transfers-to-states",
-      "name": "Transfers to States & UTs",
+      "name": "Transfers to States",
       "group": "expenditure",
-      "value": 1200000
+      "value": 328042
     },
     {
       "id": "subsidies",
       "name": "Subsidies",
       "group": "expenditure",
-      "value": 396000
+      "value": 383407
     },
     {
       "id": "other-expenditure",
       "name": "Other",
       "group": "expenditure",
-      "value": 413227
+      "value": 1063687
     }
   ],
   "links": [
     {
       "source": "income-tax",
       "target": "central-govt",
-      "value": 930198,
+      "value": 908026,
       "verified": true
     },
     {
       "source": "corporate-tax",
       "target": "central-govt",
-      "value": 699954,
+      "value": 684805,
       "verified": true
     },
     {
       "source": "gst",
       "target": "central-govt",
-      "value": 762100,
-      "verified": true
-    },
-    {
-      "source": "excise",
-      "target": "central-govt",
-      "value": 205157,
+      "value": 763890,
       "verified": true
     },
     {
       "source": "customs",
       "target": "central-govt",
-      "value": 240000,
+      "value": 174528,
+      "verified": true
+    },
+    {
+      "source": "excise",
+      "target": "central-govt",
+      "value": 303398,
+      "verified": true
+    },
+    {
+      "source": "other-taxes",
+      "target": "central-govt",
+      "value": 2762,
       "verified": true
     },
     {
@@ -168,7 +180,7 @@
     {
       "source": "central-govt",
       "target": "interest-payments",
-      "value": 1080000,
+      "value": 1276338,
       "verified": true
     },
     {
@@ -180,61 +192,61 @@
     {
       "source": "central-govt",
       "target": "rural-development",
-      "value": 178482,
+      "value": 190406,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "agriculture",
-      "value": 135580,
+      "value": 137757,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "education",
-      "value": 125638,
+      "value": 128650,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "health",
-      "value": 90959,
+      "value": 99859,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "railways",
-      "value": 265200,
+      "value": 255445,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "home-affairs",
-      "value": 221049,
+      "value": 233211,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "road-transport",
-      "value": 278000,
+      "value": 287333,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "transfers-to-states",
-      "value": 1200000,
+      "value": 328042,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "subsidies",
-      "value": 396000,
+      "value": 383407,
       "verified": true
     },
     {
       "source": "central-govt",
       "target": "other-expenditure",
-      "value": 413227,
+      "value": 1063687,
       "verified": true
     }
   ]

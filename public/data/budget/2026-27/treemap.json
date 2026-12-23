@@ -1,0 +1,198 @@
+{
+  "year": "2026-27",
+  "root": {
+    "name": "Union Budget 2026-27",
+    "id": "root",
+    "children": [
+      {
+        "name": "Interest Payments",
+        "id": "interest-payments",
+        "value": 1403972,
+        "percentOfTotal": 26.3
+      },
+      {
+        "name": "Defence",
+        "id": "defence",
+        "value": 784678,
+        "percentOfTotal": 14.7,
+        "children": [
+          {
+            "name": "Defence Services (Revenue)",
+            "id": "defence-revenue",
+            "value": 365479
+          },
+          {
+            "name": "Capital Outlay on Defence Services",
+            "id": "defence-capital",
+            "value": 219306
+          },
+          {
+            "name": "Defence Pensions",
+            "id": "defence-pensions",
+            "value": 171338
+          },
+          {
+            "name": "Other",
+            "id": "defence-other",
+            "value": 28555
+          }
+        ]
+      },
+      {
+        "name": "Rural Development",
+        "id": "rural-development",
+        "value": 197023,
+        "percentOfTotal": 3.7,
+        "children": [
+          {
+            "name": "VB-G RAM G",
+            "id": "vbgramg",
+            "value": 95692
+          },
+          {
+            "name": "PMAY-G (Rural Housing)",
+            "id": "pmay-g",
+            "value": 54917
+          },
+          {
+            "name": "PMGSY (Rural Roads)",
+            "id": "pmgsy",
+            "value": 19000
+          },
+          {
+            "name": "Other",
+            "id": "rural-other",
+            "value": 27414
+          }
+        ]
+      },
+      {
+        "name": "Agriculture & Farmers Welfare",
+        "id": "agriculture",
+        "value": 140529,
+        "percentOfTotal": 2.6,
+        "children": [
+          {
+            "name": "PM-KISAN",
+            "id": "pm-kisan",
+            "value": 63500
+          },
+          {
+            "name": "PM Fasal Bima Yojana",
+            "id": "crop-insurance",
+            "value": 12200
+          },
+          {
+            "name": "Other",
+            "id": "agriculture-other",
+            "value": 64829
+          }
+        ]
+      },
+      {
+        "name": "Education",
+        "id": "education",
+        "value": 139289,
+        "percentOfTotal": 2.6,
+        "children": [
+          {
+            "name": "Higher Education",
+            "id": "higher-education",
+            "value": 55727
+          },
+          {
+            "name": "Samagra Shiksha",
+            "id": "samagra-shiksha",
+            "value": 42100
+          },
+          {
+            "name": "PM POSHAN (Mid-Day Meal)",
+            "id": "mid-day-meal",
+            "value": 12750
+          },
+          {
+            "name": "Other",
+            "id": "education-other",
+            "value": 28712
+          }
+        ]
+      },
+      {
+        "name": "Health & Family Welfare",
+        "id": "health",
+        "value": 106530,
+        "percentOfTotal": 2.0,
+        "children": [
+          {
+            "name": "National Health Mission",
+            "id": "nhm",
+            "value": 39390
+          },
+          {
+            "name": "Ayushman Bharat PM-JAY",
+            "id": "ayushman-bharat",
+            "value": 9500
+          },
+          {
+            "name": "Other",
+            "id": "health-other",
+            "value": 57640
+          }
+        ]
+      },
+      {
+        "name": "Railways",
+        "id": "railways",
+        "value": 281377,
+        "percentOfTotal": 5.3
+      },
+      {
+        "name": "Home Affairs",
+        "id": "home-affairs",
+        "value": 255234,
+        "percentOfTotal": 4.8
+      },
+      {
+        "name": "Road Transport & Highways",
+        "id": "road-transport",
+        "value": 309875,
+        "percentOfTotal": 5.8
+      },
+      {
+        "name": "Transfers to States",
+        "id": "transfers-to-states",
+        "value": 394184,
+        "percentOfTotal": 7.4
+      },
+      {
+        "name": "Subsidies",
+        "id": "subsidies",
+        "value": 410513,
+        "percentOfTotal": 7.7,
+        "children": [
+          {
+            "name": "Food Subsidy",
+            "id": "food-subsidy",
+            "value": 227629
+          },
+          {
+            "name": "Fertilizer Subsidy",
+            "id": "fertilizer-subsidy",
+            "value": 170799
+          },
+          {
+            "name": "Petroleum Subsidy",
+            "id": "fuel-subsidy",
+            "value": 12085
+          }
+        ]
+      },
+      {
+        "name": "Other Expenditure",
+        "id": "other-expenditure",
+        "value": 924111,
+        "percentOfTotal": 17.3
+      }
+    ]
+  }
+}

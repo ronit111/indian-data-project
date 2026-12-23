@@ -204,7 +204,7 @@ export const inflationCost: TopicDef = {
       annotation:
         'Government spending can fuel demand-pull inflation. When the deficit widens, more money chases the same goods. The budget-inflation-RBI triangle is India\'s central macro balancing act.',
       domains: ['budget', 'economy'],
-      sources: ['Union Budget 2025-26', 'Economic Survey'],
+      sources: ['Union Budget 2026-27', 'Economic Survey'],
       charts: [
         {
           chartType: 'stat-row',

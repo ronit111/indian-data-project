@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { motion } from 'framer-motion';
 import { useBudgetStore } from '../store/budgetStore.ts';
 import { useBudgetData } from '../hooks/useBudgetData.ts';
@@ -38,22 +39,22 @@ export default function ExplorePage() {
     >
       <SEOHead
         title="Budget Data Explorer — Ministry-wise Spending | Indian Data Project"
-        description="Explore India's Union Budget 2025-26 ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV."
+        description={`Explore India's Union Budget ${BUDGET_YEAR} ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV.`}
         path="/budget/explore"
         image="/og-budget.png"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Dataset',
-          name: 'India Union Budget Expenditure Data 2025-26',
-          description: 'Ministry-wise expenditure data from India Union Budget 2025-26, including sub-scheme breakdowns.',
+          name: `India Union Budget Expenditure Data ${BUDGET_YEAR}`,
+          description: `Ministry-wise expenditure data from India Union Budget ${BUDGET_YEAR}, including sub-scheme breakdowns.`,
           url: 'https://indiandataproject.org/explore',
           license: 'https://data.gov.in/government-open-data-license-india',
           creator: { '@type': 'Organization', name: 'Ministry of Finance, Government of India' },
-          temporalCoverage: '2025/2026',
+          temporalCoverage: `${BUDGET_YEAR.slice(0, 4)}/20${BUDGET_YEAR.slice(5)}`,
           distribution: {
             '@type': 'DataDownload',
             encodingFormat: 'application/json',
-            contentUrl: 'https://indiandataproject.org/data/budget/2025-26/expenditure.json',
+            contentUrl: `https://indiandataproject.org/data/budget/${BUDGET_YEAR}/expenditure.json`,
           },
         }}
       />

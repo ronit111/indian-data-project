@@ -48,7 +48,7 @@ const VARIANTS = [
   },
   {
     filename: 'og-budget.png',
-    title: 'Union Budget 2025-26',
+    title: 'Union Budget 2026-27',
     tagline: 'Where your tax money goes — visualized from primary sources',
     accentFrom: '#FF6B35',
     accentTo: '#FFC857',

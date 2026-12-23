@@ -41,7 +41,6 @@
 
     <!-- DNS prefetch for external data sources -->
     <link rel="dns-prefetch" href="https://data.gov.in" />
-    <link rel="dns-prefetch" href="https://openbudgetsindia.org" />
 
     <!-- JSON-LD: WebApplication -->
     <script type="application/ld+json">
@@ -92,8 +91,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Dataset",
-      "name": "India Union Budget 2025-26 Data",
-      "description": "Structured JSON datasets for India's Union Budget 2025-26: revenue receipts, ministry expenditure, state allocations, scheme details, Sankey flows, and treemap hierarchy.",
+      "name": "India Union Budget 2026-27 Data",
+      "description": "Structured JSON datasets for India's Union Budget 2026-27: revenue receipts, ministry expenditure, state tax shares, scheme details, Sankey flows, and treemap hierarchy.",
       "url": "https://indiandataproject.org/budget/explore",
       "license": "https://data.gov.in/government-open-data-license-india",
       "creator": {
@@ -101,7 +100,7 @@
         "name": "Ministry of Finance, Government of India",
         "url": "https://www.indiabudget.gov.in"
       },
-      "temporalCoverage": "2025/2026",
+      "temporalCoverage": "2026/2027",
       "spatialCoverage": {
         "@type": "Place",
         "name": "India"
@@ -110,23 +109,23 @@
         {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
-          "contentUrl": "https://indiandataproject.org/data/budget/2025-26/summary.json",
+          "contentUrl": "https://indiandataproject.org/data/budget/2026-27/summary.json",
           "name": "Budget Summary"
         },
         {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
-          "contentUrl": "https://indiandataproject.org/data/budget/2025-26/expenditure.json",
+          "contentUrl": "https://indiandataproject.org/data/budget/2026-27/expenditure.json",
           "name": "Ministry Expenditure"
         },
         {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
-          "contentUrl": "https://indiandataproject.org/data/budget/2025-26/receipts.json",
+          "contentUrl": "https://indiandataproject.org/data/budget/2026-27/receipts.json",
           "name": "Revenue Receipts"
         }
       ],
-      "dateModified": "2026-03-06"
+      "dateModified": "2026-12-23"
     }
     </script>
 
@@ -543,7 +542,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indiandataproject.org/" },
-        { "@type": "ListItem", "position": 2, "name": "Union Budget 2025-26", "item": "https://indiandataproject.org/budget" },
+        { "@type": "ListItem", "position": 2, "name": "Union Budget 2026-27", "item": "https://indiandataproject.org/budget" },
         { "@type": "ListItem", "position": 3, "name": "Budget Data Explorer", "item": "https://indiandataproject.org/budget/explore" },
         { "@type": "ListItem", "position": 4, "name": "Tax Calculator", "item": "https://indiandataproject.org/budget/calculator" },
         { "@type": "ListItem", "position": 5, "name": "Budget Methodology", "item": "https://indiandataproject.org/budget/methodology" },
@@ -602,12 +601,12 @@
         <h1>Indian Data Project — Government Data, Made Visible</h1>
         <p>India publishes enormous amounts of government data — budget documents, economic surveys, RBI reports, census figures, crime statistics, election results. But this data is buried in dense PDFs, broken APIs, and spreadsheets formatted for bureaucrats. Indian Data Project turns it into interactive visual stories that any citizen can follow. 11 data domains covering budget, economy, RBI, state finances, census, education, employment, healthcare, environment, elections, and crime. 161 citizen questions. 3 personalisation calculators. 80 open JSON endpoints. Open source (AGPL), no login, no paywall.</p>
 
-        <h2>Union Budget 2025-26</h2>
+        <h2>Union Budget 2026-27</h2>
         <ul>
-          <li>Total Expenditure: Rs 50,65,345 crore</li>
-          <li>Revenue Receipts: Rs 34,20,409 crore</li>
-          <li>Capital Expenditure: Rs 11,21,059 crore</li>
-          <li>Fiscal Deficit: 4.4% of GDP</li>
+          <li>Total Expenditure: Rs 53,47,315 crore</li>
+          <li>Revenue Receipts: Rs 35,33,150 crore</li>
+          <li>Capital Expenditure: Rs 12,21,821 crore</li>
+          <li>Fiscal Deficit: 4.3% of GDP</li>
         </ul>
         <ul>
           <li><a href="/budget">Budget Visual Story</a></li>
@@ -776,9 +775,9 @@
 
         <h2>Download Data (JSON)</h2>
         <ul>
-          <li><a href="/data/budget/2025-26/summary.json">Budget Summary</a></li>
-          <li><a href="/data/budget/2025-26/expenditure.json">Ministry Expenditure</a></li>
-          <li><a href="/data/budget/2025-26/receipts.json">Revenue Receipts</a></li>
+          <li><a href="/data/budget/2026-27/summary.json">Budget Summary</a></li>
+          <li><a href="/data/budget/2026-27/expenditure.json">Ministry Expenditure</a></li>
+          <li><a href="/data/budget/2026-27/receipts.json">Revenue Receipts</a></li>
           <li><a href="/data/economy/2025-26/summary.json">Economic Summary</a></li>
           <li><a href="/data/economy/2025-26/gdp-growth.json">GDP Growth Data</a></li>
           <li><a href="/data/economy/2025-26/inflation.json">Inflation Data</a></li>
@@ -832,7 +831,7 @@
           <li><a href="/contribute">Contribute</a> — Report issues, contribute datasets, open source</li>
         </ul>
 
-        <p>Data sourced from <a href="https://openbudgetsindia.org">Open Budgets India</a>, <a href="https://www.indiabudget.gov.in">indiabudget.gov.in</a>, the <a href="https://www.indiabudget.gov.in/economicsurvey/">Economic Survey</a>, <a href="https://censusindia.gov.in">Census of India</a>, <a href="https://udiseplus.gov.in">UDISE+</a>, <a href="https://mospi.gov.in">MoSPI PLFS</a>, <a href="https://cbhidghs.mohfw.gov.in">NHP/CBHI</a>, <a href="https://eci.gov.in">ECI</a>, <a href="https://adrindia.org">ADR</a>, <a href="https://ncrb.gov.in">NCRB</a>, and <a href="https://data.worldbank.org">World Bank Open Data</a> under the <a href="https://data.gov.in/government-open-data-license-india">Government Open Data License - India</a>.</p>
+        <p>Data sourced from <a href="https://www.indiabudget.gov.in">indiabudget.gov.in</a>, the <a href="https://www.indiabudget.gov.in/economicsurvey/">Economic Survey</a>, <a href="https://censusindia.gov.in">Census of India</a>, <a href="https://udiseplus.gov.in">UDISE+</a>, <a href="https://mospi.gov.in">MoSPI PLFS</a>, <a href="https://cbhidghs.mohfw.gov.in">NHP/CBHI</a>, <a href="https://eci.gov.in">ECI</a>, <a href="https://adrindia.org">ADR</a>, <a href="https://ncrb.gov.in">NCRB</a>, and <a href="https://data.worldbank.org">World Bank Open Data</a> under the <a href="https://data.gov.in/government-open-data-license-india">Government Open Data License - India</a>.</p>
       </div>
     </noscript>
   </body>

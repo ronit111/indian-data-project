@@ -1,0 +1,115 @@
+{
+  "year": "2026-27",
+  "schemes": [
+    {
+      "id": "food-subsidy",
+      "name": "Food Subsidy (NFSA)",
+      "ministry": "subsidies",
+      "ministryName": "Subsidies (Food, Fertilizer, Fuel)",
+      "allocation": 227629,
+      "previousYear": 203420,
+      "yoyChange": 11.9,
+      "humanContext": "Free foodgrain under the National Food Security Act"
+    },
+    {
+      "id": "vbgramg",
+      "name": "VB-G RAM G",
+      "ministry": "rural-development",
+      "ministryName": "Rural Development",
+      "allocation": 95692,
+      "previousYear": null,
+      "yoyChange": null,
+      "humanContext": "Statutory guarantee of 125 days of wage employment a year for rural households"
+    },
+    {
+      "id": "pm-kisan",
+      "name": "PM-KISAN",
+      "ministry": "agriculture",
+      "ministryName": "Agriculture & Farmers Welfare",
+      "allocation": 63500,
+      "previousYear": 63500,
+      "yoyChange": 0.0,
+      "humanContext": "Income support paid directly to farmer families"
+    },
+    {
+      "id": "pmay-g",
+      "name": "PMAY-G (Rural Housing)",
+      "ministry": "rural-development",
+      "ministryName": "Rural Development",
+      "allocation": 54917,
+      "previousYear": 54832,
+      "yoyChange": 0.2,
+      "humanContext": "Help for rural families to build a permanent house"
+    },
+    {
+      "id": "samagra-shiksha",
+      "name": "Samagra Shiksha",
+      "ministry": "education",
+      "ministryName": "Education",
+      "allocation": 42100,
+      "previousYear": 41250,
+      "yoyChange": 2.1,
+      "humanContext": "One programme for school education, from pre-primary to class 12"
+    },
+    {
+      "id": "nhm",
+      "name": "National Health Mission",
+      "ministry": "health",
+      "ministryName": "Health & Family Welfare",
+      "allocation": 39390,
+      "previousYear": 37227,
+      "yoyChange": 5.8,
+      "humanContext": "Funds primary and public healthcare run by the states"
+    },
+    {
+      "id": "mgnrega",
+      "name": "MGNREGA",
+      "ministry": "rural-development",
+      "ministryName": "Rural Development",
+      "allocation": 30000,
+      "previousYear": 86000,
+      "yoyChange": -65.1,
+      "humanContext": "Guaranteed wage employment for rural households. Paid from the National Employment Guarantee Fund, so it is not counted in the ministry's own total"
+    },
+    {
+      "id": "pmgsy",
+      "name": "PMGSY (Rural Roads)",
+      "ministry": "rural-development",
+      "ministryName": "Rural Development",
+      "allocation": 19000,
+      "previousYear": 19000,
+      "yoyChange": 0.0,
+      "humanContext": "All-weather roads to unconnected villages"
+    },
+    {
+      "id": "mid-day-meal",
+      "name": "PM POSHAN (Mid-Day Meal)",
+      "ministry": "education",
+      "ministryName": "Education",
+      "allocation": 12750,
+      "previousYear": 12500,
+      "yoyChange": 2.0,
+      "humanContext": "Hot cooked meals for children in government schools"
+    },
+    {
+      "id": "crop-insurance",
+      "name": "PM Fasal Bima Yojana",
+      "ministry": "agriculture",
+      "ministryName": "Agriculture & Farmers Welfare",
+      "allocation": 12200,
+      "previousYear": 12242,
+      "yoyChange": -0.3,
+      "humanContext": "Subsidised crop insurance for farmers"
+    },
+    {
+      "id": "ayushman-bharat",
+      "name": "Ayushman Bharat PM-JAY",
+      "ministry": "health",
+      "ministryName": "Health & Family Welfare",
+      "allocation": 9500,
+      "previousYear": 9406,
+      "yoyChange": 1.0,
+      "humanContext": "Health insurance cover for hospital treatment"
+    }
+  ]
+}

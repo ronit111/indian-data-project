@@ -2,14 +2,17 @@ import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { SankeyDiagram } from '../viz/SankeyDiagram.tsx';
 import { SectionNumber } from '../ui/SectionNumber.tsx';
-import type { SankeyData } from '../../lib/data/schema.ts';
+import type { SankeyData, StatewiseData } from '../../lib/data/schema.ts';
+import { formatLakhCrore } from '../../lib/format.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
 interface FlowSectionProps {
   sankey: SankeyData;
+  statewise: StatewiseData;
+  totalSpending: number;
 }
 
-export function FlowSection({ sankey }: FlowSectionProps) {
+export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
   return (
@@ -40,16 +43,15 @@ export function FlowSection({ sankey }: FlowSectionProps) {
         </ChartActionsWrapper>
 
         <p className="text-xs mt-4 max-w-2xl" style={{ color: 'var(--text-muted)' }}>
-          Figures are shown <strong>net of states' share of central taxes</strong> — the
-          ~₹14.2 lakh crore the Centre collects but must pass to states under the Finance
-          Commission formula (41% of the divisible pool). This matches the Budget's headline
-          total expenditure of ₹50.65 lakh crore. The "Transfers to States &amp; UTs" band
-          above is separate: it is discretionary grants and centrally-sponsored schemes, which
-          the Centre does control.
+          Figures are shown <strong>net of states' share of central taxes</strong> — the{' '}
+          {formatLakhCrore(statewise.totalTransfers)} the Centre collects but must pass to states
+          under the Finance Commission formula. This matches the Budget's headline total
+          expenditure of {formatLakhCrore(totalSpending)}. The "Transfers to States" band above is
+          separate: it is the grants and loans the Centre gives states on top of that share.
         </p>
 
         <p className="source-attribution">
-          {'Source: Union Budget 2025-26, Budget at a Glance'}
+          {`Source: Union Budget ${sankey.year}, Budget at a Glance and Receipt Budget`}
         </p>
       </div>
     </section>

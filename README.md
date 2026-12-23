@@ -14,7 +14,7 @@ India publishes vast amounts of government data — budgets, economic surveys, R
 
 | Domain | Route | Source |
 |--------|-------|--------|
-| Union Budget 2025-26 | `/budget` | Open Budgets India, indiabudget.gov.in |
+| Union Budget 2026-27 | `/budget` | indiabudget.gov.in |
 | Economic Survey 2025-26 | `/economy` | MOSPI, World Bank, Economic Survey |
 | RBI & Monetary Policy | `/rbi` | RBI Handbook, World Bank |
 | State Finances | `/states` | RBI Handbook on Indian States |
@@ -111,7 +111,7 @@ Every number traces to an authoritative primary source. Methodology pages for ea
 - [World Bank Open Data API](https://data.worldbank.org) — 30+ indicators across 7 domains
 - [MOSPI eSankhyiki API](https://api.mospi.gov.in) — CPI, GDP, PLFS, WPI, IIP, Energy
 - [RBI Handbook XLSX](https://www.rbi.org.in) — monetary policy, state finances, banking data
-- [Open Budgets India / CKAN](https://openbudgetsindia.org) — Union Budget data
+- [Union Budget documents](https://www.indiabudget.gov.in) — Budget at a Glance, Receipt Budget, Expenditure Profile
 
 **Curated sources (manually updated):**
 - [NCRB "Crime in India"](https://ncrb.gov.in), [NFHS-6](http://rchiips.org/nfhs/), [Census 2011](https://censusindia.gov.in), [UDISE+](https://udiseplus.gov.in), [ASER](https://asercentre.org), [ECI](https://eci.gov.in), [TCPD Lok Dhaba](https://lokdhaba.ashoka.edu.in), [ADR/MyNeta](https://myneta.info), [MoRTH](https://morth.nic.in), [CPCB](https://cpcb.nic.in), [CEA](https://cea.nic.in)
@@ -157,7 +157,7 @@ AGPL ensures this civic infrastructure stays open — if someone builds on it, t
 
 ## Acknowledgments
 
-Built with data from: [Open Budgets India](https://openbudgetsindia.org) · [MOSPI](https://mospi.gov.in) · [RBI](https://www.rbi.org.in) · [Census of India](https://censusindia.gov.in) · [NFHS-6](http://rchiips.org/nfhs/) · [UDISE+](https://udiseplus.gov.in) · [ASER](https://asercentre.org) · [NCRB](https://ncrb.gov.in) · [ECI](https://eci.gov.in) · [TCPD](https://lokdhaba.ashoka.edu.in) · [ADR](https://myneta.info) · [CPCB](https://cpcb.nic.in) · [World Bank](https://data.worldbank.org)
+Built with data from: [Union Budget documents](https://www.indiabudget.gov.in) · [MOSPI](https://mospi.gov.in) · [RBI](https://www.rbi.org.in) · [Census of India](https://censusindia.gov.in) · [NFHS-6](http://rchiips.org/nfhs/) · [UDISE+](https://udiseplus.gov.in) · [ASER](https://asercentre.org) · [NCRB](https://ncrb.gov.in) · [ECI](https://eci.gov.in) · [TCPD](https://lokdhaba.ashoka.edu.in) · [ADR](https://myneta.info) · [CPCB](https://cpcb.nic.in) · [World Bank](https://data.worldbank.org)
 
 Design inspired by [Information is Beautiful](https://informationisbeautiful.net) and [Visual Cinnamon](https://www.visualcinnamon.com).
 

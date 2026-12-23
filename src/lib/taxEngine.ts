@@ -91,7 +91,7 @@ export function calculateTax(
     taxAfterRebate = baseTax;
   }
 
-  const surchargeMaxRate = regime.surchargeMaxRate ?? 37;
+  const surchargeMaxRate = regime.surchargeMaxRate;
   const surcharge = computeSurcharge(taxableIncome, taxAfterRebate, slabsData.surchargeSlabs, surchargeMaxRate);
   const taxPlusSurcharge = taxAfterRebate + surcharge;
   const cess = taxPlusSurcharge * (slabsData.cess / 100);

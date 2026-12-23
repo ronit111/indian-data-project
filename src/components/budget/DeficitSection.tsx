@@ -165,7 +165,7 @@ export function DeficitSection({ summary }: DeficitSectionProps) {
 
 
         <p className="source-attribution">
-          {'Source: Union Budget 2025-26, Budget at a Glance'}
+          {`Source: Union Budget ${summary.year}, Budget at a Glance`}
         </p>
       </div>
     </section>

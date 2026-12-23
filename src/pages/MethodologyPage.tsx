@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SectionNumber } from '../components/ui/SectionNumber.tsx';
@@ -19,29 +20,14 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          All budget figures are sourced from the Union Budget 2025-26 documents published by the
-          Ministry of Finance. The primary data pipeline pulls from:
+          All budget figures are sourced from the Union Budget {BUDGET_YEAR} documents published by the
+          Ministry of Finance. Each figure is read from a named table and checked against that table's own totals:
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
             <span>
-              <a
-                href="https://openbudgetsindia.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium link-hover"
-                style={{ color: 'var(--cyan)' }}
-              >
-                Open Budgets India
-              </a>{' '}
-              — structured budget data
-            </span>
-          </li>
-          <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
-            <span>
-              Union Budget documents (Expenditure Budget Vol. 1 & 2, Receipt Budget, Finance Bill)
+              Budget at a Glance, Receipt Budget, Expenditure Profile and Demands for Grants
               from{' '}
               <a
                 href="https://www.indiabudget.gov.in/"
@@ -56,7 +42,9 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
-            <span>Population estimates from Census projections and RBI reports</span>
+            <span>
+              Population projections by the National Commission on Population (Table 11, as on 1 July)
+            </span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
@@ -70,13 +58,13 @@ const SECTIONS = [
               >
                 Budget at a Glance
               </a>{' '}
-              (FY 2005-06 to 2025-26) — historical trends in expenditure, receipts, and deficits
+              (FY 2005-06 to {BUDGET_YEAR}) — historical trends in expenditure, receipts, and deficits
             </span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
             <span>
-              Expenditure Budget statements (Demand for Grants) — ministry-level Budget Estimates,
+              Expenditure Profile, Statement 3A — ministry-level Budget Estimates,
               Revised Estimates, and Actuals for Budget vs Actual tracking
             </span>
           </li>
@@ -89,7 +77,7 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          The tax computation follows the Income Tax Act slab rates for AY 2026-27 (FY 2025-26).
+          The tax computation follows the Income-tax Act 2025 rates for tax year {BUDGET_YEAR}.
           Both Old and New regime rates are implemented with:
         </p>
         <ul className="mt-4 space-y-3">
@@ -99,11 +87,11 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
-            <span>Section 87A rebate</span>
+            <span>Rebate under section 156 (section 87A in the old Act)</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
-            <span>Surcharge slabs for high incomes</span>
+            <span>Surcharge slabs for high incomes, capped at 25% in the New regime</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
@@ -128,7 +116,7 @@ const SECTIONS = [
     content: (
       <p>
         All numbers use the Indian numbering system (lakhs and crores), formatted as per
-        convention: 50,65,345 (not 5,021,536). Large amounts are displayed in "lakh crore" where
+        convention: 53,47,315 (not 5,347,315). Large amounts are displayed in "lakh crore" where
         appropriate.
       </p>
     ),
@@ -137,9 +125,9 @@ const SECTIONS = [
     title: 'Per-Capita Calculations',
     content: (
       <p>
-        Per-capita figures use an estimated population of 145 crore (1.45 billion) for 2025-26.
-        This is an approximation based on Census projections and may differ from the actual figure
-        when the next Census is conducted.
+        Per-capita figures use the National Commission on Population's projection for 1 July of the
+        Budget year: 142.7 crore for 2026-27 and 141.5 crore for 2025-26. The actual figure may
+        differ when the next Census is published.
       </p>
     ),
   },
@@ -170,7 +158,7 @@ const SECTIONS = [
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
           <span>
             Current-year figures are Budget Estimates. Revised Estimates and Actuals are shown
-            for prior years in the Budget vs Actual section (latest actuals: FY 2023-24).
+            for prior years in the Budget vs Actual section (latest actuals: FY 2024-25).
           </span>
         </li>
         <li className="flex gap-3 items-start">
@@ -182,19 +170,19 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
           <span>
-            State transfer figures are approximations. Actual Finance Commission devolution
-            follows a complex formula.
+            The state map shows each state's share of central taxes only (Receipt Budget, Annex 4).
+            Grants, loans and scheme money sent to states are not split by state in the Budget.
+            Union Territories have no share, so they appear without data.
           </span>
         </li>
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
           <span>
             The "Follow the money" flow shows the Centre's finances <strong>net of states'
-            share of central taxes</strong> (~₹14.2 lakh crore devolved under the Finance
-            Commission formula). This is the constitutional pass-through the Centre cannot
-            spend, so excluding it keeps the flow consistent with the Budget's ₹50.65 lakh crore
-            total-expenditure headline and the per-capita figures derived from it. Discretionary
-            grants and centrally-sponsored schemes remain in the flow as "Transfers to States &amp; UTs".
+            share of central taxes</strong>. This is the constitutional pass-through the Centre
+            cannot spend, so excluding it keeps the flow consistent with the Budget's
+            total-expenditure headline and the per-capita figures derived from it. "Transfers to
+            States" is the grants and loans the Centre gives states on top of that share.
           </span>
         </li>
       </ul>
@@ -278,7 +266,7 @@ export default function MethodologyPage() {
         ))}
 
         <p className="text-xs text-center pt-4" style={{ color: 'var(--text-muted)' }}>
-          Source: Union Budget 2025-26, Ministry of Finance, Government of India
+          Source: Union Budget {BUDGET_YEAR}, Ministry of Finance, Government of India
         </p>
       </div>
     </motion.div>

@@ -12,6 +12,10 @@ interface ExpenditureSectionProps {
 export function ExpenditureSection({ treemap }: ExpenditureSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
+  const interestPaise = Math.round(
+    treemap.root.children?.find((c) => c.id === 'interest-payments')?.percentOfTotal ?? 0
+  );
+
   return (
     <section ref={ref} id="expenditure" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -32,7 +36,7 @@ export function ExpenditureSection({ treemap }: ExpenditureSectionProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="text-annotation mb-8 max-w-xl"
         >
-          {'Nearly half of every rupee goes to state transfers and interest payments. The rest funds defence, infrastructure, welfare, and more.'}
+          {`${interestPaise} paise of every rupee goes to interest on past debt. The rest funds defence, infrastructure, welfare, and more.`}
         </motion.p>
 
         {/* Full-width treemap — no ChartContainer */}
@@ -41,7 +45,7 @@ export function ExpenditureSection({ treemap }: ExpenditureSectionProps) {
         </ChartActionsWrapper>
 
         <p className="source-attribution">
-          {'Source: Union Budget 2025-26, Expenditure Budget'}
+          {`Source: Union Budget ${treemap.year}, Expenditure Profile`}
         </p>
       </div>
     </section>

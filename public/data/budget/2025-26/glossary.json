@@ -64,7 +64,7 @@
       "id": "devolution",
       "term": "Devolution",
       "simple": "The share of central taxes that the Union Government must send to state governments.",
-      "detail": "The Finance Commission recommends what fraction of the centre's tax revenue should be shared with states. Currently (16th Finance Commission), states get 41% of the divisible pool. This money is unconditional — states can spend it however they choose. Devolution is the largest single transfer from centre to states.",
+      "detail": "The Finance Commission recommends what fraction of the centre's tax revenue should be shared with states. For 2025-26, the last year of the 15th Finance Commission period, states get 41% of the divisible pool. This money is unconditional — states can spend it however they choose.",
       "relatedTerms": ["fiscal-deficit"]
     },
     {
@@ -80,7 +80,7 @@
       "term": "GDP (Gross Domestic Product)",
       "simple": "The total value of everything India produces in a year — all goods and services combined.",
       "detail": "GDP is the broadest measure of economic activity. When the budget says 'fiscal deficit is 4.4% of GDP', it means the borrowing is being compared to the size of the entire economy. India's GDP is measured at current prices (nominal GDP) or adjusted for inflation (real GDP). Budget documents use nominal GDP for ratio calculations.",
-      "inContext": "₹3,56,98,000 Cr (nominal GDP estimate for 2025-26)",
+      "inContext": "₹3,56,97,923 Cr (nominal GDP used in Budget 2025-26)",
       "relatedTerms": ["fiscal-deficit", "frbm"]
     },
     {
@@ -94,7 +94,7 @@
       "id": "paise-per-rupee",
       "term": "Paise per Rupee",
       "simple": "A way to show how each rupee of government money is split up.",
-      "detail": "When we say 'for every rupee the government earns, it borrows 31 paise more', we're expressing the fiscal deficit as a fraction of total receipts. This makes abstract crore-level numbers tangible. Similarly, the expenditure breakdown shows how many paise of every rupee go to defence, education, interest payments, etc.",
+      "detail": "When we say '31 paise of every rupee spent is borrowed', we're expressing the fiscal deficit as a fraction of total expenditure. This makes abstract crore-level numbers tangible. Similarly, the expenditure breakdown shows how many paise of every rupee go to defence, education, interest payments, etc.",
       "inContext": "For every ₹1 earned, the government borrows about 45 paise more (2025-26)",
       "relatedTerms": ["fiscal-deficit", "crore-lakh"]
     }

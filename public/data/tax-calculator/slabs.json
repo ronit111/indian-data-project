@@ -1,6 +1,5 @@
 {
-  "assessmentYear": "2026-27",
-  "financialYear": "2025-26",
+  "financialYear": "2026-27",
   "regimes": {
     "new": {
       "slabs": [
@@ -41,7 +40,8 @@
         }
       ],
       "standardDeduction": 75000,
-      "rebateLimit": 1200000
+      "rebateLimit": 1200000,
+      "surchargeMaxRate": 25
     },
     "old": {
       "slabs": [
@@ -67,7 +67,8 @@
         }
       ],
       "standardDeduction": 50000,
-      "rebateLimit": 500000
+      "rebateLimit": 500000,
+      "surchargeMaxRate": 37
     }
   },
   "cess": 4,

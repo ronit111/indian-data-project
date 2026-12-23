@@ -49,7 +49,7 @@ export const CLASS12_ECONOMICS_BUDGET: LessonPlanDef = {
     },
   ],
   wrapUpQuestions: [
-    'The FRBM Act says the fiscal deficit should be 3% of GDP. India is at 4.4%. Is this a problem? Justify your answer.',
+    'The FRBM Act says the fiscal deficit should be 3% of GDP. India\'s 2026-27 target is 4.3%. Is this a problem? Justify your answer.',
     'If you were the Finance Minister, would you cut spending or raise taxes to reduce the deficit?',
     'How does the government budget affect monetary policy and the RBI\'s decisions?',
   ],

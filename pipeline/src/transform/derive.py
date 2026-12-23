@@ -2,8 +2,6 @@
 Derived metrics: % of total, YoY change, per-capita, human context strings.
 """
 
-POPULATION = 1_450_000_000  # 2025 estimate
-
 
 def percent_of_total(amount: float, total: float) -> float:
     """Compute percentage of total, rounded to 1 decimal."""
@@ -19,93 +17,52 @@ def yoy_change(current: float, previous: float | None) -> float | None:
     return round((current - previous) / previous * 100, 1)
 
 
-def per_capita(amount_crore: float, population: int = POPULATION) -> float:
+def per_capita(amount_crore: float, population: int) -> float:
     """Convert Rs crore to per-capita Rs."""
     if population <= 0:
         return 0.0
-    # 1 crore = 10,000,000
-    total_rs = amount_crore * 1e7
-    return round(total_rs / population, 0)
+    return round(amount_crore * 1e7 / population, 0)
 
 
-def per_capita_daily(amount_crore: float, population: int = POPULATION) -> float:
+def per_capita_daily(amount_crore: float, population: int) -> float:
     """Convert Rs crore to per-capita-per-day Rs."""
-    yearly = per_capita(amount_crore, population)
-    return round(yearly / 365, 2)
+    if population <= 0:
+        return 0.0
+    return round(amount_crore * 1e7 / population / 365, 2)
 
 
-# Human context generators for specific ministries
-HUMAN_CONTEXTS: dict[str, callable] = {}
+# Descriptions only. Any number shown next to them is computed from the
+# budget figure itself, so nothing here can go stale or lack a source.
+MINISTRY_CONTEXT = {
+    "interest-payments": "interest on past debt",
+    "defence": "the armed forces, equipment and defence pensions",
+    "rural-development": "rural jobs, housing and roads",
+    "agriculture": "farmer income support, crop insurance and research",
+    "education": "schools and higher education",
+    "health": "public healthcare and medical research",
+    "railways": "building and upgrading the railways",
+    "home-affairs": "police, border security and Union Territories",
+    "road-transport": "national highways",
+    "transfers-to-states": "grants and loans to states, on top of their share of taxes",
+    "subsidies": "food, fertiliser and cooking gas subsidies",
+}
 
-
-def _context_interest(amount: float) -> str:
-    daily = per_capita_daily(amount)
-    return f"Rs {daily:.0f} per citizen per day goes to paying interest on past debt"
-
-
-def _context_defence(amount: float) -> str:
-    # Tejas costs ~500 crore each
-    jets = int(amount / 500)
-    return f"Enough to buy {jets:,} Tejas fighter jets"
-
-
-def _context_education(amount: float) -> str:
-    daily = per_capita_daily(amount)
-    return f"About Rs {daily:.1f} per citizen per day on education"
-
-
-def _context_health(amount: float) -> str:
-    daily = per_capita_daily(amount)
-    return f"Rs {daily:.2f} per citizen per day on public healthcare"
-
-
-def _context_rural(amount: float) -> str:
-    return "Covers MGNREGA, rural housing, and road construction"
-
-
-def _context_agriculture(amount: float) -> str:
-    return "PM-KISAN alone puts Rs 6,000/year in 80 million farmer accounts"
-
-
-def _context_railways(amount: float) -> str:
-    return "India runs 13,500+ trains daily, carrying 24 million passengers"
-
-
-def _context_home_affairs(amount: float) -> str:
-    return "Covers police, border security, and disaster response"
-
-
-def _context_road_transport(amount: float) -> str:
-    return "Building 27 km of highway per day"
-
-
-def _context_transfers(amount: float) -> str:
-    return "Nearly 1 in 4 rupees goes directly to state governments"
-
-
-def _context_subsidies(amount: float) -> str:
-    return "Provides subsidized food to 80 crore people under NFSA"
-
-
-HUMAN_CONTEXTS = {
-    "interest-payments": _context_interest,
-    "defence": _context_defence,
-    "education": _context_education,
-    "health": _context_health,
-    "rural-development": _context_rural,
-    "agriculture": _context_agriculture,
-    "railways": _context_railways,
-    "home-affairs": _context_home_affairs,
-    "road-transport": _context_road_transport,
-    "transfers-to-states": _context_transfers,
-    "subsidies": _context_subsidies,
+SCHEME_CONTEXT = {
+    "vbgramg": "Statutory guarantee of 125 days of wage employment a year for rural households",
+    "mgnrega": "Guaranteed wage employment for rural households",
+    "pm-kisan": "Income support paid directly to farmer families",
+    "pmay-g": "Help for rural families to build a permanent house",
+    "samagra-shiksha": "One programme for school education, from pre-primary to class 12",
+    "nhm": "Funds primary and public healthcare run by the states",
+    "pmgsy": "All-weather roads to unconnected villages",
+    "crop-insurance": "Subsidised crop insurance for farmers",
+    "mid-day-meal": "Hot cooked meals for children in government schools",
+    "ayushman-bharat": "Health insurance cover for hospital treatment",
+    "food-subsidy": "Free foodgrain under the National Food Security Act",
 }
 
 
-def human_context(ministry_id: str, amount: float) -> str:
-    """Generate a human-readable context string for a ministry's budget."""
-    fn = HUMAN_CONTEXTS.get(ministry_id)
-    if fn:
-        return fn(amount)
-    daily = per_capita_daily(amount)
-    return f"Rs {daily:.1f} per citizen per day"
+def human_context(ministry_id: str, amount: float, population: int) -> str:
+    """Per-person, per-day cost of a ministry, with what the money is for."""
+    daily = per_capita_daily(amount, population)
+    return f"Rs {daily:.2f} per person per day for {MINISTRY_CONTEXT[ministry_id]}"

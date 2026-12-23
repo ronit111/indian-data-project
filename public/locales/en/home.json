@@ -8,8 +8,8 @@
     "tagline": "Real data. No spin. Open source.",
     "dataStories": "Data Stories",
     "domainLabel": "01 — Data Story",
-    "budgetTitle": "Union Budget 2025-26",
-    "budgetDescription": "Where Rs 50 lakh crore goes. Revenue sources, ministry-wise spending, state transfers, and your personal tax share.",
+    "budgetTitle": "Union Budget 2026-27",
+    "budgetDescription": "Where Rs 53 lakh crore goes. Revenue sources, ministry-wise spending, state transfers, and your personal tax share.",
     "exploreBudget": "Explore the budget",
     "totalExpenditure": "Total Expenditure",
     "perCitizenPerDay": "Per Citizen Per Day",
@@ -23,7 +23,7 @@
     }
   },
   "hero": {
-    "overline": "Union Budget 2025-26",
+    "overline": "Union Budget 2026-27",
     "tagline": "Where every rupee goes",
     "unit": "crore",
     "perCapita": "That's Rs {{amount}} per citizen per day"
@@ -33,14 +33,14 @@
     "deficitIntro": "But revenue alone doesn't cover the bill. The government borrows to bridge the gap.",
     "expenditureIntro": "Now let's trace where this money goes. Every ministry, every scheme, every crore.",
     "flowIntro": "Follow the flow from your pocket through the Central Government to the spending that shapes the country.",
-    "mapIntro": "Nearly one in four rupees flows directly to states and union territories. Here's where it lands.",
+    "mapIntro": "States get a 41% share of the central taxes the Centre must split with them. Here's where it lands.",
     "perCapitaIntro": "What does all this mean for a single citizen? Here's what the government spends on you every day."
   },
   "revenue": {
     "heading": "Where the money comes from",
     "totalReceipts": "Total receipts:",
     "borrowingAnnotation": "Each square = 1%. For every rupee earned, the government borrows {{paise}} paise more.",
-    "source": "Source: Union Budget 2025-26, Receipt Budget"
+    "source": "Source: Union Budget 2026-27, Receipt Budget"
   },
   "deficit": {
     "paiseBorrowed": "{{count}} paise",
@@ -51,29 +51,29 @@
     "percentGDP": "% of GDP",
     "earnedLabel": "{{count}}p earned",
     "borrowedLabel": "{{count}}p borrowed",
-    "source": "Source: Union Budget 2025-26, Budget at a Glance"
+    "source": "Source: Union Budget 2026-27, Budget at a Glance"
   },
   "expenditure": {
     "heading": "Where the money goes",
-    "annotation": "Nearly half of every rupee goes to state transfers and interest payments. The rest funds defence, infrastructure, welfare, and more.",
-    "source": "Source: Union Budget 2025-26, Expenditure Budget"
+    "annotation": "Interest on past debt is the largest single item. The rest funds defence, infrastructure, welfare, and more.",
+    "source": "Source: Union Budget 2026-27, Expenditure Budget"
   },
   "flow": {
     "heading": "Follow the money",
     "annotation": "Revenue sources flow through the Central Government to spending heads. Wider bands mean larger amounts.",
-    "source": "Source: Union Budget 2025-26, Budget at a Glance"
+    "source": "Source: Union Budget 2026-27, Budget at a Glance"
   },
   "map": {
     "heading": "{{amount}} to states",
-    "annotation": "Nearly 1 in 4 rupees of central spending flows directly to state governments. Colour intensity shows per-capita transfer — what each citizen's share looks like.",
+    "annotation": "The states' share of the taxes the Centre collects, split by the Finance Commission formula. Colour shows the amount per person. Union Territories have no share.",
     "largestTotal": "Largest total transfer",
     "highestPerCapita": "Highest per capita",
-    "source": "Source: Union Budget 2025-26, Finance Commission"
+    "source": "Source: Union Budget 2026-27, Finance Commission"
   },
   "perCapita": {
     "onYouEveryDay": "on you, every day",
     "annotation": "The government spends Rs {{annual}} per citizen per year. Here's how a single day breaks down across the top spending areas.",
-    "source": "Source: Union Budget 2025-26, Expenditure Budget. Population estimate: 145 crore."
+    "source": "Source: Union Budget 2026-27, Expenditure Profile. Population: National Commission on Population projection."
   },
   "cta": {
     "heading": "Go deeper",

@@ -87,8 +87,8 @@ const METRIC_DEFS: MetricDef[] = [
   { key: 'growthRate', label: 'GSDP Growth', unit: '%', higherIsBetter: true, domain: 'economy' },
   { key: 'gsdp', label: 'Total GSDP', unit: 'Rs Cr', higherIsBetter: true, domain: 'economy' },
   // Budget (from statewise.json)
-  { key: 'perCapitaTransfer', label: 'Per Capita Transfer', unit: 'Rs', higherIsBetter: true, domain: 'budget' },
-  { key: 'transfer', label: 'Central Transfer', unit: 'Rs Cr', higherIsBetter: true, domain: 'budget' },
+  { key: 'perCapitaTransfer', label: 'Tax Share Per Person', unit: 'Rs', higherIsBetter: true, domain: 'budget' },
+  { key: 'transfer', label: 'Share of Central Taxes', unit: 'Rs Cr', higherIsBetter: true, domain: 'budget' },
   // Revenue (from revenue.json)
   { key: 'selfSufficiencyRatio', label: 'Revenue Self-Sufficiency', unit: '%', higherIsBetter: true, domain: 'revenue' },
   // Fiscal Health (from fiscal-health.json)
@@ -128,7 +128,7 @@ const METRIC_DEFS: MetricDef[] = [
 
 const PANEL_CONFIG: Record<string, { title: string; accentColor: string }> = {
   economy: { title: 'Economy', accentColor: '#10B981' },
-  budget: { title: 'Budget Allocation', accentColor: '#FF6B35' },
+  budget: { title: 'Share of Central Taxes', accentColor: '#FF6B35' },
   revenue: { title: 'Revenue', accentColor: '#10B981' },
   fiscal: { title: 'Fiscal Health', accentColor: '#10B981' },
   demographics: { title: 'Demographics', accentColor: '#8B5CF6' },

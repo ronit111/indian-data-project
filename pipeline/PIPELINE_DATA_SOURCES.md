@@ -12,7 +12,6 @@ These are fetched automatically by pipelines on every run. No manual interventio
 |--------|-------------|------|-------------------|----------------|
 | **World Bank Open Data** | `api.worldbank.org/v2/country/ind/indicator/{code}` | None | Economy, Census, RBI, Education, Employment, Healthcare | ~1 year lag behind national releases |
 | **MOSPI eSankhyiki CPI** | `api.mospi.gov.in/api/cpi/getCPIIndex` | None (first 10 records/page) | Economy | Monthly releases, pipeline computes FY averages |
-| **Open Budgets India (CKAN)** | `openbudgetsindia.org/api/3/action/package_show` | None | Budget | Updated after Union Budget (Feb 1) |
 
 ---
 
@@ -24,8 +23,10 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
-| `BUDGET_TRENDS` | `pipeline/src/main.py` | Union Budget documents (indiabudget.gov.in) | FY 2005-06 to 2025-26 | Annual: Union Budget (Feb 1) |
-| `BUDGET_VS_ACTUAL` | `pipeline/src/main.py` | Union Budget documents + CAG reports | 10 ministries x 7 FYs | Annual: Union Budget (Feb 1) for RE/BE, CAG for Actual |
+| `budget/2026-27.json`, `budget/2025-26.json` | `pipeline/src/extract/budget/` | Budget at a Glance, Receipt Budget (Abstract, Annex 4), Expenditure Profile (Statements 3A, 7), Notes on Demands for Grants, NPC projections | FY 2026-27 and 2025-26 (BE) | Annual: Union Budget (Feb 1). Add a file and put the year first in `BUDGET_YEARS` (`curated.py`), then change `src/lib/budgetYear.ts` |
+| `budget/trends.json` | `pipeline/src/extract/budget/` | Budget at a Glance, Budgets 2007-08 to 2026-27 | FY 2005-06 to 2026-27 | Annual: Union Budget (Feb 1) |
+| `budget/budget-vs-actual.json` | `pipeline/src/extract/budget/` | Expenditure Profile, Statement 3A of each Budget | 10 ministries x 8 FYs | Annual: Union Budget (Feb 1) |
+| `budget/income-tax.json` | `pipeline/src/extract/budget/` | Income Tax Department rate pages | Tax year 2026-27 | Annual: Finance Act |
 
 ### Economy Domain
 
@@ -102,7 +103,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Domain | Automated % | Manual Update Items | Pipeline Workflow |
 |--------|------------|--------------------|--------------------|
-| Budget | ~95% | Budget trends, BvA (annual) | `data-pipeline.yml` (daily cron) |
+| Budget | 0% | All figures (annual, on Budget Day) | `data-pipeline.yml` (daily cron) |
 | Economy | ~95% | Summary figures (annual) | `economy-pipeline.yml` (quarterly) |
 | RBI | ~85% | MPC decisions (~6x/yr), current rates | `rbi-pipeline.yml` (bi-monthly) |
 | States | ~80% | Revenue data, debt/GSDP ratios (annual) | `states-pipeline.yml` (semi-annual) |

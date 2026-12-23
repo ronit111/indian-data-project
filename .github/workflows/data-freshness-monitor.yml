@@ -61,7 +61,7 @@ jobs:
             const domains = [
               {
                 name: 'Budget',
-                file: 'public/data/budget/2025-26/summary.json',
+                file: 'public/data/budget/2026-27/summary.json',
                 staleAfterDays: 60,   // Budget data is annual, 60 days is generous
                 pipelineWorkflow: 'data-pipeline.yml',
               },

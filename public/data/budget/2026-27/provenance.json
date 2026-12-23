@@ -1,0 +1,130 @@
+{
+  "domain": "budget",
+  "year": "2026-27",
+  "generated": "2026-12-23",
+  "spec": 1,
+  "figures": {
+    "summary.totalExpenditure": {
+      "value": 5347315,
+      "unit": "₹ crore",
+      "label": "Total central expenditure (net)",
+      "chain": [
+        {
+          "kind": "document",
+          "name": "Union Budget 2026-27 — Budget at a Glance (statement 1)",
+          "publisher": "Ministry of Finance, Government of India",
+          "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "9b6e8f27d7f8b980e029e15bb43b93b80e89b88f825cd662e4d2b32ee2803d53"
+        },
+        {
+          "kind": "curation",
+          "name": "Read by script from the official PDF and checked against its totals",
+          "publisher": "Indian Data Project pipeline",
+          "published": "2026-12-23"
+        },
+        {
+          "kind": "check",
+          "name": "Invariant: perCapitaExpenditure × population ≈ totalExpenditure",
+          "status": "pass"
+        },
+        {
+          "kind": "check",
+          "name": "Receipts flowing into the Sankey equal the total (±₹1 crore, rounding)",
+          "status": "pass"
+        }
+      ],
+      "basis": "Net of tax devolution to states — matches the official Total Expenditure headline. Gross framing would double-count devolution."
+    },
+    "summary.totalReceipts": {
+      "value": 3651547,
+      "unit": "₹ crore",
+      "label": "Total receipts (net)",
+      "chain": [
+        {
+          "kind": "document",
+          "name": "Union Budget 2026-27 — Budget at a Glance (statement 1)",
+          "publisher": "Ministry of Finance, Government of India",
+          "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "9b6e8f27d7f8b980e029e15bb43b93b80e89b88f825cd662e4d2b32ee2803d53"
+        },
+        {
+          "kind": "curation",
+          "name": "Read by script from the official PDF and checked against its totals",
+          "publisher": "Indian Data Project pipeline",
+          "published": "2026-12-23"
+        },
+        {
+          "kind": "check",
+          "name": "revenueReceipts + capitalReceipts = totalReceipts",
+          "status": "pass"
+        },
+        {
+          "kind": "check",
+          "name": "totalExpenditure − totalReceipts = fiscalDeficit (±₹2 crore, rounding)",
+          "status": "pass"
+        }
+      ]
+    },
+    "summary.fiscalDeficitPercentGDP": {
+      "value": 4.3,
+      "unit": "%",
+      "label": "Fiscal deficit as % of GDP",
+      "chain": [
+        {
+          "kind": "document",
+          "name": "Union Budget 2026-27 — Budget at a Glance (statement 1)",
+          "publisher": "Ministry of Finance, Government of India",
+          "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "9b6e8f27d7f8b980e029e15bb43b93b80e89b88f825cd662e4d2b32ee2803d53"
+        },
+        {
+          "kind": "curation",
+          "name": "Read by script from the official PDF and checked against its totals",
+          "publisher": "Indian Data Project pipeline",
+          "published": "2026-12-23"
+        },
+        {
+          "kind": "check",
+          "name": "fiscalDeficit ÷ GDP ≈ published percentage (±0.1pp)",
+          "status": "pass"
+        }
+      ]
+    },
+    "summary.perCapitaDailyExpenditure": {
+      "value": 102.67,
+      "unit": "₹",
+      "label": "Government spend per person per day",
+      "chain": [
+        {
+          "kind": "document",
+          "name": "Union Budget 2026-27 — Budget at a Glance (statement 1)",
+          "publisher": "Ministry of Finance, Government of India",
+          "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "9b6e8f27d7f8b980e029e15bb43b93b80e89b88f825cd662e4d2b32ee2803d53"
+        },
+        {
+          "kind": "document",
+          "name": "Population Projections for India and States 2011-2036, Table 11 (as on 1 July)",
+          "publisher": "National Commission on Population, Ministry of Health & Family Welfare",
+          "url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b"
+        },
+        {
+          "kind": "derivation",
+          "name": "totalExpenditure ÷ population ÷ 365",
+          "publisher": "Computed at pipeline time, never hardcoded"
+        },
+        {
+          "kind": "check",
+          "name": "perCapitaExpenditure ÷ 365 ≈ daily figure (±₹1)",
+          "status": "pass"
+        }
+      ]
+    }
+  }
+}

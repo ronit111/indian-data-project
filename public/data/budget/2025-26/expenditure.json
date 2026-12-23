@@ -5,13 +5,13 @@
     {
       "id": "interest-payments",
       "name": "Interest Payments",
-      "budgetEstimate": 1080000,
+      "budgetEstimate": 1276338,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 21.3,
-      "yoyChange": 8.2,
-      "perCapita": 7448.0,
-      "humanContext": "Rs 20 per citizen per day goes to paying interest on past debt",
+      "percentOfTotal": 25.2,
+      "yoyChange": 9.8,
+      "perCapita": 9019.0,
+      "humanContext": "Rs 24.71 per person per day for interest on past debt",
       "schemes": []
     },
     {
@@ -21,32 +21,37 @@
       "revisedEstimate": null,
       "actualExpenditure": null,
       "percentOfTotal": 13.4,
-      "yoyChange": 4.5,
-      "perCapita": 4698.0,
-      "humanContext": "Enough to buy 1,362 Tejas fighter jets",
+      "yoyChange": 9.5,
+      "perCapita": 4814.0,
+      "humanContext": "Rs 13.19 per person per day for the armed forces, equipment and defence pensions",
       "schemes": [
         {
           "id": "defence-revenue",
-          "name": "Revenue Expenditure",
-          "amount": 314000
+          "name": "Defence Services (Revenue)",
+          "amount": 311732
         },
         {
           "id": "defence-capital",
-          "name": "Capital Expenditure",
-          "amount": 367210
+          "name": "Capital Outlay on Defence Services",
+          "amount": 180000
+        },
+        {
+          "id": "defence-pensions",
+          "name": "Defence Pensions",
+          "amount": 160795
         }
       ]
     },
     {
       "id": "rural-development",
       "name": "Ministry of Rural Development",
-      "budgetEstimate": 178482,
+      "budgetEstimate": 190406,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 3.5,
-      "yoyChange": 12.1,
-      "perCapita": 1231.0,
-      "humanContext": "Covers MGNREGA, rural housing, and road construction",
+      "percentOfTotal": 3.8,
+      "yoyChange": 5.6,
+      "perCapita": 1345.0,
+      "humanContext": "Rs 3.69 per person per day for rural jobs, housing and roads",
       "schemes": [
         {
           "id": "mgnrega",
@@ -56,7 +61,7 @@
         {
           "id": "pmay-g",
           "name": "PMAY-G (Rural Housing)",
-          "amount": 54500
+          "amount": 54832
         },
         {
           "id": "pmgsy",
@@ -68,150 +73,150 @@
     {
       "id": "agriculture",
       "name": "Ministry of Agriculture & Farmers Welfare",
-      "budgetEstimate": 135580,
+      "budgetEstimate": 137757,
       "revisedEstimate": null,
       "actualExpenditure": null,
       "percentOfTotal": 2.7,
-      "yoyChange": 6.3,
-      "perCapita": 935.0,
-      "humanContext": "PM-KISAN alone puts Rs 6,000/year in 80 million farmer accounts",
+      "yoyChange": 4.0,
+      "perCapita": 973.0,
+      "humanContext": "Rs 2.67 per person per day for farmer income support, crop insurance and research",
       "schemes": [
         {
           "id": "pm-kisan",
           "name": "PM-KISAN",
-          "amount": 60000
+          "amount": 63500
         },
         {
           "id": "crop-insurance",
           "name": "PM Fasal Bima Yojana",
-          "amount": 15500
+          "amount": 12242
         }
       ]
     },
     {
       "id": "education",
       "name": "Ministry of Education",
-      "budgetEstimate": 125638,
+      "budgetEstimate": 128650,
       "revisedEstimate": null,
       "actualExpenditure": null,
       "percentOfTotal": 2.5,
-      "yoyChange": 5.8,
-      "perCapita": 866.0,
-      "humanContext": "About Rs 2.4 per citizen per day on education",
+      "yoyChange": 6.7,
+      "perCapita": 909.0,
+      "humanContext": "Rs 2.49 per person per day for schools and higher education",
       "schemes": [
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "amount": 50078
+        },
         {
           "id": "samagra-shiksha",
           "name": "Samagra Shiksha",
-          "amount": 37500
+          "amount": 41250
         },
         {
           "id": "mid-day-meal",
           "name": "PM POSHAN (Mid-Day Meal)",
-          "amount": 12800
-        },
-        {
-          "id": "higher-education",
-          "name": "Higher Education",
-          "amount": 44500
+          "amount": 12500
         }
       ]
     },
     {
       "id": "health",
       "name": "Ministry of Health & Family Welfare",
-      "budgetEstimate": 90959,
+      "budgetEstimate": 99859,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 1.8,
-      "yoyChange": 7.2,
-      "perCapita": 627.0,
-      "humanContext": "Rs 1.72 per citizen per day on public healthcare",
+      "percentOfTotal": 2.0,
+      "yoyChange": 9.8,
+      "perCapita": 706.0,
+      "humanContext": "Rs 1.93 per person per day for public healthcare and medical research",
       "schemes": [
-        {
-          "id": "ayushman-bharat",
-          "name": "Ayushman Bharat",
-          "amount": 7500
-        },
         {
           "id": "nhm",
           "name": "National Health Mission",
-          "amount": 36000
+          "amount": 37227
+        },
+        {
+          "id": "ayushman-bharat",
+          "name": "Ayushman Bharat PM-JAY",
+          "amount": 9406
         }
       ]
     },
     {
       "id": "railways",
       "name": "Ministry of Railways",
-      "budgetEstimate": 265200,
+      "budgetEstimate": 255445,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 5.2,
-      "yoyChange": 3.1,
-      "perCapita": 1829.0,
-      "humanContext": "India runs 13,500+ trains daily, carrying 24 million passengers",
+      "percentOfTotal": 5.0,
+      "yoyChange": 0.0,
+      "perCapita": 1805.0,
+      "humanContext": "Rs 4.95 per person per day for building and upgrading the railways",
       "schemes": []
     },
     {
       "id": "home-affairs",
       "name": "Ministry of Home Affairs",
-      "budgetEstimate": 221049,
+      "budgetEstimate": 233211,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 4.4,
-      "yoyChange": 5.6,
-      "perCapita": 1524.0,
-      "humanContext": "Covers police, border security, and disaster response",
+      "percentOfTotal": 4.6,
+      "yoyChange": 6.2,
+      "perCapita": 1648.0,
+      "humanContext": "Rs 4.51 per person per day for police, border security and Union Territories",
       "schemes": []
     },
     {
       "id": "road-transport",
       "name": "Ministry of Road Transport & Highways",
-      "budgetEstimate": 278000,
+      "budgetEstimate": 287333,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 5.5,
-      "yoyChange": 2.8,
-      "perCapita": 1917.0,
-      "humanContext": "Building 27 km of highway per day",
+      "percentOfTotal": 5.7,
+      "yoyChange": 3.4,
+      "perCapita": 2030.0,
+      "humanContext": "Rs 5.56 per person per day for national highways",
       "schemes": []
     },
     {
       "id": "transfers-to-states",
-      "name": "Transfers to States & UTs",
-      "budgetEstimate": 1200000,
+      "name": "Transfers to States",
+      "budgetEstimate": 328042,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 23.7,
-      "yoyChange": 6.5,
-      "perCapita": 8276.0,
-      "humanContext": "Nearly 1 in 4 rupees goes directly to state governments",
+      "percentOfTotal": 6.5,
+      "yoyChange": 1.6,
+      "perCapita": 2318.0,
+      "humanContext": "Rs 6.35 per person per day for grants and loans to states, on top of their share of taxes",
       "schemes": []
     },
     {
       "id": "subsidies",
       "name": "Subsidies (Food, Fertilizer, Fuel)",
-      "budgetEstimate": 396000,
+      "budgetEstimate": 383407,
       "revisedEstimate": null,
       "actualExpenditure": null,
-      "percentOfTotal": 7.8,
-      "yoyChange": -8.3,
-      "perCapita": 2731.0,
-      "humanContext": "Provides subsidized food to 80 crore people under NFSA",
+      "percentOfTotal": 7.6,
+      "yoyChange": 0.6,
+      "perCapita": 2709.0,
+      "humanContext": "Rs 7.42 per person per day for food, fertiliser and cooking gas subsidies",
       "schemes": [
         {
           "id": "food-subsidy",
           "name": "Food Subsidy",
-          "amount": 205000
+          "amount": 203420
         },
         {
           "id": "fertilizer-subsidy",
           "name": "Fertilizer Subsidy",
-          "amount": 145000
+          "amount": 167887
         },
         {
           "id": "fuel-subsidy",
           "name": "Petroleum Subsidy",
-          "amount": 11500
+          "amount": 12100
         }
       ]
     }

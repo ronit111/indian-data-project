@@ -1,0 +1,204 @@
+{
+  "year": "2026-27",
+  "series": [
+    {
+      "year": "2005-06",
+      "estimate": "actual",
+      "expenditure": 506123,
+      "receipts": 359688,
+      "fiscalDeficit": 146435,
+      "fiscalDeficitPctGDP": 4.1,
+      "revenueDeficitPctGDP": 2.6
+    },
+    {
+      "year": "2006-07",
+      "estimate": "actual",
+      "expenditure": 583387,
+      "receipts": 440814,
+      "fiscalDeficit": 142573,
+      "fiscalDeficitPctGDP": 3.5,
+      "revenueDeficitPctGDP": 1.9
+    },
+    {
+      "year": "2007-08",
+      "estimate": "actual",
+      "expenditure": 712671,
+      "receipts": 585759,
+      "fiscalDeficit": 126912,
+      "fiscalDeficitPctGDP": 2.7,
+      "revenueDeficitPctGDP": 1.1
+    },
+    {
+      "year": "2008-09",
+      "estimate": "actual",
+      "expenditure": 883956,
+      "receipts": 546964,
+      "fiscalDeficit": 336992,
+      "fiscalDeficitPctGDP": 6.0,
+      "revenueDeficitPctGDP": 4.5
+    },
+    {
+      "year": "2009-10",
+      "estimate": "actual",
+      "expenditure": 1024487,
+      "receipts": 606005,
+      "fiscalDeficit": 418482,
+      "fiscalDeficitPctGDP": 6.4,
+      "revenueDeficitPctGDP": 5.2
+    },
+    {
+      "year": "2010-11",
+      "estimate": "actual",
+      "expenditure": 1197328,
+      "receipts": 823737,
+      "fiscalDeficit": 373591,
+      "fiscalDeficitPctGDP": 4.9,
+      "revenueDeficitPctGDP": 3.3
+    },
+    {
+      "year": "2011-12",
+      "estimate": "actual",
+      "expenditure": 1304365,
+      "receipts": 788375,
+      "fiscalDeficit": 515990,
+      "fiscalDeficitPctGDP": 5.7,
+      "revenueDeficitPctGDP": 4.4
+    },
+    {
+      "year": "2012-13",
+      "estimate": "actual",
+      "expenditure": 1410372,
+      "receipts": 920182,
+      "fiscalDeficit": 490190,
+      "fiscalDeficitPctGDP": 4.8,
+      "revenueDeficitPctGDP": 3.6
+    },
+    {
+      "year": "2013-14",
+      "estimate": "actual",
+      "expenditure": 1559447,
+      "receipts": 1056589,
+      "fiscalDeficit": 502858,
+      "fiscalDeficitPctGDP": 4.4,
+      "revenueDeficitPctGDP": 3.1
+    },
+    {
+      "year": "2014-15",
+      "estimate": "actual",
+      "expenditure": 1663673,
+      "receipts": 1152947,
+      "fiscalDeficit": 510725,
+      "fiscalDeficitPctGDP": 4.1,
+      "revenueDeficitPctGDP": 2.9
+    },
+    {
+      "year": "2015-16",
+      "estimate": "actual",
+      "expenditure": 1790783,
+      "receipts": 1257992,
+      "fiscalDeficit": 532791,
+      "fiscalDeficitPctGDP": 3.9,
+      "revenueDeficitPctGDP": 2.5
+    },
+    {
+      "year": "2016-17",
+      "estimate": "actual",
+      "expenditure": 1975194,
+      "receipts": 1439576,
+      "fiscalDeficit": 535618,
+      "fiscalDeficitPctGDP": 3.5,
+      "revenueDeficitPctGDP": 2.1
+    },
+    {
+      "year": "2017-18",
+      "estimate": "actual",
+      "expenditure": 2141973,
+      "receipts": 1550911,
+      "fiscalDeficit": 591062,
+      "fiscalDeficitPctGDP": 3.5,
+      "revenueDeficitPctGDP": 2.6
+    },
+    {
+      "year": "2018-19",
+      "estimate": "actual",
+      "expenditure": 2315113,
+      "receipts": 1665695,
+      "fiscalDeficit": 649418,
+      "fiscalDeficitPctGDP": 3.4,
+      "revenueDeficitPctGDP": 2.4
+    },
+    {
+      "year": "2019-20",
+      "estimate": "actual",
+      "expenditure": 2686330,
+      "receipts": 1752679,
+      "fiscalDeficit": 933651,
+      "fiscalDeficitPctGDP": 4.6,
+      "revenueDeficitPctGDP": 3.3
+    },
+    {
+      "year": "2020-21",
+      "estimate": "actual",
+      "expenditure": 3509836,
+      "receipts": 1691546,
+      "fiscalDeficit": 1818291,
+      "fiscalDeficitPctGDP": 9.2,
+      "revenueDeficitPctGDP": 7.3
+    },
+    {
+      "year": "2021-22",
+      "estimate": "actual",
+      "expenditure": 3793801,
+      "receipts": 2209280,
+      "fiscalDeficit": 1584521,
+      "fiscalDeficitPctGDP": 6.7,
+      "revenueDeficitPctGDP": 4.4
+    },
+    {
+      "year": "2022-23",
+      "estimate": "actual",
+      "expenditure": 4193157,
+      "receipts": 2455402,
+      "fiscalDeficit": 1737755,
+      "fiscalDeficitPctGDP": 6.4,
+      "revenueDeficitPctGDP": 4.0
+    },
+    {
+      "year": "2023-24",
+      "estimate": "actual",
+      "expenditure": 4443447,
+      "receipts": 2788804,
+      "fiscalDeficit": 1654643,
+      "fiscalDeficitPctGDP": 5.6,
+      "revenueDeficitPctGDP": 2.6
+    },
+    {
+      "year": "2024-25",
+      "estimate": "actual",
+      "expenditure": 4652867,
+      "receipts": 3078438,
+      "fiscalDeficit": 1574431,
+      "fiscalDeficitPctGDP": 4.8,
+      "revenueDeficitPctGDP": 1.7
+    },
+    {
+      "year": "2025-26",
+      "estimate": "revised",
+      "expenditure": 4964842,
+      "receipts": 3406350,
+      "fiscalDeficit": 1558492,
+      "fiscalDeficitPctGDP": 4.4,
+      "revenueDeficitPctGDP": 1.5
+    },
+    {
+      "year": "2026-27",
+      "estimate": "budget",
+      "expenditure": 5347315,
+      "receipts": 3651547,
+      "fiscalDeficit": 1695768,
+      "fiscalDeficitPctGDP": 4.3,
+      "revenueDeficitPctGDP": 1.5
+    }
+  ],
+  "source": "Budget at a Glance, Statement 1, Union Budgets 2007-08 to 2026-27 (indiabudget.gov.in)"
+}

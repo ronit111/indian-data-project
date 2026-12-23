@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
@@ -10,12 +11,12 @@ const DOMAIN_CONFIG = {
   budget: {
     accent: 'var(--saffron)',
     accentDim: 'rgba(255,107,53,0.12)',
-    label: 'Budget 2025-26',
+    label: `Budget ${BUDGET_YEAR}`,
     title: 'Budget Glossary',
     description: 'Key budget terms explained in plain language. No economics degree required.',
     ogImage: '/og-budget.png',
     basePath: '/budget/glossary',
-    seoTitle: 'Glossary — Budget 2025-26 — Indian Data Project',
+    seoTitle: `Glossary — Budget ${BUDGET_YEAR} — Indian Data Project`,
     seoDescription: 'Plain-language definitions of Union Budget terms: fiscal deficit, revenue receipts, capital expenditure, cess, devolution, and more.',
   },
   economy: {
@@ -134,12 +135,14 @@ type Domain = keyof typeof DOMAIN_CONFIG;
 
 function TermCard({
   term,
+  year,
   index,
   accent,
   accentDim,
   onRelatedClick,
 }: {
   term: GlossaryTerm;
+  year: string;
   index: number;
   accent: string;
   accentDim: string;
@@ -214,7 +217,7 @@ function TermCard({
           />
           <span>
             <span className="font-mono text-xs" style={{ color: accent }}>
-              2025-26:
+              {year}:
             </span>{' '}
             {term.inContext}
           </span>
@@ -261,7 +264,7 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
-    loadGlossary(domain, '2025-26').then(setGlossary).catch(console.error);
+    loadGlossary(domain, domain === 'budget' ? BUDGET_YEAR : '2025-26').then(setGlossary).catch(console.error);
   }, [domain]);
 
   // Scroll to hash on load (for search deep-links)
@@ -428,6 +431,7 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
           <TermCard
             key={term.id}
             term={term}
+            year={domain === 'budget' ? BUDGET_YEAR : '2025-26'}
             index={i}
             accent={config.accent}
             accentDim={config.accentDim}
@@ -450,7 +454,7 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
         >
           Terms explained for citizens, not economists. Source data from{' '}
           {domain === 'budget'
-            ? 'Union Budget 2025-26'
+            ? `Union Budget ${BUDGET_YEAR}`
             : domain === 'economy'
               ? 'Economic Survey 2025-26, World Bank'
               : domain === 'census'

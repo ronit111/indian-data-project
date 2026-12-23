@@ -1,0 +1,224 @@
+{
+  "year": "2026-27",
+  "total": 5347315,
+  "ministries": [
+    {
+      "id": "interest-payments",
+      "name": "Interest Payments",
+      "budgetEstimate": 1403972,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 26.3,
+      "yoyChange": 10.0,
+      "perCapita": 9839.0,
+      "humanContext": "Rs 26.96 per person per day for interest on past debt",
+      "schemes": []
+    },
+    {
+      "id": "defence",
+      "name": "Ministry of Defence",
+      "budgetEstimate": 784678,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 14.7,
+      "yoyChange": 15.2,
+      "perCapita": 5499.0,
+      "humanContext": "Rs 15.07 per person per day for the armed forces, equipment and defence pensions",
+      "schemes": [
+        {
+          "id": "defence-revenue",
+          "name": "Defence Services (Revenue)",
+          "amount": 365479
+        },
+        {
+          "id": "defence-capital",
+          "name": "Capital Outlay on Defence Services",
+          "amount": 219306
+        },
+        {
+          "id": "defence-pensions",
+          "name": "Defence Pensions",
+          "amount": 171338
+        }
+      ]
+    },
+    {
+      "id": "rural-development",
+      "name": "Ministry of Rural Development",
+      "budgetEstimate": 197023,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 3.7,
+      "yoyChange": 3.5,
+      "perCapita": 1381.0,
+      "humanContext": "Rs 3.78 per person per day for rural jobs, housing and roads",
+      "schemes": [
+        {
+          "id": "vbgramg",
+          "name": "VB-G RAM G",
+          "amount": 95692
+        },
+        {
+          "id": "pmay-g",
+          "name": "PMAY-G (Rural Housing)",
+          "amount": 54917
+        },
+        {
+          "id": "pmgsy",
+          "name": "PMGSY (Rural Roads)",
+          "amount": 19000
+        }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Ministry of Agriculture & Farmers Welfare",
+      "budgetEstimate": 140529,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 2.6,
+      "yoyChange": 2.0,
+      "perCapita": 985.0,
+      "humanContext": "Rs 2.70 per person per day for farmer income support, crop insurance and research",
+      "schemes": [
+        {
+          "id": "pm-kisan",
+          "name": "PM-KISAN",
+          "amount": 63500
+        },
+        {
+          "id": "crop-insurance",
+          "name": "PM Fasal Bima Yojana",
+          "amount": 12200
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Ministry of Education",
+      "budgetEstimate": 139289,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 2.6,
+      "yoyChange": 8.3,
+      "perCapita": 976.0,
+      "humanContext": "Rs 2.67 per person per day for schools and higher education",
+      "schemes": [
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "amount": 55727
+        },
+        {
+          "id": "samagra-shiksha",
+          "name": "Samagra Shiksha",
+          "amount": 42100
+        },
+        {
+          "id": "mid-day-meal",
+          "name": "PM POSHAN (Mid-Day Meal)",
+          "amount": 12750
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Ministry of Health & Family Welfare",
+      "budgetEstimate": 106530,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 2.0,
+      "yoyChange": 6.7,
+      "perCapita": 747.0,
+      "humanContext": "Rs 2.05 per person per day for public healthcare and medical research",
+      "schemes": [
+        {
+          "id": "nhm",
+          "name": "National Health Mission",
+          "amount": 39390
+        },
+        {
+          "id": "ayushman-bharat",
+          "name": "Ayushman Bharat PM-JAY",
+          "amount": 9500
+        }
+      ]
+    },
+    {
+      "id": "railways",
+      "name": "Ministry of Railways",
+      "budgetEstimate": 281377,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 5.3,
+      "yoyChange": 10.2,
+      "perCapita": 1972.0,
+      "humanContext": "Rs 5.40 per person per day for building and upgrading the railways",
+      "schemes": []
+    },
+    {
+      "id": "home-affairs",
+      "name": "Ministry of Home Affairs",
+      "budgetEstimate": 255234,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 4.8,
+      "yoyChange": 9.4,
+      "perCapita": 1789.0,
+      "humanContext": "Rs 4.90 per person per day for police, border security and Union Territories",
+      "schemes": []
+    },
+    {
+      "id": "road-transport",
+      "name": "Ministry of Road Transport & Highways",
+      "budgetEstimate": 309875,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 5.8,
+      "yoyChange": 7.8,
+      "perCapita": 2172.0,
+      "humanContext": "Rs 5.95 per person per day for national highways",
+      "schemes": []
+    },
+    {
+      "id": "transfers-to-states",
+      "name": "Transfers to States",
+      "budgetEstimate": 394184,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 7.4,
+      "yoyChange": 20.2,
+      "perCapita": 2763.0,
+      "humanContext": "Rs 7.57 per person per day for grants and loans to states, on top of their share of taxes",
+      "schemes": []
+    },
+    {
+      "id": "subsidies",
+      "name": "Subsidies (Food, Fertilizer, Fuel)",
+      "budgetEstimate": 410513,
+      "revisedEstimate": null,
+      "actualExpenditure": null,
+      "percentOfTotal": 7.7,
+      "yoyChange": 7.1,
+      "perCapita": 2877.0,
+      "humanContext": "Rs 7.88 per person per day for food, fertiliser and cooking gas subsidies",
+      "schemes": [
+        {
+          "id": "food-subsidy",
+          "name": "Food Subsidy",
+          "amount": 227629
+        },
+        {
+          "id": "fertilizer-subsidy",
+          "name": "Fertilizer Subsidy",
+          "amount": 170799
+        },
+        {
+          "id": "fuel-subsidy",
+          "name": "Petroleum Subsidy",
+          "amount": 12085
+        }
+      ]
+    }
+  ]
+}

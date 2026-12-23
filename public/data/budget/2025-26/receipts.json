@@ -1,62 +1,71 @@
 {
   "year": "2025-26",
   "total": 5065345,
+  "note": "Taxes are net of the states' share.",
   "categories": [
     {
       "id": "income-tax",
       "name": "Income Tax",
-      "amount": 930198,
-      "percentOfTotal": 18.4,
-      "previousYear": 812400,
-      "yoyChange": 14.5
+      "amount": 908026,
+      "percentOfTotal": 17.9,
+      "previousYear": 755670,
+      "yoyChange": 20.2
     },
     {
       "id": "corporate-tax",
       "name": "Corporate Tax",
-      "amount": 699954,
-      "percentOfTotal": 13.8,
-      "previousYear": 634019,
-      "yoyChange": 10.4
+      "amount": 684805,
+      "percentOfTotal": 13.5,
+      "previousYear": 645488,
+      "yoyChange": 6.1
     },
     {
       "id": "gst",
       "name": "GST",
-      "amount": 762100,
-      "percentOfTotal": 15.0,
-      "previousYear": 687196,
-      "yoyChange": 10.9
-    },
-    {
-      "id": "excise",
-      "name": "Excise Duty",
-      "amount": 205157,
-      "percentOfTotal": 4.1,
-      "previousYear": 194095,
-      "yoyChange": 5.7
+      "amount": 763890,
+      "percentOfTotal": 15.1,
+      "previousYear": 689292,
+      "yoyChange": 10.8
     },
     {
       "id": "customs",
       "name": "Customs Duty",
-      "amount": 240000,
-      "percentOfTotal": 4.7,
-      "previousYear": 223048,
-      "yoyChange": 7.6
+      "amount": 174528,
+      "percentOfTotal": 3.4,
+      "previousYear": 182681,
+      "yoyChange": -4.5
+    },
+    {
+      "id": "excise",
+      "name": "Excise Duty",
+      "amount": 303398,
+      "percentOfTotal": 6.0,
+      "previousYear": null,
+      "yoyChange": null
+    },
+    {
+      "id": "other-taxes",
+      "name": "Other Taxes (net)",
+      "amount": 2762,
+      "percentOfTotal": 0.1,
+      "previousYear": null,
+      "yoyChange": null
     },
     {
       "id": "non-tax-revenue",
       "name": "Non-Tax & Other Revenue",
       "amount": 659000,
       "percentOfTotal": 13.0,
-      "previousYear": 603346,
-      "yoyChange": 9.2
+      "previousYear": 623701,
+      "yoyChange": 5.7
     },
     {
       "id": "borrowings",
       "name": "Borrowings & Other Liabilities",
       "amount": 1568936,
       "percentOfTotal": 31.0,
-      "previousYear": 1586000,
-      "yoyChange": -1.1
+      "previousYear": 1613312,
+      "yoyChange": -2.8
     }
   ]
 }
