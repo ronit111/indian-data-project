@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
@@ -25,7 +24,7 @@ function GapVisualization({ complaints, firs, isVisible }: { complaints: number;
         className="flex-1 p-5 rounded-xl"
         style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
       >
-        <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
           I4C Portal Complaints
         </p>
         <p className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--crimson)' }}>
@@ -43,8 +42,8 @@ function GapVisualization({ complaints, firs, isVisible }: { complaints: number;
         transition={{ duration: 0.5, delay: 0.3 }}
         className="flex items-center justify-center"
       >
-        <div className="px-3 py-2 rounded-full text-xs font-mono font-bold"
-          style={{ background: 'var(--crimson-dim)', color: 'var(--crimson-light)', border: '1px solid rgba(220,38,38,0.25)' }}>
+        <div className="px-3 py-2 rounded-md text-xs font-mono font-bold"
+          style={{ background: 'var(--crimson-dim)', color: 'var(--crimson-light)', border: '1px solid color-mix(in srgb, var(--crimson) 25%, transparent)' }}>
           Only {ratio}% become FIRs
         </div>
       </motion.div>
@@ -57,7 +56,7 @@ function GapVisualization({ complaints, firs, isVisible }: { complaints: number;
         className="flex-1 p-5 rounded-xl"
         style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
       >
-        <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
           NCRB (National Crime Records Bureau) FIRs
         </p>
         <p className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -98,9 +97,8 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
 
   return (
     <section ref={ref} id="cybercrime" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -120,10 +118,12 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
           The Indian Cyber Crime Coordination Centre (I4C) portal received 22.68 lakh complaints — 26 times the number of FIRs registered.
           Online fraud alone accounts for ~69% of registered cases.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* NCRB FIR trend */}
         <div className="mb-6">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             NCRB-registered cybercrime FIRs, 2017–2023
           </p>
           <ChartActionsWrapper registryKey="crime/cybercrime" data={data}>
@@ -137,7 +137,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         </div>
 
         {/* The gap visualization */}
-        <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs font-mono mb-1" style={{ color: 'var(--text-muted)' }}>
           The reporting gap — complaints vs formal FIRs
         </p>
         <GapVisualization
@@ -157,7 +157,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
 
         {/* Crime types */}
         <div className="mt-8">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Cybercrime types — online fraud dominates
           </p>
           <ChartActionsWrapper registryKey="crime/cybercrime" data={data}>
@@ -175,6 +175,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

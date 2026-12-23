@@ -1,37 +1,11 @@
-/* Anek Latin (Ek Type, OFL), cut down to the characters this story uses */
-@font-face {
-  font-family: 'Anek Story';
-  src: url('../../assets/fonts/anek-story.woff2') format('woff2');
-  font-weight: 100 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Anek Story';
-  src: url('../../assets/fonts/anek-story-rupee.woff2') format('woff2');
-  font-weight: 100 800;
-  font-display: swap;
-  unicode-range: U+20B9;
-}
-
-/* The budget story is bound in the red cloth of a bahi-khata, the account book
-   the Union Budget is carried in. Set on <html>, so header and footer follow. */
-:root[data-story='budget'] {
-  --bg-void: #1c070c;
-  --bg-surface: #280c13;
-  --bg-raised: #3a141d;
-  --bg-hover: #4d1d28;
-  --bg-glass: rgba(40, 12, 19, 0.9);
-  --text-primary: #fff3e2;
-  --text-secondary: #dfc6bb;
-  --text-muted: #b5958c;
-  --header-bg: #6d0f1e;
-}
+/* The budget opening. Its colours are the budget entry in src/styles/stories.css: the red
+   cloth of a bahi-khata, the account book the Union Budget is carried in. */
 
 @layer components {
   .rupee {
-    --cloth: #6d0f1e;
-    --paper: #fff3e2;
-    --turmeric: #ffb52e;
+    --cloth: var(--ground);
+    --paper: var(--ink);
+    --turmeric: var(--mark);
     --stage-h: 50svh;
     background: var(--cloth);
     color: var(--paper);

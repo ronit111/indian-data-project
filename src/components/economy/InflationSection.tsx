@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -49,9 +48,8 @@ export function InflationSection({ inflation }: InflationSectionProps) {
 
   return (
     <section ref={ref} id="inflation" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -71,6 +69,8 @@ export function InflationSection({ inflation }: InflationSectionProps) {
             ? 'The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices remain the most volatile component, while core inflation (excluding food and fuel) has been steadily declining.'
             : 'The RBI targets CPI (Consumer Price Index) inflation between 2-6%. After peaking at 6.7% in 2022-23, headline inflation has returned to 4.0% in 2025-26 — right at the target midpoint.'}
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/inflation" data={inflation}>
           <LineChart
@@ -78,7 +78,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
             band={{
               lower: inflation.targetBand.lower,
               upper: inflation.targetBand.upper,
-              color: '#4AEADC',
+              color: 'var(--cyan)',
               label: 'RBI target (2-6%)',
             }}
             isVisible={isVisible}
@@ -94,6 +94,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
         <p className="source-attribution">
           Source: {inflation.source}
         </p>
+        </div>
       </div>
     </section>
   );

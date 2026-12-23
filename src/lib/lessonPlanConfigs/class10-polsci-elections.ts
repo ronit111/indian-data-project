@@ -4,7 +4,7 @@ export const CLASS10_POLSCI_ELECTIONS: LessonPlanDef = {
   id: 'class10-polsci-elections',
   title: 'Elections in India',
   subtitle: 'Understanding Indian democracy through 62 years of election data — from turnout to representation.',
-  accent: '#6366F1',
+  accent: 'var(--indigo)',
   subject: 'political-science',
   class: 10,
   chapter: 'Chapter 4: Gender, Religion and Caste / Chapter 3: Democracy and Diversity (NCERT Political Science)',

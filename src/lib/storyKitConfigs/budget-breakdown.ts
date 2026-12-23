@@ -4,7 +4,7 @@ export const BUDGET_BREAKDOWN: StoryKitDef = {
   id: 'budget-breakdown',
   title: "Where Rs 53 Lakh Crore Goes",
   subtitle: "The Union Budget is India's largest single financial plan. Here's a data-first breakdown for newsrooms covering the 2026-27 allocation.",
-  accent: '#FF6B35',
+  accent: 'var(--saffron)',
   narrativeContext: `India's Union Budget 2026-27 allocates over Rs 53 lakh crore in total expenditure. But the headline number is just the beginning — the real story is in how money flows from taxpayers through government machinery to citizens. This kit gives you the building blocks: revenue composition, spending priorities, fiscal deficit trajectory, state-level transfers, and how actuals compare to estimates. Each chart is embeddable and CSV-exportable.`,
   charts: [
     {

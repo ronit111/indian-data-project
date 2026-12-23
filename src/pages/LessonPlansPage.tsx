@@ -64,12 +64,12 @@ export default function LessonPlansPage() {
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-2 mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider mr-2" style={{ color: 'var(--text-muted)' }}>
+          <span className="text-xs font-bold mr-2" style={{ color: 'var(--text-muted)' }}>
             Class
           </span>
           <button
             onClick={() => setClassFilter(null)}
-            className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
             style={{
               background: !classFilter ? 'var(--saffron)' : 'var(--bg-raised)',
               color: !classFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -82,7 +82,7 @@ export default function LessonPlansPage() {
             <button
               key={c}
               onClick={() => setClassFilter(classFilter === c ? null : c)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
                 background: classFilter === c ? 'var(--saffron)' : 'var(--bg-raised)',
                 color: classFilter === c ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -95,12 +95,12 @@ export default function LessonPlansPage() {
 
           <div className="w-px h-5 mx-2" style={{ background: 'var(--bg-raised)' }} />
 
-          <span className="text-xs font-bold uppercase tracking-wider mr-2" style={{ color: 'var(--text-muted)' }}>
+          <span className="text-xs font-bold mr-2" style={{ color: 'var(--text-muted)' }}>
             Subject
           </span>
           <button
             onClick={() => setSubjectFilter(null)}
-            className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
             style={{
               background: !subjectFilter ? 'var(--cyan)' : 'var(--bg-raised)',
               color: !subjectFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -113,7 +113,7 @@ export default function LessonPlansPage() {
             <button
               key={s.value}
               onClick={() => setSubjectFilter(subjectFilter === s.value ? null : s.value)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
                 background: subjectFilter === s.value ? 'var(--cyan)' : 'var(--bg-raised)',
                 color: subjectFilter === s.value ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -146,13 +146,13 @@ export default function LessonPlansPage() {
                 {/* Header */}
                 <div className="flex items-center gap-2 mb-3">
                   <span
-                    className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-                    style={{ background: `${activePlan.accent}20`, color: activePlan.accent }}
+                    className="px-2 py-0.5 rounded-md text-xs font-bold"
+                    style={{ background: `color-mix(in srgb, ${activePlan.accent} 13%, transparent)`, color: activePlan.accent }}
                   >
                     Class {activePlan.class}
                   </span>
                   <span
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium"
+                    className="px-2 py-0.5 rounded-md text-xs font-medium"
                     style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
                   >
                     {SUBJECT_OPTIONS.find((s) => s.value === activePlan.subject)?.label ?? activePlan.subject}
@@ -170,13 +170,13 @@ export default function LessonPlansPage() {
 
                 {/* Learning objectives */}
                 <div className="mb-8">
-                  <h3 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <h3 className="text-sm font-bold mb-3" style={{ color: 'var(--text-muted)' }}>
                     Learning Objectives
                   </h3>
                   <ul className="space-y-1">
                     {activePlan.learningObjectives.map((obj, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                        <span className="text-[10px] mt-0.5" style={{ color: activePlan.accent }}>●</span>
+                        <span className="text-xs mt-0.5" style={{ color: activePlan.accent }}>●</span>
                         {obj}
                       </li>
                     ))}
@@ -199,7 +199,7 @@ export default function LessonPlansPage() {
                             href={getEmbedUrl(parts[0], parts.slice(1).join('/'))}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] px-2 py-1 rounded"
+                            className="text-xs px-2 py-1 rounded"
                             style={{ background: 'var(--bg-hover)', color: 'var(--cyan)' }}
                           >
                             Open chart
@@ -207,20 +207,20 @@ export default function LessonPlansPage() {
                         </div>
 
                         {/* Teaching note */}
-                        <div className="rounded-lg p-3 mb-3" style={{ background: 'rgba(74,234,220,0.05)', border: '1px solid rgba(74,234,220,0.1)' }}>
+                        <div className="rounded-lg p-3 mb-3" style={{ background: 'color-mix(in srgb, var(--cyan) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--cyan) 10%, transparent)' }}>
                           <p className="text-xs font-medium mb-1" style={{ color: 'var(--cyan)' }}>Teaching Note</p>
                           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{chart.teachingNote}</p>
                         </div>
 
                         {/* Discussion questions */}
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+                          <p className="text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
                             Discussion Questions
                           </p>
                           <ul className="space-y-1">
                             {chart.discussionQuestions.map((q, j) => (
                               <li key={j} className="text-xs flex items-start gap-2" style={{ color: 'var(--text-secondary)' }}>
-                                <span className="font-mono text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>Q{j + 1}</span>
+                                <span className="font-mono text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>Q{j + 1}</span>
                                 {q}
                               </li>
                             ))}
@@ -229,7 +229,7 @@ export default function LessonPlansPage() {
 
                         {/* Permalink for embedding in class */}
                         <div className="mt-3 pt-3 border-t" style={{ borderColor: 'var(--bg-hover)' }}>
-                          <p className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                          <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
                             Link: indiandataproject.org{getPermalink(parts[0], parts.slice(1).join('/'))}
                           </p>
                         </div>
@@ -240,15 +240,15 @@ export default function LessonPlansPage() {
 
                 {/* Wrap-up questions */}
                 <div className="mb-8">
-                  <h3 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <h3 className="text-sm font-bold mb-3" style={{ color: 'var(--text-muted)' }}>
                     Wrap-Up Questions
                   </h3>
                   <ul className="space-y-2">
                     {activePlan.wrapUpQuestions.map((q, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
                         <span
-                          className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold"
-                          style={{ background: `${activePlan.accent}20`, color: activePlan.accent }}
+                          className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
+                          style={{ background: `color-mix(in srgb, ${activePlan.accent} 13%, transparent)`, color: activePlan.accent }}
                         >
                           {i + 1}
                         </span>
@@ -260,7 +260,7 @@ export default function LessonPlansPage() {
 
                 {/* Further reading */}
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <h3 className="text-sm font-bold mb-3" style={{ color: 'var(--text-muted)' }}>
                     Further Reading
                   </h3>
                   <div className="flex flex-wrap gap-2">

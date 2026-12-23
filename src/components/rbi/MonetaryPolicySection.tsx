@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -58,9 +57,8 @@ export function MonetaryPolicySection({ data }: MonetaryPolicySectionProps) {
 
   return (
     <section ref={ref} id="monetary-policy" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -78,6 +76,8 @@ export function MonetaryPolicySection({ data }: MonetaryPolicySectionProps) {
         >
           The repo rate is the wholesale price of money: when RBI lends to banks at 6%, banks lend to you at 9–10%. When RBI cuts to 5%, your loan gets cheaper — but your savings earn less. The CRR (Cash Reserve Ratio — how much of your deposit stays locked with RBI instead of being lent out) is the secondary lever. Annotated below: the 2019–20 easing cycle, the COVID emergency cut to 4%, the 2022–23 tightening to fight inflation, and the recent cuts.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="rbi/monetary-policy" data={data}>
           <LineChart
@@ -95,6 +95,7 @@ export function MonetaryPolicySection({ data }: MonetaryPolicySectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

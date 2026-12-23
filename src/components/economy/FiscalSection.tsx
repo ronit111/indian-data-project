@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
@@ -28,9 +27,8 @@ export function FiscalSection({ fiscal }: FiscalSectionProps) {
 
   return (
     <section ref={ref} id="fiscal" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={3} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -48,6 +46,8 @@ export function FiscalSection({ fiscal }: FiscalSectionProps) {
         >
           The fiscal deficit peaked at over 9% of GDP during COVID — a deliberate spend-to-survive choice. The path back to 3% (the FRBM Act target) is a deliberate trade-off: less government borrowing today means cheaper loans for businesses and homebuyers tomorrow. The government is on the path. It isn't there yet.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/fiscal" data={fiscal}>
           <HorizontalBarChart
@@ -73,6 +73,7 @@ export function FiscalSection({ fiscal }: FiscalSectionProps) {
         <p className="source-attribution">
           Source: {fiscal.source}
         </p>
+        </div>
       </div>
     </section>
   );

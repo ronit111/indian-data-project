@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -40,9 +39,8 @@ export function YouthUnemploymentSection({ data }: YouthUnemploymentSectionProps
 
   return (
     <section ref={ref} id="youth" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={3} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -60,10 +58,12 @@ export function YouthUnemploymentSection({ data }: YouthUnemploymentSectionProps
         >
           Youth unemployment (9.9%, PLFS 2025, ages 15-29) is over 3 times the overall rate. India produces millions of graduates each year, but the economy doesn't create enough quality jobs to absorb them.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {unemploymentSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Unemployment Rate (%)
             </p>
             <ChartActionsWrapper registryKey="employment/youth" data={data}>
@@ -84,6 +84,7 @@ export function YouthUnemploymentSection({ data }: YouthUnemploymentSectionProps
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

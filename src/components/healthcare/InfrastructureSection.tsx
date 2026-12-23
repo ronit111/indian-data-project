@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -62,9 +61,8 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
 
   return (
     <section ref={ref} id="infrastructure" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -82,10 +80,12 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
         >
           India has about 1.6 hospital beds per 1,000 people (public and private combined, World Bank 2021; 0.5 in government hospitals). The WHO recommends 3.5 — we are not even halfway there.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {timeSeriesSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Health workforce &amp; infrastructure (per 1,000 people)
             </p>
             <ChartActionsWrapper registryKey="healthcare/infrastructure" data={data}>
@@ -101,7 +101,7 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
 
         {stateBarItems.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Hospital beds per lakh population (top 15 states)
             </p>
             <ChartActionsWrapper registryKey="healthcare/infrastructure" data={data}>
@@ -122,6 +122,7 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

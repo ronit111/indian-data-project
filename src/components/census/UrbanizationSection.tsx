@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import type { DemographicsData } from '../../lib/data/schema.ts';
@@ -38,9 +37,8 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
 
   return (
     <section ref={ref} id="urbanization" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={6} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -58,11 +56,13 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
         >
           About 35% of Indians live in cities — lower than the global average of 56%. Rural India remains the majority. But urbanization is accelerating: by 2036, projections suggest 39% urban, with mega-cities like Delhi and Mumbai growing faster than many countries.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* National urbanization trend */}
         {urbanSeries.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Urban Population (% of total)
             </p>
             <ChartActionsWrapper registryKey="census/urbanization" data={data}>
@@ -79,7 +79,7 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
         {/* State choropleth */}
         {choroData.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Urbanization by State — Census 2011 (%)
             </p>
             <ChartActionsWrapper registryKey="census/urbanization" data={data}>
@@ -98,6 +98,7 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

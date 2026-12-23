@@ -75,7 +75,7 @@ export function PersonalizationBanner() {
           <div className="flex items-center gap-3">
             <a
               href="/states/your-state"
-              className="text-[10px] font-medium px-2 py-0.5 rounded"
+              className="text-xs font-medium px-2 py-0.5 rounded"
               style={{ background: 'var(--bg-surface)', color: 'var(--cyan)' }}
             >
               Full report →

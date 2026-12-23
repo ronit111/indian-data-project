@@ -68,7 +68,7 @@ export const waterCrisis: TopicDef = {
           const overExploited = d.groundwaterStage.filter(s => s.stagePct > 70).length;
           const safe = d.groundwaterStage.filter(s => s.stagePct < 40).length;
           return [
-            { label: 'Over-Exploited', value: `${critical} states`, accent: '#EF4444' },
+            { label: 'Over-Exploited', value: `${critical} states`, accent: 'var(--crimson-light)' },
             { label: 'Stressed (>70%)', value: `${overExploited} states`, accent: '#F97316' },
             { label: 'Safe (<40%)', value: `${safe} states`, accent: '#22C55E' },
             { label: 'Total Tracked', value: `${d.groundwaterStage.length}`, accent: '#06B6D4' },
@@ -92,10 +92,10 @@ export const waterCrisis: TopicDef = {
           const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number; outOfPocketPct: number } | undefined;
           if (!c && !e && !h) return null;
           return [
-            { label: 'Population', value: c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—', accent: '#8B5CF6' },
-            { label: 'Freshwater use', value: '~80% agriculture', accent: '#F43F5E' },
+            { label: 'Population', value: c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—', accent: 'var(--violet)' },
+            { label: 'Freshwater use', value: '~80% agriculture', accent: 'var(--rose)' },
             { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} / 1K` : '—', accent: '#EC4899' },
-            { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: '#F59E0B' },
+            { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: 'var(--amber)' },
           ];
         },
       }],

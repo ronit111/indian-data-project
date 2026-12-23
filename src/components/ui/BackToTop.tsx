@@ -42,7 +42,7 @@ export function BackToTop() {
           className="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors duration-150"
           style={{
             background: 'var(--bg-surface)',
-            border: '1px solid rgba(255,255,255,0.06)',
+            border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
             color: 'var(--text-muted)',
           }}
           aria-label="Back to top"

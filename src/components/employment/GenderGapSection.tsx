@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { ParticipationData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -30,9 +29,8 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
 
   return (
     <section ref={ref} id="gender-gap" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -50,10 +48,12 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         >
           Male LFPR is about 78%. Female LFPR is around 32% (ILO estimate). The gap is among the widest in the world, though it has been narrowing since 2017.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {barItems.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               State-Level LFPR (%, lowest 15)
             </p>
             <ChartActionsWrapper registryKey="employment/gender-gap" data={data}>
@@ -72,6 +72,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

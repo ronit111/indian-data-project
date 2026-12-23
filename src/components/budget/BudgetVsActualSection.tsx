@@ -72,24 +72,24 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
 
   return (
     <section ref={ref} id="budget-vs-actual" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="story-section">
+        <div className="story-head">
         <div className="mb-8">
-          <motion.div
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
-            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}
-            className="font-extrabold"
+            className="text-composition"
           >
             <span style={{ color: 'var(--text-primary)' }}>{'Promises vs '}</span>
-            <span className="gradient-text-cyan">reality</span>
-          </motion.div>
+            <span className="text-mark">reality</span>
+          </motion.h2>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.15 }}
-            className="text-composition mt-3"
+            className="story-deck"
           >
             How well does the government spend what it plans?
           </motion.p>
@@ -107,6 +107,8 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
             ? `. ${biggestUnderspend.name} saw the largest gap at ${biggestUnderspend.deviation}%.`
             : '.'}
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Year selector */}
         <motion.div
@@ -121,7 +123,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
               <button
                 key={yr}
                 onClick={() => setSelectedYear(yr)}
-                className="px-3 py-1 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer"
+                className="px-3 py-1 rounded-md text-xs font-mono font-medium transition-colors cursor-pointer"
                 style={{
                   background: yr === selectedYear ? 'var(--cyan)' : 'var(--bg-raised)',
                   color: yr === selectedYear ? 'var(--bg-void)' : 'var(--text-muted)',
@@ -140,7 +142,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.35 }}
         >
-          <p className="text-caption uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-caption mb-3" style={{ color: 'var(--text-muted)' }}>
             Actual vs Budget Estimate — % deviation
           </p>
           <ChartActionsWrapper registryKey="budget/budget-vs-actual" data={data}>
@@ -193,6 +195,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
         <p className="source-attribution">
           Source: Expenditure Profile, Statement 3A (various years), indiabudget.gov.in
         </p>
+        </div>
       </div>
     </section>
   );
@@ -230,7 +233,7 @@ function InsightCard({
         borderLeft: `3px solid ${color}`,
       }}
     >
-      <p className="text-caption uppercase tracking-wider mb-1">{label}</p>
+      <p className="text-caption mb-1">{label}</p>
       <p className="font-mono font-bold text-lg" style={{ color }}>{value}</p>
       <p className="text-caption mt-1">{ministry}</p>
     </div>

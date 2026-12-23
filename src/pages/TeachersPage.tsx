@@ -67,7 +67,7 @@ export default function TeachersPage() {
                 {Object.entries(subjectCounts).map(([subject, count]) => (
                   <span
                     key={subject}
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium"
+                    className="px-2 py-0.5 rounded-md text-xs font-medium"
                     style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
                   >
                     {subject === 'economics'

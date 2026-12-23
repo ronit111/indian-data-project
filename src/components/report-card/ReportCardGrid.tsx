@@ -19,7 +19,7 @@ export function ReportCardGrid({ report }: ReportCardGridProps) {
           <span className="font-mono font-bold" style={{ color: '#10B981' }}>{top25}</span> metrics in top 25%
         </span>
         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-mono font-bold" style={{ color: '#EF4444' }}>{bottom25}</span> in bottom 25%
+          <span className="font-mono font-bold" style={{ color: 'var(--crimson-light)' }}>{bottom25}</span> in bottom 25%
         </span>
         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
           <span className="font-mono font-bold" style={{ color: 'var(--text-primary)' }}>{allMetrics.length}</span> total

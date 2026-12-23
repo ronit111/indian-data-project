@@ -126,8 +126,8 @@ export function CategoryNav({ sentinelId }: CategoryNavProps) {
         top: '56px', // below header
         backdropFilter: isStuck ? 'blur(16px)' : 'none',
         WebkitBackdropFilter: isStuck ? 'blur(16px)' : 'none',
-        background: isStuck ? 'rgba(6,8,15,0.85)' : 'transparent',
-        borderBottom: isStuck ? '1px solid rgba(255,255,255,0.04)' : '1px solid transparent',
+        background: isStuck ? 'color-mix(in srgb, var(--bg-void) 85%, transparent)' : 'transparent',
+        borderBottom: isStuck ? '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' : '1px solid transparent',
       }}
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
@@ -138,7 +138,7 @@ export function CategoryNav({ sentinelId }: CategoryNavProps) {
           {CATEGORIES.map((cat) => (
             <div key={cat.label} className="flex items-center gap-1 shrink-0">
               <span
-                className="text-[10px] font-mono uppercase tracking-wider px-2 py-1 shrink-0"
+                className="text-xs font-mono px-2 py-1 shrink-0"
                 style={{ color: 'var(--text-muted)', opacity: 0.6 }}
               >
                 {cat.label}
@@ -150,7 +150,7 @@ export function CategoryNav({ sentinelId }: CategoryNavProps) {
                   <button
                     key={domainId}
                     onClick={() => scrollToDomain(domainId)}
-                    className="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition-colors duration-200"
+                    className="shrink-0 px-3 py-1 rounded-md text-xs font-medium transition-colors duration-200"
                     style={{
                       background: isActive ? `color-mix(in srgb, ${accent} 15%, transparent)` : 'transparent',
                       color: isActive ? accent : 'var(--text-muted)',
@@ -177,7 +177,7 @@ export function CategoryNav({ sentinelId }: CategoryNavProps) {
               {cat !== CATEGORIES[CATEGORIES.length - 1] && (
                 <div
                   className="w-px h-4 mx-1.5 shrink-0"
-                  style={{ background: 'rgba(255,255,255,0.06)' }}
+                  style={{ background: 'color-mix(in srgb, var(--ink) 12%, transparent)' }}
                 />
               )}
             </div>

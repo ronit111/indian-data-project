@@ -52,7 +52,7 @@ export default function TopicsPage() {
         <div className="py-16 text-center">
           <div
             className="inline-block w-6 h-6 border-2 rounded-full animate-spin"
-            style={{ borderColor: 'rgba(255,255,255,0.1)', borderTopColor: 'var(--saffron)' }}
+            style={{ borderColor: 'color-mix(in srgb, var(--ink) 20%, transparent)', borderTopColor: 'var(--saffron)' }}
           />
           <p className="text-sm mt-3" style={{ color: 'var(--text-muted)' }}>
             Loading summaries from 11 domains…

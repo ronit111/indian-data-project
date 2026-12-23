@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
@@ -31,9 +30,8 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
 
   return (
     <section ref={ref} id="sectors" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -51,6 +49,8 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
         >
           Services dominate at roughly half of GDP — strength in IT and financial services, but a vulnerability too: services employ fewer people per unit of GDP than manufacturing. Construction leads growth this year; manufacturing is gaining. The structural shift to a factory economy — the kind that created mass employment in China and Korea — hasn't happened yet.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/sectors" data={sectors}>
           <HorizontalBarChart
@@ -71,6 +71,7 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
         <p className="source-attribution">
           Source: {sectors.source}
         </p>
+        </div>
       </div>
     </section>
   );

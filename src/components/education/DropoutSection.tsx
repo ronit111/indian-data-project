@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { EnrollmentData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -46,9 +45,8 @@ export function DropoutSection({ data }: DropoutSectionProps) {
 
   return (
     <section ref={ref} id="dropout" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={3} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -66,10 +64,12 @@ export function DropoutSection({ data }: DropoutSectionProps) {
         >
           Getting children into classrooms was the easy part. Keeping them there is the challenge. Dropout rates spike dramatically from primary to secondary school.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {levelComparisonBars.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Average Dropout Rate by Level (%)
             </p>
             <ChartActionsWrapper registryKey="education/dropout" data={data}>
@@ -85,7 +85,7 @@ export function DropoutSection({ data }: DropoutSectionProps) {
 
         {stateDropoutBars.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Secondary Dropout Rate by State (%)
             </p>
             <ChartActionsWrapper registryKey="education/dropout" data={data}>
@@ -104,6 +104,7 @@ export function DropoutSection({ data }: DropoutSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

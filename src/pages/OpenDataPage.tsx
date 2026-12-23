@@ -71,19 +71,19 @@ export default function OpenDataPage() {
           </p>
           <div className="flex items-center gap-4 mt-4">
             <span
-              className="px-3 py-1 rounded-full text-xs font-bold"
+              className="px-3 py-1 rounded-md text-xs font-bold"
               style={{ background: 'var(--bg-raised)', color: 'var(--cyan)' }}
             >
               {DATA_ENDPOINTS.length} endpoints
             </span>
             <span
-              className="px-3 py-1 rounded-full text-xs font-bold"
+              className="px-3 py-1 rounded-md text-xs font-bold"
               style={{ background: 'var(--bg-raised)', color: 'var(--saffron)' }}
             >
               11 domains
             </span>
             <span
-              className="px-3 py-1 rounded-full text-xs font-bold"
+              className="px-3 py-1 rounded-md text-xs font-bold"
               style={{ background: 'var(--bg-raised)', color: 'var(--positive)' }}
             >
               CORS enabled
@@ -119,7 +119,7 @@ export default function OpenDataPage() {
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <button
               onClick={() => setDomainFilter(null)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
                 background: !domainFilter ? 'var(--saffron)' : 'var(--bg-raised)',
                 color: !domainFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -136,7 +136,7 @@ export default function OpenDataPage() {
                 <button
                   key={dk}
                   onClick={() => setDomainFilter(isActive ? null : dk)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
                   style={{
                     background: isActive
                       ? (meta?.accent ?? 'var(--saffron)')

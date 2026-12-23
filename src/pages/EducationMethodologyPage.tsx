@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 const SECTION_COLORS: Record<string, string> = {
@@ -83,7 +82,7 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Indicator</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Source</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Vintage</th>
@@ -91,11 +90,11 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">GER Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">GER Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">GER Tertiary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">State GER (Primary/Secondary)</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Dropout Rate (Primary/Secondary)</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Tertiary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">State GER (Primary/Secondary)</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Dropout Rate (Primary/Secondary)</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Primary Completion Rate</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -116,7 +115,7 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Indicator</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Source</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Vintage</th>
@@ -124,12 +123,12 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">PTR Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">students/teacher</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">PTR Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">students/teacher</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">State PTR</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">students/teacher</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Can Read Std II Text (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Can Do Subtraction (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Schools with Computers</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">students/teacher</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">students/teacher</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">State PTR</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">students/teacher</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Read Std II Text (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Do Subtraction (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Schools with Computers</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Schools with Internet</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -150,7 +149,7 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Indicator</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Source</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Vintage</th>
@@ -158,8 +157,8 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of GDP</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of govt spending</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of GDP</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of govt spending</td></tr>
               <tr><td className="py-2 pr-4">Out-of-School Children (primary)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">number</td></tr>
             </tbody>
           </table>
@@ -180,7 +179,7 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Source</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Data Year</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Level</th>
@@ -188,8 +187,8 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Quarterly (automated)</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">UDISE+ 2024-25</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Annual (manual)</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Quarterly (automated)</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">UDISE+ 2024-25</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Annual (manual)</td></tr>
               <tr><td className="py-2 pr-4">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Annual (manual)</td></tr>
             </tbody>
           </table>
@@ -270,7 +269,6 @@ function MethodologySection({
       }}
     >
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
         <span
           className="w-2 h-2 rounded-full flex-shrink-0"
           style={{ background: accent }}
@@ -312,7 +310,7 @@ export default function EducationMethodologyPage() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <p
-          className="text-xs font-mono uppercase tracking-wider mb-2"
+          className="text-xs font-mono mb-2"
           style={{ color: 'var(--blue)' }}
         >
           Education

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { DotStrip, type DotStripDataPoint } from '../viz/DotStrip.tsx';
 import type { GSDPData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -40,9 +39,8 @@ export function GrowthSection({ data }: GrowthSectionProps) {
 
   return (
     <section ref={ref} id="growth" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -60,6 +58,8 @@ export function GrowthSection({ data }: GrowthSectionProps) {
         >
           Each dot is a state. If the laggards were growing fastest, they'd close the gap — that would be convergence. If they're stuck near or below the median, the gap widens. The critical question: are Bihar, UP, and Jharkhand — home to 40 crore people — above or below the line?
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="states/growth" data={data}>
           <DotStrip
@@ -76,6 +76,7 @@ export function GrowthSection({ data }: GrowthSectionProps) {
         <p className="source-attribution">
           Source: {data.source} ({data.year})
         </p>
+        </div>
       </div>
     </section>
   );

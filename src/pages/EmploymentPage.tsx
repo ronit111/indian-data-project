@@ -5,14 +5,14 @@ import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
 import { NarrativeBridge } from '../components/ui/NarrativeBridge.tsx';
 import { useEmploymentStore } from '../store/employmentStore.ts';
 import { useEmploymentData } from '../hooks/useEmploymentData.ts';
-import { EmploymentHeroSection } from '../components/employment/EmploymentHeroSection.tsx';
+import { EmploymentOpening } from '../components/story/openings.tsx';
 import { ParticipationSection } from '../components/employment/ParticipationSection.tsx';
 import { StructuralShiftSection } from '../components/employment/StructuralShiftSection.tsx';
 import { YouthUnemploymentSection } from '../components/employment/YouthUnemploymentSection.tsx';
 import { GenderGapSection } from '../components/employment/GenderGapSection.tsx';
 import { InformalitySection } from '../components/employment/InformalitySection.tsx';
 import { RuralUrbanSection } from '../components/employment/RuralUrbanSection.tsx';
-import { DomainCTA } from '../components/ui/DomainCTA.tsx';
+import { DomainCTA } from '../components/ui/StoryEnd.tsx';
 
 export default function EmploymentPage() {
   const year = useEmploymentStore((s) => s.selectedYear);
@@ -56,10 +56,9 @@ export default function EmploymentPage() {
         image="/og-employment.png"
       />
 
-      <EmploymentHeroSection summary={summary} />
+      {summary && <EmploymentOpening summary={summary} />}
 
       {summary && <KeyTakeaways
-        accent="#F59E0B"
         pills={[
           { value: `${summary.selfEmployedPct}%`, label: 'Self-employed — most are subsistence, not enterprise', sectionId: 'informality' },
           { value: `${summary.youthUnemployment}%`, label: 'Youth unemployment — over 3× the national rate', sectionId: 'youth' },
@@ -68,75 +67,33 @@ export default function EmploymentPage() {
         ]}
       />}
 
-      <div className="composition-divider" />
-
       <NarrativeBridge
         text="57 crore Indians work. The economy grows at 7% a year. Unemployment is only 3-4%. Sounds like a success story — until you ask what kind of work those 57 crore people actually do."
-        highlights={{
-          'success': 'var(--amber)',
-          'kind': 'var(--saffron)',
-          'actually': 'var(--saffron)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {participation && <ParticipationSection data={participation} />}
 
-      <div className="composition-divider" />
-
       <NarrativeBridge
         text="The economy is transforming underneath people's feet. Agriculture is shrinking. Services are booming. But one line stays stubbornly flat: industry. India is skipping the manufacturing phase that powered China, South Korea, and Japan."
-        highlights={{
-          'transforming': 'var(--amber)',
-          'flat': 'var(--saffron)',
-          'skipping': 'var(--saffron)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {sectoral && <StructuralShiftSection data={sectoral} />}
 
-      <div className="composition-divider" />
-
       <NarrativeBridge
         text="The young bear the heaviest cost. India adds over 1 crore people to the workforce each year. The economy does not create enough quality jobs to absorb them. Youth unemployment runs at over 3 times the overall rate. The demographic dividend becomes a demographic disaster without work."
-        highlights={{
-          'young': 'var(--amber)',
-          'times': 'var(--saffron)',
-          'disaster': 'var(--saffron)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {unemployment && <YouthUnemploymentSection data={unemployment} />}
 
-      <div className="composition-divider" />
-
       {participation && <GenderGapSection data={participation} />}
-
-      <div className="composition-divider" />
 
       <NarrativeBridge
         text="And for those who do work — men or women — the nature of that work is the problem. 56% are self-employed. Most of that is subsistence: a farmer on 2 acres, a street vendor, a gig worker without a contract."
-        highlights={{
-          '56%': 'var(--saffron)',
-          'self-employed': 'var(--saffron)',
-          'subsistence': 'var(--saffron)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {sectoral && <InformalitySection data={sectoral} />}
 
-      <div className="composition-divider" />
-
       {unemployment && <RuralUrbanSection data={unemployment} />}
-
-      <div className="composition-divider" />
 
       <DomainCTA domain="employment" />
     </motion.div>

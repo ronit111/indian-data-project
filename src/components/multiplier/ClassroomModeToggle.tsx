@@ -41,7 +41,7 @@ export function ClassroomModeToggle() {
       {classroomMode && (
         <div
           className="rounded-lg px-3 py-2 text-xs"
-          style={{ background: 'rgba(52,211,153,0.1)', color: 'var(--positive)' }}
+          style={{ background: 'color-mix(in srgb, var(--positive) 10%, transparent)', color: 'var(--positive)' }}
         >
           Classroom mode is active. All pages now use larger fonts. You can also add
           {' '}<code className="font-mono">?classroom=true</code> to any URL.

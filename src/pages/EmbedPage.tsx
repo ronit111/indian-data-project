@@ -50,10 +50,10 @@ export default function EmbedPage() {
 
   if (!entry || !meta) {
     return (
-      <div style={{ padding: 40, textAlign: 'center', color: '#5c6a7e', background: '#06080f', minHeight: '100vh' }}>
-        <h1 style={{ color: '#f0ece6', fontSize: '1.25rem' }}>Chart not found</h1>
+      <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', background: 'var(--bg-void)', minHeight: '100vh' }}>
+        <h1 style={{ color: 'var(--text-primary)', fontSize: '1.25rem' }}>Chart not found</h1>
         <p>The requested chart embed does not exist.</p>
-        <a href="https://indiandataproject.org" style={{ color: '#4AEADC' }}>
+        <a href="https://indiandataproject.org" style={{ color: 'var(--cyan)' }}>
           Visit Indian Data Project
         </a>
       </div>
@@ -62,7 +62,7 @@ export default function EmbedPage() {
 
   if (loading) {
     return (
-      <div style={{ padding: 40, textAlign: 'center', color: '#5c6a7e', background: '#06080f', minHeight: '100vh' }}>
+      <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', background: 'var(--bg-void)', minHeight: '100vh' }}>
         Loading...
       </div>
     );
@@ -70,7 +70,7 @@ export default function EmbedPage() {
 
   if (error) {
     return (
-      <div style={{ padding: 40, textAlign: 'center', color: '#f87171', background: '#06080f', minHeight: '100vh' }}>
+      <div style={{ padding: 40, textAlign: 'center', color: 'var(--negative)', background: 'var(--bg-void)', minHeight: '100vh' }}>
         {error}
       </div>
     );

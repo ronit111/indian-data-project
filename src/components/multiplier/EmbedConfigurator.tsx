@@ -52,7 +52,7 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
       <div className="space-y-6">
         {/* Chart selector */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+          <label className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
             Select Chart
           </label>
           <select
@@ -80,7 +80,7 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
         {/* Size controls */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
               Width
             </label>
             <input
@@ -96,7 +96,7 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
               Height (px)
             </label>
             <input
@@ -116,7 +116,7 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
         {/* Snippet */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            <label className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
               Embed Code
             </label>
             <button
@@ -148,7 +148,7 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
 
       {/* Live preview */}
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+        <label className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
           Live Preview
         </label>
         <div

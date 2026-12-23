@@ -18,7 +18,7 @@ export function InflationImpactDisplay({
       {/* Hero comparison */}
       <div className="text-center">
         <p
-          className="text-xs uppercase tracking-wider mb-3"
+          className="text-xs mb-3"
           style={{ color: 'var(--text-muted)' }}
         >
           Then vs Now
@@ -68,7 +68,7 @@ export function InflationImpactDisplay({
       {/* Category breakdown */}
       <div>
         <h3
-          className="text-xs uppercase tracking-wider mb-3"
+          className="text-xs mb-3"
           style={{ color: 'var(--text-muted)' }}
         >
           By Category
@@ -98,7 +98,7 @@ export function InflationImpactDisplay({
                     {cat.id.charAt(0).toUpperCase() + cat.id.slice(1)}
                     {cat.usedFallback && (
                       <span
-                        className="text-[10px] ml-1"
+                        className="text-xs ml-1"
                         style={{ color: 'var(--text-muted)' }}
                       >
                         (headline CPI)
@@ -176,7 +176,7 @@ function StatBlock({
       }}
     >
       <p
-        className="text-[10px] uppercase tracking-wider mb-1"
+        className="text-xs mb-1"
         style={{ color: 'var(--text-muted)' }}
       >
         {label}
@@ -190,7 +190,7 @@ function StatBlock({
         {value}
       </p>
       <p
-        className="text-[10px] mt-0.5"
+        className="text-xs mt-0.5"
         style={{ color: 'var(--text-muted)' }}
       >
         {subtitle}

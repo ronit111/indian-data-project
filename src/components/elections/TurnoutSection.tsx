@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -42,9 +41,8 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
 
   return (
     <section ref={ref} id="turnout" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -66,6 +64,8 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
             <> The gap between states is enormous: {highest.name} at {highest.turnout}% vs. {lowest.name} at {lowest.turnout}%.</>
           )}
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Event annotations as chips */}
         <motion.div
@@ -77,11 +77,11 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
           {data.events.map((e) => (
             <span
               key={e.year}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono"
               style={{
                 background: 'var(--indigo-dim)',
                 color: 'var(--indigo-light)',
-                border: '1px solid rgba(99,102,241,0.2)',
+                border: '1px solid color-mix(in srgb, var(--indigo) 20%, transparent)',
               }}
             >
               <span className="font-bold">{e.year}</span>
@@ -91,7 +91,7 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
         </motion.div>
 
         <div className="mb-8">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             National voter turnout (%), 1957–2024
           </p>
           <ChartActionsWrapper registryKey="elections/turnout" data={data}>
@@ -106,7 +106,7 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
 
         {choroData.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               State-wise turnout — Lok Sabha 2024
             </p>
             <ChartActionsWrapper registryKey="elections/turnout" data={data}>
@@ -128,6 +128,7 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

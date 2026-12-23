@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { QualityData } from '../../lib/data/schema.ts';
@@ -52,9 +51,8 @@ export function TeacherSection({ data }: TeacherSectionProps) {
 
   return (
     <section ref={ref} id="teacher" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -72,10 +70,12 @@ export function TeacherSection({ data }: TeacherSectionProps) {
         >
           India has 25 students per primary teacher on average — better than the global average. But the gap between states is enormous: the Pupil-Teacher Ratio (PTR) ranges from 8 in Sikkim to 35 in Jharkhand.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {ptrSeries.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Pupil-Teacher Ratio Over Time
             </p>
             <ChartActionsWrapper registryKey="education/teacher" data={data}>
@@ -91,7 +91,7 @@ export function TeacherSection({ data }: TeacherSectionProps) {
 
         {statePtrBars.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Pupil-Teacher Ratio by State
             </p>
             <ChartActionsWrapper registryKey="education/teacher" data={data}>
@@ -108,6 +108,7 @@ export function TeacherSection({ data }: TeacherSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

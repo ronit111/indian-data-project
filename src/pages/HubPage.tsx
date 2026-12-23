@@ -92,7 +92,7 @@ function EconomyMiniViz({ summary, isVisible }: { summary: EconomySummary | null
       </div>
       <div className="flex gap-1.5 mt-1">
         {gdpMiniData.map((d) => (
-          <span key={d.year} className="flex-1 text-center text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>
+          <span key={d.year} className="flex-1 text-center text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
             {d.year}
           </span>
         ))}
@@ -143,7 +143,7 @@ function RBIMiniViz({ summary, isVisible }: { summary: RBISummary | null; isVisi
       </div>
       <div className="flex mt-1">
         {rateSteps.map((d) => (
-          <span key={d.label} className="flex-1 text-center text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>
+          <span key={d.label} className="flex-1 text-center text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
             {d.rate}%
           </span>
         ))}
@@ -183,7 +183,7 @@ function StatesMiniViz({ summary, isVisible }: { summary: StatesSummary | null; 
       </div>
       <div className="flex gap-1.5 mt-1">
         {topStates.map((d) => (
-          <span key={d.name} className="flex-1 text-center text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>
+          <span key={d.name} className="flex-1 text-center text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
             {d.name}
           </span>
         ))}
@@ -205,7 +205,7 @@ function CensusMiniViz({ summary, isVisible }: { summary: CensusSummary | null; 
     <div className="mb-2 max-w-xs space-y-1">
       {topStates.map((d, i) => (
         <div key={d.name} className="flex items-center gap-2">
-          <span className="text-[9px] font-mono w-8 text-right" style={{ color: 'var(--text-muted)' }}>
+          <span className="text-xs font-mono w-8 text-right" style={{ color: 'var(--text-muted)' }}>
             {d.name.length > 4 ? d.name.slice(0, 3) : d.name}
           </span>
           <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
@@ -252,7 +252,7 @@ function EducationMiniViz({ summary, isVisible }: { summary: EducationSummary | 
       </div>
       <div className="flex gap-1.5 mt-1">
         {gerBars.map((d) => (
-          <span key={d.label} className="flex-1 text-center text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>{d.label}</span>
+          <span key={d.label} className="flex-1 text-center text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{d.label}</span>
         ))}
       </div>
     </div>
@@ -290,7 +290,7 @@ function EmploymentMiniViz({ summary, isVisible }: { summary: EmploymentSummary 
       </div>
       <div className="flex gap-1.5 mt-1">
         {urSteps.map((d) => (
-          <span key={d.label} className="flex-1 text-center text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>{d.value}%</span>
+          <span key={d.label} className="flex-1 text-center text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{d.value}%</span>
         ))}
       </div>
     </div>
@@ -313,7 +313,7 @@ function HealthcareMiniViz({ summary, isVisible }: { summary: HealthcareSummary 
     <div className="mb-2 max-w-xs space-y-1.5">
       {compBars.map((d, i) => (
         <div key={d.label} className="flex items-center gap-2">
-          <span className="text-[9px] font-mono w-8 text-right" style={{ color: 'var(--text-muted)' }}>{d.label}</span>
+          <span className="text-xs font-mono w-8 text-right" style={{ color: 'var(--text-muted)' }}>{d.label}</span>
           <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
             <motion.div
               className="h-full rounded-full"
@@ -323,7 +323,7 @@ function HealthcareMiniViz({ summary, isVisible }: { summary: HealthcareSummary 
               transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.4 + i * 0.06 }}
             />
           </div>
-          <span className="text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>{d.india}/{d.who}</span>
+          <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{d.india}/{d.who}</span>
         </div>
       ))}
     </div>
@@ -344,8 +344,8 @@ function EnvironmentMiniViz({ summary, isVisible }: { summary: EnvironmentSummar
   return (
     <div className="mb-2 max-w-xs">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[9px] font-mono uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Coal</span>
-        <span className="text-[9px] font-mono uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Renewable</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>Coal</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>Renewable</span>
       </div>
       <div className="flex h-2.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
         <motion.div
@@ -357,7 +357,7 @@ function EnvironmentMiniViz({ summary, isVisible }: { summary: EnvironmentSummar
         />
         <motion.div
           className="h-full"
-          style={{ background: 'var(--bg-deep, #1a2035)' }}
+          style={{ background: 'var(--bg-deep)' }}
           title={`Gas, nuclear and other capacity: ${energySplit.other.toFixed(0)}%`}
           initial={{ width: 0 }}
           animate={isVisible ? { width: `${energySplit.other}%` } : {}}
@@ -372,8 +372,8 @@ function EnvironmentMiniViz({ summary, isVisible }: { summary: EnvironmentSummar
         />
       </div>
       <div className="flex items-center justify-between mt-1">
-        <span className="text-[9px] font-mono" style={{ color: 'var(--text-muted)' }}>{energySplit.coal.toFixed(0)}%</span>
-        <span className="text-[9px] font-mono" style={{ color: 'var(--teal)' }}>{energySplit.renewable.toFixed(0)}%</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{energySplit.coal.toFixed(0)}%</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--teal)' }}>{energySplit.renewable.toFixed(0)}%</span>
       </div>
     </div>
   );
@@ -397,13 +397,13 @@ function ElectionsMiniViz({ summary, isVisible }: { summary: ElectionsSummary | 
   return (
     <div className="mb-2 max-w-xs">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[9px] font-mono uppercase tracking-wider" style={{ color: '#FF6B35' }}>NDA</span>
-        <span className="text-[9px] font-mono uppercase tracking-wider" style={{ color: '#00BFFF' }}>INDIA</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--saffron)' }}>NDA</span>
+        <span className="text-xs font-mono" style={{ color: '#00BFFF' }}>INDIA</span>
       </div>
       <div className="flex h-2.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
         <motion.div
           className="h-full"
-          style={{ background: '#FF6B35', borderRadius: '9999px 0 0 9999px' }}
+          style={{ background: 'var(--saffron)', borderRadius: '9999px 0 0 9999px' }}
           initial={{ width: 0 }}
           animate={isVisible ? { width: `${seatSplit.nda}%` } : {}}
           transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.4 }}
@@ -424,8 +424,8 @@ function ElectionsMiniViz({ summary, isVisible }: { summary: ElectionsSummary | 
         />
       </div>
       <div className="flex items-center justify-between mt-1">
-        <span className="text-[9px] font-mono" style={{ color: '#FF6B35' }}>{seatSplit.ndaRaw}</span>
-        <span className="text-[9px] font-mono" style={{ color: '#00BFFF' }}>{seatSplit.indiaRaw}</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--saffron)' }}>{seatSplit.ndaRaw}</span>
+        <span className="text-xs font-mono" style={{ color: '#00BFFF' }}>{seatSplit.indiaRaw}</span>
       </div>
     </div>
   );
@@ -447,7 +447,7 @@ function CrimeMiniViz({ summary, isVisible }: { summary: CrimeSummary | null; is
     <div className="mb-2 max-w-xs space-y-1.5">
       {funnelStages.map((stage, i) => (
         <div key={stage.label} className="flex items-center gap-2">
-          <span className="text-[9px] font-mono w-20 text-right" style={{ color: 'var(--text-muted)' }}>{stage.label}</span>
+          <span className="text-xs font-mono w-20 text-right" style={{ color: 'var(--text-muted)' }}>{stage.label}</span>
           <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
             <motion.div
               className="h-full rounded-full"
@@ -457,10 +457,10 @@ function CrimeMiniViz({ summary, isVisible }: { summary: CrimeSummary | null; is
               transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.4 + i * 0.15 }}
             />
           </div>
-          <span className="text-[9px] font-mono w-8" style={{ color: 'var(--crimson)' }}>{stage.pct}%</span>
+          <span className="text-xs font-mono w-8" style={{ color: 'var(--crimson)' }}>{stage.pct}%</span>
         </div>
       ))}
-      <p className="text-[9px] leading-snug" style={{ color: 'var(--text-muted)' }}>
+      <p className="text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>
         Each rate is of its own base — only ~15 of 100 reported crimes end in a same-year conviction.
       </p>
     </div>
@@ -481,7 +481,7 @@ function CrossDomainInsights({ summaryBag }: { summaryBag: TopicDataBag }) {
         initial={{ opacity: 0, y: 12 }}
         animate={isVisible ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-        className="text-section-num tracking-[0.15em] uppercase mb-4"
+        className="text-section-num mb-4"
       >
         Cross-Domain Insights
       </motion.p>
@@ -595,7 +595,7 @@ export default function HubPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-          className="text-section-num tracking-[0.15em] uppercase mb-8"
+          className="text-section-num mb-8"
         >
           Data Stories
         </motion.p>
@@ -698,7 +698,7 @@ export default function HubPage() {
           stats={[
             s('Population', censusSummary ? `${(censusSummary.totalPopulation / 1e9).toFixed(2)}B` : null, 'var(--violet)'),
             s('Literacy Rate', censusSummary ? `${censusSummary.literacyRate}%` : null, 'var(--saffron)'),
-            s('Sex Ratio', censusSummary ? `${censusSummary.sexRatio}` : null, 'var(--violet-light, #A78BFA)'),
+            s('Sex Ratio', censusSummary ? `${censusSummary.sexRatio}` : null, 'var(--violet-light)'),
           ]}
         >
           {(isVisible) => <CensusMiniViz summary={censusSummary} isVisible={isVisible} />}
@@ -718,7 +718,7 @@ export default function HubPage() {
           className="mt-8"
           stats={[
             s('Total Students', educationSummary ? `${(educationSummary.totalStudents / 1e6).toFixed(0)}M` : null, 'var(--blue)'),
-            s('GER Primary', educationSummary ? `${educationSummary.gerPrimary}%` : null, 'var(--blue-light, #60A5FA)'),
+            s('GER Primary', educationSummary ? `${educationSummary.gerPrimary}%` : null, 'var(--blue-light)'),
             s('Spending', educationSummary ? `${educationSummary.educationSpendGDP}% GDP` : null, 'var(--cyan)'),
           ]}
         >
@@ -739,7 +739,7 @@ export default function HubPage() {
           className="mt-8"
           stats={[
             s('Unemployment', employmentSummary ? `${employmentSummary.unemploymentRate}%` : null, 'var(--amber)'),
-            s('LFPR', employmentSummary ? `${employmentSummary.lfpr}%` : null, 'var(--amber-light, #FBBF24)'),
+            s('LFPR', employmentSummary ? `${employmentSummary.lfpr}%` : null, 'var(--amber-light)'),
             s('Female LFPR', employmentSummary ? `${employmentSummary.femaleLfpr}%` : null, 'var(--gold)'),
           ]}
         >
@@ -760,7 +760,7 @@ export default function HubPage() {
           className="mt-8"
           stats={[
             s('Govt Beds / 1,000', healthcareSummary ? `${healthcareSummary.hospitalBedsPer1000}` : null, 'var(--rose)'),
-            s('Health Exp', healthcareSummary ? `${healthcareSummary.healthExpGDP}% GDP` : null, 'var(--rose-light, #FB7185)'),
+            s('Health Exp', healthcareSummary ? `${healthcareSummary.healthExpGDP}% GDP` : null, 'var(--rose-light)'),
             s('Out-of-Pocket', healthcareSummary ? `${healthcareSummary.outOfPocketPct}%` : null, 'var(--saffron)'),
           ]}
         >
@@ -782,7 +782,7 @@ export default function HubPage() {
           stats={[
             s('PM2.5', environmentSummary ? `${environmentSummary.pm25.toFixed(0)} μg/m³` : null, 'var(--negative)'),
             s('Forest Cover', environmentSummary ? `${environmentSummary.forestPct.toFixed(1)}%` : null, 'var(--teal)'),
-            s('Renewables', environmentSummary ? `${environmentSummary.renewablesPct.toFixed(1)}%` : null, 'var(--teal-light, #2DD4BF)'),
+            s('Renewables', environmentSummary ? `${environmentSummary.renewablesPct.toFixed(1)}%` : null, 'var(--teal-light)'),
           ]}
         >
           {(isVisible) => <EnvironmentMiniViz summary={environmentSummary} isVisible={isVisible} />}
@@ -803,7 +803,7 @@ export default function HubPage() {
           stats={[
             s('Turnout 2024', electionsSummary ? `${electionsSummary.turnout2024}%` : null, 'var(--indigo)'),
             s('Criminal MPs', electionsSummary ? `${electionsSummary.criminalPct}%` : null, 'var(--negative)'),
-            s('Women MPs', electionsSummary ? `${electionsSummary.womenMPsPct2024}%` : null, 'var(--indigo-light, #818CF8)'),
+            s('Women MPs', electionsSummary ? `${electionsSummary.womenMPsPct2024}%` : null, 'var(--indigo-light)'),
           ]}
         >
           {(isVisible) => <ElectionsMiniViz summary={electionsSummary} isVisible={isVisible} />}
@@ -824,7 +824,7 @@ export default function HubPage() {
           stats={[
             s('Crime rate', crimeSummary ? `${crimeSummary.crimeRate}/lakh` : null, 'var(--crimson)'),
             s('Conviction rate', crimeSummary ? `${crimeSummary.convictionRatePct}%` : null, 'var(--crimson)'),
-            s('Road deaths/day', crimeSummary ? `${Math.round(crimeSummary.roadDeaths / 365)}` : null, 'var(--crimson-light, #EF4444)'),
+            s('Road deaths/day', crimeSummary ? `${Math.round(crimeSummary.roadDeaths / 365)}` : null, 'var(--crimson-light)'),
           ]}
         >
           {(isVisible) => <CrimeMiniViz summary={crimeSummary} isVisible={isVisible} />}

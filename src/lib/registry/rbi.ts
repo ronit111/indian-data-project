@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { MonetaryPolicyData, LiquidityData, CreditData, ForexData } from '../data/schema.ts';
 
 const DOMAIN = 'rbi';
-const ACCENT = '#4AEADC';
+const ACCENT = 'var(--cyan)';
 const YEAR = '2025-26';
 const base = `/data/rbi/${YEAR}`;
 

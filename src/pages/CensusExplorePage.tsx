@@ -164,7 +164,7 @@ export default function CensusExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--violet)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--violet)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>

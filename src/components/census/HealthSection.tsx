@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -39,9 +38,8 @@ export function HealthSection({ data }: HealthSectionProps) {
 
   return (
     <section ref={ref} id="health" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -59,11 +57,13 @@ export function HealthSection({ data }: HealthSectionProps) {
         >
           India's infant mortality rate has dropped dramatically — from 66 per 1,000 live births in 2000 to under 25 today. That is real progress. But the gradient on the map below tells the deeper story: the states at developed-country levels (Kerala, Goa) and the states that lag by a full generation (MP, UP, Assam) coexist inside the same national border. The inequality is not natural. It is a policy choice.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* National IMR trend */}
         {imrSeries.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Infant & Under-5 Mortality (per 1,000 live births)
             </p>
             <ChartActionsWrapper registryKey="census/health" data={data}>
@@ -80,7 +80,7 @@ export function HealthSection({ data }: HealthSectionProps) {
         {/* State-level IMR choropleth — inverse: high IMR = red */}
         {choroData.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Infant Mortality by State — SRS 2024 (per 1,000 live births)
             </p>
             <ChartActionsWrapper registryKey="census/health" data={data}>
@@ -102,6 +102,7 @@ export function HealthSection({ data }: HealthSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

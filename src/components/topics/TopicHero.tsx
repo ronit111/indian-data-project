@@ -25,7 +25,7 @@ export function TopicHero({ topic, bag }: TopicHeroProps) {
           width: '900px',
           height: '900px',
           borderRadius: '50%',
-          background: `radial-gradient(circle, ${topic.accent}12 0%, ${topic.accent}04 40%, transparent 70%)`,
+          background: `radial-gradient(circle, color-mix(in srgb, ${topic.accent} 7%, transparent) 0%, color-mix(in srgb, ${topic.accent} 2%, transparent) 40%, transparent 70%)`,
         }}
       />
 
@@ -68,8 +68,8 @@ export function TopicHero({ topic, bag }: TopicHeroProps) {
           <div
             className="rounded-xl px-8 py-6"
             style={{
-              background: `${topic.accent}08`,
-              border: `1px solid ${topic.accent}20`,
+              background: `color-mix(in srgb, ${topic.accent} 3%, transparent)`,
+              border: `1px solid color-mix(in srgb, ${topic.accent} 13%, transparent)`,
             }}
           >
             <span

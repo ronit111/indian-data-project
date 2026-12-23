@@ -31,7 +31,7 @@ export const inflationCost: TopicDef = {
   title: 'Inflation & Cost of Living',
   subtitle:
     'Prices rise, purchasing power erodes — what\'s driving inflation and what can the RBI do about it?',
-  accent: '#FFC857',
+  accent: 'var(--gold)',
   contributingDomains: ['economy', 'rbi', 'budget'],
   requiredData: [
     'economy/summary',
@@ -105,14 +105,14 @@ export const inflationCost: TopicDef = {
           chartType: 'line',
           chartTitle: 'CPI Inflation (%)',
           unit: '%',
-          accent: '#FFC857',
+          accent: 'var(--gold)',
           extractData: (bag) => {
             const d = inflation(bag);
             if (!d?.series?.length || d.series.length < 3) return null;
             const series = [
               {
                 name: 'CPI Headline',
-                color: '#FFC857',
+                color: 'var(--gold)',
                 data: d.series.map((p) => ({
                   label: p.period,
                   value: p.cpiHeadline,
@@ -126,7 +126,7 @@ export const inflationCost: TopicDef = {
             if (foodData.length >= 3) {
               series.push({
                 name: 'Food CPI',
-                color: '#F43F5E',
+                color: 'var(--rose)',
                 data: foodData,
               });
             }
@@ -153,7 +153,7 @@ export const inflationCost: TopicDef = {
           chartType: 'line',
           chartTitle: 'Repo Rate vs CPI Inflation',
           unit: '%',
-          accent: '#4AEADC',
+          accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = monetaryPolicy(bag);
             const inf = inflation(bag);
@@ -166,7 +166,7 @@ export const inflationCost: TopicDef = {
             }> = [
               {
                 name: 'Repo Rate',
-                color: '#4AEADC',
+                color: 'var(--cyan)',
                 data: d.decisions.map((p) => ({
                   label: p.date,
                   value: p.rate,
@@ -178,7 +178,7 @@ export const inflationCost: TopicDef = {
             if (inf?.series?.length && inf.series.length >= 3) {
               series.push({
                 name: 'CPI Inflation',
-                color: '#FFC857',
+                color: 'var(--gold)',
                 data: inf.series.map((p) => ({
                   label: p.period,
                   value: p.cpiHeadline,
@@ -218,22 +218,22 @@ export const inflationCost: TopicDef = {
               {
                 label: 'Fiscal Deficit',
                 value: b ? `${b.fiscalDeficitPercentGDP}% of GDP` : '—',
-                accent: '#FF6B35',
+                accent: 'var(--saffron)',
               },
               {
                 label: 'CPI Inflation',
                 value: e ? `${e.cpiInflation}%` : '—',
-                accent: '#FFC857',
+                accent: 'var(--gold)',
               },
               {
                 label: 'Repo Rate',
                 value: r ? `${r.repoRate}%` : '—',
-                accent: '#4AEADC',
+                accent: 'var(--cyan)',
               },
               {
                 label: 'GDP Growth',
                 value: e ? `${e.realGDPGrowth}%` : '—',
-                accent: '#4ADE80',
+                accent: 'var(--emerald)',
               },
             ];
           },

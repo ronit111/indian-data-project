@@ -9,7 +9,7 @@ export const climateEnergy: TopicDef = {
   id: 'climate-energy',
   title: 'Climate & Energy Transition',
   subtitle: 'India is the 3rd largest emitter but has the lowest per capita footprint among major economies. Can growth and green coexist?',
-  accent: '#14B8A6',
+  accent: 'var(--teal)',
   contributingDomains: ['environment', 'economy', 'budget'],
   requiredData: [
     'environment/summary', 'environment/energy', 'environment/forest',
@@ -44,11 +44,11 @@ export const climateEnergy: TopicDef = {
       domains: ['environment'],
       sources: ['CEA', 'World Bank'],
       charts: [{
-        chartType: 'area', chartTitle: 'Renewables in Energy Consumption (World Bank, incl. traditional biomass)', unit: '% of final energy consumption', accent: '#14B8A6',
+        chartType: 'area', chartTitle: 'Renewables in Energy Consumption (World Bank, incl. traditional biomass)', unit: '% of final energy consumption', accent: 'var(--teal)',
         extractData: (bag) => {
           const d = energy(bag);
           if (!d?.renewablesPctTimeSeries?.length || d.renewablesPctTimeSeries.length < 3) return null;
-          return [{ name: 'Renewable Share', color: '#14B8A6', data: d.renewablesPctTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'Renewable Share', color: 'var(--teal)', data: d.renewablesPctTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [{ label: 'Energy transition data', route: '/environment#energy', domain: 'environment' }],
@@ -66,9 +66,9 @@ export const climateEnergy: TopicDef = {
           const e = envSummary(bag);
           if (!e) return null;
           return [
-            { label: 'CO₂ Per Capita', value: `${e.co2PerCapita} t`, accent: '#14B8A6' },
-            { label: 'Total GHG', value: `${e.ghgTotal} Mt`, accent: '#F59E0B' },
-            { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: '#F43F5E' },
+            { label: 'CO₂ Per Capita', value: `${e.co2PerCapita} t`, accent: 'var(--teal)' },
+            { label: 'Total GHG', value: `${e.ghgTotal} Mt`, accent: 'var(--amber)' },
+            { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: 'var(--rose)' },
             { label: 'Forest Cover', value: `${e.forestPct}%`, accent: '#22C55E' },
           ];
         },

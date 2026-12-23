@@ -18,7 +18,7 @@ const VARIANT_STYLES: Record<BadgeVariant, string> = {
 export function Badge({ children, variant = 'neutral', className = '' }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${VARIANT_STYLES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium ${VARIANT_STYLES[variant]} ${className}`}
     >
       {children}
     </span>

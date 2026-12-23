@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { GSDPData, RevenueData, FiscalHealthData } from '../data/schema.ts';
 
 const DOMAIN = 'states';
-const ACCENT = '#4ADE80';
+const ACCENT = 'var(--emerald)';
 const YEAR = '2025-26';
 const base = `/data/states/${YEAR}`;
 

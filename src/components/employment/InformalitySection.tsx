@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { SectoralData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -28,9 +27,8 @@ export function InformalitySection({ data }: InformalitySectionProps) {
 
   return (
     <section ref={ref} id="informality" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -48,10 +46,12 @@ export function InformalitySection({ data }: InformalitySectionProps) {
         >
           56% of Indian workers are self-employed. "Self-employed" sounds like entrepreneurship. In India, it mostly means subsistence — a farmer tilling a 2-acre plot, a street vendor, an unpaid family worker. About 8 of every 10 workers overall are informal: no written contract, no provident fund, no ESI health cover, no paid leave. The unemployment rate of 3-4% looks low only because most Indians cannot afford to be unemployed. They work — but often for very little.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {barItems.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Employment by Sector (% share)
             </p>
             <ChartActionsWrapper registryKey="employment/informality" data={data}>
@@ -68,6 +68,7 @@ export function InformalitySection({ data }: InformalitySectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

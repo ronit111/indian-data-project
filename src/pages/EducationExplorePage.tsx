@@ -160,7 +160,7 @@ export default function EducationExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--blue)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--blue)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>

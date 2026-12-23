@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 const SECTION_COLORS: Record<string, string> = {
@@ -80,16 +79,16 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Indicator</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Source Table</th>
                 <th scope="col" className="text-left py-2 font-medium" style={{ color: 'var(--text-primary)' }}>Unit</th>
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Per Capita NSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 19</td><td className="py-2">Rs/person</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">GSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 21</td><td className="py-2">Rs crore</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">GSDP (Constant 2011-12 Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 22</td><td className="py-2">Rs crore</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Per Capita NSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 19</td><td className="py-2">Rs/person</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 21</td><td className="py-2">Rs crore</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GSDP (Constant 2011-12 Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 22</td><td className="py-2">Rs crore</td></tr>
               <tr><td className="py-2 pr-4">GSDP Growth Rate</td><td className="py-2 pr-4 font-mono text-xs">Derived</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -107,16 +106,16 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Indicator</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Definition</th>
                 <th scope="col" className="text-left py-2 font-medium" style={{ color: 'var(--text-primary)' }}>Unit</th>
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Own Tax Revenue</td><td className="py-2 pr-4 text-xs">State GST share, excise, stamp duty, vehicle tax</td><td className="py-2">Rs crore</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Central Transfers</td><td className="py-2 pr-4 text-xs">Tax devolution + grants-in-aid from Centre</td><td className="py-2">Rs crore</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Total Revenue</td><td className="py-2 pr-4 text-xs">Own revenue + Central transfers + non-tax revenue</td><td className="py-2">Rs crore</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Own Tax Revenue</td><td className="py-2 pr-4 text-xs">State GST share, excise, stamp duty, vehicle tax</td><td className="py-2">Rs crore</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Central Transfers</td><td className="py-2 pr-4 text-xs">Tax devolution + grants-in-aid from Centre</td><td className="py-2">Rs crore</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Total Revenue</td><td className="py-2 pr-4 text-xs">Own revenue + Central transfers + non-tax revenue</td><td className="py-2">Rs crore</td></tr>
               <tr><td className="py-2 pr-4">Self-Sufficiency Ratio</td><td className="py-2 pr-4 text-xs">Own tax revenue ÷ total revenue × 100</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -242,7 +241,6 @@ function MethodologyCard({ section, index }: { section: (typeof SECTIONS)[number
       }}
     >
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
         <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
           {section.title}

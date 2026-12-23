@@ -16,7 +16,7 @@ export function HubHero() {
           width: '1200px',
           height: '1200px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,107,53,0.08) 0%, rgba(255,200,87,0.03) 40%, transparent 70%)',
+          background: 'radial-gradient(circle, color-mix(in srgb, var(--saffron) 8%, transparent) 0%, color-mix(in srgb, var(--gold) 3%, transparent) 40%, transparent 70%)',
           animation: 'pulseGlow 4s ease-in-out infinite',
         }}
       />
@@ -29,9 +29,9 @@ export function HubHero() {
           style={{ y: titleY, fontSize: 'clamp(2.5rem, 8vw, 7rem)', lineHeight: 0.95, letterSpacing: '-0.03em' }}
           className="font-extrabold"
         >
-          <span className="gradient-text-saffron">{'Government'}</span>
+          <span className="text-mark">{'Government'}</span>
           <br />
-          <span className="gradient-text-saffron">{'data,'}</span>
+          <span className="text-mark">{'data,'}</span>
           <br />
           <span style={{ color: 'var(--text-primary)' }}>{'made visible'}</span>
         </motion.h1>

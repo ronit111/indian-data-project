@@ -1,82 +1,25 @@
 @import "@fontsource-variable/source-sans-3";
-@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
+@import "./styles/stories.css";
+@import "./styles/site.css";
 
 /* ─── Design Tokens (IIB-Inspired) ─────────────────────────────── */
 /* :root is fine outside layers — it only sets custom properties */
 :root {
-  /* Backgrounds — deep navy-black like Information is Beautiful */
-  --bg-void:     #06080f;
-  --bg-surface:  #0e1420;
-  --bg-raised:   #1a2230;
-  --bg-hover:    #243040;
-  --bg-glass:    rgba(14, 20, 32, 0.85);
-
-  /* Text — warm white hierarchy */
-  --text-primary:   #f0ece6;
-  --text-secondary: #b0b8c4;
-  --text-muted:     #7a8a9e;
-
-  /* Accent palette — 3-color IIB approach */
-  --saffron:       #FF6B35;
-  --saffron-light: #ff8c5a;
-  --saffron-dim:   rgba(255, 107, 53, 0.15);
-  --gold:          #FFC857;
-  --gold-dim:      rgba(255, 200, 87, 0.15);
-  --cyan:          #4AEADC;
-  --cyan-dim:      rgba(74, 234, 220, 0.12);
-  --emerald:       #4ADE80;
-  --emerald-dim:   rgba(74, 222, 128, 0.12);
-  --violet:        #8B5CF6;
-  --violet-light:  #A78BFA;
-  --violet-dim:    rgba(139, 92, 246, 0.12);
-  --blue:          #3B82F6;
-  --blue-light:    #60A5FA;
-  --blue-dim:      rgba(59, 130, 246, 0.12);
-  --amber:         #F59E0B;
-  --amber-light:   #FBBF24;
-  --amber-dim:     rgba(245, 158, 11, 0.12);
-  --rose:          #F43F5E;
-  --rose-light:    #FB7185;
-  --rose-dim:      rgba(244, 63, 94, 0.12);
-  --teal:          #14B8A6;
-  --teal-light:    #2DD4BF;
-  --teal-dim:      rgba(20, 184, 166, 0.12);
-  --indigo:        #6366F1;
-  --indigo-light:  #818CF8;
-  --indigo-dim:    rgba(99, 102, 241, 0.12);
-  --crimson:       #DC2626;
-  --crimson-light: #EF4444;
-  --crimson-dim:   rgba(220, 38, 38, 0.12);
-
-  /* Semantic */
-  --positive: #34d399;
-  --positive-dim: rgba(52, 211, 153, 0.1);
-  --negative: #f87171;
-  --negative-dim: rgba(248, 113, 113, 0.1);
-
-  /* Per-composition palettes (McCandless approach) */
-  --revenue-tax:       var(--saffron);
-  --revenue-indirect:  var(--gold);
-  --revenue-borrowing: var(--cyan);
-  --expenditure-warm:  #FF8C5A;
-  --expenditure-cool:  #5BBFB5;
-  --sankey-source:     #3B82F6;
-  --sankey-center:     var(--saffron);
-  --sankey-target:     var(--cyan);
-
   /* Typography */
+  --font-display: 'Anek Story', 'Source Sans 3 Variable', system-ui, sans-serif;
   --font-body: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-mono: var(--font-display);
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Type scale — numbers as heroes */
   --text-hero:        clamp(3rem, 8vw, 7rem);
-  --text-composition: clamp(1.5rem, 3vw, 2.5rem);
+  --text-composition: clamp(1.875rem, 3vw, 2.75rem);
   --text-stat:        1.75rem;
   --text-body:        1rem;
-  --text-annotation:  0.9375rem;
+  --text-annotation:  1.0625rem;
   --text-caption:     0.8125rem;
-  --text-section-num: 0.6875rem;
+  --text-section-num: 0.8125rem;
 
   /* Spacing — 4px base grid */
   --space-1:  4px;
@@ -104,16 +47,6 @@
   --duration-viz:    800ms;
   --duration-reveal: 600ms;
 
-  /* Charts */
-  --chart-grid: color-mix(in srgb, var(--text-primary) 13%, transparent);
-  --map-base: var(--bg-raised);
-  --map-line: var(--bg-void);
-  --flow-in:  var(--gold);
-  --flow-out: var(--cyan);
-
-  /* Borders */
-  --border-subtle: 1px solid rgba(255, 255, 255, 0.06);
-  --border-divider: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 /* ─── Base reset (in @layer base so utilities win) ─────────────── */
@@ -167,7 +100,7 @@
 
   /* Selection */
   ::selection {
-    background-color: rgba(255, 107, 53, 0.3);
+    background-color: color-mix(in srgb, var(--saffron) 30%, transparent);
     color: var(--text-primary);
   }
 }
@@ -192,6 +125,7 @@
   }
 
   .text-composition {
+    font-family: var(--font-display);
     font-size: var(--text-composition);
     font-weight: 700;
     line-height: 1.2;
@@ -253,98 +187,8 @@
   .state-map-list summary { padding: 0.65rem 0; cursor: pointer; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
   .state-map-list[open] summary { margin-bottom: 0.75rem; }
 
-  .text-section-num {
-    font-size: var(--text-section-num);
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
+  .text-section-num { font-size: 1rem; color: var(--text-muted); }
 
-  /* Gradient text */
-  .gradient-text-saffron {
-    background: linear-gradient(135deg, var(--saffron), var(--gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-tricolor {
-    background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-cyan {
-    background: linear-gradient(135deg, var(--cyan), #7CF5E9);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-gold {
-    background: linear-gradient(135deg, var(--gold), #FFE08A);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-emerald {
-    background: linear-gradient(135deg, var(--emerald), #86EFAC);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-violet {
-    background: linear-gradient(135deg, var(--violet), var(--violet-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-amber {
-    background: linear-gradient(135deg, var(--amber), var(--amber-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-blue {
-    background: linear-gradient(135deg, var(--blue), var(--blue-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-rose {
-    background: linear-gradient(135deg, var(--rose), var(--rose-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-teal {
-    background: linear-gradient(135deg, var(--teal), var(--teal-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-indigo {
-    background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-crimson {
-    background: linear-gradient(135deg, var(--crimson), var(--crimson-light));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
 
   /* Glass */
   .glass {
@@ -360,25 +204,8 @@
     padding: var(--section-gap) 0;
   }
 
-  .composition-divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.08) 20%,
-      rgba(255, 255, 255, 0.08) 80%,
-      transparent
-    );
-    transform: scaleX(0);
-    animation: dividerGrow 0.8s var(--ease-out-expo) forwards;
-    animation-play-state: paused;
-  }
 
   /* Trigger animation when scrolled into viewport */
-  .composition-divider {
-    animation-play-state: running;
-  }
 
   .source-attribution {
     font-size: var(--text-caption);
@@ -414,7 +241,7 @@
   }
   .treemap-rect:hover {
     opacity: 0.9;
-    filter: brightness(1.15) drop-shadow(0 0 8px rgba(255,255,255,0.08));
+    filter: brightness(1.15) drop-shadow(0 0 8px color-mix(in srgb, var(--ink) 16%, transparent));
   }
 
   /* Waffle Chart */
@@ -453,13 +280,13 @@
     border-radius: 50%;
     background: var(--saffron);
     border: 3px solid var(--bg-void);
-    box-shadow: 0 0 0 2px var(--saffron), 0 2px 8px rgba(255, 107, 53, 0.3);
+    box-shadow: 0 0 0 2px var(--saffron), 0 2px 8px color-mix(in srgb, var(--saffron) 30%, transparent);
     cursor: grab;
     transition: box-shadow 0.15s ease;
   }
   .income-slider::-webkit-slider-thumb:active {
     cursor: grabbing;
-    box-shadow: 0 0 0 3px var(--saffron), 0 2px 12px rgba(255, 107, 53, 0.5);
+    box-shadow: 0 0 0 3px var(--saffron), 0 2px 12px color-mix(in srgb, var(--saffron) 50%, transparent);
     transform: scale(1.15);
   }
   .income-slider::-moz-range-thumb {
@@ -468,7 +295,7 @@
     border-radius: 50%;
     background: var(--saffron);
     border: 3px solid var(--bg-void);
-    box-shadow: 0 0 0 2px var(--saffron), 0 2px 8px rgba(255, 107, 53, 0.3);
+    box-shadow: 0 0 0 2px var(--saffron), 0 2px 8px color-mix(in srgb, var(--saffron) 30%, transparent);
     cursor: grab;
   }
   .income-slider::-moz-range-track {
@@ -519,20 +346,12 @@
   to { transform: scaleY(1); }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.8; }
-}
 
 @keyframes waffleFadeIn {
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes dividerGrow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
 
 /* ─── Mobile safe area ─────────────────────────────────────────── */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
@@ -561,8 +380,8 @@
   --text-section-num: 0.8125rem;
 
   /* Higher contrast — brighter text for projector readability */
-  --text-secondary: #d0d5dc;
-  --text-muted:     #a0aab8;
+  --text-secondary: var(--ink);
+  --text-muted:     var(--ink);
 }
 
 /* ─── Reduced Motion ───────────────────────────────────────────── */

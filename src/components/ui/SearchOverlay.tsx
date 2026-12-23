@@ -19,9 +19,9 @@ interface SearchItem {
 const BADGE_STYLES: Record<SearchItem['type'], { bg: string; color: string }> = {
   ministry: { bg: 'var(--saffron-dim)', color: 'var(--saffron)' },
   scheme: { bg: 'rgba(16,185,129,0.15)', color: 'var(--positive)' },
-  page: { bg: 'rgba(59,130,246,0.15)', color: '#3B82F6' },
-  term: { bg: 'rgba(167,139,250,0.15)', color: '#a78bfa' },
-  question: { bg: 'rgba(251,191,36,0.15)', color: '#FBBF24' },
+  page: { bg: 'color-mix(in srgb, var(--blue) 15%, transparent)', color: 'var(--blue)' },
+  term: { bg: 'rgba(167,139,250,0.15)', color: 'var(--violet-light)' },
+  question: { bg: 'rgba(251,191,36,0.15)', color: 'var(--amber-light)' },
 };
 
 function glossaryTermToSearchItem(term: GlossaryTerm, domain: string): SearchItem {
@@ -362,7 +362,7 @@ export function SearchOverlay() {
                 style={{ background: isActive ? 'var(--bg-raised)' : 'transparent' }}
               >
                 <span
-                  className="mt-0.5 text-[10px] font-mono uppercase px-1.5 py-0.5 rounded"
+                  className="mt-0.5 text-xs font-mono px-1.5 py-0.5 rounded"
                   style={{ background: badge.bg, color: badge.color }}
                 >
                   {item.type}

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -91,9 +90,8 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
 
   return (
     <section ref={ref} id="spending" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -111,10 +109,12 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
         >
           India spends 3.3% of GDP on health — far below peers (US 18%, UK 12%, China 7%). This is not a poverty-driven inevitability: Sri Lanka and Thailand, with smaller economies, spend a higher share. The choice to underspend translates directly into the infrastructure deficit in the previous section — fewer hospital beds, fewer doctors, larger caseloads. The ₹21/day figure below is the per-citizen consequence of that choice.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {spendingSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Health expenditure as share of GDP (%)
             </p>
             <ChartActionsWrapper registryKey="healthcare/spending" data={data}>
@@ -136,7 +136,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
                 initial={{ opacity: 0, y: 8 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, ease: EASE_OUT_EXPO, delay: 0.2 }}
-                className="text-xs font-mono uppercase tracking-wider mb-4"
+                className="text-xs font-mono mb-4"
                 style={{ color: 'var(--text-muted)' }}
               >
                 What does that mean for you?
@@ -149,7 +149,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
                 style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', lineHeight: 1, letterSpacing: '-0.02em' }}
                 className="font-extrabold"
               >
-                <span className="gradient-text-rose font-mono">
+                <span className="text-mark font-mono">
                   <AnimatedCounter
                     target={Math.round(perCapitaINR.dailyAmount)}
                     prefix="₹"
@@ -180,7 +180,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
 
             {perCapitaSeries.length > 0 && (
               <div className="mb-8">
-                <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
                   Health spending per citizen (₹)
                 </p>
                 <LineChart
@@ -203,6 +203,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
         <p className="source-attribution">
           Source: {data.source} · Exchange rates: RBI / World Bank
         </p>
+        </div>
       </div>
     </section>
   );

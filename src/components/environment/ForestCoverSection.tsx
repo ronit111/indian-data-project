@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
@@ -64,9 +63,8 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
 
   return (
     <section ref={ref} id="forest-cover" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -84,10 +82,12 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
         >
           India has 21.76% forest cover — 25.17% counting tree cover outside forests — according to ISFR 2023 (India State of Forest Report), below the 33% national policy target. Madhya Pradesh leads losses (-372 km²), followed by Andhra Pradesh and Telangana. Mizoram, Gujarat, and Odisha saw the largest gains.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {forestSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Forest cover as % of land area
             </p>
             <ChartActionsWrapper registryKey="environment/forest-cover" data={data}>
@@ -103,7 +103,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
 
         {choroData.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Forest cover change (km², ISFR 2021 → 2023)
             </p>
             <ChartActionsWrapper registryKey="environment/forest-cover" data={data}>
@@ -120,7 +120,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                 <div className="space-y-6">
                   {topGainers.length > 0 && (
                     <div>
-                      <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--positive)' }}>
+                      <p className="text-xs font-mono mb-2" style={{ color: 'var(--positive)' }}>
                         Top gainers
                       </p>
                       <HorizontalBarChart
@@ -133,7 +133,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                   )}
                   {topLosers.length > 0 && (
                     <div>
-                      <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--negative)' }}>
+                      <p className="text-xs font-mono mb-2" style={{ color: 'var(--negative)' }}>
                         Top losers
                       </p>
                       <HorizontalBarChart
@@ -155,6 +155,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

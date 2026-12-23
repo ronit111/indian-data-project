@@ -4,7 +4,7 @@ export const CLASS10_ECONOMICS_BUDGET: LessonPlanDef = {
   id: 'class10-economics-budget',
   title: 'Understanding the Government Budget',
   subtitle: 'How the government earns and spends money — using Union Budget 2026-27 data.',
-  accent: '#FF6B35',
+  accent: 'var(--saffron)',
   subject: 'economics',
   class: 10,
   chapter: 'Chapter 3: Money and Credit / Chapter on Government Budget (NCERT Economics)',

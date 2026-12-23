@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
@@ -37,9 +36,8 @@ export function GSDPSection({ data }: GSDPSectionProps) {
 
   return (
     <section ref={ref} id="gsdp" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -57,6 +55,8 @@ export function GSDPSection({ data }: GSDPSectionProps) {
         >
           GSDP (Gross State Domestic Product) is the total value of everything a state produces in a year. Maharashtra alone contributes more than most nations' entire economies. The bottom 10 states combined don't match it. This is not a gentle gradient — it is a cliff. Same country, different reality.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="states/gsdp" data={data}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -69,7 +69,7 @@ export function GSDPSection({ data }: GSDPSectionProps) {
               isVisible={isVisible}
             />
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
                 Top 8 by GSDP
               </p>
               <HorizontalBarChart
@@ -88,6 +88,7 @@ export function GSDPSection({ data }: GSDPSectionProps) {
         <p className="source-attribution">
           Source: {data.source} ({data.year})
         </p>
+        </div>
       </div>
     </section>
   );

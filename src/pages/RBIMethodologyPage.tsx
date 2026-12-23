@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 const SECTION_COLORS: Record<string, string> = {
@@ -125,19 +124,19 @@ const SECTIONS = [
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' }}>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>Indicator</th>
                 <th scope="col" className="text-left py-2 pr-4 font-medium" style={{ color: 'var(--text-primary)' }}>WB Code</th>
                 <th scope="col" className="text-left py-2 font-medium" style={{ color: 'var(--text-primary)' }}>Unit</th>
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Broad Money Growth</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.ZG</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Broad Money (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.GD.ZS</td><td className="py-2">% of GDP</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Private Credit (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FD.AST.PRVT.GD.ZS</td><td className="py-2">% of GDP</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Forex Reserves</td><td className="py-2 pr-4 font-mono text-xs">FI.RES.TOTL.CD</td><td className="py-2">US$ billion</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">Exchange Rate</td><td className="py-2 pr-4 font-mono text-xs">PA.NUS.FCRF</td><td className="py-2">INR per USD</td></tr>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 font-mono text-xs">FP.CPI.TOTL.ZG</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Broad Money Growth</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.ZG</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Broad Money (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.GD.ZS</td><td className="py-2">% of GDP</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Private Credit (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FD.AST.PRVT.GD.ZS</td><td className="py-2">% of GDP</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Forex Reserves</td><td className="py-2 pr-4 font-mono text-xs">FI.RES.TOTL.CD</td><td className="py-2">US$ billion</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Exchange Rate</td><td className="py-2 pr-4 font-mono text-xs">PA.NUS.FCRF</td><td className="py-2">INR per USD</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 font-mono text-xs">FP.CPI.TOTL.ZG</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Lending Interest Rate</td><td className="py-2 pr-4 font-mono text-xs">FR.INR.LEND</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -244,7 +243,6 @@ function MethodologyCard({ section, index }: { section: (typeof SECTIONS)[number
       }}
     >
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
         <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
           {section.title}

@@ -32,7 +32,7 @@ export function IncomeInput() {
     <div className="space-y-8">
       {/* Hero income display */}
       <div className="text-center py-4">
-        <p className="text-caption uppercase tracking-wider mb-3">Your Annual Income</p>
+        <p className="text-caption mb-3">Your Annual Income</p>
         <p
           className="font-mono font-extrabold leading-none"
           style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', color: 'var(--text-primary)' }}
@@ -107,7 +107,7 @@ export function IncomeInput() {
               style={{ background: 'var(--bg-surface)', border: 'var(--border-subtle)' }}
             >
               <div className="flex-1">
-                <label className="text-xs font-medium uppercase tracking-wider block mb-2" style={{ color: 'var(--text-muted)' }}>
+                <label className="text-xs font-medium block mb-2" style={{ color: 'var(--text-muted)' }}>
                   Total Deductions
                 </label>
                 <div className="relative">

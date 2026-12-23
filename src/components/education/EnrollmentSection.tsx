@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { EnrollmentData } from '../../lib/data/schema.ts';
@@ -47,9 +46,8 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
 
   return (
     <section ref={ref} id="enrollment" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -67,10 +65,12 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
         >
           India's primary Gross Enrollment Ratio (GER) stands at ~91% under the tightened post-2022 methodology — and it exceeded 100% under the old one. Either way, access is near-universal. Getting nearly every child into a classroom in a country this large and this poor is a genuine civilizational achievement. The revolution is real: secondary enrollment nearly tripled in two decades, tertiary enrollment climbed from 10% to nearly 30%. Let the triumph land before asking what happens next.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {enrollmentSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Gross Enrollment Ratio by Level (%)
             </p>
             <ChartActionsWrapper registryKey="education/enrollment" data={data}>
@@ -90,6 +90,7 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

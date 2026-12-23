@@ -156,7 +156,7 @@ export default function FindYourSharePage() {
                 style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
               >
                 <h2
-                  className="text-sm font-semibold uppercase tracking-wider mb-5 flex items-center gap-2"
+                  className="text-sm font-semibold mb-5 flex items-center gap-2"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <span className="w-2 h-2 rounded-full" style={{ background: 'var(--saffron)' }} />
@@ -179,7 +179,7 @@ export default function FindYourSharePage() {
                 style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
               >
                 <h2
-                  className="text-sm font-semibold uppercase tracking-wider mb-5 flex items-center gap-2"
+                  className="text-sm font-semibold mb-5 flex items-center gap-2"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <span className="w-2 h-2 rounded-full" style={{ background: 'var(--cyan)' }} />

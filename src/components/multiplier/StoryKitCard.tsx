@@ -22,13 +22,13 @@ export function StoryKitCard({ kit }: StoryKitCardProps) {
         </p>
         <div className="flex items-center gap-3">
           <span
-            className="px-2 py-0.5 rounded-full text-[10px] font-medium"
-            style={{ background: `${kit.accent}20`, color: kit.accent }}
+            className="px-2 py-0.5 rounded-md text-xs font-medium"
+            style={{ background: `color-mix(in srgb, ${kit.accent} 13%, transparent)`, color: kit.accent }}
           >
             {kit.charts.length} charts
           </span>
           <span
-            className="px-2 py-0.5 rounded-full text-[10px] font-medium"
+            className="px-2 py-0.5 rounded-md text-xs font-medium"
             style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
           >
             {kit.suggestedAngles.length} story angles

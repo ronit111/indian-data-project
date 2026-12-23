@@ -43,7 +43,7 @@ export function wrapText(text: string, maxWidth: number, size = LABEL, weight = 
 /** "6.5" + "%" reads as 6.5%; longer units keep their space. */
 export function withUnit(value: string, unit?: string): string {
   if (!unit) return value;
-  return unit === '%' ? `${value}%` : `${value} ${unit}`;
+  return unit.startsWith('%') ? `${value}${unit}` : `${value} ${unit}`;
 }
 
 /**

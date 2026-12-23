@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { DemographicsData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -111,9 +110,8 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
 
   return (
     <section ref={ref} id="age" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -131,6 +129,8 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
         >
           Economists call it the "demographic dividend" — a period when the working-age share of the population is at its peak, and the dependency burden is lowest. India is in that window now: about 68 of every 100 Indians are between 15 and 64. But this is a countdown, not a celebration. The working-age share peaks around 2035 and then the elderly share starts climbing — permanently. The states that fail to educate, employ, and keep healthy their working-age population over the next decade will miss the window entirely.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Waffle: for every 100 Indians */}
         <motion.div
@@ -139,7 +139,7 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.15 }}
           className="mb-10"
         >
-          <p className="text-xs font-mono uppercase tracking-wider mb-4" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-4" style={{ color: 'var(--text-muted)' }}>
             For every 100 Indians
           </p>
           <AgeWaffle
@@ -152,7 +152,7 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
         {/* Time series trend */}
         {ageSeries.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Age composition over time (% of population)
             </p>
             <ChartActionsWrapper registryKey="census/age" data={data}>
@@ -171,6 +171,7 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

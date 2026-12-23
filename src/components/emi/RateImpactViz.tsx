@@ -83,7 +83,7 @@ export function RateImpactViz({ impact }: RateImpactVizProps) {
             )}
 
             {!isCurrent && (
-              <p className="text-[10px] mt-1" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                 Total {isNegative ? 'savings' : 'extra cost'}: ₹{formatIndianNumber(Math.abs(scenario.totalDiff))} over full tenure
               </p>
             )}

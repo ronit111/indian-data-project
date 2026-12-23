@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { CandidatesData } from '../../lib/data/schema.ts';
@@ -38,9 +37,8 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
 
   return (
     <section ref={ref} id="money-muscle" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -58,6 +56,8 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         >
           These numbers come from the candidates themselves. Not allegations. Not media reports. Sworn affidavits filed under oath with the Election Commission of India. {criminal.pctAny}% of elected MPs declared criminal cases. {criminal.pctSerious}% face serious charges — murder, attempt to murder, kidnapping, rape. The average MP declared assets of ₹{assets.avgCrore.toFixed(0)} crore. The 64 crore people who showed up chose this Parliament.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Summary stat cards */}
         <motion.div
@@ -103,7 +103,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         {/* Wealthiest MPs */}
         {wealthBars.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Wealthiest MPs — declared assets (₹ crore)
             </p>
             <ChartActionsWrapper registryKey="elections/money-muscle" data={data}>
@@ -120,7 +120,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         {/* Most criminal cases */}
         {criminalBars.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Most criminal cases — from sworn affidavits
             </p>
             <ChartActionsWrapper registryKey="elections/money-muscle" data={data}>
@@ -142,7 +142,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
           className="mt-10 p-5 rounded-lg"
           style={{ background: 'var(--bg-raised)' }}
         >
-          <p className="text-xs font-mono uppercase tracking-wider mb-4" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-4" style={{ color: 'var(--text-muted)' }}>
             Education profile of 543 MPs
           </p>
           <div className="flex items-center gap-1 h-6 rounded-full overflow-hidden mb-3">
@@ -181,6 +181,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

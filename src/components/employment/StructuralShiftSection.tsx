@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -48,9 +47,8 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
 
   return (
     <section ref={ref} id="structural" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -68,10 +66,12 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
         >
           Agriculture employed 60% of Indians in 2000. Today it's under 45%. Services have surged past 30%. But look at the industry line. It barely moves. India is moving workers directly from farms to services — skipping the manufacturing phase that powered China, South Korea, and Japan. That flat line is the structural problem hiding inside India's transformation story.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {sectorSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Employment by Sector (% of total)
             </p>
             <ChartActionsWrapper registryKey="employment/structural" data={data}>
@@ -92,6 +92,7 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

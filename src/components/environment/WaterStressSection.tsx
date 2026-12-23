@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
@@ -14,10 +13,10 @@ interface WaterStressSectionProps {
 }
 
 const STAGE_COLORS: Record<string, string> = {
-  'Over-Exploited': '#f87171',
-  'Critical': '#F59E0B',
-  'Semi-Critical': '#FF6B35',
-  'Safe': '#14B8A6',
+  'Over-Exploited': 'var(--negative)',
+  'Critical': 'var(--amber)',
+  'Semi-Critical': 'var(--saffron)',
+  'Safe': 'var(--teal)',
 };
 
 export function WaterStressSection({ data }: WaterStressSectionProps) {
@@ -54,9 +53,8 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
 
   return (
     <section ref={ref} id="water-stress" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -74,6 +72,8 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
         >
           India is the world's largest groundwater user. Punjab extracts 165% of what naturally recharges — meaning the water table drops every year. According to NITI Aayog, 21 major cities may run dry by 2030.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -111,7 +111,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           {/* Categorical choropleth */}
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Groundwater development stage
             </p>
             <ChartActionsWrapper registryKey="environment/water-stress" data={data}>
@@ -128,7 +128,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
 
           {/* Reservoir storage */}
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Major reservoir storage by region (% of capacity)
             </p>
             <ChartActionsWrapper registryKey="environment/water-stress" data={data}>
@@ -148,6 +148,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

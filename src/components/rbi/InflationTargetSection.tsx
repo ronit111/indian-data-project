@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { MonetaryPolicyData } from '../../lib/data/schema.ts';
 import { useRBIStore } from '../../store/rbiStore.ts';
@@ -75,9 +74,8 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
 
   return (
     <section ref={ref} id="inflation-target" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -95,6 +93,8 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         >
           The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast and RBI has failed its mandate. The dashed line shows how the repo rate tracks — and responds to — actual inflation. Inside the band is calm. Outside it is crisis.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {series.length > 0 && (
           <ChartActionsWrapper registryKey="rbi/inflation-target" data={monetaryPolicy}>
@@ -103,7 +103,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
             band={{
               lower: 2,
               upper: 6,
-              color: '#FFC857',
+              color: 'var(--gold)',
               label: 'RBI target band (2-6%)',
             }}
             referenceLine={4}
@@ -119,6 +119,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         <p className="source-attribution">
           Source: World Bank, RBI Monetary Policy Statements
         </p>
+        </div>
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { AirQualityData, ForestData, EnergyData, WaterData } from '../data/schema.ts';
 
 const DOMAIN = 'environment';
-const ACCENT = '#14B8A6';
+const ACCENT = 'var(--teal)';
 const YEAR = '2025-26';
 const base = `/data/environment/${YEAR}`;
 

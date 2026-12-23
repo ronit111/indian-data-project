@@ -9,7 +9,7 @@ export const youthJobs: TopicDef = {
   id: 'youth-jobs',
   title: 'Youth & Jobs',
   subtitle: 'India\'s demographic dividend is a ticking clock — 65% of the population is under 35. Are there enough jobs?',
-  accent: '#F59E0B',
+  accent: 'var(--amber)',
   contributingDomains: ['employment', 'education', 'census', 'economy'],
   requiredData: [
     'employment/summary', 'employment/unemployment', 'employment/sectoral',
@@ -44,13 +44,13 @@ export const youthJobs: TopicDef = {
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Unemployment: National vs Youth', unit: '%', accent: '#F59E0B',
+        chartType: 'line', chartTitle: 'Unemployment: National vs Youth', unit: '%', accent: 'var(--amber)',
         extractData: (bag) => {
           const d = unemployment(bag);
           if (!d) return null;
           const series = [];
-          if (d.totalTimeSeries?.length >= 3) series.push({ name: 'National', color: '#F59E0B', data: d.totalTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
-          if (d.youthTimeSeries?.length >= 3) series.push({ name: 'Youth (15-24, WB/ILO)', color: '#F43F5E', data: d.youthTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
+          if (d.totalTimeSeries?.length >= 3) series.push({ name: 'National', color: 'var(--amber)', data: d.totalTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
+          if (d.youthTimeSeries?.length >= 3) series.push({ name: 'Youth (15-24, WB/ILO)', color: 'var(--rose)', data: d.youthTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;
         },
       }],
@@ -69,10 +69,10 @@ export const youthJobs: TopicDef = {
           const e = empSummary(bag);
           if (!e) return null;
           return [
-            { label: 'LFPR', value: `${e.lfpr}%`, accent: '#F59E0B' },
-            { label: 'Female LFPR', value: `${e.femaleLfpr}%`, accent: '#F43F5E' },
-            { label: 'Unemployment', value: `${e.unemploymentRate}%`, accent: '#EF4444' },
-            { label: 'Self-Employed', value: `${e.selfEmployedPct}%`, accent: '#8B5CF6' },
+            { label: 'LFPR', value: `${e.lfpr}%`, accent: 'var(--amber)' },
+            { label: 'Female LFPR', value: `${e.femaleLfpr}%`, accent: 'var(--rose)' },
+            { label: 'Unemployment', value: `${e.unemploymentRate}%`, accent: 'var(--crimson-light)' },
+            { label: 'Self-Employed', value: `${e.selfEmployedPct}%`, accent: 'var(--violet)' },
           ];
         },
       }],
@@ -86,15 +86,15 @@ export const youthJobs: TopicDef = {
       domains: ['employment', 'economy'],
       sources: ['PLFS (MoSPI)'],
       charts: [{
-        chartType: 'area', chartTitle: 'Sectoral Employment Shifts', unit: '% of workforce', accent: '#3B82F6',
+        chartType: 'area', chartTitle: 'Sectoral Employment Shifts', unit: '% of workforce', accent: 'var(--blue)',
         extractData: (bag) => {
           const d = sectoral(bag);
           if (!d) return null;
           const MIN_POINTS = 3;
           const series = [];
           if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: '#22C55E', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
-          if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: '#F59E0B', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
-          if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: '#3B82F6', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: 'var(--amber)', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: 'var(--blue)', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;
         },
       }],

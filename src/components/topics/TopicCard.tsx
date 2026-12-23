@@ -33,7 +33,7 @@ export function TopicCard({ topic, bag, index, isVisible = true }: TopicCardProp
         className="group block h-full rounded-xl p-5 no-underline transition-[filter] duration-200 hover:brightness-110"
         style={{
           background: 'var(--bg-raised)',
-          border: `1px solid ${topic.accent}15`,
+          border: `1px solid color-mix(in srgb, ${topic.accent} 8%, transparent)`,
         }}
       >
         {/* Hero stat */}
@@ -43,7 +43,7 @@ export function TopicCard({ topic, bag, index, isVisible = true }: TopicCardProp
         >
           {heroValue}
         </span>
-        <span className="block text-[10px] mb-3" style={{ color: 'var(--text-muted)' }}>
+        <span className="block text-xs mb-3" style={{ color: 'var(--text-muted)' }}>
           {topic.heroStat.label}
         </span>
 

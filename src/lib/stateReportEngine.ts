@@ -128,17 +128,17 @@ const METRIC_DEFS: MetricDef[] = [
 
 const PANEL_CONFIG: Record<string, { title: string; accentColor: string }> = {
   economy: { title: 'Economy', accentColor: '#10B981' },
-  budget: { title: 'Share of Central Taxes', accentColor: '#FF6B35' },
+  budget: { title: 'Share of Central Taxes', accentColor: 'var(--saffron)' },
   revenue: { title: 'Revenue', accentColor: '#10B981' },
   fiscal: { title: 'Fiscal Health', accentColor: '#10B981' },
-  demographics: { title: 'Demographics', accentColor: '#8B5CF6' },
-  education: { title: 'Education', accentColor: '#3B82F6' },
-  employment: { title: 'Employment', accentColor: '#F59E0B' },
-  healthcare: { title: 'Healthcare Infrastructure', accentColor: '#F43F5E' },
-  health: { title: 'Health Outcomes (NFHS-6)', accentColor: '#F43F5E' },
-  environment: { title: 'Environment', accentColor: '#14B8A6' },
-  elections: { title: 'Elections', accentColor: '#6366F1' },
-  crime: { title: 'Crime & Safety', accentColor: '#DC2626' },
+  demographics: { title: 'Demographics', accentColor: 'var(--violet)' },
+  education: { title: 'Education', accentColor: 'var(--blue)' },
+  employment: { title: 'Employment', accentColor: 'var(--amber)' },
+  healthcare: { title: 'Healthcare Infrastructure', accentColor: 'var(--rose)' },
+  health: { title: 'Health Outcomes (NFHS-6)', accentColor: 'var(--rose)' },
+  environment: { title: 'Environment', accentColor: 'var(--teal)' },
+  elections: { title: 'Elections', accentColor: 'var(--indigo)' },
+  crime: { title: 'Crime & Safety', accentColor: 'var(--crimson)' },
 };
 
 // ─── Data extraction helpers ────────────────────────────────────────

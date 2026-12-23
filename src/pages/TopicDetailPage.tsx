@@ -45,7 +45,7 @@ export default function TopicDetailPage() {
 
       {/* Key takeaways */}
       {!loading && (
-        <KeyTakeaways pills={pills} accent={topic.accent} />
+        <KeyTakeaways pills={pills} />
       )}
 
       {/* Narrative bridge */}
@@ -63,7 +63,7 @@ export default function TopicDetailPage() {
         <div className="py-24 text-center">
           <div
             className="inline-block w-6 h-6 border-2 rounded-full animate-spin"
-            style={{ borderColor: `${topic.accent}40`, borderTopColor: topic.accent }}
+            style={{ borderColor: `color-mix(in srgb, ${topic.accent} 25%, transparent)`, borderTopColor: topic.accent }}
           />
           <p className="text-sm mt-3" style={{ color: 'var(--text-muted)' }}>
             Loading data from {topic.contributingDomains.length} domains…

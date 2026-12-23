@@ -4,7 +4,7 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
   id: 'class10-geography-population',
   title: 'Population of India',
   subtitle: 'India is now the world\'s most populous country. What does the data tell us about structure, growth, and distribution?',
-  accent: '#8B5CF6',
+  accent: 'var(--violet)',
   subject: 'geography',
   class: 10,
   chapter: 'Chapter 6: Population (NCERT Geography)',

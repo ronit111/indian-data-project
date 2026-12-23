@@ -78,7 +78,7 @@ export function BuildWithDataSection() {
       <div
         className="absolute -top-24 left-0 right-0 h-24 pointer-events-none"
         style={{
-          background: 'linear-gradient(to bottom, transparent, rgba(14,20,32,0.3))',
+          background: 'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-surface) 30%, transparent))',
         }}
       />
 
@@ -92,7 +92,7 @@ export function BuildWithDataSection() {
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
           className="text-center mb-10"
         >
-          <p className="text-section-num tracking-[0.15em] uppercase mb-4">
+          <p className="text-section-num mb-4">
             Beyond Reading
           </p>
           <h2
@@ -122,13 +122,13 @@ export function BuildWithDataSection() {
                 className="group block h-full rounded-xl overflow-hidden no-underline transition-[transform,border-color] duration-200 hover:-translate-y-1"
                 style={{
                   background: 'var(--bg-surface)',
-                  border: '1px solid rgba(255,255,255,0.04)',
+                  border: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
+                  e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--ink) 16%, transparent)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.04)';
+                  e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--ink) 8%, transparent)';
                 }}
               >
                 {/* Accent top bar */}
@@ -143,7 +143,7 @@ export function BuildWithDataSection() {
                       {card.icon}
                     </div>
                     <span
-                      className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full"
+                      className="text-xs font-mono font-medium px-2 py-0.5 rounded-md"
                       style={{ color: card.accent, background: `color-mix(in srgb, ${card.accent} 8%, transparent)` }}
                     >
                       {card.stat}

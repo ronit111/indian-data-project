@@ -2,7 +2,6 @@ import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 import { loadGlossary } from '../lib/dataLoader.ts';
 import type { GlossaryTerm, GlossaryData } from '../lib/data/schema.ts';
@@ -10,7 +9,7 @@ import type { GlossaryTerm, GlossaryData } from '../lib/data/schema.ts';
 const DOMAIN_CONFIG = {
   budget: {
     accent: 'var(--saffron)',
-    accentDim: 'rgba(255,107,53,0.12)',
+    accentDim: 'color-mix(in srgb, var(--saffron) 12%, transparent)',
     label: `Budget ${BUDGET_YEAR}`,
     title: 'Budget Glossary',
     description: 'Key budget terms explained in plain language. No economics degree required.',
@@ -21,7 +20,7 @@ const DOMAIN_CONFIG = {
   },
   economy: {
     accent: 'var(--cyan)',
-    accentDim: 'rgba(74,234,220,0.12)',
+    accentDim: 'color-mix(in srgb, var(--cyan) 12%, transparent)',
     label: 'Economic Survey 2025-26',
     title: 'Economy Glossary',
     description: 'Economic terms and indicators explained simply. What GDP, inflation, and trade numbers actually mean.',
@@ -32,7 +31,7 @@ const DOMAIN_CONFIG = {
   },
   rbi: {
     accent: 'var(--gold)',
-    accentDim: 'rgba(255,200,87,0.12)',
+    accentDim: 'color-mix(in srgb, var(--gold) 12%, transparent)',
     label: 'RBI Data',
     title: 'RBI Glossary',
     description: 'Monetary policy terms in plain language. What the repo rate, CRR, and MPC decisions actually mean for you.',
@@ -43,7 +42,7 @@ const DOMAIN_CONFIG = {
   },
   states: {
     accent: 'var(--emerald)',
-    accentDim: 'rgba(74,222,128,0.12)',
+    accentDim: 'color-mix(in srgb, var(--emerald) 12%, transparent)',
     label: 'State Finances',
     title: 'State Finances Glossary',
     description: 'State-level economic terms explained simply. What GSDP, devolution, and fiscal deficit mean for your state.',
@@ -54,7 +53,7 @@ const DOMAIN_CONFIG = {
   },
   census: {
     accent: 'var(--violet)',
-    accentDim: 'rgba(139,92,246,0.12)',
+    accentDim: 'color-mix(in srgb, var(--violet) 12%, transparent)',
     label: 'Census & Demographics',
     title: 'Census Glossary',
     description: 'Demographic terms explained in plain language. What population density, fertility rate, and sex ratio actually mean.',
@@ -65,7 +64,7 @@ const DOMAIN_CONFIG = {
   },
   education: {
     accent: 'var(--blue)',
-    accentDim: 'rgba(59,130,246,0.12)',
+    accentDim: 'color-mix(in srgb, var(--blue) 12%, transparent)',
     label: 'Education',
     title: 'Education Glossary',
     description: 'Education terms explained in plain language. What GER, dropout rate, and pupil-teacher ratio actually mean.',
@@ -76,7 +75,7 @@ const DOMAIN_CONFIG = {
   },
   employment: {
     accent: 'var(--amber)',
-    accentDim: 'rgba(245,158,11,0.12)',
+    accentDim: 'color-mix(in srgb, var(--amber) 12%, transparent)',
     label: 'Employment',
     title: 'Employment Glossary',
     description: 'Labour market terms explained in plain language. What LFPR, unemployment rate, and informal sector actually mean.',
@@ -87,7 +86,7 @@ const DOMAIN_CONFIG = {
   },
   healthcare: {
     accent: 'var(--rose)',
-    accentDim: 'rgba(244,63,94,0.12)',
+    accentDim: 'color-mix(in srgb, var(--rose) 12%, transparent)',
     label: 'Healthcare',
     title: 'Healthcare Glossary',
     description: 'Healthcare terms explained in plain language. What out-of-pocket spending, PHC, and disease burden actually mean.',
@@ -98,7 +97,7 @@ const DOMAIN_CONFIG = {
   },
   environment: {
     accent: 'var(--teal)',
-    accentDim: 'rgba(20,184,166,0.12)',
+    accentDim: 'color-mix(in srgb, var(--teal) 12%, transparent)',
     label: 'Environment',
     title: 'Environment Glossary',
     description: 'Environment terms explained in plain language. What AQI, PM2.5, forest cover, and groundwater stage actually mean.',
@@ -109,7 +108,7 @@ const DOMAIN_CONFIG = {
   },
   elections: {
     accent: 'var(--indigo)',
-    accentDim: 'rgba(99,102,241,0.12)',
+    accentDim: 'color-mix(in srgb, var(--indigo) 12%, transparent)',
     label: 'Elections',
     title: 'Elections Glossary',
     description: 'Election terms explained in plain language. What FPTP, NOTA, EVM, delimitation, and vote share actually mean.',
@@ -120,7 +119,7 @@ const DOMAIN_CONFIG = {
   },
   crime: {
     accent: 'var(--crimson)',
-    accentDim: 'rgba(220,38,38,0.12)',
+    accentDim: 'color-mix(in srgb, var(--crimson) 12%, transparent)',
     label: 'Crime & Safety',
     title: 'Crime & Safety Glossary',
     description: 'Crime terms explained in plain language. What IPC, FIR, cognizable offence, chargesheet, conviction rate, and NCRB actually mean.',
@@ -165,7 +164,6 @@ function TermCard({
     >
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
         <span
           className="w-2 h-2 rounded-full flex-shrink-0"
           style={{ background: accent }}
@@ -184,7 +182,7 @@ function TermCard({
         style={{ background: accentDim }}
       >
         <p
-          className="text-[10px] font-mono uppercase tracking-wider mb-1"
+          className="text-xs font-mono mb-1"
           style={{ color: accent }}
         >
           In simple terms
@@ -226,9 +224,9 @@ function TermCard({
 
       {/* Related terms */}
       {term.relatedTerms && term.relatedTerms.length > 0 && (
-        <div className="flex items-center gap-2 flex-wrap pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
+        <div className="flex items-center gap-2 flex-wrap pt-2" style={{ borderTop: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}>
           <span
-            className="text-[10px] font-mono uppercase tracking-wider"
+            className="text-xs font-mono"
             style={{ color: 'var(--text-muted)' }}
           >
             Related
@@ -237,10 +235,10 @@ function TermCard({
             <button
               key={relId}
               onClick={() => onRelatedClick(relId)}
-              className="px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors bg-transparent"
+              className="px-2 py-0.5 rounded-md text-xs font-medium cursor-pointer transition-colors bg-transparent"
               style={{
                 color: accent,
-                border: `1px solid ${accent}33`,
+                border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`,
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = accentDim;
@@ -323,7 +321,7 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <p
-          className="text-xs font-mono uppercase tracking-wider mb-2"
+          className="text-xs font-mono mb-2"
           style={{ color: config.accent }}
         >
           {config.label}
@@ -397,15 +395,15 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
                 className="w-7 h-7 rounded text-xs font-mono font-medium cursor-pointer transition-colors bg-transparent flex items-center justify-center"
                 style={{
                   color: 'var(--text-muted)',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = config.accent;
-                  e.currentTarget.style.borderColor = `${config.accent}44`;
+                  e.currentTarget.style.borderColor = `color-mix(in srgb, ${config.accent} 27%, transparent)`;
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.color = 'var(--text-muted)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                  e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--ink) 12%, transparent)';
                 }}
               >
                 {letter}

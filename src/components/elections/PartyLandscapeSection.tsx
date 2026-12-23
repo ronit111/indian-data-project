@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
 import type { ResultsData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -40,9 +39,8 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
 
   return (
     <section ref={ref} id="party-landscape" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -61,10 +59,12 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
           Congress dominated for 30 years, winning 75% of seats in 1957. The system fractured after 1977 — coalitions ruled for 25 years. Then BJP's 2014 wave restored single-party dominance.
           In 2024, the INDIA alliance pushed BJP below majority for the first time in a decade.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {seatSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Lok Sabha seat share by party, 1957–2024
             </p>
             <ChartActionsWrapper registryKey="elections/party-landscape" data={data}>
@@ -87,8 +87,8 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
         >
           {[
             { era: '1957–1984', label: 'Congress Era', detail: 'Single-party dominance. INC averaged 325 seats across 7 elections.', color: '#00BFFF' },
-            { era: '1989–2009', label: 'Coalition Era', detail: 'No single party crossed 240 seats. Regional parties held the balance.', color: '#14B8A6' },
-            { era: '2014–2024', label: 'BJP Era', detail: 'BJP won 282 (2014), 303 (2019), and 240 (2024). First time below majority in a decade.', color: '#FF6B35' },
+            { era: '1989–2009', label: 'Coalition Era', detail: 'No single party crossed 240 seats. Regional parties held the balance.', color: 'var(--teal)' },
+            { era: '2014–2024', label: 'BJP Era', detail: 'BJP won 282 (2014), 303 (2019), and 240 (2024). First time below majority in a decade.', color: 'var(--saffron)' },
           ].map((e) => (
             <div
               key={e.era}
@@ -108,6 +108,7 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

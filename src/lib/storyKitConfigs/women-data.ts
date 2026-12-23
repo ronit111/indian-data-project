@@ -4,7 +4,7 @@ export const WOMEN_DATA: StoryKitDef = {
   id: 'women-data',
   title: "Women in Numbers: India's Gender Story",
   subtitle: "From parliament to the workforce to school enrollment — tracking where India is improving and where gaps persist.",
-  accent: '#F43F5E',
+  accent: 'var(--rose)',
   narrativeContext: `India's gender story is one of contradictions: female literacy is rising faster than male, but women's labor force participation collapsed by half over two decades before a recent recovery. Parliament has the lowest share of women among major democracies. This kit assembles the data from across 6 domains so you can tell a complete gender story without cherry-picking a single statistic.`,
   charts: [
     {

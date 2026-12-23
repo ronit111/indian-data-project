@@ -127,7 +127,7 @@ function prefetchRoute(path: string) {
 
 // ─── Suspense fallback (matches dark theme) ──────────────────────────
 const PageFallback = () => (
-  <div style={{ background: '#06080f', minHeight: '100vh' }} />
+  <div style={{ minHeight: '100vh' }} />
 );
 
 const NotFoundFallback = () => (
@@ -139,7 +139,7 @@ const NotFoundFallback = () => (
     <Link
       to="/"
       className="px-6 py-3 rounded-xl font-medium text-sm transition-colors duration-150"
-      style={{ background: 'var(--saffron)', color: '#fff' }}
+      style={{ background: 'var(--saffron)', color: 'var(--bg-void)' }}
     >
       Back to Home
     </Link>

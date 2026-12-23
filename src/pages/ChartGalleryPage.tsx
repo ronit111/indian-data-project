@@ -85,7 +85,7 @@ export default function ChartGalleryPage() {
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <button
               onClick={() => setDomainFilter(null)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
                 background: !domainFilter ? 'var(--saffron)' : 'var(--bg-raised)',
                 color: !domainFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -101,7 +101,7 @@ export default function ChartGalleryPage() {
                 <button
                   key={dk}
                   onClick={() => setDomainFilter(isActive ? null : dk)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
                   style={{
                     background: isActive ? (meta?.accent ?? 'var(--saffron)') : 'var(--bg-raised)',
                     color: isActive ? 'var(--bg-void)' : 'var(--text-secondary)',
@@ -122,7 +122,7 @@ export default function ChartGalleryPage() {
                 <button
                   key={opt.value}
                   onClick={() => setTypeFilter(isActive && opt.value !== 'all' ? 'all' : opt.value)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
                   style={{
                     background: isActive ? 'var(--bg-hover)' : 'var(--bg-raised)',
                     color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',

@@ -10,7 +10,7 @@ export const regionalInequality: TopicDef = {
   id: 'regional-inequality',
   title: 'Regional Inequality',
   subtitle: 'Delhi\'s per capita income is 7x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
-  accent: '#8B5CF6',
+  accent: 'var(--violet)',
   contributingDomains: ['states', 'budget', 'census', 'education', 'healthcare'],
   requiredData: [
     'states/summary', 'states/gsdp',
@@ -46,7 +46,7 @@ export const regionalInequality: TopicDef = {
       domains: ['states'],
       sources: ['RBI Handbook'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Per Capita GSDP by State', unit: '₹', accent: '#8B5CF6',
+        chartType: 'horizontal-bar', chartTitle: 'Per Capita GSDP by State', unit: '₹', accent: 'var(--violet)',
         extractData: (bag) => {
           const d = gsdp(bag);
           if (!d?.states?.length) return null;
@@ -64,7 +64,7 @@ export const regionalInequality: TopicDef = {
       domains: ['education', 'census'],
       sources: ['UDISE+ 2024-25', 'Census 2011'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Secondary GER by State (Top/Bottom 10)', unit: '%', accent: '#3B82F6',
+        chartType: 'horizontal-bar', chartTitle: 'Secondary GER by State (Top/Bottom 10)', unit: '%', accent: 'var(--blue)',
         extractData: (bag) => {
           const d = enrollment(bag);
           if (!d?.states?.length) return null;
@@ -90,10 +90,10 @@ export const regionalInequality: TopicDef = {
           const h = bag['healthcare/summary'] as HealthcareSummary | undefined;
           if (!c && !h) return null;
           return [
-            { label: 'Urban Share', value: c ? `${c.urbanizationRate}%` : '—', accent: '#6366F1' },
-            { label: 'Rural Share', value: c ? `${(100 - c.urbanizationRate).toFixed(1)}%` : '—', accent: '#8B5CF6' },
-            { label: 'Govt Hospital Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: '#F43F5E' },
-            { label: 'Literacy Rate', value: c ? `${c.literacyRate}%` : '—', accent: '#4ADE80' },
+            { label: 'Urban Share', value: c ? `${c.urbanizationRate}%` : '—', accent: 'var(--indigo)' },
+            { label: 'Rural Share', value: c ? `${(100 - c.urbanizationRate).toFixed(1)}%` : '—', accent: 'var(--violet)' },
+            { label: 'Govt Hospital Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: 'var(--rose)' },
+            { label: 'Literacy Rate', value: c ? `${c.literacyRate}%` : '—', accent: 'var(--emerald)' },
           ];
         },
       }],
@@ -115,10 +115,10 @@ export const regionalInequality: TopicDef = {
           const s = statesSummary(bag);
           if (!s) return null;
           return [
-            { label: 'States with Data', value: `${s.statesWithData}`, accent: '#8B5CF6' },
-            { label: 'Top State', value: s.topGsdpState, accent: '#4ADE80' },
-            { label: 'Avg Per Capita', value: `₹${(s.averagePerCapita / 1000).toFixed(0)}K`, accent: '#FF6B35' },
-            { label: 'Growth Range', value: s.growthRange, accent: '#4AEADC' },
+            { label: 'States with Data', value: `${s.statesWithData}`, accent: 'var(--violet)' },
+            { label: 'Top State', value: s.topGsdpState, accent: 'var(--emerald)' },
+            { label: 'Avg Per Capita', value: `₹${(s.averagePerCapita / 1000).toFixed(0)}K`, accent: 'var(--saffron)' },
+            { label: 'Growth Range', value: s.growthRange, accent: 'var(--cyan)' },
           ];
         },
       }],

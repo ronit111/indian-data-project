@@ -16,8 +16,9 @@ export function ExpenditureSection({ treemap }: ExpenditureSectionProps) {
   );
 
   return (
-    <section ref={ref} id="expenditure" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section ref={ref} id="expenditure" className="composition">
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -35,6 +36,8 @@ export function ExpenditureSection({ treemap }: ExpenditureSectionProps) {
         >
           {`${interestPaise} paise of every rupee goes to interest on past debt. The rest funds defence, infrastructure, welfare, and more.`}
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Full-width treemap — no ChartContainer */}
         <ChartActionsWrapper registryKey="budget/expenditure" data={treemap}>
@@ -44,6 +47,7 @@ export function ExpenditureSection({ treemap }: ExpenditureSectionProps) {
         <p className="source-attribution">
           {`Source: Union Budget ${treemap.year}, Expenditure Profile`}
         </p>
+        </div>
       </div>
     </section>
   );

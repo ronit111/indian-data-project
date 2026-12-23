@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
 import { SmallMultiples } from '../viz/SmallMultiples.tsx';
@@ -21,9 +20,8 @@ export function PoliceSection({ data }: PoliceSectionProps) {
 
   return (
     <section ref={ref} id="police-infrastructure" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -43,10 +41,12 @@ export function PoliceSection({ data }: PoliceSectionProps) {
           well below the UN-recommended {data.unRecommended} per lakh. {data.vacancyPct}% of sanctioned posts lie vacant.
           Women make up just {data.womenPolicePct}% of the force.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Bullet: Actual vs UN recommended */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Police-population ratio: India vs UN recommendation
           </p>
           <ChartActionsWrapper registryKey="crime/police" data={data}>
@@ -62,7 +62,7 @@ export function PoliceSection({ data }: PoliceSectionProps) {
 
         {/* Small multiples: state ratios */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             State-wise police ratio — dashed line = UN recommended (222)
           </p>
           <ChartActionsWrapper registryKey="crime/police" data={data}>
@@ -75,8 +75,8 @@ export function PoliceSection({ data }: PoliceSectionProps) {
                 return (
                   <div key={s.id} className="py-2">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono truncate" style={{ color: 'var(--text-secondary)' }}>{s.name}</span>
-                      <span className="text-[10px] font-mono ml-1" style={{ color: meetsTarget ? 'var(--crimson)' : 'var(--text-muted)' }}>{s.actual.toFixed(0)}</span>
+                      <span className="text-xs font-mono truncate" style={{ color: 'var(--text-secondary)' }}>{s.name}</span>
+                      <span className="text-xs font-mono ml-1" style={{ color: meetsTarget ? 'var(--crimson)' : 'var(--text-muted)' }}>{s.actual.toFixed(0)}</span>
                     </div>
                     <div className="relative h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
                       <motion.div
@@ -109,7 +109,7 @@ export function PoliceSection({ data }: PoliceSectionProps) {
             className="flex-1 p-5 rounded-xl"
             style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
           >
-            <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
               Women in Police Force
             </p>
             <p className="text-3xl font-mono font-bold" style={{ color: 'var(--crimson)' }}>
@@ -123,7 +123,7 @@ export function PoliceSection({ data }: PoliceSectionProps) {
             className="flex-1 p-5 rounded-xl"
             style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
           >
-            <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
               Vacancy
             </p>
             <p className="text-3xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -140,6 +140,7 @@ export function PoliceSection({ data }: PoliceSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

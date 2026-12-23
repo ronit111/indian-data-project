@@ -96,7 +96,7 @@ export default function ExplorePage() {
               style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--saffron)' }}
               variants={fadeUp}
             >
-              <span className="text-xs uppercase tracking-wider block mb-1" style={{ color: 'var(--text-muted)' }}>Total</span>
+              <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Total</span>
               <span className="font-mono text-2xl font-bold" style={{ color: 'var(--saffron)' }}>
                 {formatLakhCrore(expenditure.total)}
               </span>
@@ -106,7 +106,7 @@ export default function ExplorePage() {
               style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--cyan)' }}
               variants={fadeUp}
             >
-              <span className="text-xs uppercase tracking-wider block mb-1" style={{ color: 'var(--text-muted)' }}>Expenditure Heads</span>
+              <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Expenditure Heads</span>
               <span className="font-mono text-2xl font-bold" style={{ color: 'var(--cyan)' }}>
                 {expenditure.ministries.length}
               </span>
@@ -116,7 +116,7 @@ export default function ExplorePage() {
               style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--gold)' }}
               variants={fadeUp}
             >
-              <span className="text-xs uppercase tracking-wider block mb-1" style={{ color: 'var(--text-muted)' }}>Year</span>
+              <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Year</span>
               <span className="font-mono text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
                 {expenditure.year}
               </span>
@@ -148,7 +148,7 @@ export default function ExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-all"
-              style={{ background: 'var(--saffron)', color: 'white', border: 'none' }}
+              style={{ background: 'var(--saffron)', color: 'var(--bg-void)', border: 'none' }}
             >
               Try Again
             </button>

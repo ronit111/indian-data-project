@@ -4,7 +4,7 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
   id: 'youth-employment',
   title: "The Jobs Question: Youth & Employment",
   subtitle: "India adds 12 million young people to the working-age population every year. Is the economy creating enough jobs — and the right kind?",
-  accent: '#F59E0B',
+  accent: 'var(--amber)',
   narrativeContext: `Employment is arguably India's most politically charged data topic. The PLFS data shows a complex picture: headline unemployment has dropped, but much of the employment is informal, self-employed, or disguised underemployment. Youth unemployment remains 3x the adult rate. This kit gives you the data to write a nuanced employment story — not just the headline rate.`,
   charts: [
     {

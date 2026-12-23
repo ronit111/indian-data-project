@@ -94,13 +94,13 @@ export function DataTable({ data }: DataTableProps) {
                 <th
                   scope="col"
                   key={field}
-                  className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider"
+                  className="px-4 py-3 text-left text-xs font-semibold"
                   aria-sort={sortKey === field ? (sortDir === 'asc' ? 'ascending' : 'descending') : undefined}
                 >
                   <button
                     type="button"
                     onClick={() => handleSort(field)}
-                    className="flex items-center gap-1 cursor-pointer select-none bg-transparent border-none p-0 text-xs font-semibold uppercase tracking-wider transition-colors"
+                    className="flex items-center gap-1 cursor-pointer select-none bg-transparent border-none p-0 text-xs font-semibold transition-colors"
                     style={{ color: sortKey === field ? 'var(--text-secondary)' : 'var(--text-muted)' }}
                   >
                     {label}
@@ -199,7 +199,7 @@ function MinistryRow({
                 <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{ministry.name}</p>
                 {isObligation && (
                   <span
-                    className="text-[10px] font-medium px-1.5 py-0.5 rounded"
+                    className="text-xs font-medium px-1.5 py-0.5 rounded"
                     style={{ color: 'var(--cyan)', background: 'var(--cyan-dim)' }}
                   >
                     Obligation
@@ -240,7 +240,7 @@ function MinistryRow({
           >
             <td colSpan={5} style={{ background: 'var(--bg-raised)' }} className="px-4 py-3">
               <div className="pl-8 space-y-2">
-                <p className="text-caption uppercase tracking-wider mb-2">Major Schemes</p>
+                <p className="text-caption mb-2">Major Schemes</p>
                 {ministry.schemes.map((scheme) => (
                   <div key={scheme.id} className="flex items-center justify-between text-sm py-1">
                     <span style={{ color: 'var(--text-secondary)' }}>{scheme.name}</span>
@@ -292,7 +292,7 @@ function MinistryCard({
             <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{ministry.name}</p>
             {isObligation && (
               <span
-                className="text-[10px] font-medium px-1.5 py-0.5 rounded"
+                className="text-xs font-medium px-1.5 py-0.5 rounded"
                 style={{ color: 'var(--cyan)', background: 'var(--cyan-dim)' }}
               >
                 Obligation
@@ -325,7 +325,7 @@ function MinistryCard({
             className="mt-3 pt-3"
             style={{ borderTop: 'var(--border-divider)' }}
           >
-            <p className="text-caption uppercase tracking-wider mb-2">Major Schemes</p>
+            <p className="text-caption mb-2">Major Schemes</p>
             {ministry.schemes.map((scheme) => (
               <div key={scheme.id} className="flex justify-between text-sm py-1">
                 <span style={{ color: 'var(--text-secondary)' }}>{scheme.name}</span>

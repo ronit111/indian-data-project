@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart } from '../viz/LineChart.tsx';
 import type { ForexData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -20,9 +19,8 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
 
   return (
     <section ref={ref} id="exchange-rate" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={6} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -40,6 +38,8 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
         >
           India runs a "dirty float" — the rupee is not fixed, but RBI intervenes to prevent sharp swings. A weaker rupee (rising line) makes imports more expensive but exports more competitive. A stronger rupee does the opposite. The long-term weakening from ₹45 to ₹85 per dollar reflects India's higher inflation relative to the US — a mathematical reality, not mismanagement. The RBI's job is to prevent panic, not to target a specific level.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="rbi/exchange-rate" data={data}>
           <LineChart
@@ -61,7 +61,7 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-full"
+          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
           style={{
             background: 'var(--bg-raised)',
             border: 'var(--border-subtle)',
@@ -75,6 +75,7 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
         <p className="source-attribution">
           Source: {data.exchangeRate.source}
         </p>
+        </div>
       </div>
     </section>
   );

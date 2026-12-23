@@ -211,26 +211,7 @@ export function MobileNav() {
                               ? multiplierTabs
                     : hubTabs;
 
-  const isActiveTab = (tabTo: string) => {
-    if (tabTo === '/') return location.pathname === '/';
-    if (tabTo === '/budget') return location.pathname === '/budget';
-    if (tabTo === '/economy') return location.pathname === '/economy';
-    if (tabTo === '/rbi') return location.pathname === '/rbi';
-    if (tabTo === '/states') return location.pathname === '/states';
-    if (tabTo === '/census') return location.pathname === '/census';
-    if (tabTo === '/education') return location.pathname === '/education';
-    if (tabTo === '/employment') return location.pathname === '/employment';
-    if (tabTo === '/healthcare') return location.pathname === '/healthcare';
-    if (tabTo === '/environment') return location.pathname === '/environment';
-    if (tabTo === '/elections') return location.pathname === '/elections';
-    if (tabTo === '/crime') return location.pathname === '/crime';
-    if (tabTo === '/topics') return location.pathname === '/topics';
-    if (tabTo === '/open-data') return location.pathname === '/open-data';
-    if (tabTo === '/for-journalists') return location.pathname === '/for-journalists';
-    if (tabTo === '/for-teachers') return location.pathname === '/for-teachers';
-    if (tabTo === '/contribute') return location.pathname === '/contribute';
-    return location.pathname === tabTo;
-  };
+  const isActiveTab = (tabTo: string) => location.pathname === tabTo;
 
   // If already on the target page, scroll to top instead of navigating
   const handleTabClick = (e: MouseEvent<HTMLAnchorElement>, to: string) => {
@@ -263,9 +244,9 @@ export function MobileNav() {
                 key={tab.to}
                 to={tab.to}
                 onClick={(e) => handleTabClick(e, tab.to)}
-                className={`relative flex flex-col items-center gap-0.5 py-1 no-underline transition-colors ${needsScroll ? 'min-w-[52px] px-2' : 'px-3'}`}
+                className={`relative flex flex-col items-center gap-0.5 py-1 no-underline transition-colors ${needsScroll ? 'min-w-[64px] px-2' : 'px-3'}`}
                 style={{
-                  color: isActive ? 'var(--saffron)' : 'var(--text-muted)',
+                  color: isActive ? 'var(--mark)' : 'var(--text-muted)',
                 }}
               >
                 <svg
@@ -277,12 +258,12 @@ export function MobileNav() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d={tab.icon} />
                 </svg>
-                <span className="text-[9px] font-medium leading-tight">{tab.label}</span>
+                <span className="text-xs font-medium leading-tight">{tab.label}</span>
                 {isActive && (
                   <motion.div
                     layoutId="mobile-nav-dot"
                     className="absolute bottom-0 w-1 h-1 rounded-full"
-                    style={{ backgroundColor: 'var(--saffron)' }}
+                    style={{ backgroundColor: 'var(--mark)' }}
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}

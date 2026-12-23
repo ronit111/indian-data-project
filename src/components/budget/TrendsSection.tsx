@@ -54,7 +54,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
   const revenueDeficitSeries: LineSeries = {
     id: 'revenue-deficit-pct',
     name: 'Revenue Deficit (% of GDP)',
-    color: '#a78bfa',
+    color: 'var(--violet-light)',
     data: trends.series.map((d) => ({
       year: d.year,
       value: d.revenueDeficitPctGDP,
@@ -73,24 +73,24 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
 
   return (
     <section ref={ref} id="trends" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="story-section">
+        <div className="story-head">
         <div className="mb-8">
-          <motion.div
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
-            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}
-            className="font-extrabold"
+            className="text-composition"
           >
-            <span className="gradient-text-saffron">{`${trends.series.length} years`}</span>
+            <span className="text-mark">{`${trends.series.length} years`}</span>
             <span style={{ color: 'var(--text-primary)' }}>{' of India\u2019s budget'}</span>
-          </motion.div>
+          </motion.h2>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.15 }}
-            className="text-composition mt-3"
+            className="story-deck"
           >
             {'The deficit didn\u2019t happen overnight. Two decades tell a larger story.'}
           </motion.p>
@@ -104,6 +104,8 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
         >
           {`Government spending has grown ${growthMultiple}x since FY ${trends.series[0]?.year}, but receipts have consistently lagged behind. The gap widened dramatically in 2020-21 when COVID pushed the fiscal deficit to ${covidDeficit}% of GDP \u2014 the highest in decades.`}
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Chart 1: Expenditure vs Receipts */}
         <motion.div
@@ -112,7 +114,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
           transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 }}
           className="mb-6"
         >
-          <p className="text-caption uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-caption mb-3" style={{ color: 'var(--text-muted)' }}>
             Expenditure vs Receipts (Rs lakh crore)
           </p>
           <ChartActionsWrapper registryKey="budget/trends" data={trends}>
@@ -131,7 +133,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.5 }}
         >
-          <p className="text-caption uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-caption mb-3" style={{ color: 'var(--text-muted)' }}>
             Deficit as % of GDP
           </p>
           <ChartActionsWrapper registryKey="budget/trends" data={trends}>
@@ -168,6 +170,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
           Source: Budget at a Glance, indiabudget.gov.in (Budgets 2007-08 to {trends.year}).
           {estimates.length > 0 && ` ${estimates.join('; ')}; earlier years are actuals.`}
         </p>
+        </div>
       </div>
     </section>
   );
@@ -183,7 +186,7 @@ function StatPill({ label, value, color }: { label: string; value: string; color
         borderLeft: `3px solid ${color}`,
       }}
     >
-      <p className="text-caption uppercase tracking-wider mb-1">{label}</p>
+      <p className="text-caption mb-1">{label}</p>
       <p className="font-mono font-bold text-lg" style={{ color }}>{value}</p>
     </div>
   );

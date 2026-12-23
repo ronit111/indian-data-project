@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart } from '../viz/LineChart.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -15,9 +14,8 @@ export function GrowthSection({ gdp }: GrowthSectionProps) {
 
   return (
     <section ref={ref} id="growth" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -35,6 +33,8 @@ export function GrowthSection({ gdp }: GrowthSectionProps) {
         >
           Real GDP growth (adjusted for inflation) tells you how much more the economy produced — more goods, more services, more jobs. India has averaged around 7% growth in the recovery years. But per-capita GDP grew slower because of population growth, and most gains concentrated in services. From the 8% pre-pandemic peak through the -5.8% COVID collapse to the recovery, here is the headline number — and what it leaves unsaid.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/growth" data={gdp}>
           <LineChart
@@ -59,6 +59,7 @@ export function GrowthSection({ gdp }: GrowthSectionProps) {
         <p className="source-attribution">
           Source: {gdp.source}
         </p>
+        </div>
       </div>
     </section>
   );

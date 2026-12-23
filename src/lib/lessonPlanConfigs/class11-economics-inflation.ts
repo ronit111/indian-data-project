@@ -4,7 +4,7 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
   id: 'class11-economics-inflation',
   title: 'Money and Inflation',
   subtitle: 'Understanding how prices rise, how the RBI responds, and what it means for households.',
-  accent: '#FFC857',
+  accent: 'var(--gold)',
   subject: 'economics',
   class: 11,
   chapter: 'Chapter: Money and Banking / Inflation (NCERT Economics)',

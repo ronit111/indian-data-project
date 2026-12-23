@@ -51,7 +51,7 @@ export function EmbedShell({ title, source, accentColor, domainPath, sectionId, 
       <div
         style={{
           padding: '12px 24px',
-          borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+          borderTop: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',

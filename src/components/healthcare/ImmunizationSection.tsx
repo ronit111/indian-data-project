@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { DiseaseData } from '../../lib/data/schema.ts';
@@ -52,9 +51,8 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
 
   return (
     <section ref={ref} id="immunization" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -72,10 +70,12 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
         >
           DPT (Diphtheria, Pertussis, Tetanus) and measles vaccination coverage now exceed 90% nationally. But state-level variation remains wide — some states lag by 20 percentage points.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {immunizationSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               National immunization coverage (%)
             </p>
             <ChartActionsWrapper registryKey="healthcare/immunization" data={data}>
@@ -91,7 +91,7 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
 
         {stateBarItems.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Full immunization by state (% of children 12-23 months)
             </p>
             <ChartActionsWrapper registryKey="healthcare/immunization" data={data}>
@@ -108,6 +108,7 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

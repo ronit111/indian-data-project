@@ -10,7 +10,7 @@ import type {
 } from '../data/schema.ts';
 
 const DOMAIN = 'crime';
-const ACCENT = '#DC2626';
+const ACCENT = 'var(--crimson)';
 const YEAR = '2025-26';
 const base = `/data/crime/${YEAR}`;
 

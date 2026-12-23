@@ -4,7 +4,7 @@ export const CLASS11_ECONOMICS_GDP: LessonPlanDef = {
   id: 'class11-economics-gdp',
   title: 'National Income & GDP Growth',
   subtitle: 'Measuring the size and growth of the Indian economy using real data.',
-  accent: '#4AEADC',
+  accent: 'var(--cyan)',
   subject: 'economics',
   class: 11,
   chapter: 'Chapter 2: Indian Economy 1950-1990 / National Income Accounting (NCERT Economics)',

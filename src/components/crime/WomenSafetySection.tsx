@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -48,9 +47,8 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
 
   return (
     <section ref={ref} id="women-safety" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -70,10 +68,12 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
           Cruelty by husband or relatives accounts for 1 in 3 cases.
           The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* National trend */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Crimes against women (total cases), 2014–2023
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
@@ -88,7 +88,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
 
         {/* Crime types */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             By type — cruelty, kidnapping, and assault dominate
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
@@ -104,7 +104,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {/* State choropleth */}
         {choroData.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               State rates per lakh women — Rajasthan and Delhi lead
             </p>
             <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
@@ -126,6 +126,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

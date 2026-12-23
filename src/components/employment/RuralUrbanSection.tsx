@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { UnemploymentData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -29,9 +28,8 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
 
   return (
     <section ref={ref} id="rural-urban" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={6} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -49,10 +47,12 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         >
           Unemployment varies enormously across states — from about 1% in Gujarat and Madhya Pradesh to over 8% in Goa and 7% in Kerala. Lower headline rates in rural states often mask massive underemployment in agriculture.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {barItems.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               State Unemployment Rate (%, highest 15)
             </p>
             <ChartActionsWrapper registryKey="employment/rural-urban" data={data}>
@@ -69,6 +69,7 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

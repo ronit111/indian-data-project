@@ -27,7 +27,7 @@ export function Footer() {
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{
-          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.08) 20%, rgba(255,255,255,0.08) 80%, transparent)',
+          background: 'linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 16%, transparent) 20%, color-mix(in srgb, var(--ink) 16%, transparent) 80%, transparent)',
         }}
       />
       <div className="max-w-7xl mx-auto px-6 sm:px-8">

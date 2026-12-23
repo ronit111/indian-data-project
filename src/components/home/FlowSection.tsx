@@ -16,7 +16,8 @@ export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionPro
 
   return (
     <section ref={ref} id="flow" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -34,6 +35,8 @@ export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionPro
         >
           {'Revenue sources flow through the Central Government to spending heads. Wider bands mean larger amounts.'}
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="budget/flow" data={sankey}>
           <SankeyDiagram data={sankey} isVisible={isVisible} />
@@ -50,6 +53,7 @@ export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionPro
         <p className="source-attribution">
           {`Source: Union Budget ${sankey.year}, Budget at a Glance and Receipt Budget`}
         </p>
+        </div>
       </div>
     </section>
   );

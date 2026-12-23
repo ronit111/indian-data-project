@@ -38,7 +38,7 @@ export function DomainPanel({ panel, defaultOpen = true }: DomainPanelProps) {
           </span>
           {panel.dataAvailable && (
             <span
-              className="text-[10px] font-mono px-1.5 py-0.5 rounded"
+              className="text-xs font-mono px-1.5 py-0.5 rounded"
               style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}
             >
               {validMetrics.length} metrics

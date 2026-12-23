@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 const SECTION_COLORS: Record<string, string> = {
@@ -249,7 +248,6 @@ function MethodologyCard({ section, index }: { section: (typeof SECTIONS)[number
       }}
     >
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
         <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
           {section.title}

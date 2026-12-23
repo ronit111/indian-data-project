@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { GSDPData } from '../../lib/data/schema.ts';
@@ -43,9 +42,8 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
 
   return (
     <section ref={ref} id="percapita" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -63,6 +61,8 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
         >
           This is the punchline. When you divide by population, the hierarchy reshuffles — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is 8-9x. A worker in Goa produces in one month what a worker in Bihar produces in eight. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="states/percapita" data={data}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -76,7 +76,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
               nationalAvg={nationalAvg}
             />
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
                 Top 8 by per capita NSDP
               </p>
               <HorizontalBarChart
@@ -102,6 +102,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
         <p className="source-attribution">
           Source: {data.source} ({data.year})
         </p>
+        </div>
       </div>
     </section>
   );

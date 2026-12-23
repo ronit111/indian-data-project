@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { AreaChart, type AreaSeries, type OverlayLine } from '../viz/AreaChart.tsx';
 import type { ExternalData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -38,9 +37,8 @@ export function ExternalSection({ external }: ExternalSectionProps) {
 
   return (
     <section ref={ref} id="external" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -58,6 +56,8 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         >
           India's trade deficit is structural, not cyclical: we import oil, electronics, and gold; we export IT services and some manufacturing. The Current Account Deficit (CAD) is the gap between what India earns from the world and what it pays. Remittances from Indians working abroad are the single biggest cushion. Forex reserves are the war chest that keeps a global oil shock from immediately spiking your petrol price.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/external" data={external}>
           <AreaChart
@@ -74,7 +74,7 @@ export function ExternalSection({ external }: ExternalSectionProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-full"
+          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
           style={{
             background: 'var(--bg-raised)',
             border: 'var(--border-subtle)',
@@ -88,6 +88,7 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         <p className="source-attribution">
           Source: {external.source}
         </p>
+        </div>
       </div>
     </section>
   );

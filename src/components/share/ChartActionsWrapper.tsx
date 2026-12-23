@@ -181,9 +181,9 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
         style={{
           pointerEvents: hovered ? 'auto' : 'none',
           opacity: hovered ? 1 : 0,
-          background: 'rgba(6, 8, 15, 0.85)',
+          background: 'color-mix(in srgb, var(--bg-void) 85%, transparent)',
           backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(255, 255, 255, 0.06)',
+          border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
         }}
         onFocus={() => {
           if (!svgRef.current && containerRef.current) {
@@ -206,9 +206,9 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
           onClick={handleMobileShare}
           className="absolute top-2 right-2 z-10 md:hidden p-3 rounded-lg cursor-pointer"
           style={{
-            background: 'rgba(6, 8, 15, 0.85)',
+            background: 'color-mix(in srgb, var(--bg-void) 85%, transparent)',
             backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
             color: 'var(--text-muted)',
           }}
           aria-label="Share chart"

@@ -52,7 +52,7 @@ export function ExpenseInput() {
       {/* Total display */}
       <div className="text-center py-2">
         <p
-          className="text-xs uppercase tracking-wider mb-2"
+          className="text-xs mb-2"
           style={{ color: 'var(--text-muted)' }}
         >
           Monthly Expenses

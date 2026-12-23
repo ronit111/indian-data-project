@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { DotStrip } from '../viz/DotStrip.tsx';
@@ -58,9 +57,8 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
 
   return (
     <section ref={ref} id="crime-overview" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -80,10 +78,12 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
           {covidSpike && <> The 2020 spike to {(covidSpike.total / 100000).toFixed(1)}L reflects COVID-era enforcement — mass registrations under lockdown and disaster-management provisions — not a surge in conventional crime.</>}
           {' '}IPC (Indian Penal Code) crimes cover everyday offences (theft, assault, murder, fraud). SLL (Special & Local Laws) cover specific acts like drug offences and cybercrime. IPC makes up {latest ? Math.round(latest.ipc / latest.total * 100) : 61}% of the total. Note: IPC was replaced by BNS (Bharatiya Nyaya Sanhita) in July 2024; this data uses the IPC-era classification.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Trend chart */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Total cognizable crimes, 2014–2023 (IPC vs SLL)
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
@@ -98,7 +98,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
 
         {/* IPC Composition — DotStrip */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             IPC crime composition — what types dominate
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
@@ -114,7 +114,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         {/* State choropleth */}
         {choroData.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               State crime rates per lakh population — high rates often reflect better reporting, not worse safety
             </p>
             <ChartActionsWrapper registryKey="crime/overview" data={data}>
@@ -135,6 +135,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

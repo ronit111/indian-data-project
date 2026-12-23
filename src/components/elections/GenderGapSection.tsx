@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -45,9 +44,8 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
 
   return (
     <section ref={ref} id="gender-gap" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -65,9 +63,11 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         >
           Half the voters. {latest.womenMPs} out of {latest.totalSeats} MPs — just {latest.pct}%. The line on this chart is nearly flat across 67 years of elections. The highest was {peak.pct}% in {peak.year}. The 33% reservation law passed in 2023 after 27 years of failed attempts — but it won't take effect until after delimitation and a new Census, conditions that may not be met for a decade. The dashed line at 33% sits {gap.toFixed(1)} percentage points above where India actually is. That distance is not a gap. It is a structural failure.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <div className="mb-8">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Women MPs (% of total), 1957–2024 — dashed line = 33% reservation target
           </p>
           <ChartActionsWrapper registryKey="elections/gender-gap" data={data}>
@@ -115,6 +115,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

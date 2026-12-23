@@ -17,17 +17,17 @@ export interface DomainMeta {
 }
 
 export const DOMAIN_META: Record<DomainId, DomainMeta> = {
-  budget:      { name: 'Budget',           accent: '#FF6B35', route: '/budget' },
-  economy:     { name: 'Economy',          accent: '#4AEADC', route: '/economy' },
-  rbi:         { name: 'RBI',              accent: '#FFC857', route: '/rbi' },
-  states:      { name: 'State Finances',   accent: '#4ADE80', route: '/states' },
-  census:      { name: 'Census',           accent: '#8B5CF6', route: '/census' },
-  education:   { name: 'Education',        accent: '#3B82F6', route: '/education' },
-  employment:  { name: 'Employment',       accent: '#F59E0B', route: '/employment' },
-  healthcare:  { name: 'Healthcare',       accent: '#F43F5E', route: '/healthcare' },
-  environment: { name: 'Environment',      accent: '#14B8A6', route: '/environment' },
-  elections:   { name: 'Elections',         accent: '#6366F1', route: '/elections' },
-  crime:       { name: 'Crime & Safety',   accent: '#DC2626', route: '/crime' },
+  budget:      { name: 'Budget',           accent: 'var(--saffron)', route: '/budget' },
+  economy:     { name: 'Economy',          accent: 'var(--cyan)', route: '/economy' },
+  rbi:         { name: 'RBI',              accent: 'var(--gold)', route: '/rbi' },
+  states:      { name: 'State Finances',   accent: 'var(--emerald)', route: '/states' },
+  census:      { name: 'Census',           accent: 'var(--violet)', route: '/census' },
+  education:   { name: 'Education',        accent: 'var(--blue)', route: '/education' },
+  employment:  { name: 'Employment',       accent: 'var(--amber)', route: '/employment' },
+  healthcare:  { name: 'Healthcare',       accent: 'var(--rose)', route: '/healthcare' },
+  environment: { name: 'Environment',      accent: 'var(--teal)', route: '/environment' },
+  elections:   { name: 'Elections',         accent: 'var(--indigo)', route: '/elections' },
+  crime:       { name: 'Crime & Safety',   accent: 'var(--crimson)', route: '/crime' },
 };
 
 // ─── Link Definition ────────────────────────────────────────────────
@@ -210,20 +210,18 @@ export const CTA_RELATED_DOMAINS: Record<DomainId, RelatedDomainDef[]> = {
 
 export interface DomainCTAConfig {
   subtitle: string;
-  accentGradient: string;
-  accentTextColor: string;
 }
 
 export const DOMAIN_CTA_CONFIG: Record<DomainId, DomainCTAConfig> = {
-  budget:      { subtitle: '', accentGradient: '', accentTextColor: '' }, // Budget keeps its unique GlowCard CTA
-  economy:     { subtitle: 'Explore individual indicators across a decade of data, or read about our data sources and methodology.',                                                       accentGradient: 'linear-gradient(135deg, var(--cyan), #7CF5E9)',         accentTextColor: '#06080f' },
-  rbi:         { subtitle: 'Explore individual RBI indicators across monetary policy, liquidity, credit, and external sectors, or read about our data sources and methodology.',             accentGradient: 'linear-gradient(135deg, var(--gold), #FFE08A)',         accentTextColor: '#06080f' },
-  states:      { subtitle: 'Explore individual state indicators across GSDP, revenue, fiscal health, and per capita income, or read about our data sources and methodology.',               accentGradient: 'linear-gradient(135deg, var(--emerald), #86EFAC)',      accentTextColor: '#06080f' },
-  census:      { subtitle: 'Explore state-level indicators across population, health, literacy, and demographics, or read about our data sources and multi-vintage methodology.',            accentGradient: 'linear-gradient(135deg, var(--violet), var(--violet-light))', accentTextColor: '#fff' },
-  education:   { subtitle: 'Explore state-level indicators across enrollment, quality, infrastructure, and spending, or read about our data sources and methodology.',                       accentGradient: 'linear-gradient(135deg, var(--blue), var(--blue-light))',     accentTextColor: '#fff' },
-  employment:  { subtitle: 'Explore state-level indicators across unemployment, participation, sectoral employment, and informality, or read about our data sources and methodology.',       accentGradient: 'linear-gradient(135deg, var(--amber), var(--amber-light))',   accentTextColor: '#fff' },
-  healthcare:  { subtitle: 'Explore state-level indicators across infrastructure, spending, immunization, and disease burden, or read about our data sources and methodology.',              accentGradient: 'linear-gradient(135deg, var(--rose), var(--rose-light))',     accentTextColor: '#fff' },
-  environment: { subtitle: 'Explore state-level indicators across air quality, forests, energy, and water, or read about our data sources and methodology.',                                 accentGradient: 'linear-gradient(135deg, var(--teal), var(--teal-light))',     accentTextColor: '#fff' },
-  elections:   { subtitle: 'Explore state-level election data, or read about our sources and how we compiled 67 years of Lok Sabha results.',                                                accentGradient: 'linear-gradient(135deg, var(--indigo), var(--indigo-light))', accentTextColor: '#fff' },
-  crime:       { subtitle: 'Explore state-level crime indicators, or read about our NCRB sources and the limitations of FIR-based data.',                                                   accentGradient: 'linear-gradient(135deg, var(--crimson), var(--crimson-light))', accentTextColor: '#fff' },
+  budget:      { subtitle: '', }, // the budget story passes its own actions
+  economy:     { subtitle: 'Explore individual indicators across a decade of data, or read about our data sources and methodology.', },
+  rbi:         { subtitle: 'Explore individual RBI indicators across monetary policy, liquidity, credit, and external sectors, or read about our data sources and methodology.', },
+  states:      { subtitle: 'Explore individual state indicators across GSDP, revenue, fiscal health, and per capita income, or read about our data sources and methodology.', },
+  census:      { subtitle: 'Explore state-level indicators across population, health, literacy, and demographics, or read about our data sources and multi-vintage methodology.', },
+  education:   { subtitle: 'Explore state-level indicators across enrollment, quality, infrastructure, and spending, or read about our data sources and methodology.', },
+  employment:  { subtitle: 'Explore state-level indicators across unemployment, participation, sectoral employment, and informality, or read about our data sources and methodology.', },
+  healthcare:  { subtitle: 'Explore state-level indicators across infrastructure, spending, immunization, and disease burden, or read about our data sources and methodology.', },
+  environment: { subtitle: 'Explore state-level indicators across air quality, forests, energy, and water, or read about our data sources and methodology.', },
+  elections:   { subtitle: 'Explore state-level election data, or read about our sources and how we compiled 67 years of Lok Sabha results.', },
+  crime:       { subtitle: 'Explore state-level crime indicators, or read about our NCRB sources and the limitations of FIR-based data.', },
 };

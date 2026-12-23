@@ -95,14 +95,14 @@ export default function StoryKitsPage() {
                               href={getEmbedUrl(parts[0], parts.slice(1).join('/'))}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[10px] px-2 py-1 rounded"
+                              className="text-xs px-2 py-1 rounded"
                               style={{ background: 'var(--bg-hover)', color: 'var(--cyan)' }}
                             >
                               Preview
                             </a>
                             <a
                               href={getPermalink(parts[0], parts.slice(1).join('/'))}
-                              className="text-[10px] px-2 py-1 rounded"
+                              className="text-xs px-2 py-1 rounded"
                               style={{ background: 'var(--bg-hover)', color: 'var(--text-muted)' }}
                             >
                               Permalink
@@ -120,7 +120,7 @@ export default function StoryKitsPage() {
                 {/* Story angles */}
                 <div className="mb-8">
                   <h3
-                    className="text-sm font-bold uppercase tracking-wider mb-3"
+                    className="text-sm font-bold mb-3"
                     style={{ color: 'var(--text-muted)' }}
                   >
                     Suggested Story Angles
@@ -133,8 +133,8 @@ export default function StoryKitsPage() {
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         <span
-                          className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold"
-                          style={{ background: `${activeKit.accent}20`, color: activeKit.accent }}
+                          className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
+                          style={{ background: `color-mix(in srgb, ${activeKit.accent} 13%, transparent)`, color: activeKit.accent }}
                         >
                           {i + 1}
                         </span>
@@ -145,8 +145,8 @@ export default function StoryKitsPage() {
                 </div>
 
                 {/* Sources */}
-                <div className="flex items-center gap-2 text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                  <span className="font-bold uppercase tracking-wider">Sources:</span>
+                <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
+                  <span className="font-bold">Sources:</span>
                   {activeKit.dataSources.join(' · ')}
                   <span className="ml-auto">Updated {activeKit.lastUpdated}</span>
                 </div>

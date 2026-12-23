@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 const SECTIONS = [
@@ -170,7 +169,6 @@ function MethodSection({ section, index }: { section: typeof SECTIONS[number]; i
   return (
     <section ref={ref} className="composition">
       <div className="max-w-3xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={index + 1} className="mb-4 block" isVisible={isVisible} />
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}

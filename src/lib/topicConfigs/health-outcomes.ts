@@ -67,9 +67,9 @@ export const healthOutcomes: TopicDef = {
           if (!h) return null;
           return [
             { label: 'Govt Beds / 1,000', value: `${h.hospitalBedsPer1000}`, accent: '#EC4899' },
-            { label: 'Physicians / 1,000', value: `${h.physiciansPer1000}`, accent: '#F43F5E' },
-            { label: 'Health Spend (% GDP)', value: `${h.healthExpGDP}%`, accent: '#8B5CF6' },
-            { label: 'Out-of-Pocket', value: `${h.outOfPocketPct}%`, accent: '#F59E0B' },
+            { label: 'Physicians / 1,000', value: `${h.physiciansPer1000}`, accent: 'var(--rose)' },
+            { label: 'Health Spend (% GDP)', value: `${h.healthExpGDP}%`, accent: 'var(--violet)' },
+            { label: 'Out-of-Pocket', value: `${h.outOfPocketPct}%`, accent: 'var(--amber)' },
           ];
         },
       }],
@@ -83,11 +83,11 @@ export const healthOutcomes: TopicDef = {
       domains: ['healthcare', 'budget'],
       sources: ['NHP 2022', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Health Expenditure (% of GDP)', unit: '%', accent: '#8B5CF6',
+        chartType: 'line', chartTitle: 'Health Expenditure (% of GDP)', unit: '%', accent: 'var(--violet)',
         extractData: (bag) => {
           const d = hcSpending(bag);
           if (!d?.govtHealthExpTimeSeries?.length || d.govtHealthExpTimeSeries.length < 3) return null;
-          return [{ name: 'Govt Health Exp', color: '#8B5CF6', data: d.govtHealthExpTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'Govt Health Exp', color: 'var(--violet)', data: d.govtHealthExpTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [

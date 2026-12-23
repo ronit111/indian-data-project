@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import type { EconomySummary } from '../../lib/data/schema.ts';
 
 interface OutlookSectionProps {
@@ -41,9 +40,8 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
 
   return (
     <section ref={ref} id="outlook" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={6} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -61,6 +59,8 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         >
           Growth is projected to stay fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 60% of Indians in rural areas, the ~43% still in agriculture, and the young people entering the workforce at 1.2 crore a year. These are the four numbers that set the challenge.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {cards.map((card, i) => (
@@ -90,6 +90,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         <p className="source-attribution">
           Source: {summary.source}
         </p>
+        </div>
       </div>
     </section>
   );

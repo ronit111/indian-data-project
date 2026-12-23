@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { EnergyData } from '../../lib/data/schema.ts';
@@ -45,9 +44,8 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
 
   return (
     <section ref={ref} id="carbon-footprint" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -65,6 +63,8 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
         >
           India emits about 1.9 tonnes of CO₂ (carbon dioxide) per person per year — well below the US (14) and China (8), as of 2022. But with 1.4 billion people, the total ranks 3rd globally. India needs energy to develop, yet is among the most climate-vulnerable nations.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Peer reference context */}
         <motion.div
@@ -93,7 +93,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
 
         {co2Series.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               CO₂ emissions per capita (tonnes)
             </p>
             <ChartActionsWrapper registryKey="environment/carbon-footprint" data={data}>
@@ -109,7 +109,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
 
         {coalSeries.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Electricity from coal (%)
             </p>
             <ChartActionsWrapper registryKey="environment/carbon-footprint" data={data}>
@@ -140,6 +140,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

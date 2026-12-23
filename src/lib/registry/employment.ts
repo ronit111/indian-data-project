@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { ParticipationData, SectoralData, UnemploymentData } from '../data/schema.ts';
 
 const DOMAIN = 'employment';
-const ACCENT = '#F59E0B';
+const ACCENT = 'var(--amber)';
 const YEAR = '2025-26';
 const base = `/data/employment/${YEAR}`;
 

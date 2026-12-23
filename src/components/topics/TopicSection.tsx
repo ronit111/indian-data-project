@@ -1,5 +1,4 @@
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import { DomainBadges } from './DomainBadges.tsx';
 import { DeepLinks } from './DeepLinks.tsx';
@@ -18,7 +17,6 @@ export function TopicSection({ section, bag, topicId }: TopicSectionProps) {
 
   return (
     <section ref={ref} id={section.id} className="py-16 md:py-24 max-w-4xl mx-auto px-6 sm:px-8">
-      <SectionNumber number={section.sectionNumber} isVisible={isVisible} />
 
       <h2
         className="text-2xl sm:text-3xl font-bold mt-4 mb-3"

@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { InfrastructureData, HealthSpendingData, DiseaseData } from '../data/schema.ts';
 
 const DOMAIN = 'healthcare';
-const ACCENT = '#F43F5E';
+const ACCENT = 'var(--rose)';
 const YEAR = '2025-26';
 const base = `/data/healthcare/${YEAR}`;
 

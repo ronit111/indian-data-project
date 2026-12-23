@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -60,7 +59,7 @@ function GenderGapChart({
               />
             </div>
             {/* Center divider */}
-            <div className="w-px h-full flex-shrink-0" style={{ background: 'rgba(255,255,255,0.1)' }} />
+            <div className="w-px h-full flex-shrink-0" style={{ background: 'color-mix(in srgb, var(--ink) 20%, transparent)' }} />
             {/* Male bar */}
             <div className="flex-1">
               <motion.div
@@ -73,7 +72,7 @@ function GenderGapChart({
             </div>
           </div>
           <span
-            className="text-[10px] font-mono flex-shrink-0"
+            className="text-xs font-mono flex-shrink-0"
             style={{ width: '36px', color: 'var(--saffron)', textAlign: 'right' }}
           >
             {s.genderGap.toFixed(0)} pts
@@ -82,7 +81,7 @@ function GenderGapChart({
       ))}
       <div className="flex items-center gap-2 mt-3">
         <span style={{ width: '100px' }} />
-        <div className="flex-1 flex justify-between text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>
+        <div className="flex-1 flex justify-between text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-sm" style={{ background: 'var(--violet-light)' }} />
             Female
@@ -92,7 +91,7 @@ function GenderGapChart({
             Male
           </span>
         </div>
-        <span className="text-[10px] font-mono" style={{ width: '36px', color: 'var(--text-muted)', textAlign: 'right' }}>
+        <span className="text-xs font-mono" style={{ width: '36px', color: 'var(--text-muted)', textAlign: 'right' }}>
           Gap (pts)
         </span>
       </div>
@@ -127,9 +126,8 @@ export function LiteracySection({ data }: LiteracySectionProps) {
 
   return (
     <section ref={ref} id="literacy" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -147,11 +145,13 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         >
           Kerala's literacy rate approaches 94%, rivaling developed nations. Bihar sits near 62%. The gender gap is narrowing — from 26 percentage points in 2001 to about 14 now — but it remains the defining divide.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* National trend */}
         {hasTimeSeries && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Literacy Rate Trend (% of adults 15+)
             </p>
             <ChartActionsWrapper registryKey="census/literacy" data={data}>
@@ -168,7 +168,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         {/* Gender gap butterfly chart */}
         {data.states.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-4" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-4" style={{ color: 'var(--text-muted)' }}>
               Gender Literacy Gap by State — Census 2011 (percentage points)
             </p>
             <ChartActionsWrapper registryKey="census/literacy" data={data}>
@@ -180,7 +180,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         {/* State choropleth replacing the 20-bar ranking */}
         {choroData.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Overall Literacy Rate by State — Census 2011
             </p>
             <ChartActionsWrapper registryKey="census/literacy" data={data}>
@@ -203,6 +203,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

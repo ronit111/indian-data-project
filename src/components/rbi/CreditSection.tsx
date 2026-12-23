@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { LineChart } from '../viz/LineChart.tsx';
 import type { CreditData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -14,9 +13,8 @@ export function CreditSection({ data }: CreditSectionProps) {
 
   return (
     <section ref={ref} id="credit" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -34,6 +32,8 @@ export function CreditSection({ data }: CreditSectionProps) {
         >
           Credit growth is the real-economy consequence of monetary policy. When the repo rate drops, banks lend more. Private credit as a share of GDP has more than doubled over two decades — meaning more Indians now have access to formal home loans, business capital, and personal credit than ever before. But retail loans (home, car, personal) have surged while agricultural credit has lagged, revealing who actually benefits from cheap money.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="rbi/credit" data={data}>
           <LineChart
@@ -54,6 +54,7 @@ export function CreditSection({ data }: CreditSectionProps) {
         <p className="source-attribution">
           Source: {data.privateCreditPctGDP.source}
         </p>
+        </div>
       </div>
     </section>
   );

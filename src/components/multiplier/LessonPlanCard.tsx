@@ -23,13 +23,13 @@ export function LessonPlanCard({ plan }: LessonPlanCardProps) {
         {/* Class + subject badges */}
         <div className="flex items-center gap-2 mb-3">
           <span
-            className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-            style={{ background: `${plan.accent}20`, color: plan.accent }}
+            className="px-2 py-0.5 rounded-md text-xs font-bold"
+            style={{ background: `color-mix(in srgb, ${plan.accent} 13%, transparent)`, color: plan.accent }}
           >
             Class {plan.class}
           </span>
           <span
-            className="px-2 py-0.5 rounded-full text-[10px] font-medium"
+            className="px-2 py-0.5 rounded-md text-xs font-medium"
             style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
           >
             {SUBJECT_LABELS[plan.subject] ?? plan.subject}
@@ -42,7 +42,7 @@ export function LessonPlanCard({ plan }: LessonPlanCardProps) {
         <p className="text-xs mb-3 line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
           {plan.subtitle}
         </p>
-        <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
           {plan.charts.length} visualizations · {plan.chapter}
         </p>
       </div>

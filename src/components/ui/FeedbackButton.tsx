@@ -55,7 +55,7 @@ export function FeedbackButton() {
           className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-all duration-150 shadow-lg"
           style={{
             background: 'var(--bg-surface)',
-            border: '1px solid rgba(255,255,255,0.08)',
+            border: '1px solid color-mix(in srgb, var(--ink) 16%, transparent)',
             color: 'var(--text-muted)',
           }}
           aria-label="Report incorrect data"

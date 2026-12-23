@@ -19,9 +19,9 @@ export function DeepLinks({ links }: DeepLinksProps) {
             to={link.route}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium no-underline transition-[filter] duration-150 hover:brightness-125"
             style={{
-              background: `${accent}12`,
+              background: `color-mix(in srgb, ${accent} 7%, transparent)`,
               color: accent,
-              border: `1px solid ${accent}20`,
+              border: `1px solid color-mix(in srgb, ${accent} 13%, transparent)`,
             }}
           >
             {link.label}

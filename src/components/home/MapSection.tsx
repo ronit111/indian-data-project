@@ -24,22 +24,10 @@ export function MapSection({ statewise }: MapSectionProps) {
   );
 
   return (
-    <section ref={ref} id="map" className="composition relative overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
-      {/* Atmospheric glow behind the map */}
-      <div
-        className="absolute top-1/2 right-1/4 -translate-y-1/2 pointer-events-none"
-        style={{
-          width: '800px',
-          height: '800px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(74,234,220,0.06) 0%, rgba(255,107,53,0.03) 40%, transparent 70%)',
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid md:grid-cols-[1fr_2.2fr] gap-12 items-start">
+    <section ref={ref} id="map" className="composition">
+      <div className="story-section">
           {/* Annotation panel */}
-          <div className="md:sticky md:top-24">
+          <div className="story-head">
             <motion.h2
               initial={{ opacity: 0, y: 16 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -64,16 +52,16 @@ export function MapSection({ statewise }: MapSectionProps) {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
               className="space-y-4"
             >
-              <div className="rounded-lg p-4" style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}>
-                <p className="text-caption uppercase tracking-wider mb-1">{'Largest share'}</p>
+              <div className="story-fact">
+                <p className="text-caption mb-1">{'Largest share'}</p>
                 <p className="font-semibold text-base" style={{ color: 'var(--saffron)' }}>{topState.name}</p>
                 <p className="font-mono text-sm" style={{ color: 'var(--text-secondary)' }}>
                   ₹{formatIndianNumber(topState.transfer)} Cr
                 </p>
               </div>
 
-              <div className="rounded-lg p-4" style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}>
-                <p className="text-caption uppercase tracking-wider mb-1">{'Highest per person'}</p>
+              <div className="story-fact">
+                <p className="text-caption mb-1">{'Highest per person'}</p>
                 <p className="font-semibold text-base" style={{ color: 'var(--cyan)' }}>{topPerCapita.name}</p>
                 <p className="font-mono text-sm" style={{ color: 'var(--text-secondary)' }}>
                   ₹{formatIndianNumber(topPerCapita.perCapita)}/person
@@ -86,13 +74,13 @@ export function MapSection({ statewise }: MapSectionProps) {
             </p>
           </div>
 
-          {/* Full-width choropleth */}
+          <div className="story-body">
           <ChartActionsWrapper registryKey="budget/map" data={statewise}>
             <ChoroplethMap states={statewise.states} isVisible={isVisible} />
           </ChartActionsWrapper>
 
           <CrossDomainLink domain="budget" sectionId="map" />
-        </div>
+          </div>
       </div>
     </section>
   );

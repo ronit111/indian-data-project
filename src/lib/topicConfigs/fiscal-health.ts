@@ -35,7 +35,7 @@ export const fiscalHealth: TopicDef = {
   title: "India's Fiscal Health",
   subtitle:
     'The budget borrows, the RBI manages rates, and the economy grows — is the math adding up?',
-  accent: '#FF6B35',
+  accent: 'var(--saffron)',
   contributingDomains: ['budget', 'economy', 'rbi', 'states'],
   requiredData: [
     'budget/summary',
@@ -116,14 +116,14 @@ export const fiscalHealth: TopicDef = {
           chartType: 'area',
           chartTitle: 'Real GDP Growth (%)',
           unit: '%',
-          accent: '#4AEADC',
+          accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = gdpGrowth(bag);
             if (!d?.series?.length || d.series.length < 3) return null;
             return [
               {
                 name: 'GDP Growth',
-                color: '#4AEADC',
+                color: 'var(--cyan)',
                 data: d.series.map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -152,14 +152,14 @@ export const fiscalHealth: TopicDef = {
           chartType: 'area',
           chartTitle: 'Fiscal Deficit (% of GDP)',
           unit: '% of GDP',
-          accent: '#FF6B35',
+          accent: 'var(--saffron)',
           extractData: (bag) => {
             const d = fiscal(bag);
             if (!d?.series?.length || d.series.length < 3) return null;
             return [
               {
                 name: 'Fiscal Deficit',
-                color: '#FF6B35',
+                color: 'var(--saffron)',
                 data: d.series.map((p) => ({
                   label: p.year,
                   value: p.fiscalDeficitPctGDP,
@@ -189,14 +189,14 @@ export const fiscalHealth: TopicDef = {
           chartType: 'line',
           chartTitle: 'Repo Rate History',
           unit: '%',
-          accent: '#4AEADC',
+          accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = monetaryPolicy(bag);
             if (!d?.decisions?.length || d.decisions.length < 3) return null;
             return [
               {
                 name: 'Repo Rate',
-                color: '#4AEADC',
+                color: 'var(--cyan)',
                 data: d.decisions.map((p) => ({
                   label: p.date,
                   value: p.rate,

@@ -22,12 +22,12 @@ const INDICATOR_COLORS: Record<string, string> = {
   'gdp-growth': 'var(--cyan)',
   'cpi-inflation': 'var(--saffron)',
   'fiscal-deficit': 'var(--gold)',
-  'revenue-deficit': 'var(--saffron-light, #ff8c5a)',
+  'revenue-deficit': 'var(--saffron-light)',
   'exports-pct-gdp': 'var(--cyan)',
   'imports-pct-gdp': 'var(--saffron)',
-  'agri-va-pct-gdp': '#4AEADC',
-  'industry-va-pct-gdp': '#FF6B35',
-  'services-va-pct-gdp': '#FFC857',
+  'agri-va-pct-gdp': 'var(--cyan)',
+  'industry-va-pct-gdp': 'var(--saffron)',
+  'services-va-pct-gdp': 'var(--gold)',
 };
 
 const stagger = {
@@ -138,7 +138,7 @@ export default function EconomyExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--cyan)', color: '#06080f', border: 'none' }}
+              style={{ background: 'var(--cyan)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>

@@ -15,7 +15,7 @@ export function EMIBreakdownDisplay({ breakdown, loanAmount }: EMIBreakdownDispl
     <div className="space-y-6">
       {/* Hero EMI */}
       <div className="text-center">
-        <p className="text-xs uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs mb-2" style={{ color: 'var(--text-muted)' }}>
           Monthly EMI
         </p>
         <p
@@ -83,7 +83,7 @@ function StatCell({ label, value, subtitle, accent }: { label: string; value: st
       className="rounded-lg p-3"
       style={{ background: 'var(--bg-surface)', border: 'var(--border-subtle)' }}
     >
-      <p className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+      <p className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
         {label}
       </p>
       <p
@@ -93,7 +93,7 @@ function StatCell({ label, value, subtitle, accent }: { label: string; value: st
         {value}
       </p>
       {subtitle && (
-        <p className="text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>{subtitle}</p>
+        <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{subtitle}</p>
       )}
     </div>
   );

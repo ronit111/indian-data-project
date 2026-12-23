@@ -23,7 +23,7 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
             borderLeft: '3px solid var(--saffron)',
           }}
         >
-          <p className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
             Total Tax
           </p>
           <p className="text-xl md:text-2xl font-bold font-mono" style={{ color: 'var(--saffron)' }}>
@@ -37,7 +37,7 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
             borderLeft: '3px solid var(--cyan)',
           }}
         >
-          <p className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
             Effective Rate
           </p>
           <p className="text-xl md:text-2xl font-bold font-mono" style={{ color: 'var(--cyan)' }}>
@@ -54,7 +54,7 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
           className="rounded-lg px-4 py-3"
           style={{
             background: 'var(--positive-dim)',
-            border: '1px solid rgba(52, 211, 153, 0.2)',
+            border: '1px solid color-mix(in srgb, var(--positive) 20%, transparent)',
           }}
         >
           <p className="text-sm" style={{ color: 'var(--positive)' }}>

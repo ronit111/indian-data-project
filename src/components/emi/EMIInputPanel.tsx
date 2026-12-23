@@ -41,7 +41,7 @@ export function EMIInputPanel({ effectiveRate, repoRate, spread }: EMIInputPanel
 
       {/* Hero amount display */}
       <div className="text-center py-2">
-        <p className="text-xs uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>Loan Amount</p>
+        <p className="text-xs mb-2" style={{ color: 'var(--text-muted)' }}>Loan Amount</p>
         <p className="font-mono font-extrabold leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--text-primary)' }}>
           <motion.span>{displayAmount}</motion.span>
         </p>
@@ -69,7 +69,7 @@ export function EMIInputPanel({ effectiveRate, repoRate, spread }: EMIInputPanel
       {/* Tenure slider */}
       <div>
         <div className="flex justify-between items-baseline mb-2">
-          <span className="text-xs uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Tenure</span>
+          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Tenure</span>
           <span className="font-mono font-bold text-lg" style={{ color: 'var(--text-primary)' }}>
             {tenureYears} {tenureYears === 1 ? 'year' : 'years'}
           </span>
@@ -93,7 +93,7 @@ export function EMIInputPanel({ effectiveRate, repoRate, spread }: EMIInputPanel
         style={{ background: 'var(--bg-surface)', border: 'var(--border-subtle)' }}
       >
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Interest Rate</span>
+          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Interest Rate</span>
           <span className="font-mono font-bold" style={{ color: 'var(--gold)' }}>
             {(customRate ?? effectiveRate).toFixed(2)}%
           </span>

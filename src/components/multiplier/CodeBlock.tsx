@@ -21,7 +21,7 @@ export function CodeBlock({ code, language, copyable = true }: CodeBlockProps) {
         className="flex items-center justify-between px-4 py-2 text-xs"
         style={{ background: 'var(--bg-hover)', color: 'var(--text-muted)' }}
       >
-        <span className="font-mono uppercase tracking-wider">{language}</span>
+        <span className="font-mono">{language}</span>
         {copyable && (
           <button
             onClick={handleCopy}

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
 import type { ForexData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -30,9 +29,8 @@ export function ForexSection({ data }: ForexSectionProps) {
 
   return (
     <section ref={ref} id="forex" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -50,6 +48,8 @@ export function ForexSection({ data }: ForexSectionProps) {
         >
           Forex reserves — foreign currency assets, gold, and IMF holdings — are India's insurance policy against the world. At current levels they cover roughly 10 months of imports: meaning even if India earned nothing from exports for 10 months, it could still pay for oil, electronics, and essentials. These reserves exist because of 1991, when India ran out of foreign currency and had to pledge its gold to the Bank of England to avoid default. That crisis built the institutional determination to never be that exposed again.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="rbi/forex" data={data}>
           <AreaChart
@@ -64,7 +64,7 @@ export function ForexSection({ data }: ForexSectionProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-full"
+          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
           style={{
             background: 'var(--bg-raised)',
             border: 'var(--border-subtle)',
@@ -78,6 +78,7 @@ export function ForexSection({ data }: ForexSectionProps) {
         <p className="source-attribution">
           Source: {data.reservesUSD.source}
         </p>
+        </div>
       </div>
     </section>
   );

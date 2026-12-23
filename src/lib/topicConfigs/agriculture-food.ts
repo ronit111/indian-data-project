@@ -54,8 +54,8 @@ export const agricultureFood: TopicDef = {
           const MIN_POINTS = 3;
           const series = [];
           if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: '#22C55E', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
-          if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: '#F59E0B', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
-          if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: '#3B82F6', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: 'var(--amber)', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: 'var(--blue)', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;
         },
       }],
@@ -75,9 +75,9 @@ export const agricultureFood: TopicDef = {
           const b = budgetSummary(bag);
           if (!e && !b) return null;
           return [
-            { label: 'CPI Inflation', value: e ? `${e.cpiInflation}%` : '—', accent: '#FFC857' },
-            { label: 'GDP Growth', value: e ? `${e.realGDPGrowth}%` : '—', accent: '#4AEADC' },
-            { label: 'Fiscal Deficit', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: '#FF6B35' },
+            { label: 'CPI Inflation', value: e ? `${e.cpiInflation}%` : '—', accent: 'var(--gold)' },
+            { label: 'GDP Growth', value: e ? `${e.realGDPGrowth}%` : '—', accent: 'var(--cyan)' },
+            { label: 'Fiscal Deficit', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: 'var(--saffron)' },
           ];
         },
       }],
@@ -100,8 +100,8 @@ export const agricultureFood: TopicDef = {
           if (!e) return null;
           return [
             { label: 'Forest Cover', value: `${e.forestPct}%`, accent: '#22C55E' },
-            { label: 'CO₂ / Capita', value: `${e.co2PerCapita} t`, accent: '#14B8A6' },
-            { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: '#F43F5E' },
+            { label: 'CO₂ / Capita', value: `${e.co2PerCapita} t`, accent: 'var(--teal)' },
+            { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: 'var(--rose)' },
             { label: 'Renewables', value: `${e.renewablesPct}%`, accent: '#06B6D4' },
           ];
         },

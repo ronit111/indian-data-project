@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 const SECTIONS = [
@@ -69,11 +68,11 @@ const SECTIONS = [
             <span><strong>INC (Congress)</strong> — Indian National Congress and its historical factions (Congress(I), Congress(O) etc.).</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#FF6B35' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
             <span><strong>BJP</strong> — Bharatiya Janata Party. Includes Jan Sangh (pre-1980, its predecessor).</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#DC2626' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--crimson)' }} />
             <span><strong>Left</strong> — CPI, CPI(M), RSP, Forward Bloc, and other Left parties.</span>
           </li>
           <li className="flex gap-3 items-start">
@@ -81,7 +80,7 @@ const SECTIONS = [
             <span><strong>Janata Family</strong> — Janata Party, Janata Dal, JD(U), RJD, JD(S), INLD. The "merger and split" family from 1977 onward.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#14B8A6' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--teal)' }} />
             <span><strong>Regional</strong> — DMK, AIADMK, TMC, TDP, BJD, Shiv Sena, YSRCP, NCP, TRS/BRS, AGP, etc. Parties with strong state-level bases.</span>
           </li>
           <li className="flex gap-3 items-start">
@@ -181,7 +180,6 @@ function MethodSection({ section, index }: { section: typeof SECTIONS[number]; i
   return (
     <section ref={ref} className="composition">
       <div className="max-w-3xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={index + 1} className="mb-4 block" isVisible={isVisible} />
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}

@@ -156,7 +156,7 @@ export default function EmploymentExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--amber)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--amber)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>

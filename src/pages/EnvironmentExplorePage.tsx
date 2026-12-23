@@ -149,7 +149,7 @@ export default function EnvironmentExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--teal)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--teal)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>

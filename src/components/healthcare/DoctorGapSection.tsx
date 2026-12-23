@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import type { InfrastructureData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -23,9 +22,8 @@ export function DoctorGapSection({ data }: DoctorGapSectionProps) {
 
   return (
     <section ref={ref} id="doctor-gap" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={6} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -43,10 +41,12 @@ export function DoctorGapSection({ data }: DoctorGapSectionProps) {
         >
           State-level variation in doctor availability is extreme. Kerala has nearly 8x more doctors per capita than Bihar. Rural areas are severely underserved.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {choroData.length > 0 && (
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Doctors per 10,000 population by state
             </p>
             <ChartActionsWrapper registryKey="healthcare/doctor-gap" data={data}>
@@ -67,6 +67,7 @@ export function DoctorGapSection({ data }: DoctorGapSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -24,9 +23,8 @@ export function JusticeSection({ data }: JusticeSectionProps) {
 
   return (
     <section ref={ref} id="justice-pipeline" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={6} className="mb-6 block" isVisible={isVisible} />
-
+      <div className="story-section">
+        <div className="story-head">
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -44,10 +42,12 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         >
           15 out of 100. That is the number you should carry with you. For every 100 crimes reported in 2023, courts delivered 15 convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Justice funnel */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             How cases drain away — 2023 police and court disposals (same-year cross-section, not one cohort)
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
@@ -68,7 +68,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
 
         {/* Conviction rate bullet */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Conviction rate — India vs reasonable benchmark
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
@@ -92,7 +92,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             className="p-5 rounded-xl"
             style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
           >
-            <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
               Avg Trial Duration
             </p>
             <p className="text-3xl font-mono font-bold" style={{ color: 'var(--crimson)' }}>
@@ -106,7 +106,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             className="p-5 rounded-xl"
             style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
           >
-            <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
               Judges per Million
             </p>
             <p className="text-3xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -120,7 +120,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             className="p-5 rounded-xl"
             style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
           >
-            <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
               Pending Cases
             </p>
             <p className="text-3xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -156,6 +156,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

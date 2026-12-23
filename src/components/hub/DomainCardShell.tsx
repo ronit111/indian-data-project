@@ -59,7 +59,7 @@ export function DomainCardShell({
         <div
           className="absolute inset-0 rounded-2xl opacity-20 group-hover:opacity-50"
           style={{
-            background: `linear-gradient(135deg, ${accentColor}, transparent 40%, ${accentColor}40 80%, transparent)`,
+            background: `linear-gradient(135deg, ${accentColor}, transparent 40%, color-mix(in srgb, ${accentColor} 25%, transparent) 80%, transparent)`,
             transition: 'opacity 0.4s ease',
           }}
         />
@@ -67,7 +67,7 @@ export function DomainCardShell({
         <div
           className="absolute -inset-2 rounded-2xl opacity-0 group-hover:opacity-100 blur-2xl pointer-events-none"
           style={{
-            background: `linear-gradient(135deg, ${accentColor}12, ${accentColor}08)`,
+            background: `linear-gradient(135deg, color-mix(in srgb, ${accentColor} 7%, transparent), ${accentColor}08)`,
             transition: 'opacity 0.4s ease',
           }}
         />
@@ -93,7 +93,7 @@ export function DomainCardShell({
               />
 
               <div className="relative z-10">
-                <span className="text-section-num tracking-[0.15em] uppercase mb-4 block">
+                <span className="text-section-num mb-4 block">
                   {sectionNumber} — Data Story
                 </span>
                 <h2
@@ -128,7 +128,7 @@ export function DomainCardShell({
             {/* Right: key stats */}
             <div
               className="p-8 md:p-10 flex flex-col justify-center gap-7 border-t md:border-t-0 md:border-l"
-              style={{ borderColor: 'rgba(255,255,255,0.06)' }}
+              style={{ borderColor: 'color-mix(in srgb, var(--ink) 12%, transparent)' }}
             >
               {stats.map((stat, i) => (
                 <motion.div
@@ -137,7 +137,7 @@ export function DomainCardShell({
                   animate={isVisible ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.1 }}
                 >
-                  <p className="text-caption uppercase tracking-wider mb-1">{stat.label}</p>
+                  <p className="text-caption mb-1">{stat.label}</p>
                   <p className="font-mono font-bold text-xl" style={{ color: stat.color }}>
                     {stat.value}
                   </p>

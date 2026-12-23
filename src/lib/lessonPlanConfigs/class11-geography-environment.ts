@@ -4,7 +4,7 @@ export const CLASS11_GEOGRAPHY_ENVIRONMENT: LessonPlanDef = {
   id: 'class11-geography-environment',
   title: 'Environmental Concerns in India',
   subtitle: 'Air quality, forests, energy transition, and water stress — India\'s environmental challenges in data.',
-  accent: '#14B8A6',
+  accent: 'var(--teal)',
   subject: 'geography',
   class: 11,
   chapter: 'Chapter: Environment and Natural Resources / Hazards and Disasters (NCERT Geography)',

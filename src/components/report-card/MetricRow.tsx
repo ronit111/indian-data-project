@@ -21,9 +21,9 @@ function formatMetricValue(value: number, unit: string): string {
 
 const QUARTILE_COLORS: Record<number, string> = {
   1: '#10B981', // green — top 25%
-  2: '#FFC857', // gold — 25-50%
-  3: '#F59E0B', // amber — 50-75%
-  4: '#EF4444', // red — bottom 25%
+  2: 'var(--gold)', // gold — 25-50%
+  3: 'var(--amber)', // amber — 50-75%
+  4: 'var(--crimson-light)', // red — bottom 25%
 };
 
 const QUARTILE_LABELS: Record<number, string> = {
@@ -59,7 +59,7 @@ export function MetricRow({ metric, index }: MetricRowProps) {
               {def.label}
             </span>
             <span
-              className="text-[10px] font-mono px-1.5 py-0.5 rounded-full font-medium"
+              className="text-xs font-mono px-1.5 py-0.5 rounded-md font-medium"
               style={{
                 background: quartileColor + '20',
                 color: quartileColor,
@@ -69,7 +69,7 @@ export function MetricRow({ metric, index }: MetricRowProps) {
             </span>
           </div>
           {nationalAvg != null && (
-            <p className="text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
               National avg: {formatMetricValue(nationalAvg, def.unit)}
             </p>
           )}
@@ -84,7 +84,7 @@ export function MetricRow({ metric, index }: MetricRowProps) {
             {formatMetricValue(value, def.unit)}
           </span>
           <p
-            className="text-[10px]"
+            className="text-xs"
             style={{ color: quartileColor }}
           >
             {QUARTILE_LABELS[quartile]}

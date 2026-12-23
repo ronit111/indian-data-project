@@ -145,11 +145,11 @@ export default function CrimeExplorerPage() {
             <button
               key={cat.id}
               onClick={() => { setCategory(cat.id); setIndicatorId(null); }}
-              className="px-3 py-1.5 rounded-full text-xs font-medium transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium transition-colors"
               style={{
                 background: selectedCategory === cat.id ? 'var(--crimson-dim)' : 'var(--bg-raised)',
                 color: selectedCategory === cat.id ? 'var(--crimson-light)' : 'var(--text-secondary)',
-                border: selectedCategory === cat.id ? '1px solid rgba(220,38,38,0.3)' : 'var(--border-subtle)',
+                border: selectedCategory === cat.id ? '1px solid color-mix(in srgb, var(--crimson) 30%, transparent)' : 'var(--border-subtle)',
               }}
             >
               {cat.label}
@@ -178,7 +178,7 @@ export default function CrimeExplorerPage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--crimson)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--crimson)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>

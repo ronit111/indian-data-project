@@ -78,13 +78,13 @@ export function ChartGalleryCard({ entry }: ChartGalleryCardProps) {
         {/* Badges */}
         <div className="flex items-center gap-2 mb-3">
           <span
-            className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-            style={{ background: `${entry.accentColor}20`, color: entry.accentColor }}
+            className="px-2 py-0.5 rounded-md text-xs font-bold"
+            style={{ background: `color-mix(in srgb, ${entry.accentColor} 13%, transparent)`, color: entry.accentColor }}
           >
             {domainName}
           </span>
           <span
-            className="px-2 py-0.5 rounded-full text-[10px] font-medium"
+            className="px-2 py-0.5 rounded-md text-xs font-medium"
             style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
           >
             {CHART_TYPE_LABELS[entry.chartType] ?? entry.chartType}
@@ -111,7 +111,7 @@ export function ChartGalleryCard({ entry }: ChartGalleryCardProps) {
           style={{
             background: 'var(--bg-raised)',
             color: entry.accentColor,
-            border: `1px solid ${entry.accentColor}30`,
+            border: `1px solid color-mix(in srgb, ${entry.accentColor} 19%, transparent)`,
           }}
         >
           Open chart preview
@@ -133,7 +133,7 @@ export function ChartGalleryCard({ entry }: ChartGalleryCardProps) {
         {/* Feedback flash */}
         {feedback && (
           <div
-            className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-medium"
+            className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-md text-xs font-medium"
             style={{ background: 'var(--positive)', color: 'var(--bg-void)' }}
           >
             {feedback}
@@ -148,7 +148,7 @@ function ActionButton({ label, onClick }: { label: string; onClick: () => void }
   return (
     <button
       onClick={onClick}
-      className="flex-1 py-1.5 rounded text-[11px] font-medium cursor-pointer transition-colors"
+      className="flex-1 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors"
       style={{
         background: 'var(--bg-raised)',
         color: 'var(--text-secondary)',
