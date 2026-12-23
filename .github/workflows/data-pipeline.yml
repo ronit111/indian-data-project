@@ -54,10 +54,9 @@ jobs:
       - name: Data diff guard (fail-closed — no commit on structural change)
         run: python pipeline/src/common/diff_guard.py public/data/budget public/data/tax-calculator public/data/years.json
 
-      - name: Check for data changes
+      - name: Check for data changes (ignore run-date-only diffs)
         id: changes
-        run: |
-          git diff --quiet public/data/ && echo "changed=false" >> $GITHUB_OUTPUT || echo "changed=true" >> $GITHUB_OUTPUT
+        run: python pipeline/src/common/date_only_diff.py public/data >> "$GITHUB_OUTPUT"
 
       - name: Commit updated data
         if: steps.changes.outputs.changed == 'true'
