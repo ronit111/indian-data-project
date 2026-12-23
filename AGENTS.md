@@ -54,7 +54,7 @@ Hub loads only `summary.json` per domain. Story pages load full datasets via dom
 **Pipeline schedules:**
 | Domain | Cron | Primary Source |
 |--------|------|----------------|
-| Budget | Daily + Budget Day polling | CKAN API |
+| Budget | Daily | CKAN API |
 | Economy | Quarterly (Feb/Mar/Jun/Dec) | MOSPI APIs + World Bank |
 | RBI | Bi-monthly (MPC schedule) | RBI Handbook XLSX + World Bank |
 | States | Semi-annual (Jan/Jul) | RBI Handbook on Indian States |

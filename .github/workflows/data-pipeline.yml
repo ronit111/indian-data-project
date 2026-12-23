@@ -4,8 +4,6 @@ on:
   schedule:
     # Daily at 6 AM UTC (11:30 AM IST): check CKAN APIs for updates
     - cron: '0 6 * * *'
-    # Budget Day: Feb 1 at 5:00 AM UTC (10:30 AM IST, 30 min before budget speech)
-    - cron: '0 5 1 2 *'
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -85,46 +83,3 @@ jobs:
                     `The frontend continues serving the last known good data.`,
               labels: ['pipeline', 'automated']
             });
-
-  # Budget Day special: poll every 15 minutes on Feb 1
-  budget-day-poll:
-    if: github.event.schedule == '0 5 1 2 *'
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        delay: [0, 15, 30, 45, 60, 75, 90, 105, 120]
-    steps:
-      - name: Wait for staggered poll
-        run: sleep $(( ${{ matrix.delay }} * 60 ))
-
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: |
-          cd pipeline
-          pip install -r requirements.lock && pip install -e . --no-deps
-
-      - name: Poll for new budget documents
-        env:
-          DATAGOVINDIA_API_KEY: ${{ secrets.DATAGOVINDIA_API_KEY }}
-        run: |
-          cd pipeline
-          python src/sources/india_budget_gov.py --poll
-
-      - name: Data diff guard (fail-closed — no commit on structural change)
-        run: python pipeline/src/common/diff_guard.py public/data/budget public/data/tax-calculator public/data/years.json
-
-      - name: Commit if new data found
-        run: |
-          git diff --quiet public/data/ && exit 0
-          git config user.name "India Data Pipeline"
-          git config user.email "pipeline@india-data-portal.dev"
-          git add public/data/
-          git commit -m "data: budget day update $(date +%H:%M UTC)"
-          git push
