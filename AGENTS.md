@@ -23,7 +23,7 @@ Additional routes: `/topics` (11 cross-domain narratives), `/open-data` (80 JSON
 ### Adding a New Section
 Every scrollytelling section follows this structure:
 ```tsx
-useScrollTrigger → SectionNumber → title/annotation → viz → RelatedTopics → CrossDomainLink → source attribution
+useScrollTrigger → .story-section → .story-head (title, annotation) → .story-body (viz, RelatedTopics, CrossDomainLink, source attribution)
 ```
 
 ### Chart Sharing
@@ -68,12 +68,11 @@ Curated data (NFHS-5, Census 2011, MPC decisions, etc.) requires human updates w
 
 ## Design Identity
 
-See [BRAND.md](./BRAND.md) for the full guide. Its "Current Direction" section wins for new and redesigned pages; the lines below describe pages not redesigned yet.
+How it looks: [DESIGN.md](./DESIGN.md). How it writes: [BRAND.md](./BRAND.md).
 
-- Dark theme: void `#06080f` / raised `#0e1420` / surface `#131b27`
-- Domain accents: saffron, cyan, gold, teal, indigo, crimson, emerald, violet, blue, amber, rose
-- Typography: Source Sans 3 (body), JetBrains Mono (data)
-- Principle: **Data IS the design** — no card wrappers, no decorative chrome
+- Each story sets three colours in `src/styles/stories.css`. After changing one, run `python3 scripts/check-story-colours.py`.
+- Anek Latin for headings and figures, Source Sans 3 for text.
+- No card wrappers, numbered labels or decorative chrome.
 
 ## Common Pitfalls
 

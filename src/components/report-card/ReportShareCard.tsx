@@ -1,5 +1,6 @@
 import { cardStyle } from '../../lib/cardStyle.ts';
 import { useCallback, useRef, useState } from 'react';
+import { formatMetricValue } from '../../lib/metricValue.ts';
 import type { StateReportCard } from '../../lib/stateReportEngine.ts';
 
 interface ReportShareCardProps {
@@ -58,8 +59,8 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
 
     const cols = 3;
     const cellW = 350;
-    const cellH = 70;
-    const startY = 195;
+    const cellH = 114;
+    const startY = 196;
 
     keyMetrics.forEach((item, i) => {
       const col = i % cols;
@@ -67,36 +68,19 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
       const x = 60 + col * cellW;
       const y = startY + row * cellH;
 
-      // Domain label
       ctx.fillStyle = c.soft;
-      ctx.font = c.font(12, 600);
-      ctx.fillText(item.domain, x, y + 16);
+      ctx.font = c.font(18, 500);
+      ctx.fillText(item.metric.def.label, x, y + 18);
 
-      // Metric label + value
       ctx.fillStyle = c.ink;
-      ctx.font = c.font(18, 600);
-      const valueStr = item.metric.value !== null
-        ? (item.metric.def.formatFn
-          ? item.metric.def.formatFn(item.metric.value)
-          : `${item.metric.value}${item.metric.def.unit ? ' ' + item.metric.def.unit : ''}`)
-        : 'N/A';
-      ctx.fillText(`${item.metric.def.label}: ${valueStr}`, x, y + 40);
+      ctx.font = c.figure(32);
+      const valueStr = item.metric.value !== null ? formatMetricValue(item.metric.value, item.metric.def.unit) : 'No data';
+      ctx.fillText(valueStr, x, y + 54);
 
-      // Rank badge
       if (item.metric.value !== null) {
-        const rankText = `#${item.metric.rank}/${item.metric.totalStates}`;
-        const rankW = ctx.measureText(rankText).width;
-
-        ctx.fillStyle = c.bar;
-        if (ctx.roundRect) {
-          ctx.beginPath();
-          ctx.roundRect(x + 280 - rankW - 8, y + 25, rankW + 16, 22, 4);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = c.ink;
-        ctx.font = c.figure(13, 700);
-        ctx.fillText(rankText, x + 280 - rankW, y + 41);
+        ctx.fillStyle = c.mark;
+        ctx.font = c.font(18, 600);
+        ctx.fillText(`${item.metric.rank} of ${item.metric.totalStates}`, x, y + 80);
       }
     });
 

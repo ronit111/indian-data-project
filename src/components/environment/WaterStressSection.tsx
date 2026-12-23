@@ -12,10 +12,10 @@ interface WaterStressSectionProps {
 }
 
 const STAGE_COLORS: Record<string, string> = {
-  'Over-Exploited': 'var(--negative)',
-  'Critical': 'var(--amber)',
-  'Semi-Critical': 'var(--saffron)',
-  'Safe': 'var(--teal)',
+  'Over-Exploited': 'color-mix(in srgb, var(--warm) 55%, #FF2A2A)',
+  'Critical': 'var(--warm)',
+  'Semi-Critical': 'var(--gold)',
+  'Safe': 'color-mix(in srgb, var(--mark) 45%, var(--ground))',
 };
 
 export function WaterStressSection({ data }: WaterStressSectionProps) {

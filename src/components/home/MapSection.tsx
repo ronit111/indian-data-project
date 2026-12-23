@@ -36,7 +36,7 @@ export function MapSection({ statewise }: MapSectionProps) {
             <p
               className="text-annotation mb-8"
             >
-              {"The states' share of the taxes the Centre collects, split by the Finance Commission formula. States can spend it as they choose. Colour shows the amount per person. Union Territories, in grey, have no share."}
+              {"The states' share of the taxes the Centre collects, split by the Finance Commission formula. States can spend it as they choose. Colour shows the amount per person. Union Territories, shown hatched, have no share."}
             </p>
 
             <div

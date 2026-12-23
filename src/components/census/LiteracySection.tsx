@@ -73,7 +73,7 @@ function GenderGapChart({
           </div>
           <span
             className="text-xs font-mono flex-shrink-0"
-            style={{ width: '36px', color: 'var(--saffron)', textAlign: 'right' }}
+            style={{ width: '58px', whiteSpace: 'nowrap', color: 'var(--saffron)', textAlign: 'right' }}
           >
             {s.genderGap.toFixed(0)} pts
           </span>
@@ -91,8 +91,8 @@ function GenderGapChart({
             Male
           </span>
         </div>
-        <span className="text-xs font-mono" style={{ width: '36px', color: 'var(--text-muted)', textAlign: 'right' }}>
-          Gap (pts)
+        <span className="text-xs font-mono" style={{ width: '58px', whiteSpace: 'nowrap', color: 'var(--text-muted)', textAlign: 'right' }}>
+          Gap
         </span>
       </div>
     </div>

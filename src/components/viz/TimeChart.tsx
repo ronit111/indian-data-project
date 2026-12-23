@@ -103,7 +103,7 @@ export function TimeChart({
   const marginL = Math.ceil(Math.max(...yTicks.map((t) => textWidth(tickText(t), TICK)))) + 10;
   const axis2W = y2Ticks.length ? Math.ceil(Math.max(...y2Ticks.map((t) => textWidth(tick2Text(t), TICK)))) + 10 : 0;
   // With a right-hand scale there is no room for end labels, so the key above carries them
-  const endLabels = !y2Scale && blocks.reduce((sum, b) => sum + b.h, 0) <= innerH + 12;
+  const endLabels = !y2Scale && !(narrow && series.length > 4) && blocks.reduce((sum, b) => sum + b.h, 0) <= innerH + 12;
   const marginR = y2Scale ? axis2W : endLabels ? Math.ceil(Math.max(0, ...blocks.map((b) => b.w))) + 14 : 10;
   const innerW = Math.max(60, width - marginL - marginR);
 
