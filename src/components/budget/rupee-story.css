@@ -29,6 +29,7 @@
   .rupee-dot {
     transition:
       transform 900ms var(--ease-in-out),
+      r 900ms var(--ease-in-out),
       fill-opacity 500ms ease,
       stroke-width 500ms ease,
       opacity 300ms ease;

@@ -19,7 +19,7 @@
   --bg-surface: var(--ground);
   --bg-raised: color-mix(in srgb, var(--ink) 8%, var(--ground));
   --bg-hover: color-mix(in srgb, var(--ink) 15%, var(--ground));
-  --bg-glass: color-mix(in srgb, var(--ground) 94%, transparent);
+  --bg-glass: var(--ground);
   --text-primary: var(--ink);
   --text-secondary: color-mix(in srgb, var(--ink) 88%, var(--ground));
   --text-muted: color-mix(in srgb, var(--ink) 80%, var(--ground));

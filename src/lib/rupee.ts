@@ -39,6 +39,10 @@ export interface Cluster extends PaiseGroup {
   /** Baseline of the first label line */
   labelY: number;
   lines: string[];
+  /** On phones a group is a row: name on the left, paise on the right, coins below */
+  row?: boolean;
+  /** Area that answers to a tap or the keyboard */
+  box: { x: number; y: number; w: number; h: number };
 }
 
 export interface Scene { points: Point[]; clusters: Cluster[] }
@@ -71,15 +75,18 @@ function pack(n: number) {
   return best;
 }
 
-/** Fixed shuffle, so paise from every source end up mixed inside the whole rupee. */
-const mixed = (i: number) => (i * 37 + 11) % 100;
-
+/** Ten rows of ten, with a small gap after the fifth so the rupee can be counted at a glance. */
 export function wholeRupee(w: number, h: number, spacing: number): Scene {
-  const points = Array.from({ length: 100 }, (_, i) => {
-    const s = pack(100).seats[mixed(i)];
-    return { x: w / 2 + s.x * spacing, y: h / 2 + s.y * spacing };
-  });
-  return { points, clusters: [] };
+  const gap = spacing * 0.5;
+  const left = (w - spacing * 9) / 2;
+  const top = (h - spacing * 9 - gap) / 2;
+  return {
+    points: Array.from({ length: 100 }, (_, i) => {
+      const row = Math.floor(i / 10);
+      return { x: left + (i % 10) * spacing, y: top + row * spacing + (row > 4 ? gap : 0) };
+    }),
+    clusters: [],
+  };
 }
 
 /** Label sizes in real pixels: compact on phones, larger where the stage has room. */
@@ -131,6 +138,7 @@ function shelves(groups: PaiseGroup[], w: number, h: number, spacing: number, mi
     const out = row.map((c) => {
       const cluster: Cluster = {
         ...c.g, cx: x + c.width / 2, cy: y + dots - c.r, r: c.r, labelY: y + dots + type.top - 4, lines: c.lines,
+        box: { x, y: y + dots - c.r * 2, w: c.width, h: c.r * 2 + type.top + type.line * (c.lines.length + 0.3) },
       };
       x += c.width + gap;
       return cluster;
@@ -147,27 +155,50 @@ function place(clusters: Cluster[], spacing: number): Scene {
   return { points, clusters };
 }
 
+/** Phones: one ranked row per group, so every name stays on one line and every run starts at the same edge. */
+function rankedRows(groups: PaiseGroup[], w: number, h: number, spacing: number): Scene | null {
+  const longest = Math.max(...groups.map((g) => g.paise));
+  const text = 17;
+  const rowH = text + spacing;
+  if (longest * spacing > w || rowH * groups.length > h) return null;
+  const step = Math.min(rowH + 14, h / groups.length);
+  const top = (h - step * groups.length) / 2;
+  const clusters = groups.map((g, i): Cluster => {
+    const y = top + i * step;
+    return {
+      ...g, cx: 0, cy: y + text + spacing / 2, r: spacing / 2, labelY: y + 13, lines: [g.name], row: true,
+      box: { x: 0, y, w, h: step },
+    };
+  });
+  const points = clusters.flatMap((c) => Array.from({ length: c.paise }, (_, k) => ({ x: spacing * (k + 0.5), y: c.cy })));
+  return { points, clusters };
+}
+
 /**
- * Lay out every scene with one shared dot size: a paisa must never change size
- * between scenes, or the reader can't compare them.
+ * Lay out every group scene with one shared dot size, so runs can be compared between scenes.
  */
 export function layoutScenes(groupSets: PaiseGroup[][], w: number, h: number) {
-  // Roomy label columns first; narrower ones let small and sideways phones still fit every group
-  const columns = w < 560 ? [84, 76, 68] : [124, 104, 84];
+  const phone = w < 560;
+  // Roomy label columns first; narrower ones let sideways phones still fit every group
+  const columns = [124, 104, 84];
+  const fit = (groups: PaiseGroup[], spacing: number): Scene | null => {
+    const shown = groups.filter((g) => g.paise > 0);
+    if (phone) return rankedRows(shown, w, h, spacing);
+    for (const cell of columns) {
+      const clusters = shelves(shown, w, h, spacing, cell);
+      if (clusters) return place(clusters, spacing);
+    }
+    return null;
+  };
   for (let spacing = Math.min(w, h) / 12; spacing > 2; spacing -= 0.25) {
-    const sets = groupSets.map((g) => {
-      const shown = g.filter((x) => x.paise > 0);
-      for (const cell of columns) {
-        const fit = shelves(shown, w, h, spacing, cell);
-        if (fit) return fit;
-      }
-      return null;
-    });
-    if (sets.every((s): s is Cluster[] => s !== null)) {
-      return { dot: spacing * 0.43, type: labelType(w), whole: wholeRupee(w, h, spacing), scenes: sets.map((s) => place(s, spacing)) };
+    const scenes = groupSets.map((g) => fit(g, spacing));
+    if (scenes.every((s): s is Scene => s !== null)) {
+      // A phone's rows need small coins, so there the opening rupee is drawn larger and shrinks once
+      const open = phone ? Math.min(w, h) / 11 : spacing;
+      return { dot: spacing * 0.43, openDot: open * 0.43, type: labelType(w), whole: wholeRupee(w, h, open), scenes };
     }
   }
   const spacing = Math.min(w, h) / 12;
   const whole = wholeRupee(w, h, spacing);
-  return { dot: spacing * 0.43, type: labelType(w), whole, scenes: groupSets.map(() => whole) };
+  return { dot: spacing * 0.43, openDot: spacing * 0.43, type: labelType(w), whole, scenes: groupSets.map(() => whole) };
 }
