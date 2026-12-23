@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { BudgetTrendsData } from '../../lib/data/schema.ts';
@@ -75,8 +74,6 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
   return (
     <section ref={ref} id="trends" className="composition">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

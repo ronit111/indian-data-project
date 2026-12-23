@@ -183,10 +183,12 @@ export async function captureSvgToPng(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable');
 
-  // 5. Dark background
+  // 5. Background: a chart can name its own story colour, otherwise the dark default
+  const storyBg = svgElement.dataset.exportBg;
+  const quiet = storyBg ? '#eabfb0' : '#5c6a7e';
   const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-  bgGrad.addColorStop(0, '#06080f');
-  bgGrad.addColorStop(1, '#0e1420');
+  bgGrad.addColorStop(0, storyBg ?? '#06080f');
+  bgGrad.addColorStop(1, storyBg ?? '#0e1420');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, width, height);
 
@@ -212,19 +214,19 @@ export async function captureSvgToPng(
   ctx.drawImage(img, drawX, drawY, drawW, drawH);
 
   // 9. Source attribution
-  ctx.fillStyle = '#5c6a7e';
+  ctx.fillStyle = quiet;
   ctx.font = '14px -apple-system, sans-serif';
   ctx.fillText(`Source: ${source}`, 40, height - 40);
 
   // 10. Watermark / branding
-  ctx.fillStyle = '#5c6a7e';
+  ctx.fillStyle = quiet;
   ctx.font = '14px -apple-system, sans-serif';
   const brand = 'indiandataproject.org';
   const brandW = ctx.measureText(brand).width;
   ctx.fillText(brand, width - 40 - brandW, height - 40);
 
   // 11. Separator line
-  ctx.strokeStyle = '#1a2230';
+  ctx.strokeStyle = storyBg ? 'rgba(255, 243, 226, 0.3)' : '#1a2230';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(40, height - 60);

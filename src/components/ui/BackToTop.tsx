@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useScrollingDown } from '../../hooks/useScrollingDown.ts';
 
 /**
  * Subtle back-to-top button that appears after scrolling down.
@@ -8,6 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
  */
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const reading = useScrollingDown();
 
   useEffect(() => {
     let ticking = false;
@@ -30,13 +32,14 @@ export function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
+        <div className={`fixed left-4 bottom-20 md:bottom-6 z-40 ${reading ? 'away-on-phones' : ''}`}>
         <motion.button
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
-          className="fixed left-4 bottom-20 md:bottom-6 z-40 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors duration-150"
+          className="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors duration-150"
           style={{
             background: 'var(--bg-surface)',
             border: '1px solid rgba(255,255,255,0.06)',
@@ -58,6 +61,7 @@ export function BackToTop() {
             <path d="M18 15l-6-6-6 6" />
           </svg>
         </motion.button>
+        </div>
       )}
     </AnimatePresence>
   );

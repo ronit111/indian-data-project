@@ -1,10 +1,9 @@
+import { useLayoutEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useBudgetStore } from '../store/budgetStore.ts';
 import { useBudgetData } from '../hooks/useBudgetData.ts';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { HeroSection } from '../components/home/HeroSection.tsx';
-import { RevenueSection } from '../components/home/RevenueSection.tsx';
-import { DeficitSection } from '../components/budget/DeficitSection.tsx';
+import { RupeeStory } from '../components/budget/RupeeStory.tsx';
 import { TrendsSection } from '../components/budget/TrendsSection.tsx';
 import { BudgetVsActualSection } from '../components/budget/BudgetVsActualSection.tsx';
 import { ExpenditureSection } from '../components/home/ExpenditureSection.tsx';
@@ -14,14 +13,18 @@ import { PerCapitaSection } from '../components/budget/PerCapitaSection.tsx';
 import { CTASection } from '../components/home/CTASection.tsx';
 import { NarrativeBridge } from '../components/ui/NarrativeBridge.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
-import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
-import type { TakeawayPill } from '../components/ui/KeyTakeaways.tsx';
 import { formatIndianNumber } from '../lib/format.ts';
 
 export default function BudgetPage() {
   const year = useBudgetStore((s) => s.selectedYear);
   const { summary, receipts, expenditure, treemap, sankey, statewise, trends, budgetVsActual, loading, error } =
     useBudgetData(year);
+
+  // Dress the whole page, header and footer included, in this story's colours
+  useLayoutEffect(() => {
+    document.documentElement.dataset.story = 'budget';
+    return () => { delete document.documentElement.dataset.story; };
+  }, []);
 
   if (loading) {
     return (
@@ -79,26 +82,10 @@ export default function BudgetPage() {
         image="/og-budget.png"
       />
 
-      {/* Hero — the headline number */}
-      <HeroSection summary={summary} />
+      {/* One rupee, followed: headline, borrowing, sources and spending in one scene */}
+      <RupeeStory summary={summary} receipts={receipts} treemap={treemap} />
 
-      {/* Key Takeaways — quick-scan stat pills */}
-      <KeyTakeaways
-        accent="#FF6B35"
-        pills={(() => {
-          const paisaBorrowed = 100 - Math.round((summary.totalReceipts / summary.totalExpenditure) * 100);
-          const perCapitaTax = Math.round((summary.totalReceipts * 10000000) / summary.population);
-          const lakhCr = (summary.totalExpenditure / 100000).toFixed(2);
-          return [
-            { value: `₹${Math.round(summary.perCapitaDailyExpenditure)}/day`, label: 'What govt. spends on you, daily', sectionId: 'percapita' },
-            { value: `${paisaBorrowed} paise`, label: 'Of every rupee spent, borrowed', sectionId: 'deficit' },
-            { value: `₹${lakhCr}L Cr`, label: 'The whole budget, in one number', sectionId: 'flow' },
-            { value: `₹${formatIndianNumber(perCapitaTax)}/yr`, label: 'What govt. earns per person', sectionId: 'revenue' },
-          ] as TakeawayPill[];
-        })()}
-      />
-
-      {/* 01 Per Capita — open with the personal hook */}
+      {/* Per Capita — open with the personal hook */}
       <div className="composition-divider" />
       <NarrativeBridge
         text={`The government spends ₹${Math.round(summary.perCapitaDailyExpenditure)} on every Indian, every single day. Over a year, that adds up to ₹${formatIndianNumber(summary.perCapitaExpenditure)}. This is your money story.`}
@@ -108,27 +95,7 @@ export default function BudgetPage() {
 
       <PerCapitaSection summary={summary} expenditure={expenditure} />
 
-      {/* 02 Revenue — where money comes from */}
-      <div className="composition-divider" />
-      <NarrativeBridge
-        text="But where does this money come from? Trace the rupee backward — from your pocket to the treasury."
-        highlights={{ rupee: 'var(--gold)', pocket: 'var(--saffron)', treasury: 'var(--cyan)' }}
-      />
-      <div className="composition-divider" />
-
-      <RevenueSection receipts={receipts} />
-
-      {/* 03 Deficit — the borrowing gap */}
-      <div className="composition-divider" />
-      <NarrativeBridge
-        text="Taxes and non-tax income cover most of it. But for every rupee spent, the government still has to borrow the rest."
-        highlights={{ borrow: 'var(--cyan)', rupee: 'var(--saffron)' }}
-      />
-      <div className="composition-divider" />
-
-      <DeficitSection summary={summary} />
-
-      {/* 04 Trends — the long view */}
+      {/* Trends — the long view */}
       {trends && (
         <>
           <div className="composition-divider" />
@@ -142,7 +109,7 @@ export default function BudgetPage() {
         </>
       )}
 
-      {/* 05 Budget vs Actual — execution accountability */}
+      {/* Budget vs Actual — execution accountability */}
       {budgetVsActual && (
         <>
           <div className="composition-divider" />
@@ -156,7 +123,7 @@ export default function BudgetPage() {
         </>
       )}
 
-      {/* 06 Expenditure — where money goes */}
+      {/* Expenditure — where money goes */}
       <div className="composition-divider" />
       <NarrativeBridge
         text="Now we know where it comes from and whether plans hold. Follow the money out — every crore, every ministry, every scheme."
@@ -166,7 +133,7 @@ export default function BudgetPage() {
 
       <ExpenditureSection treemap={treemap} />
 
-      {/* 07 Flow — the complete picture */}
+      {/* Flow — the complete picture */}
       <div className="composition-divider" />
       <NarrativeBridge
         text="The treemap shows categories. But money doesn't sit in categories — it flows. Here's the full river from source to destination."
@@ -176,7 +143,7 @@ export default function BudgetPage() {
 
       <FlowSection sankey={sankey} statewise={statewise} totalSpending={summary.totalExpenditure} />
 
-      {/* 08 Map — where it lands geographically */}
+      {/* Map — where it lands geographically */}
       <div className="composition-divider" />
       <NarrativeBridge
         text="Finally, this money doesn't stay in Delhi. States get a 41% share of the central taxes the Centre must split with them — and where it lands is far from uniform."
@@ -186,7 +153,7 @@ export default function BudgetPage() {
 
       <MapSection statewise={statewise} />
 
-      {/* 09 CTA — go deeper */}
+      {/* CTA — go deeper */}
       <div className="composition-divider" />
 
       <CTASection />

@@ -68,7 +68,7 @@ Curated data (NFHS-5, Census 2011, MPC decisions, etc.) requires human updates w
 
 ## Design Identity
 
-See [BRAND.md](./BRAND.md) for the full guide.
+See [BRAND.md](./BRAND.md) for the full guide. Its "Current Direction" section wins for new and redesigned pages; the lines below describe pages not redesigned yet.
 
 - Dark theme: void `#06080f` / raised `#0e1420` / surface `#131b27`
 - Domain accents: saffron, cyan, gold, teal, indigo, crimson, emerald, violet, blue, amber, rose

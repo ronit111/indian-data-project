@@ -237,7 +237,7 @@ export function Header() {
       <motion.div
         className="absolute inset-0"
         style={{
-          backgroundColor: 'var(--bg-void)',
+          backgroundColor: 'var(--header-bg, var(--bg-void))',
           opacity: bgOpacity,
         }}
       />

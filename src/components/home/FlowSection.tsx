@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { SankeyDiagram } from '../viz/SankeyDiagram.tsx';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import type { SankeyData, StatewiseData } from '../../lib/data/schema.ts';
 import { formatLakhCrore } from '../../lib/format.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -18,8 +17,6 @@ export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionPro
   return (
     <section ref={ref} id="flow" className="composition">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={7} className="mb-6 block" isVisible={isVisible} />
-
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}

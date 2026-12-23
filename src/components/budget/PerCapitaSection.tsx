@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import type { BudgetSummary, ExpenditureData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
@@ -80,8 +79,6 @@ export function PerCapitaSection({ summary, expenditure }: PerCapitaSectionProps
   return (
     <section ref={ref} id="percapita" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
         {/* Hero treatment — the daily amount, large and personal */}
         <div className="mb-3">
           <motion.div
