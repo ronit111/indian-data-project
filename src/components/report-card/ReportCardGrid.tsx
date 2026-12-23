@@ -16,7 +16,7 @@ export function ReportCardGrid({ report }: ReportCardGridProps) {
       {/* Summary bar */}
       <div className="flex items-center justify-center gap-6 mb-2">
         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-mono font-bold" style={{ color: '#10B981' }}>{top25}</span> metrics in top 25%
+          <span className="font-mono font-bold" style={{ color: 'var(--positive)' }}>{top25}</span> metrics in top 25%
         </span>
         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
           <span className="font-mono font-bold" style={{ color: 'var(--crimson-light)' }}>{bottom25}</span> in bottom 25%

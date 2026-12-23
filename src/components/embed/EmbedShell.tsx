@@ -1,19 +1,18 @@
 /**
  * Minimal chrome shell for embedded charts.
- * Shows: accent bar, title, chart, source, branding link.
+ * Shows: title, chart, source, branding link.
  */
 import type { ReactNode } from 'react';
 
 interface EmbedShellProps {
   title: string;
   source: string;
-  accentColor: string;
   domainPath: string;
   sectionId: string;
   children: ReactNode;
 }
 
-export function EmbedShell({ title, source, accentColor, domainPath, sectionId, children }: EmbedShellProps) {
+export function EmbedShell({ title, source, domainPath, sectionId, children }: EmbedShellProps) {
   return (
     <div
       style={{
@@ -25,9 +24,6 @@ export function EmbedShell({ title, source, accentColor, domainPath, sectionId, 
         flexDirection: 'column',
       }}
     >
-      {/* Accent bar */}
-      <div style={{ height: 3, background: accentColor }} />
-
       {/* Title */}
       <div style={{ padding: '16px 24px 8px' }}>
         <h1
@@ -64,7 +60,7 @@ export function EmbedShell({ title, source, accentColor, domainPath, sectionId, 
           href={`https://indiandataproject.org${domainPath}#${sectionId}`}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: accentColor, textDecoration: 'none' }}
+          style={{ color: 'var(--ink)' }}
         >
           indiandataproject.org
         </a>

@@ -92,7 +92,7 @@ export const youthJobs: TopicDef = {
           if (!d) return null;
           const MIN_POINTS = 3;
           const series = [];
-          if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: '#22C55E', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: 'var(--emerald)', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: 'var(--amber)', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: 'var(--blue)', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;

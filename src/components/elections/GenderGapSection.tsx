@@ -85,10 +85,9 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-          className="p-5 rounded-lg"
-          style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--indigo)' }}
+          className="story-fact"
         >
-          <p className="text-sm font-semibold" style={{ color: 'var(--indigo-light)' }}>
+          <p className="font-semibold">
             {data.target.label}
           </p>
           <p className="text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>

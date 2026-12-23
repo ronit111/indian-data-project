@@ -127,10 +127,10 @@ const METRIC_DEFS: MetricDef[] = [
 // ─── Domain panel config ────────────────────────────────────────────
 
 const PANEL_CONFIG: Record<string, { title: string; accentColor: string }> = {
-  economy: { title: 'Economy', accentColor: '#10B981' },
+  economy: { title: 'Economy', accentColor: 'var(--positive)' },
   budget: { title: 'Share of Central Taxes', accentColor: 'var(--saffron)' },
-  revenue: { title: 'Revenue', accentColor: '#10B981' },
-  fiscal: { title: 'Fiscal Health', accentColor: '#10B981' },
+  revenue: { title: 'Revenue', accentColor: 'var(--positive)' },
+  fiscal: { title: 'Fiscal Health', accentColor: 'var(--positive)' },
   demographics: { title: 'Demographics', accentColor: 'var(--violet)' },
   education: { title: 'Education', accentColor: 'var(--blue)' },
   employment: { title: 'Employment', accentColor: 'var(--amber)' },
@@ -373,7 +373,7 @@ export function buildReportCard(
   const domainOrder = ['economy', 'budget', 'revenue', 'fiscal', 'demographics', 'education', 'employment', 'healthcare', 'health', 'environment', 'elections', 'crime'];
   const panels: DomainPanel[] = domainOrder.map((domain) => {
     const metrics = metricResults.filter((m) => m.def.domain === domain);
-    const config = PANEL_CONFIG[domain] ?? { title: domain, accentColor: '#6B7280' };
+    const config = PANEL_CONFIG[domain] ?? { title: domain, accentColor: 'var(--text-muted)' };
     const dataAvailable = metrics.some((m) => m.value != null);
 
     return {

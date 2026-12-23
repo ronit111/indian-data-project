@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { CHART_FONT, LABEL } from '../../lib/chartText.ts';
+import { hemicycle } from '../../lib/hemicycle.ts';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { ResultsData } from '../../lib/data/schema.ts';
@@ -9,134 +12,57 @@ interface LokSabha2024SectionProps {
   data: ResultsData;
 }
 
+type Party = ResultsData['parties2024'][number];
+
 /**
- * Parliament hemicycle: 543 seats arranged in concentric semicircular arcs.
- * Each dot = 1 constituency, colored by winning party.
- * Hovering a dot/legend entry highlights that party.
+ * One dot for each seat. Parties sit in wedges by alliance (NDA, then neither, then INDIA),
+ * so the majority line falls where the count of seats from the left passes it.
  */
-function ParliamentHemicycle({
-  parties,
-  isVisible,
-}: {
-  parties: { party: string; seats: number; color: string; alliance: string }[];
-  isVisible: boolean;
-}) {
+function ParliamentHemicycle({ parties, majority }: { parties: Party[]; majority: number }) {
   const [hovered, setHovered] = useState<string | null>(null);
+  const [ref, box] = useChartWidth(720);
+  const width = Math.min(box, 860);
 
-  // Build seat array: each seat has a party + color
-  const seats = useMemo(() => {
-    const arr: { party: string; color: string; alliance: string }[] = [];
-    for (const p of parties) {
-      for (let i = 0; i < p.seats; i++) {
-        arr.push({ party: p.party, color: p.color, alliance: p.alliance });
-      }
-    }
-    return arr;
+  const seated = useMemo(() => {
+    const side = (p: Party) => (p.alliance === 'NDA' ? 0 : p.alliance === 'INDIA' ? 2 : 1);
+    return parties
+      .filter((p) => p.seats > 0)
+      .sort((a, b) => side(a) - side(b) || (side(a) === 2 ? a.seats - b.seats : b.seats - a.seats));
   }, [parties]);
-
-  // Arrange seats in semicircular arcs
-  // Use 7 rows, distribute 543 seats across concentric arcs
-  const rows = 7;
-  const baseRadius = 80;
-  const radiusStep = 28;
-  const dotSize = 5.5;
-  const cx = 250;
-  const cy = 240;
-
-  // Distribute seats across rows — outer rows get more seats
-  const seatsPerRow = useMemo(() => {
-    const rowWeights = Array.from({ length: rows }, (_, i) => baseRadius + i * radiusStep);
-    const totalWeight = rowWeights.reduce((a, b) => a + b, 0);
-    const distribution = rowWeights.map((w) => Math.round((w / totalWeight) * 543));
-    // Adjust to sum to 543
-    let diff = 543 - distribution.reduce((a, b) => a + b, 0);
-    for (let i = distribution.length - 1; diff !== 0 && i >= 0; i--) {
-      distribution[i] += diff > 0 ? 1 : -1;
-      diff += diff > 0 ? -1 : 1;
-    }
-    return distribution;
-  }, []);
-
-  const dots = useMemo(() => {
-    const result: { x: number; y: number; party: string; color: string; alliance: string }[] = [];
-    let seatIdx = 0;
-
-    for (let row = 0; row < rows; row++) {
-      const r = baseRadius + row * radiusStep;
-      const count = seatsPerRow[row];
-      const angleStart = Math.PI * 0.05;
-      const angleEnd = Math.PI * 0.95;
-      const angleStep = count > 1 ? (angleEnd - angleStart) / (count - 1) : 0;
-
-      for (let i = 0; i < count && seatIdx < seats.length; i++) {
-        const angle = angleStart + i * angleStep;
-        const x = cx + r * Math.cos(Math.PI - angle);
-        const y = cy - r * Math.sin(angle);
-        result.push({ x, y, ...seats[seatIdx] });
-        seatIdx++;
-      }
-    }
-
-    return result;
-  }, [seats, seatsPerRow]);
-
-  // Legend: top parties by seats
-  const legend = useMemo(() => {
-    return parties.filter((p) => p.seats >= 3).slice(0, 12);
-  }, [parties]);
+  const owners = seated.flatMap((p) => Array.from({ length: p.seats }, () => p));
+  const { seats, dot, outer } = useMemo(() => hemicycle(owners.length, width), [owners.length, width]);
+  const named = parties.filter((p) => p.seats >= 3).slice(0, 12);
+  const top = 30;
+  const line = seats[majority - 1];
 
   return (
-    <div>
-      <svg viewBox="0 0 500 280" className="w-full max-w-lg mx-auto" role="img" aria-label="Parliament hemicycle showing 543 Lok Sabha seats by party">
-        {isVisible && dots.map((d, i) => (
-          <motion.circle
-            key={i}
-            cx={d.x}
-            cy={d.y}
-            r={dotSize}
-            fill={d.color}
-            initial={{ opacity: 0, r: 0 }}
-            animate={{
-              opacity: hovered ? (hovered === d.party ? 1 : 0.15) : 1,
-              r: dotSize,
-            }}
-            transition={{
-              opacity: { duration: 0.2 },
-              r: { duration: 0.4, delay: (i / dots.length) * 1.2, ease: [0.16, 1, 0.3, 1] },
-            }}
+    <div ref={ref}>
+      <svg width={width} viewBox={`0 0 ${width} ${outer + top + 10}`} className="chart-svg" role="img" aria-label={`${owners.length} Lok Sabha seats by party, grouped by alliance. ${majority} is a majority.`}>
+        {seats.map((s, i) => (
+          <circle
+            key={i} cx={width / 2 - Math.cos(s.a) * s.r} cy={outer + top - Math.sin(s.a) * s.r} r={dot} fill={owners[i].color}
+            style={{ opacity: hovered && hovered !== owners[i].party ? 0.2 : 1, transition: 'opacity 150ms ease' }}
           />
         ))}
-        {/* Majority mark */}
-        <text
-          x={cx}
-          y={cy + 10}
-          textAnchor="middle"
-          fill="var(--text-muted)"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          272 = majority
-        </text>
-      </svg>
-
-      {/* Legend */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-center mt-2">
-        {legend.map((p) => (
-          <button
-            key={p.party}
-            className="inline-flex items-center gap-1.5 text-xs font-mono cursor-pointer bg-transparent border-none p-0"
-            style={{ color: hovered === p.party ? p.color : 'var(--text-secondary)' }}
-            onMouseEnter={() => setHovered(p.party)}
-            onMouseLeave={() => setHovered(null)}
-          >
-            <span
-              className="w-2.5 h-2.5 rounded-sm inline-block"
-              style={{ backgroundColor: p.color }}
+        {line && (
+          <g>
+            <line
+              x1={width / 2 - Math.cos(line.a) * outer * 0.26} y1={outer + top - Math.sin(line.a) * outer * 0.26}
+              x2={width / 2 - Math.cos(line.a) * (outer + 8)} y2={outer + top - Math.sin(line.a) * (outer + 8)}
+              stroke="var(--ink)" strokeWidth={2}
             />
-            {p.party} ({p.seats})
-          </button>
+            <text x={width / 2} y={LABEL} textAnchor="middle" fontSize={LABEL} fontWeight={600} fontFamily={CHART_FONT} fill="var(--ink)">{majority} for a majority</text>
+          </g>
+        )}
+      </svg>
+      <ul className="mark-key">
+        {named.map((p) => (
+          <li key={p.party} onMouseEnter={() => setHovered(p.party)} onMouseLeave={() => setHovered(null)}>
+            <svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6.5" fill={p.color} /></svg>
+            {p.party} <strong>{p.seats}</strong>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -195,42 +121,15 @@ export function LokSabha2024Section({ data }: LokSabha2024SectionProps) {
             543 seats — each dot is one constituency
           </p>
           <ChartActionsWrapper registryKey="elections/lok-sabha-2024" data={data}>
-            <ParliamentHemicycle
-              parties={data.parties2024}
-              isVisible={isVisible}
-            />
+            <ParliamentHemicycle parties={data.parties2024} majority={majorityMark} />
           </ChartActionsWrapper>
         </motion.div>
 
-        {/* Alliance comparison */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
-        >
-          <div
-            className="flex-1 p-4 rounded-lg text-center"
-            style={{ background: 'var(--bg-raised)', borderTop: '3px solid var(--saffron)' }}
-          >
-            <p className="text-2xl font-mono font-bold" style={{ color: 'var(--saffron)' }}>{NDA}</p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>NDA (BJP + allies)</p>
-          </div>
-          <div
-            className="flex-1 p-4 rounded-lg text-center"
-            style={{ background: 'var(--bg-raised)', borderTop: '3px solid #00BFFF' }}
-          >
-            <p className="text-2xl font-mono font-bold" style={{ color: '#00BFFF' }}>{indiaAlliance}</p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>INDIA (INC + allies)</p>
-          </div>
-          <div
-            className="flex-1 p-4 rounded-lg text-center"
-            style={{ background: 'var(--bg-raised)', borderTop: '3px solid var(--text-muted)' }}
-          >
-            <p className="text-2xl font-mono font-bold" style={{ color: 'var(--text-secondary)' }}>{majorityMark}</p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>Majority mark</p>
-          </div>
-        </motion.div>
+        <div className="fact-row">
+          <p><strong>{NDA}</strong><span>NDA (BJP + allies)</span></p>
+          <p><strong>{indiaAlliance}</strong><span>INDIA (INC + allies)</span></p>
+          <p><strong>{majorityMark}</strong><span>Majority mark</span></p>
+        </div>
 
         {/* Party-wise bar chart */}
         {partyBarItems.length > 0 && (

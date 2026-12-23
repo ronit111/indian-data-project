@@ -9,7 +9,7 @@ export const healthOutcomes: TopicDef = {
   id: 'health-outcomes',
   title: 'Health Outcomes',
   subtitle: 'Hospital beds, infant survival, immunization — is India getting healthier?',
-  accent: '#EC4899',
+  accent: 'var(--rose)',
   contributingDomains: ['healthcare', 'census', 'budget', 'states'],
   requiredData: [
     'healthcare/summary', 'healthcare/infrastructure', 'healthcare/spending',
@@ -44,11 +44,11 @@ export const healthOutcomes: TopicDef = {
       domains: ['healthcare', 'census'],
       sources: ['SRS 2024', 'NFHS-6', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Infant Mortality Rate (per 1,000 live births)', unit: 'per 1,000', accent: '#EC4899',
+        chartType: 'line', chartTitle: 'Infant Mortality Rate (per 1,000 live births)', unit: 'per 1,000', accent: 'var(--rose)',
         extractData: (bag) => {
           const d = healthData(bag);
           if (!d?.imrNational?.length || d.imrNational.length < 3) return null;
-          return [{ name: 'IMR', color: '#EC4899', data: d.imrNational.map(p => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'IMR', color: 'var(--rose)', data: d.imrNational.map(p => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [{ label: 'Full health story', route: '/census#health', domain: 'census' }],
@@ -66,7 +66,7 @@ export const healthOutcomes: TopicDef = {
           const h = hcSummary(bag);
           if (!h) return null;
           return [
-            { label: 'Govt Beds / 1,000', value: `${h.hospitalBedsPer1000}`, accent: '#EC4899' },
+            { label: 'Govt Beds / 1,000', value: `${h.hospitalBedsPer1000}`, accent: 'var(--rose)' },
             { label: 'Physicians / 1,000', value: `${h.physiciansPer1000}`, accent: 'var(--rose)' },
             { label: 'Health Spend (% GDP)', value: `${h.healthExpGDP}%`, accent: 'var(--violet)' },
             { label: 'Out-of-Pocket', value: `${h.outOfPocketPct}%`, accent: 'var(--amber)' },

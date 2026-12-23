@@ -11,7 +11,7 @@ export const agricultureFood: TopicDef = {
   id: 'agriculture-food',
   title: 'Agriculture & Food Security',
   subtitle: '42% of India\'s workforce is in agriculture, but it produces only 17% of GDP. Can India feed itself sustainably?',
-  accent: '#22C55E',
+  accent: 'var(--emerald)',
   contributingDomains: ['budget', 'economy', 'employment', 'environment'],
   requiredData: [
     'budget/summary', 'economy/summary', 'economy/sectors',
@@ -47,13 +47,13 @@ export const agricultureFood: TopicDef = {
       domains: ['employment', 'economy'],
       sources: ['PLFS', 'World Bank (ILO)', 'NSO'],
       charts: [{
-        chartType: 'area', chartTitle: 'Sectoral Employment Shares', unit: '% of workforce', accent: '#22C55E',
+        chartType: 'area', chartTitle: 'Sectoral Employment Shares', unit: '% of workforce', accent: 'var(--emerald)',
         extractData: (bag) => {
           const d = sectoral(bag);
           if (!d) return null;
           const MIN_POINTS = 3;
           const series = [];
-          if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: '#22C55E', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: 'var(--emerald)', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: 'var(--amber)', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: 'var(--blue)', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;
@@ -99,10 +99,10 @@ export const agricultureFood: TopicDef = {
           const e = envSummary(bag);
           if (!e) return null;
           return [
-            { label: 'Forest Cover', value: `${e.forestPct}%`, accent: '#22C55E' },
+            { label: 'Forest Cover', value: `${e.forestPct}%`, accent: 'var(--emerald)' },
             { label: 'CO₂ / Capita', value: `${e.co2PerCapita} t`, accent: 'var(--teal)' },
             { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: 'var(--rose)' },
-            { label: 'Renewables', value: `${e.renewablesPct}%`, accent: '#06B6D4' },
+            { label: 'Renewables', value: `${e.renewablesPct}%`, accent: 'var(--cyan)' },
           ];
         },
       }],

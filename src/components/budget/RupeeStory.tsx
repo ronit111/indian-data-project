@@ -14,10 +14,6 @@ interface RupeeStoryProps {
   treemap: TreemapData;
 }
 
-// Literal colours, not CSS variables: PNG export resolves variables on :root only.
-const GOLD = '#FFB52E';
-const PAPER = '#FFF3E2';
-const CLOTH = '#6D0F1E';
 
 /** Keep in step with the same query in rupee-story.css */
 const SIDE_BY_SIDE = '(min-width: 1024px), (min-width: 640px) and (max-height: 500px)';
@@ -152,7 +148,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
         <div className="rupee-stage">
           <div className="rupee-canvas" ref={stageRef}>
             <ChartActionsWrapper registryKey={chart.key} data={chart.data} srTable={false}>
-              <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg" data-export-bg={CLOTH}>
+              <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg">
                 {scene.points.map((p, i) => {
                   const hollow = showDebt && i >= earnedPaise;
                   const dim = focusId !== null && owner[i] !== focusId;
@@ -160,9 +156,9 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                     <circle
                       key={i}
                       r={layout.dot - (hollow ? 1 : 0)}
-                      fill={GOLD}
+                      fill="var(--mark)"
                       fillOpacity={hollow ? 0 : 1}
-                      stroke={hollow ? PAPER : GOLD}
+                      stroke={hollow ? 'var(--ink)' : 'var(--mark)'}
                       strokeWidth={hollow ? 2 : 0}
                       className="rupee-dot"
                       style={{
@@ -174,12 +170,12 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                   );
                 })}
                 {scene.clusters.map((c) => (
-                  <g key={`${active}-${c.id}`} className="rupee-label" style={{ opacity: focusId && focusId !== c.id ? 0.45 : 1 }}>
-                    <text x={c.cx} y={c.labelY} textAnchor="middle" fill={PAPER} fontSize={layout.type.paise} fontWeight={700}>
+                  <g key={`${active}-${c.id}`} className="rupee-label" style={{ opacity: focusId && focusId !== c.id ? 0.7 : 1 }}>
+                    <text x={c.cx} y={c.labelY} textAnchor="middle" fill="var(--ink)" fontSize={layout.type.paise} fontWeight={700}>
                       {`${c.paise} paise`}
                     </text>
                     {c.lines.map((line, i) => (
-                      <text key={i} x={c.cx} y={c.labelY + layout.type.line * (i + 1)} textAnchor="middle" fill={PAPER} fontSize={layout.type.name} fillOpacity={0.82}>
+                      <text key={i} x={c.cx} y={c.labelY + layout.type.line * (i + 1)} textAnchor="middle" fill="var(--ink)" fontSize={layout.type.name} fillOpacity={0.82}>
                         {line}
                       </text>
                     ))}

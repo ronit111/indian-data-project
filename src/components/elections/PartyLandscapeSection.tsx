@@ -79,31 +79,11 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
         )}
 
         {/* Era callouts */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"
-        >
-          {[
-            { era: '1957–1984', label: 'Congress Era', detail: 'Single-party dominance. INC averaged 325 seats across 7 elections.', color: '#00BFFF' },
-            { era: '1989–2009', label: 'Coalition Era', detail: 'No single party crossed 240 seats. Regional parties held the balance.', color: 'var(--teal)' },
-            { era: '2014–2024', label: 'BJP Era', detail: 'BJP won 282 (2014), 303 (2019), and 240 (2024). First time below majority in a decade.', color: 'var(--saffron)' },
-          ].map((e) => (
-            <div
-              key={e.era}
-              className="p-4 rounded-lg"
-              style={{
-                background: 'var(--bg-raised)',
-                borderLeft: `3px solid ${e.color}`,
-              }}
-            >
-              <p className="text-xs font-mono" style={{ color: e.color }}>{e.era}</p>
-              <p className="text-sm font-semibold mt-1" style={{ color: 'var(--text-primary)' }}>{e.label}</p>
-              <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{e.detail}</p>
-            </div>
-          ))}
-        </motion.div>
+        <div className="fact-row">
+          <p><strong>Congress Era</strong><span>1957–1984. Single-party dominance. INC averaged 325 seats across 7 elections.</span></p>
+          <p><strong>Coalition Era</strong><span>1989–2009. No single party crossed 240 seats. Regional parties held the balance.</span></p>
+          <p><strong>BJP Era</strong><span>2014–2024. BJP won 282 (2014), 303 (2019), and 240 (2024). First time below majority in a decade.</span></p>
+        </div>
 
         <p className="source-attribution">
           Source: {data.source}

@@ -35,7 +35,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
     return [{
       id: 'coal_pct',
       name: 'Electricity from coal (%)',
-      color: '#6B7280',
+      color: 'var(--text-muted)',
       data: data.coalElecTimeSeries,
     }];
   }, [data]);

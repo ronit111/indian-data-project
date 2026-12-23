@@ -20,7 +20,7 @@ function formatMetricValue(value: number, unit: string): string {
 }
 
 const QUARTILE_COLORS: Record<number, string> = {
-  1: '#10B981', // green — top 25%
+  1: 'var(--positive)', // green — top 25%
   2: 'var(--gold)', // gold — 25-50%
   3: 'var(--amber)', // amber — 50-75%
   4: 'var(--crimson-light)', // red — bottom 25%
@@ -38,7 +38,7 @@ export function MetricRow({ metric, index }: MetricRowProps) {
 
   if (value == null) return null;
 
-  const quartileColor = QUARTILE_COLORS[quartile] ?? '#6B7280';
+  const quartileColor = QUARTILE_COLORS[quartile] ?? 'var(--text-muted)';
 
   return (
     <motion.div

@@ -45,7 +45,7 @@ export function Header() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="relative max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {section && (
             <Link

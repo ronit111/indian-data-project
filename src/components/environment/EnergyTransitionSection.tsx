@@ -11,14 +11,14 @@ interface EnergyTransitionSectionProps {
 }
 
 const FUEL_COLORS: Record<string, string> = {
-  coal: '#6B7280',      // gray
+  coal: 'var(--text-muted)',      // gray
   gas: 'var(--violet-light)',       // violet
   nuclear: 'var(--indigo-light)',   // indigo
   hydro: 'var(--blue)',     // blue
   solar: 'var(--amber-light)',     // yellow
   wind: 'var(--teal)',      // teal
   biomass: 'var(--emerald)',   // green
-  smallHydro: '#22D3EE', // cyan
+  smallHydro: 'var(--cyan)', // cyan
 };
 
 export function EnergyTransitionSection({ data }: EnergyTransitionSectionProps) {

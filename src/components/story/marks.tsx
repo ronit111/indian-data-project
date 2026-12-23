@@ -1,4 +1,5 @@
 import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { hemicycle } from '../../lib/hemicycle.ts';
 import { CHART_FONT, TICK, LABEL, TABULAR, textWidth } from '../../lib/chartText.ts';
 
 /** How a counted thing is drawn. Never colour alone: each kind also differs in shape. */
@@ -21,17 +22,6 @@ function Key({ groups }: { groups: DotGroup[] }) {
       ))}
     </ul>
   );
-}
-
-/** Rounds shares so they add up to exactly `total` dots. */
-export function shareOut(values: number[], total = 100): number[] {
-  const sum = values.reduce((a, b) => a + b, 0);
-  const exact = values.map((v) => (v / sum) * total);
-  const out = exact.map(Math.floor);
-  const rest = exact.map((v, i) => [v - out[i], i] as const).sort((a, b) => b[0] - a[0]);
-  const short = total - out.reduce((a, b) => a + b, 0);
-  for (let k = 0; k < short; k++) out[rest[k][1]]++;
-  return out;
 }
 
 /** A counted crowd: ten to a row, so the reader can check it. */
@@ -166,15 +156,7 @@ export function Chamber({ groups, label }: { groups: DotGroup[]; label: string }
   const [ref, box] = useChartWidth(640);
   const width = Math.min(box, 760);
   const total = groups.reduce((a, g) => a + g.count, 0);
-  const rows = 12;
-  const outer = width / 2 - 6;
-  const inner = outer * 0.36;
-  const radii = Array.from({ length: rows }, (_, i) => inner + ((outer - inner) * i) / (rows - 1));
-  const per = shareOut(radii, total);
-  const seats = radii
-    .flatMap((r, i) => Array.from({ length: per[i] }, (_, k) => ({ r, a: Math.PI * (per[i] === 1 ? 0.5 : k / (per[i] - 1)) })))
-    .sort((a, b) => a.a - b.a || a.r - b.r);
-  const dot = Math.min((outer - inner) / (rows - 1), (Math.PI * outer) / per[rows - 1]) * 0.42;
+  const { seats, dot, outer } = hemicycle(total, width);
   const kinds = groups.flatMap((g) => Array.from({ length: g.count }, () => g.kind));
   return (
     <figure ref={ref} className="opening-figure">

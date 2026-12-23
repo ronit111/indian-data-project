@@ -15,7 +15,7 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 // Color thresholds for deviation
 const COLOR_OVERSPEND = 'var(--saffron)';  // overspent
 const COLOR_UNDERSPEND = 'var(--cyan)';    // underspent
-const COLOR_ONTRACK = '#22c55e';           // within ±5%
+const COLOR_ONTRACK = 'var(--positive)';           // within ±5%
 
 interface DeviationItem {
   id: string;
@@ -82,7 +82,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
             className="text-composition"
           >
             <span style={{ color: 'var(--text-primary)' }}>{'Promises vs '}</span>
-            <span className="text-mark">reality</span>
+            reality
           </motion.h2>
 
           <motion.p
@@ -226,12 +226,7 @@ function InsightCard({
 }) {
   return (
     <div
-      className="rounded-lg p-4"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-        borderLeft: `3px solid ${color}`,
-      }}
+      className="story-fact"
     >
       <p className="text-caption mb-1">{label}</p>
       <p className="font-mono font-bold text-lg" style={{ color }}>{value}</p>

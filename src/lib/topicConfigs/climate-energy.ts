@@ -69,7 +69,7 @@ export const climateEnergy: TopicDef = {
             { label: 'CO₂ Per Capita', value: `${e.co2PerCapita} t`, accent: 'var(--teal)' },
             { label: 'Total GHG', value: `${e.ghgTotal} Mt`, accent: 'var(--amber)' },
             { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: 'var(--rose)' },
-            { label: 'Forest Cover', value: `${e.forestPct}%`, accent: '#22C55E' },
+            { label: 'Forest Cover', value: `${e.forestPct}%`, accent: 'var(--emerald)' },
           ];
         },
       }],
@@ -83,7 +83,7 @@ export const climateEnergy: TopicDef = {
       domains: ['environment'],
       sources: ['ISFR 2023 (FSI)'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Forest Cover by State (Top 10)', unit: '% area', accent: '#22C55E',
+        chartType: 'horizontal-bar', chartTitle: 'Forest Cover by State (Top 10)', unit: '% area', accent: 'var(--emerald)',
         extractData: (bag) => {
           const d = forest(bag);
           if (!d?.stateForestCover?.length) return null;

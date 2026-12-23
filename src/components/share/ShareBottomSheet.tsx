@@ -63,7 +63,6 @@ export function ShareBottomSheet({ entry, data, svgRef, onClose }: ShareBottomSh
       await downloadChartPng(svg, {
         title: entry.title,
         source: entry.source,
-        accentColor: entry.accentColor,
         filename: `${entry.domain}-${entry.sectionId}.png`,
       });
       flash('PNG saved');

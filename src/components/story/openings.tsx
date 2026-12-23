@@ -7,10 +7,11 @@ import type {
   ElectionsSummary, EmploymentSummary, EnvironmentSummary, GDPGrowthData, GSDPData, HealthcareSummary,
   MonetaryPolicyData, RBISummary, StatesSummary,
 } from '../../lib/data/schema.ts';
+import { shareOut } from '../../lib/hemicycle.ts';
 import { formatIndianNumber } from '../../lib/format.ts';
 import { SourceChain } from '../ui/SourceChain.tsx';
 import { StoryOpening } from './StoryOpening.tsx';
-import { AirSamples, Chamber, Classroom, Columns, Crowd, DotGrid, Steps, shareOut } from './marks.tsx';
+import { AirSamples, Chamber, Classroom, Columns, Crowd, DotGrid, Steps } from './marks.tsx';
 
 const last = <T,>(a: T[]) => a[a.length - 1];
 

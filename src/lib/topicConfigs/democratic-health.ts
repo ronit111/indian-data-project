@@ -68,7 +68,7 @@ export const democraticHealth: TopicDef = {
           if (!e) return null;
           return [
             { label: 'Criminal Cases', value: `${e.criminalPct}%`, accent: 'var(--crimson-light)' },
-            { label: 'Serious Criminal', value: `${e.seriousCriminalPct}%`, accent: '#F97316' },
+            { label: 'Serious Criminal', value: `${e.seriousCriminalPct}%`, accent: 'var(--saffron)' },
             { label: 'Women MPs', value: `${e.womenMPsPct2024}%`, accent: 'var(--rose)' },
             { label: 'Avg Assets', value: `₹${e.avgAssetsCrore} Cr`, accent: 'var(--gold)' },
           ];

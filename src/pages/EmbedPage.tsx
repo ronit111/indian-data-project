@@ -6,11 +6,13 @@
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getChartEntry, DOMAIN_META } from '../lib/chartRegistry.ts';
+import { useStoryColours } from '../hooks/useStoryColours.ts';
 import { EmbedShell } from '../components/embed/EmbedShell.tsx';
 import { ChartRenderer } from '../components/embed/ChartRenderer.tsx';
 
 export default function EmbedPage() {
   const { domain, section } = useParams<{ domain: string; section: string }>();
+  useStoryColours(`/${domain}`);
   const [data, setData] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +82,6 @@ export default function EmbedPage() {
     <EmbedShell
       title={entry.title}
       source={entry.source}
-      accentColor={entry.accentColor}
       domainPath={meta.basePath}
       sectionId={entry.sectionId}
     >

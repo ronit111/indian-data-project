@@ -12,36 +12,6 @@ interface PerCapitaSectionProps {
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-// Semantic color grouping: warm for sovereign, cool for welfare/development
-const MINISTRY_COLORS: Record<string, string> = {
-  'interest-payments': 'var(--saffron)',
-  'transfers-to-states': 'var(--cyan)',
-  defence: 'var(--saffron-light)',
-  subsidies: '#5BBFB5',
-  'road-transport': '#ffad80',
-  railways: '#7CF5E9',
-  'home-affairs': 'var(--gold)',
-  'rural-development': 'var(--positive)',
-  agriculture: '#5BBFB5',
-  education: 'var(--gold)',
-  health: 'var(--cyan)',
-  'other-expenditure': 'var(--text-muted)',
-};
-
-function getColor(id: string, index: number): string {
-  if (MINISTRY_COLORS[id]) return MINISTRY_COLORS[id];
-  // Fallback: alternate warm/cool
-  const fallback = ['var(--saffron-light)', '#5BBFB5', 'var(--gold)', '#7CF5E9', '#ffad80', 'var(--positive)'];
-  return fallback[index % fallback.length];
-}
-
-function shortenName(name: string): string {
-  return name
-    .replace(/^Ministry of /, '')
-    .replace(/^Subsidies \(.*\)$/, 'Subsidies')
-    .replace(/ & .*/, '');
-}
-
 export function PerCapitaSection({ summary, expenditure }: PerCapitaSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
 
@@ -53,29 +23,12 @@ export function PerCapitaSection({ summary, expenditure }: PerCapitaSectionProps
 
   // Compute daily per-capita for each ministry
   const dailyBreakdown = useMemo(() => {
-    const totalBudget = expenditure.total;
-    return top8.map((m, i) => ({
+    return top8.map((m) => ({
       id: m.id,
-      name: shortenName(m.name),
       fullName: m.name,
       dailyPerCapita: (m.perCapita / 365),
-      share: m.budgetEstimate / totalBudget,
-      color: getColor(m.id, i),
     }));
-  }, [top8, expenditure.total]);
-
-  // Bar segments: cumulative x positions
-  const barWidth = 1000;
-  const segments = useMemo(() => {
-    return dailyBreakdown.reduce<Array<(typeof dailyBreakdown)[number] & { x: number; width: number }>>(
-      (acc, m) => {
-        const prevEnd = acc.length > 0 ? acc[acc.length - 1].x + acc[acc.length - 1].width : 0;
-        const width = m.share * barWidth;
-        return [...acc, { ...m, x: prevEnd, width }];
-      },
-      []
-    );
-  }, [dailyBreakdown]);
+  }, [top8]);
 
   return (
     <section ref={ref} id="percapita" className="composition">

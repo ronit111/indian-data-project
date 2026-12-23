@@ -36,7 +36,7 @@
   .rupee-label { animation: rupee-label 450ms 750ms ease both; transition: opacity 200ms ease; }
   .rupee-hit { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 12px; }
   .rupee-hit:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
-  .rupee-readout { height: 1.75rem; margin: 0; text-align: center; font-size: 0.9375rem; color: #f1cfc0; font-variant-numeric: tabular-nums; }
+  .rupee-readout { height: 1.75rem; margin: 0; text-align: center; font-size: 0.9375rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .rupee-readout strong { color: var(--paper); }
 
   .rupee-step { min-height: 78svh; padding: 1.5rem 1.5rem 3rem; scroll-margin-top: calc(var(--stage-h) + 4rem); }
@@ -45,11 +45,8 @@
   .rupee-figure { font-size: clamp(3rem, 15vw, 6.75rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--turmeric); }
   .rupee-figure > span:last-child { display: block; font-size: 0.36em; letter-spacing: -0.01em; font-weight: 600; margin-top: 0.2em; }
   .rupee-title { font-size: clamp(1.75rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
-  .rupee-text { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; margin: 0 0 0.75rem; color: #fbe3d3; max-width: 30em; }
-  .rupee-source { font-size: 0.8125rem; line-height: 1.45; margin: 1.25rem 0 0; color: #eabfb0; }
-
-  /* Topic links set their own accent inline; on the red cloth they need to be plain and legible */
-  .rupee-copy a { color: var(--paper) !important; background: none !important; border-color: rgba(255, 243, 226, 0.45) !important; font-size: 0.875rem; }
+  .rupee-text { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; margin: 0 0 0.75rem; color: var(--text-secondary); max-width: 30em; }
+  .rupee-source { font-size: 0.8125rem; line-height: 1.45; margin: 1.25rem 0 0; color: var(--text-secondary); }
 
   .rupee-ledger { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: clamp(1.25rem, 2.2vw, 1.875rem); font-variant-numeric: tabular-nums; }
   .rupee-ledger th { text-align: left; font-weight: 500; padding: 0.3em 0; }

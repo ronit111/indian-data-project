@@ -82,7 +82,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
             transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
             className="text-composition"
           >
-            <span className="text-mark">{`${trends.series.length} years`}</span>
+            {`${trends.series.length} years`}
             <span style={{ color: 'var(--text-primary)' }}>{' of India\u2019s budget'}</span>
           </motion.h2>
 
@@ -179,12 +179,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
 function StatPill({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <div
-      className="rounded-lg p-4"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-        borderLeft: `3px solid ${color}`,
-      }}
+      className="story-fact"
     >
       <p className="text-caption mb-1">{label}</p>
       <p className="font-mono font-bold text-lg" style={{ color }}>{value}</p>
