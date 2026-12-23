@@ -203,14 +203,14 @@ jobs:
                 title: `Union Budget expected Feb 1 — verify budget pipeline readiness`,
                 body: `## Annual Budget Reminder\n\n` +
                       `The Union Budget is typically presented on Feb 1.\n` +
-                      `The budget pipeline has special Budget Day polling (15-min intervals).\n\n` +
-                      `### Pre-Budget checklist\n` +
-                      `1. Verify \`DATAGOVINDIA_API_KEY\` secret is still valid\n` +
-                      `2. Check that the Budget Day cron (\`0 5 1 2 *\`) is enabled\n` +
-                      `3. If the fiscal year changes (e.g., Budget 2026-27), update:\n` +
-                      `   - Output paths in \`pipeline/src/main.py\`\n` +
-                      `   - Tax slab data if regimes change\n` +
-                      `   - Frontend year references\n\n` +
+                      `Budget figures are curated by hand: the pipeline cannot publish a new year by itself.\n\n` +
+                      `### When the Budget documents are out\n` +
+                      `1. Update the curated figures from the published documents:\n` +
+                      `   - \`pipeline/src/extract/csv_parser.py\`\n` +
+                      `   - \`pipeline/src/transform/budget_trends.py\`\n` +
+                      `   - \`pipeline/src/transform/budget_vs_actual.py\`\n` +
+                      `2. In \`pipeline/src/main.py\`, update the fiscal year and the tax slabs if regimes change\n` +
+                      `3. Update frontend year references\n\n` +
                       `_Automated Budget reminder — ${today}_`,
                 labels: ['data-freshness', 'budget', 'automated'],
               });
