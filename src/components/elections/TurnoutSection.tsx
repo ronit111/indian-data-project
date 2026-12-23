@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
@@ -43,19 +42,13 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
     <section ref={ref} id="turnout" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The world's largest election
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           From 19 crore voters in 1957 to nearly 97 crore in 2024 — India's electorate grew 5× in 67 years.
@@ -63,15 +56,12 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
           {highest && lowest && (
             <> The gap between states is enormous: {highest.name} at {highest.turnout}% vs. {lowest.name} at {lowest.turnout}%.</>
           )}
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
         {/* Event annotations as chips */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
+        <div
           className="flex flex-wrap gap-2 mb-6"
         >
           {data.events.map((e) => (
@@ -88,7 +78,7 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
               <span style={{ color: 'var(--text-secondary)' }}>{e.event}</span>
             </span>
           ))}
-        </motion.div>
+        </div>
 
         <div className="mb-8">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>

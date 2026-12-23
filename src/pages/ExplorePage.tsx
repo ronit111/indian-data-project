@@ -61,13 +61,13 @@ export default function ExplorePage() {
 
       {/* Page header — Pattern A */}
       <motion.div
-        className="max-w-7xl mx-auto px-6 sm:px-8 pt-10 pb-6 md:pt-14 md:pb-8"
+        className="page-x pt-10 pb-6 md:pt-14 md:pb-8"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
         <motion.h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
           variants={fadeUp}
         >
@@ -83,50 +83,18 @@ export default function ExplorePage() {
       </motion.div>
 
       {/* Summary bar — Pattern C */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="page-x">
         {expenditure && (
-          <motion.div
-            className="flex flex-wrap gap-6 mb-8"
-            variants={stagger}
-            initial="hidden"
-            animate="show"
-          >
-            <motion.div
-              className="rounded-lg px-5 py-4"
-              style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--saffron)' }}
-              variants={fadeUp}
-            >
-              <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Total</span>
-              <span className="font-mono text-2xl font-bold" style={{ color: 'var(--saffron)' }}>
-                {formatLakhCrore(expenditure.total)}
-              </span>
-            </motion.div>
-            <motion.div
-              className="rounded-lg px-5 py-4"
-              style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--cyan)' }}
-              variants={fadeUp}
-            >
-              <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Expenditure Heads</span>
-              <span className="font-mono text-2xl font-bold" style={{ color: 'var(--cyan)' }}>
-                {expenditure.ministries.length}
-              </span>
-            </motion.div>
-            <motion.div
-              className="rounded-lg px-5 py-4"
-              style={{ background: 'var(--bg-raised)', borderLeft: '3px solid var(--gold)' }}
-              variants={fadeUp}
-            >
-              <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Year</span>
-              <span className="font-mono text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
-                {expenditure.year}
-              </span>
-            </motion.div>
-          </motion.div>
+          <div className="fact-row">
+            <p><strong>{formatLakhCrore(expenditure.total)}</strong><span>Total</span></p>
+            <p><strong>{expenditure.ministries.length}</strong><span>Expenditure heads</span></p>
+            <p><strong>{expenditure.year}</strong><span>Year</span></p>
+          </div>
         )}
       </div>
 
       {/* Table content */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pb-16">
+      <div className="page-x pb-16">
         {loading && <SkeletonText lines={8} className="mt-4" />}
 
         {error && (

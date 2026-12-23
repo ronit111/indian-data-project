@@ -94,7 +94,7 @@ export function SourceChain({
           background: 'var(--bg-glass)',
           backdropFilter: 'blur(16px)',
           border: '1px solid color-mix(in srgb, var(--cyan) 25%, transparent)',
-          boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
+          boxShadow: '0 8px 24px color-mix(in srgb, var(--ink) 25%, transparent)',
           fontFamily: 'var(--font-body, inherit)',
           fontWeight: 400,
           fontSize: '0.8125rem',

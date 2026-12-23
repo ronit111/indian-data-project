@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -8,8 +7,6 @@ import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 interface TrendsSectionProps {
   trends: BudgetTrendsData;
 }
-
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function TrendsSection({ trends }: TrendsSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
@@ -76,46 +73,34 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
       <div className="story-section">
         <div className="story-head">
         <div className="mb-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+          <h2
             className="text-composition"
           >
             {`${trends.series.length} years`}
             <span style={{ color: 'var(--text-primary)' }}>{' of India\u2019s budget'}</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.15 }}
+          <p
             className="story-deck"
           >
             {'The deficit didn\u2019t happen overnight. Two decades tell a larger story.'}
-          </motion.p>
+          </p>
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.25 }}
+        <p
           className="text-annotation mb-8 max-w-2xl"
         >
           {`Government spending has grown ${growthMultiple}x since FY ${trends.series[0]?.year}, but receipts have consistently lagged behind. The gap widened dramatically in 2020-21 when COVID pushed the fiscal deficit to ${covidDeficit}% of GDP \u2014 the highest in decades.`}
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
         {/* Chart 1: Expenditure vs Receipts */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 }}
+        <div
           className="mb-6"
         >
           <p className="text-caption mb-3" style={{ color: 'var(--text-muted)' }}>
-            Expenditure vs Receipts (Rs lakh crore)
+            Expenditure vs Receipts (₹ lakh crore)
           </p>
           <ChartActionsWrapper registryKey="budget/trends" data={trends}>
             <LineChart
@@ -125,13 +110,10 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
             unit="L Cr"
           />
           </ChartActionsWrapper>
-        </motion.div>
+        </div>
 
         {/* Chart 2: Deficit as % of GDP */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.5 }}
+        <div
         >
           <p className="text-caption mb-3" style={{ color: 'var(--text-muted)' }}>
             Deficit as % of GDP
@@ -145,13 +127,10 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
             height={280}
           />
           </ChartActionsWrapper>
-        </motion.div>
+        </div>
 
         {/* Stat row */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.6 }}
+        <div
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"
         >
           <StatPill label="Spending growth" value={`${growthMultiple}x`} color="var(--saffron)" />
@@ -161,7 +140,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
             value={`${trends.series[trends.series.length - 1]?.fiscalDeficitPctGDP}%`}
             color="var(--gold)"
           />
-        </motion.div>
+        </div>
 
         <RelatedTopics sectionId="borrowing" domain="budget" />
 

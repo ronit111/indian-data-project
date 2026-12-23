@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
@@ -41,23 +40,17 @@ export function YouthUnemploymentSection({ data }: YouthUnemploymentSectionProps
     <section ref={ref} id="youth" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Youth unemployment
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Youth unemployment (9.9%, PLFS 2025, ages 15-29) is over 3 times the overall rate. India produces millions of graduates each year, but the economy doesn't create enough quality jobs to absorb them.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

@@ -1,3 +1,4 @@
+import { formatIndianNumber } from '../lib/format.ts';
 import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useEMICalculatorStore } from '../store/emiCalculatorStore.ts';
@@ -52,7 +53,7 @@ export default function EMICalculatorPage() {
 
   if (loading) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-5xl mx-auto px-6 sm:px-8 py-10 md:py-14">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="page-x page-work py-10 md:py-14">
         <SkeletonChart height={200} />
         <div className="grid lg:grid-cols-2 gap-8 mt-8">
           <SkeletonText lines={6} />
@@ -79,21 +80,21 @@ export default function EMICalculatorPage() {
 
       {/* Page header */}
       <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 md:pt-14"
+        className="page-x page-work pt-10 md:pt-14"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
-        <div className="text-center mb-10">
+        <div className="mb-8">
           <motion.h1
-            className="text-composition font-bold mb-3"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
             variants={fadeUp}
           >
             EMI Impact Calculator
           </motion.h1>
           <motion.p
-            className="text-base max-w-xl mx-auto"
+            className="text-lg max-w-2xl"
             style={{ color: 'var(--text-secondary)' }}
             variants={fadeUp}
           >
@@ -108,78 +109,29 @@ export default function EMICalculatorPage() {
         </div>
       </motion.div>
 
-      {/* Input panel */}
-      <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div
-          className="rounded-xl p-6 md:p-8 mb-8"
-          style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-        >
-          <EMIInputPanel effectiveRate={effectiveRate} repoRate={repoRate} spread={spread} />
-        </div>
-      </motion.div>
-
-      {/* Results grid */}
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 pb-16">
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Left: EMI Breakdown */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div
-              className="rounded-xl p-6 md:p-8"
-              style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-            >
-              <h2
-                className="text-sm font-semibold mb-5 flex items-center gap-2"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <span className="w-2 h-2 rounded-full" style={{ background: 'var(--gold)' }} />
-                Your EMI Breakdown
-              </h2>
-              <EMIBreakdownDisplay breakdown={breakdown} loanAmount={loanAmount} />
+      <div className="page-x pb-16">
+        <div className="calc">
+          <div className="calc-input"><EMIInputPanel effectiveRate={effectiveRate} repoRate={repoRate} spread={spread} /></div>
+          <div>
+            <div className="calc-answer">
+              <p aria-live="polite">
+                <span>You pay</span>
+                <strong>₹{formatIndianNumber(breakdown.monthlyEMI)}</strong>
+                <span>a month, at {breakdown.effectiveRate.toFixed(2)}% interest</span>
+              </p>
+              <EMIShareCard breakdown={breakdown} loanType={loanType} loanAmount={loanAmount} tenureYears={tenureYears} repoRate={repoRate} />
             </div>
-          </motion.div>
-
-          {/* Right: Rate Impact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div
-              className="rounded-xl p-6 md:p-8"
-              style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-            >
-              <h2
-                className="text-sm font-semibold mb-5 flex items-center gap-2"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <span className="w-2 h-2 rounded-full" style={{ background: 'var(--cyan)' }} />
-                If RBI Changes the Rate
-              </h2>
+            <section className="panel">
+              <h2 className="text-2xl font-bold mb-4">If RBI changes the rate</h2>
               <RateImpactViz impact={rateImpact} />
-            </div>
-          </motion.div>
+            </section>
+            <section className="panel">
+              <h2 className="text-2xl font-bold mb-4">What you repay in all</h2>
+              <EMIBreakdownDisplay breakdown={breakdown} loanAmount={loanAmount} />
+            </section>
+          </div>
         </div>
-
-        <div className="flex justify-center mt-8">
-          <EMIShareCard
-            breakdown={breakdown}
-            loanType={loanType}
-            loanAmount={loanAmount}
-            tenureYears={tenureYears}
-            repoRate={repoRate}
-          />
-        </div>
-
-        <p className="text-xs text-center mt-12" style={{ color: 'var(--text-muted)' }}>
+        <p className="source-attribution">
           Source: RBI repo rate ({repoRate}%), bank loan spreads from SBI/HDFC rate cards.
           EMI calculated using standard reducing-balance amortization.
         </p>

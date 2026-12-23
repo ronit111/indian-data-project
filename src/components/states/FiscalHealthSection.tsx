@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { ScatterChart, type ScatterDataPoint } from '../viz/ScatterChart.tsx';
@@ -38,23 +37,17 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
     <section ref={ref} id="fiscal-health" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The weight of debt
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Each dot is a state. The FRBM (Fiscal Responsibility and Budget Management) Act caps state borrowing at 3% of GSDP — that vertical line. States to the right ignore it. States high up carry crushing debt loads: Punjab at 47% debt-to-GSDP spends more on interest payments than on schools or hospitals. That crowding-out creates a doom loop: high debt → high interest → less public investment → slower growth → more borrowing. States left of zero are running a surplus — but they are the exception.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

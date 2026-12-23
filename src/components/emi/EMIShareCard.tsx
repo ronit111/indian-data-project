@@ -1,3 +1,4 @@
+import { cardStyle } from '../../lib/cardStyle.ts';
 import { useCallback, useRef, useState } from 'react';
 import type { EMIBreakdown, LoanType } from '../../lib/emiEngine.ts';
 import { formatIndianNumber } from '../../lib/format.ts';
@@ -30,40 +31,31 @@ export function EMIShareCard({ breakdown, loanType, loanAmount, tenureYears, rep
     canvas.height = 630;
 
     // Background
-    const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
-    gradient.addColorStop(0, '#06080f');
-    gradient.addColorStop(1, '#0e1420');
-    ctx.fillStyle = gradient;
+    const c = cardStyle('rbi');
+    ctx.fillStyle = c.ground;
     ctx.fillRect(0, 0, 1200, 630);
 
-    // Top accent line (gold → saffron)
-    const accentGrad = ctx.createLinearGradient(0, 0, 1200, 0);
-    accentGrad.addColorStop(0, '#FFC857');
-    accentGrad.addColorStop(1, '#FF6B35');
-    ctx.fillStyle = accentGrad;
-    ctx.fillRect(0, 0, 1200, 3);
-
     // Header
-    ctx.fillStyle = '#b0b8c4';
-    ctx.font = '500 18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18, 500);
     ctx.fillText('Indian Data Project', 60, 48);
 
     // Loan info
-    ctx.fillStyle = '#f0ece6';
-    ctx.font = 'bold 24px Inter, sans-serif';
+    ctx.fillStyle = c.ink;
+    ctx.font = c.figure(24, 700);
     ctx.fillText(`${LOAN_LABELS[loanType]} · ₹${formatIndianNumber(loanAmount)} · ${tenureYears} years`, 60, 95);
 
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18);
     ctx.fillText(`Repo rate: ${repoRate}%  ·  Effective rate: ${breakdown.effectiveRate.toFixed(2)}%`, 60, 130);
 
     // Monthly EMI — hero stat
-    ctx.fillStyle = '#FFC857';
-    ctx.font = 'bold 64px JetBrains Mono, monospace';
+    ctx.fillStyle = c.mark;
+    ctx.font = c.figure(64, 700);
     ctx.fillText(`₹${formatIndianNumber(breakdown.monthlyEMI)}/mo`, 60, 220);
 
     // Separator
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 260);
@@ -79,19 +71,19 @@ export function EMIShareCard({ breakdown, loanType, loanAmount, tenureYears, rep
 
     stats.forEach((stat, i) => {
       const x = 60 + i * 370;
-      ctx.fillStyle = '#5c6a7e';
-      ctx.font = '500 16px Inter, sans-serif';
-      ctx.fillText(stat.label.toUpperCase(), x, 310);
+      ctx.fillStyle = c.soft;
+      ctx.font = c.font(16, 500);
+      ctx.fillText(stat.label, x, 310);
 
-      ctx.fillStyle = '#f0ece6';
-      ctx.font = 'bold 28px JetBrains Mono, monospace';
+      ctx.fillStyle = c.ink;
+      ctx.font = c.figure(28, 700);
       ctx.fillText(stat.value, x, 350);
     });
 
     // What if section
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '500 16px Inter, sans-serif';
-    ctx.fillText('IF RBI CHANGES RATE', 60, 430);
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(16, 500);
+    ctx.fillText('If RBI changes the rate', 60, 430);
 
     const bpsOffsets = [-50, -25, 25, 50];
     const bpsLabels = ['-50 bps', '-25 bps', '+25 bps', '+50 bps'];
@@ -104,25 +96,25 @@ export function EMIShareCard({ breakdown, loanType, loanAmount, tenureYears, rep
       const emi = r > 0 ? Math.round((loanAmount * r * power) / (power - 1)) : Math.round(loanAmount / n);
       const diff = emi - breakdown.monthlyEMI;
 
-      ctx.fillStyle = '#b0b8c4';
-      ctx.font = '16px Inter, sans-serif';
+      ctx.fillStyle = c.soft;
+      ctx.font = c.font(16);
       ctx.fillText(bpsLabels[i], x, 465);
 
-      ctx.fillStyle = diff > 0 ? '#F43F5E' : '#4ADE80';
-      ctx.font = 'bold 22px JetBrains Mono, monospace';
-      ctx.fillText(`${diff > 0 ? '+' : ''}Rs ${formatIndianNumber(Math.abs(diff))}/mo`, x, 500);
+      ctx.fillStyle = diff > 0 ? c.mark : c.mark;
+      ctx.font = c.figure(22, 700);
+      ctx.fillText(`${diff > 0 ? '+' : ''}₹${formatIndianNumber(Math.abs(diff))}/mo`, x, 500);
     });
 
     // Footer
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 560);
     ctx.lineTo(1140, 560);
     ctx.stroke();
 
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18);
     ctx.fillText('indiandataproject.org/rbi/calculator', 60, 590);
 
     return canvas;
@@ -170,7 +162,7 @@ export function EMIShareCard({ breakdown, loanType, loanAmount, tenureYears, rep
         style={{
           background: status !== 'idle' ? 'var(--positive-dim)' : 'transparent',
           color: status !== 'idle' ? 'var(--positive)' : 'var(--text-secondary)',
-          border: status !== 'idle' ? '1px solid rgba(52, 211, 153, 0.3)' : '1px solid rgba(255, 255, 255, 0.10)',
+          border: status !== 'idle' ? '1px solid var(--positive)' : '1px solid var(--rule)',
         }}
       >
         <span className="flex items-center gap-2">

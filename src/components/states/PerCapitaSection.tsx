@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
@@ -44,23 +43,17 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
     <section ref={ref} id="percapita" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The real standard of living
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           This is the punchline. When you divide by population, the hierarchy reshuffles — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is 8-9x. A worker in Goa produces in one month what a worker in Bihar produces in eight. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -89,15 +82,12 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
           </div>
         </ChartActionsWrapper>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+        <p
           className="text-annotation mt-10 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
           The mosaic is beautiful in theory. For the 22 crore people in Bihar — India's most populous laggard — it is the daily texture of constraint. Links to the Fiscal Federalism and Regional Inequality topics explore how redistribution works, and where it falls short.
-        </motion.p>
+        </p>
 
         <p className="source-attribution">
           Source: {data.source} ({data.year})

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
@@ -46,23 +45,17 @@ export function SpendingSection({ data }: SpendingSectionProps) {
     <section ref={ref} id="spending" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Spending vs. the world
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           India spent about 4.1% of GDP on education (2022) — still below the NEP 2020 target of 6%. Most major economies spend 4-6%.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

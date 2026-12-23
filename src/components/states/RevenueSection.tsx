@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { RevenueData } from '../../lib/data/schema.ts';
@@ -33,23 +32,17 @@ export function RevenueSection({ data }: RevenueSectionProps) {
     <section ref={ref} id="revenue" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Who pays their own way?
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Fiscal independence determines a state's agency. Maharashtra, Tamil Nadu, and Karnataka raise most of their own revenue — they can invest where they choose. Bihar, UP, and Jharkhand depend heavily on central transfers. They cannot set their own priorities without Delhi's approval. For some states the transfers bar is the longer one. That is a power dynamic.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

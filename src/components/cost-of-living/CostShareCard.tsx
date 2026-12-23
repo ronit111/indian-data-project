@@ -1,3 +1,4 @@
+import { cardStyle } from '../../lib/cardStyle.ts';
 import { useCallback, useRef, useState } from 'react';
 import type { CostOfLivingResult } from '../../lib/costOfLivingEngine.ts';
 import { formatIndianNumber } from '../../lib/format.ts';
@@ -22,36 +23,27 @@ export function CostShareCard({ result, fromYear, toYear }: CostShareCardProps) 
     canvas.height = 630;
 
     // Background
-    const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
-    gradient.addColorStop(0, '#06080f');
-    gradient.addColorStop(1, '#0e1420');
-    ctx.fillStyle = gradient;
+    const c = cardStyle('economy');
+    ctx.fillStyle = c.ground;
     ctx.fillRect(0, 0, 1200, 630);
 
-    // Top accent line (cyan → gold)
-    const accentGrad = ctx.createLinearGradient(0, 0, 1200, 0);
-    accentGrad.addColorStop(0, '#4AEADC');
-    accentGrad.addColorStop(1, '#FFC857');
-    ctx.fillStyle = accentGrad;
-    ctx.fillRect(0, 0, 1200, 3);
-
     // Header
-    ctx.fillStyle = '#b0b8c4';
-    ctx.font = '500 18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18, 500);
     ctx.fillText('Indian Data Project', 60, 48);
 
     // Title
-    ctx.fillStyle = '#f0ece6';
-    ctx.font = 'bold 28px Inter, sans-serif';
+    ctx.fillStyle = c.ink;
+    ctx.font = c.figure(28, 700);
     ctx.fillText(`Your ₹${formatIndianNumber(result.currentTotal)}/month in ${toYear}`, 60, 100);
 
     // "Then vs Now" hero
-    ctx.fillStyle = '#4AEADC';
-    ctx.font = 'bold 56px JetBrains Mono, monospace';
+    ctx.fillStyle = c.mark;
+    ctx.font = c.figure(56, 700);
     ctx.fillText(`was ₹${formatIndianNumber(Math.round(result.adjustedTotal))} in ${fromYear}`, 60, 180);
 
     // Separator
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 220);
@@ -60,26 +52,26 @@ export function CostShareCard({ result, fromYear, toYear }: CostShareCardProps) 
 
     // Stats row
     const stats = [
-      { label: 'Cumulative Inflation', value: `${result.cumulativeInflation.toFixed(1)}%`, color: '#F43F5E' },
-      { label: 'Annualized Rate', value: `${result.annualizedRate.toFixed(1)}%/yr`, color: '#FFC857' },
-      { label: 'Purchasing Power Lost', value: `₹${formatIndianNumber(Math.round(result.purchasingPowerLoss))}/mo`, color: '#F43F5E' },
+      { label: 'Cumulative Inflation', value: `${result.cumulativeInflation.toFixed(1)}%`, color: c.mark },
+      { label: 'Annualized Rate', value: `${result.annualizedRate.toFixed(1)}%/yr`, color: c.mark },
+      { label: 'Purchasing Power Lost', value: `₹${formatIndianNumber(Math.round(result.purchasingPowerLoss))}/mo`, color: c.mark },
     ];
 
     stats.forEach((stat, i) => {
       const x = 60 + i * 370;
-      ctx.fillStyle = '#5c6a7e';
-      ctx.font = '500 16px Inter, sans-serif';
-      ctx.fillText(stat.label.toUpperCase(), x, 270);
+      ctx.fillStyle = c.soft;
+      ctx.font = c.font(16, 500);
+      ctx.fillText(stat.label, x, 270);
 
       ctx.fillStyle = stat.color;
-      ctx.font = 'bold 28px JetBrains Mono, monospace';
+      ctx.font = c.figure(28, 700);
       ctx.fillText(stat.value, x, 310);
     });
 
     // Category breakdown (top categories with most inflation)
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '500 16px Inter, sans-serif';
-    ctx.fillText('CATEGORY INFLATION', 60, 390);
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(16, 500);
+    ctx.fillText('Inflation by category', 60, 390);
 
     const sorted = [...result.byCategory]
       .filter((c) => c.currentAmount > 0)
@@ -93,31 +85,31 @@ export function CostShareCard({ result, fromYear, toYear }: CostShareCardProps) 
 
     topCategories.forEach((cat, i) => {
       const x = 60 + i * 270;
-      ctx.fillStyle = '#f0ece6';
-      ctx.font = '600 18px Inter, sans-serif';
+      ctx.fillStyle = c.ink;
+      ctx.font = c.font(18, 600);
       ctx.fillText(CATEGORY_LABELS[cat.id] ?? cat.id, x, 430);
 
-      ctx.fillStyle = cat.categoryInflation > 30 ? '#F43F5E' : '#FFC857';
-      ctx.font = 'bold 22px JetBrains Mono, monospace';
+      ctx.fillStyle = cat.categoryInflation > 30 ? c.mark : c.mark;
+      ctx.font = c.figure(22, 700);
       ctx.fillText(`+${cat.categoryInflation.toFixed(1)}%`, x, 465);
 
       if (cat.usedFallback) {
-        ctx.fillStyle = '#3a4555';
-        ctx.font = '12px Inter, sans-serif';
+        ctx.fillStyle = c.soft;
+        ctx.font = c.font(12);
         ctx.fillText('(headline CPI)', x, 485);
       }
     });
 
     // Footer
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 560);
     ctx.lineTo(1140, 560);
     ctx.stroke();
 
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18);
     ctx.fillText('indiandataproject.org/economy/calculator', 60, 590);
 
     return canvas;
@@ -165,7 +157,7 @@ export function CostShareCard({ result, fromYear, toYear }: CostShareCardProps) 
         style={{
           background: status !== 'idle' ? 'var(--positive-dim)' : 'transparent',
           color: status !== 'idle' ? 'var(--positive)' : 'var(--text-secondary)',
-          border: status !== 'idle' ? '1px solid rgba(52, 211, 153, 0.3)' : '1px solid rgba(255, 255, 255, 0.10)',
+          border: status !== 'idle' ? '1px solid var(--positive)' : '1px solid var(--rule)',
         }}
       >
         <span className="flex items-center gap-2">

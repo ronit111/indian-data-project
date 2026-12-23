@@ -69,7 +69,7 @@ export function MobileNav() {
     { to: '/', label: 'Hub', icon: ICONS.home },
     { to: '/budget', label: 'Story', icon: ICONS.budget },
     { to: '/budget/explore', label: 'Explore', icon: ICONS.explore },
-    { to: '/budget/calculator', label: 'Your Share', icon: ICONS.calculator },
+    { to: '/budget/calculator', label: 'My share', icon: ICONS.calculator },
     { to: '/budget/methodology', label: 'Methods', icon: ICONS.methodology },
     { to: '/budget/glossary', label: 'Glossary', icon: ICONS.glossary },
   ];
@@ -78,7 +78,7 @@ export function MobileNav() {
     { to: '/', label: 'Hub', icon: ICONS.home },
     { to: '/economy', label: 'Story', icon: ICONS.economy },
     { to: '/economy/explore', label: 'Explore', icon: ICONS.explore },
-    { to: '/economy/calculator', label: 'Your Cost', icon: ICONS.calculator },
+    { to: '/economy/calculator', label: 'My costs', icon: ICONS.calculator },
     { to: '/economy/methodology', label: 'Methods', icon: ICONS.methodology },
     { to: '/economy/glossary', label: 'Glossary', icon: ICONS.glossary },
   ];
@@ -87,7 +87,7 @@ export function MobileNav() {
     { to: '/', label: 'Hub', icon: ICONS.home },
     { to: '/rbi', label: 'Story', icon: ICONS.rbi },
     { to: '/rbi/explore', label: 'Explore', icon: ICONS.explore },
-    { to: '/rbi/calculator', label: 'EMI Calc', icon: ICONS.calculator },
+    { to: '/rbi/calculator', label: 'EMI', icon: ICONS.calculator },
     { to: '/rbi/methodology', label: 'Methods', icon: ICONS.methodology },
     { to: '/rbi/glossary', label: 'Glossary', icon: ICONS.glossary },
   ];
@@ -96,7 +96,7 @@ export function MobileNav() {
     { to: '/', label: 'Hub', icon: ICONS.home },
     { to: '/states', label: 'Story', icon: ICONS.states },
     { to: '/states/explore', label: 'Explore', icon: ICONS.explore },
-    { to: '/states/your-state', label: 'Your State', icon: ICONS.reportCard },
+    { to: '/states/your-state', label: 'My state', icon: ICONS.reportCard },
     { to: '/states/methodology', label: 'Methods', icon: ICONS.methodology },
     { to: '/states/glossary', label: 'Glossary', icon: ICONS.glossary },
   ];
@@ -244,7 +244,7 @@ export function MobileNav() {
                 key={tab.to}
                 to={tab.to}
                 onClick={(e) => handleTabClick(e, tab.to)}
-                className={`relative flex flex-col items-center gap-0.5 py-1 no-underline transition-colors ${needsScroll ? 'min-w-[64px] px-2' : 'px-3'}`}
+                className={`relative flex flex-col items-center gap-0.5 py-1 no-underline transition-colors ${needsScroll ? 'min-w-[64px] px-2' : 'px-1.5'}`}
                 style={{
                   color: isActive ? 'var(--mark)' : 'var(--text-muted)',
                 }}
@@ -258,7 +258,7 @@ export function MobileNav() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d={tab.icon} />
                 </svg>
-                <span className="text-xs font-medium leading-tight">{tab.label}</span>
+                <span className="nav-label">{tab.label}</span>
                 {isActive && (
                   <motion.div
                     layoutId="mobile-nav-dot"

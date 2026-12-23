@@ -1,15 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
-
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--gold)',
-  'Monetary Policy Indicators': 'var(--gold)',
-  'Financial Indicators': 'var(--cyan)',
-  'Fiscal Year Mapping': 'var(--gold)',
-  'Data Freshness': 'var(--cyan)',
-  'Limitations': 'var(--saffron)',
-};
 
 const SECTIONS = [
   {
@@ -22,7 +12,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://data.rbi.org.in/DBIE/"
@@ -38,7 +28,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://api.worldbank.org/v2/country/ind/indicator/"
@@ -54,7 +44,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"
@@ -82,28 +72,28 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Repo Rate</strong> — The rate at which RBI lends to commercial banks. Updated
               after each MPC meeting (~6 per year). All 28 decisions from 2014 onward are included.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>CRR (Cash Reserve Ratio)</strong> — Fraction of deposits banks must hold with
               RBI. Currently 3.00%.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>SLR (Statutory Liquidity Ratio)</strong> — Fraction of deposits banks must hold
               in liquid assets (government securities). Currently 18.00%.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Stance</strong> — The MPC's forward guidance: Accommodative (bias toward cuts),
               Neutral (no bias), Withdrawal of Accommodation (bias toward hikes), or Tightening.
@@ -164,21 +154,21 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Repo rate decisions</strong> — Updated manually after each MPC meeting (~6 per
               year). Every value cross-referenced against the published MPC statement PDF.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>World Bank indicators</strong> — Annual data with a 1-2 year lag. Updated when
               the pipeline is re-run. Time series typically cover 2014 to 2-3 years prior.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 62) and forex reserves (Table 147) are automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
             </span>
@@ -192,28 +182,28 @@ const SECTIONS = [
     content: (
       <ul className="space-y-3">
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             World Bank data typically lags 1-2 years. The most recent data points are often
             provisional and subject to revision.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             Some World Bank indicators (domestic credit by financial sector, deposit rate) may return
             no data for India. These produce empty charts in the explorer.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             Forex reserves are shown in US$ billion. Day-to-day reserve movements (from RBI weekly
             bulletins) are not captured; only annual averages from the World Bank are shown.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             This platform is not affiliated with or endorsed by the Reserve Bank of India, Government
             of India, or World Bank. All data interpretation is the author's own.
@@ -224,34 +214,21 @@ const SECTIONS = [
   },
 ];
 
-function MethodologyCard({ section, index }: { section: (typeof SECTIONS)[number]; index: number }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const dotColor = SECTION_COLORS[section.title] || 'var(--text-muted)';
-  const isLimitations = section.title === 'Limitations';
+function MethodologyCard({ section }: { section: (typeof SECTIONS)[number] }) {
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-        borderLeft: isLimitations ? '3px solid var(--saffron)' : undefined,
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
-        <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
           {section.title}
         </h2>
       </div>
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -272,13 +249,13 @@ export default function RBIMethodologyPage() {
       />
 
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-8 md:pt-14 md:pb-10"
+        className="page-x page-read pt-10 pb-8 md:pt-14 md:pb-10"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -288,12 +265,12 @@ export default function RBIMethodologyPage() {
         </p>
       </motion.div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-6">
-        {SECTIONS.map((section, i) => (
-          <MethodologyCard key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-6">
+        {SECTIONS.map((section) => (
+          <MethodologyCard key={section.title} section={section} />
         ))}
 
-        <p className="text-xs text-center pt-4" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs pt-4" style={{ color: 'var(--text-muted)' }}>
           Data from RBI Monetary Policy Statements, World Bank Open Data
         </p>
       </div>

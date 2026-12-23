@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { MonetaryPolicyData } from '../../lib/data/schema.ts';
@@ -76,23 +75,17 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
     <section ref={ref} id="inflation-target" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The target the RBI answers to
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast and RBI has failed its mandate. The dashed line shows how the repo rate tracks — and responds to — actual inflation. Inside the band is calm. Outside it is crisis.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

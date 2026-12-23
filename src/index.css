@@ -269,44 +269,41 @@
     cursor: pointer;
     background: linear-gradient(
       to right,
-      var(--saffron) var(--fill-pct, 0%),
-      var(--bg-raised) var(--fill-pct, 0%)
+      var(--mark) var(--fill-pct, 0%),
+      var(--rule) var(--fill-pct, 0%)
     );
   }
   .income-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: var(--saffron);
-    border: 3px solid var(--bg-void);
-    box-shadow: 0 0 0 2px var(--saffron), 0 2px 8px color-mix(in srgb, var(--saffron) 30%, transparent);
+    background: var(--mark);
+    border: 0;
     cursor: grab;
     transition: box-shadow 0.15s ease;
   }
   .income-slider::-webkit-slider-thumb:active {
     cursor: grabbing;
-    box-shadow: 0 0 0 3px var(--saffron), 0 2px 12px color-mix(in srgb, var(--saffron) 50%, transparent);
     transform: scale(1.15);
   }
   .income-slider::-moz-range-thumb {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: var(--saffron);
-    border: 3px solid var(--bg-void);
-    box-shadow: 0 0 0 2px var(--saffron), 0 2px 8px color-mix(in srgb, var(--saffron) 30%, transparent);
+    background: var(--mark);
+    border: 0;
     cursor: grab;
   }
   .income-slider::-moz-range-track {
     height: 6px;
     border-radius: 3px;
-    background: var(--bg-raised);
+    background: var(--rule);
   }
   .income-slider::-moz-range-progress {
     height: 6px;
     border-radius: 3px;
-    background: var(--saffron);
+    background: var(--mark);
   }
   .income-slider:focus-visible {
     outline: 2px solid var(--saffron);

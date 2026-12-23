@@ -40,7 +40,8 @@ function extent(values: number[], pad: number, zero: boolean): [number, number] 
   const min = Math.min(...values);
   const max = Math.max(...values);
   const room = (max - min || Math.abs(max) || 1) * pad;
-  return [zero && min >= 0 ? 0 : min - room, max + room];
+  // Values that cannot go below zero never get a negative axis
+  return [min >= 0 && (zero || min - room < 0) ? 0 : min - room, max + room];
 }
 
 /** Lines and shaded areas over time. LineChart and AreaChart are both thin wrappers over this. */

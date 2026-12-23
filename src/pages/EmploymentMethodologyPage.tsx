@@ -1,15 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
-
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--amber)',
-  'Unemployment Indicators': 'var(--amber)',
-  'Participation Indicators': 'var(--amber-light)',
-  'Sectoral Indicators': 'var(--amber)',
-  'Data Vintage': 'var(--gold)',
-  'Limitations': 'var(--saffron)',
-};
 
 const SECTIONS = [
   {
@@ -21,7 +11,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--amber)' }}>World Bank Open Data</strong> (national, 2000-2024, automated).{' '}
               <a
@@ -37,7 +27,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--amber)' }}>MOSPI PLFS API</strong> (national + state-level, automated).{' '}
               <a
@@ -53,7 +43,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--amber)' }}>PLFS Annual Report 2025</strong> (state-level, curated fallback).{' '}
               <a
@@ -81,19 +71,19 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>ILO-modeled estimates</strong> (World Bank) — Comparable across countries. Based on a statistical model that accounts for survey gaps. Tends to show slightly different numbers than national surveys.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Usual Status (ps+ss)</strong> — PLFS annual approach. Classifies a person based on their activity status for the majority of the reference year. The standard national measure.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Current Weekly Status (CWS)</strong> — PLFS quarterly approach. Classifies a person based on the reference week. Captures more transient unemployment and seasonal fluctuations.
             </span>
@@ -132,19 +122,19 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>LFPR (Labour Force Participation Rate)</strong> — Percentage of the working-age population (15+) that is either employed or actively seeking work. India's LFPR is among the lowest globally, primarily due to low female participation.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Employment-to-Population Ratio</strong> — Percentage of the working-age population that is employed. Unlike LFPR, this excludes those seeking work. A more direct measure of job creation.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--amber)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Gender-disaggregated LFPR</strong> — Male and female participation rates tracked separately. The gap between male (~79%) and female (~40%) LFPR is one of the widest among major economies. Female LFPR has been rising since 2017 after a decades-long decline.
             </span>
@@ -221,31 +211,31 @@ const SECTIONS = [
       <>
         <ul className="space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>PLFS sample size limits small-state estimates.</strong> The PLFS surveys roughly 100,000 households per quarter. State-level estimates for smaller states and union territories (Mizoram, Sikkim, Lakshadweep) have wide confidence intervals that are not displayed.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>ILO vs national definitions differ.</strong> World Bank uses ILO-modeled estimates that may not match PLFS figures exactly. ILO applies a consistent methodology across countries, while PLFS uses India-specific definitions. For example, ILO total unemployment (~5.4%) differs from PLFS usual status unemployment (~3.2%) due to definitional differences.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Underemployment is invisible.</strong> The unemployment rate only counts people with zero work who are seeking employment. It does not capture underemployment — farmers working 2-3 months a year, gig workers with irregular hours, or workers in jobs far below their skill level. True labour underutilization in India is significantly higher than the headline UR.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Informal sector measurement is imprecise.</strong> Self-employment and vulnerable employment are proxies for informality, not direct measures. A self-employed IT consultant and a roadside vendor are both "self-employed" but face vastly different realities. Precise informal sector data would require enterprise-level surveys.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Female LFPR measurement challenges.</strong> Women's unpaid domestic work, subsistence agriculture, and family enterprise contributions are often undercounted in household surveys. PLFS methodology changes have contributed to the post-2017 rise in female LFPR — part of the increase may reflect improved measurement rather than real labour market entry.
             </span>
@@ -258,33 +248,17 @@ const SECTIONS = [
 
 function MethodologySection({
   section,
-  index,
 }: {
   section: (typeof SECTIONS)[number];
-  index: number;
 }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const accent = SECTION_COLORS[section.title] || 'var(--amber)';
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <span
-          className="w-2 h-2 rounded-full flex-shrink-0"
-          style={{ background: accent }}
-        />
         <h2
-          className="text-lg font-semibold"
+          className="text-2xl font-bold"
           style={{ color: 'var(--text-primary)' }}
         >
           {section.title}
@@ -293,7 +267,7 @@ function MethodologySection({
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -314,7 +288,7 @@ export default function EmploymentMethodologyPage() {
       />
 
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-4 md:pt-14 md:pb-6"
+        className="page-x page-read pt-10 pb-4 md:pt-14 md:pb-6"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -326,7 +300,7 @@ export default function EmploymentMethodologyPage() {
           Employment & Labour
         </p>
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -339,13 +313,13 @@ export default function EmploymentMethodologyPage() {
         </p>
       </motion.div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-4">
-        {SECTIONS.map((section, i) => (
-          <MethodologySection key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-4">
+        {SECTIONS.map((section) => (
+          <MethodologySection key={section.title} section={section} />
         ))}
 
         <p
-          className="text-xs text-center pt-4"
+          className="text-xs pt-4"
           style={{ color: 'var(--text-muted)' }}
         >
           Questions about methodology? Check the source links above or open an issue on{' '}

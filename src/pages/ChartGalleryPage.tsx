@@ -61,11 +61,11 @@ export default function ChartGalleryPage() {
         image="/og-journalists.png"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pb-24 md:pb-12">
+      <div className="page-x py-12 pb-24 md:pb-12">
         {/* Header */}
         <div className="mb-8">
           <h1
-            className="text-2xl sm:text-3xl font-bold mb-2"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
           >
             Chart Gallery
@@ -78,7 +78,7 @@ export default function ChartGalleryPage() {
 
         {/* Sticky filter bar */}
         <div
-          className="sticky top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-4 mb-6"
+          className="sticky top-16 z-30 py-4 mb-6 max-sm:static"
           style={{ background: 'var(--bg-void)', borderBottom: '1px solid var(--bg-raised)' }}
         >
           {/* Domain pills */}
@@ -87,7 +87,7 @@ export default function ChartGalleryPage() {
               onClick={() => setDomainFilter(null)}
               className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
-                background: !domainFilter ? 'var(--saffron)' : 'var(--bg-raised)',
+                background: !domainFilter ? 'var(--ink)' : 'var(--bg-raised)',
                 color: !domainFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
                 border: 'none',
               }}
@@ -103,7 +103,7 @@ export default function ChartGalleryPage() {
                   onClick={() => setDomainFilter(isActive ? null : dk)}
                   className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
                   style={{
-                    background: isActive ? (meta?.accent ?? 'var(--saffron)') : 'var(--bg-raised)',
+                    background: isActive ? 'var(--ink)' : 'var(--bg-raised)',
                     color: isActive ? 'var(--bg-void)' : 'var(--text-secondary)',
                     border: 'none',
                   }}
@@ -155,7 +155,7 @@ export default function ChartGalleryPage() {
         </p>
 
         {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
           {filtered.map(({ key, entry }) => (
             <ChartGalleryCard key={key} registryKey={key} entry={entry} />
           ))}

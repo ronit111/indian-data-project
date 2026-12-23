@@ -52,12 +52,12 @@ export const DEFAULT_EXPENSES: ExpenseCategory[] = [
 
 export const EXPENSE_PRESETS: Record<string, { label: string; total: number; multipliers: Record<string, number> }> = {
   single: {
-    label: 'Single (Rs 25K)',
+    label: 'Single (₹25,000)',
     total: 25000,
     multipliers: { housing: 0.40, food: 0.20, transport: 0.12, education: 0.04, healthcare: 0.06, utilities: 0.08, other: 0.10 },
   },
   family: {
-    label: 'Family (Rs 50K)',
+    label: 'Family (₹50,000)',
     total: 50000,
     multipliers: { housing: 0.30, food: 0.20, transport: 0.08, education: 0.16, healthcare: 0.06, utilities: 0.06, other: 0.14 },
   },

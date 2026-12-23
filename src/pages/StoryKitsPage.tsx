@@ -30,10 +30,10 @@ export default function StoryKitsPage() {
         image="/og-journalists.png"
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 pb-24 md:pb-12">
+      <div className="page-x page-work py-12 pb-24 md:pb-12">
         <div className="mb-10">
           <h1
-            className="text-2xl sm:text-3xl font-bold mb-2"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
           >
             Story Kits
@@ -45,7 +45,7 @@ export default function StoryKitsPage() {
         </div>
 
         {/* Kit grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mb-12">
           {ALL_STORY_KITS.map((kit) => (
             <StoryKitCard key={kit.id} kit={kit} />
           ))}
@@ -54,15 +54,11 @@ export default function StoryKitsPage() {
         {/* Expanded kit detail */}
         {activeKit && (
           <div ref={detailRef} className="scroll-mt-24">
-            <div
-              className="rounded-xl overflow-hidden"
-              style={{ background: 'var(--bg-surface)' }}
-            >
+            <div className="panel max-w-3xl">
               {/* Kit header */}
-              <div className="h-1" style={{ background: activeKit.accent }} />
-              <div className="p-8">
+              <div>
                 <h2
-                  className="text-xl font-bold mb-2"
+                  className="text-3xl font-bold mb-2"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {activeKit.title}
@@ -80,8 +76,7 @@ export default function StoryKitsPage() {
                     return (
                       <div
                         key={chart.registryKey}
-                        className="rounded-lg p-5"
-                        style={{ background: 'var(--bg-raised)' }}
+                        className="panel"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <h3
@@ -95,14 +90,14 @@ export default function StoryKitsPage() {
                               href={getEmbedUrl(parts[0], parts.slice(1).join('/'))}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-xs px-2 py-1 rounded"
+                              className="text-xs px-3 py-1.5 rounded"
                               style={{ background: 'var(--bg-hover)', color: 'var(--cyan)' }}
                             >
                               Preview
                             </a>
                             <a
                               href={getPermalink(parts[0], parts.slice(1).join('/'))}
-                              className="text-xs px-2 py-1 rounded"
+                              className="text-xs px-3 py-1.5 rounded"
                               style={{ background: 'var(--bg-hover)', color: 'var(--text-muted)' }}
                             >
                               Permalink
@@ -134,7 +129,7 @@ export default function StoryKitsPage() {
                       >
                         <span
                           className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
-                          style={{ background: `color-mix(in srgb, ${activeKit.accent} 13%, transparent)`, color: activeKit.accent }}
+                    style={{ background: 'var(--bg-raised)' }}
                         >
                           {i + 1}
                         </span>

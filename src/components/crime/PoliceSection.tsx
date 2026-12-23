@@ -22,25 +22,19 @@ export function PoliceSection({ data }: PoliceSectionProps) {
     <section ref={ref} id="police-infrastructure" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Who polices 140 crore people?
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           {data.actualStrength.toLocaleString('en-IN')} police personnel for 140 crore people — a ratio of {data.actualRatePerLakh} per lakh population,
           well below the UN-recommended {data.unRecommended} per lakh. {data.vacancyPct}% of sanctioned posts lie vacant.
           Women make up just {data.womenPolicePct}% of the force.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

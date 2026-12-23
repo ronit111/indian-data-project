@@ -1,6 +1,8 @@
 import type { StateReportCard } from '../../lib/stateReportEngine.ts';
 import { DomainPanel } from './DomainPanel.tsx';
 
+const UNION_TERRITORIES = new Set(['AN', 'CH', 'DN', 'DL', 'JK', 'LA', 'LD', 'PY']);
+
 interface ReportCardGridProps {
   report: StateReportCard;
 }
@@ -12,18 +14,12 @@ export function ReportCardGrid({ report }: ReportCardGridProps) {
   const bottom25 = allMetrics.filter((m) => m.quartile === 4).length;
 
   return (
-    <div className="space-y-4">
+    <div>
       {/* Summary bar */}
-      <div className="flex items-center justify-center gap-6 mb-2">
-        <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-mono font-bold" style={{ color: 'var(--positive)' }}>{top25}</span> metrics in top 25%
-        </span>
-        <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-mono font-bold" style={{ color: 'var(--crimson-light)' }}>{bottom25}</span> in bottom 25%
-        </span>
-        <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-mono font-bold" style={{ color: 'var(--text-primary)' }}>{allMetrics.length}</span> total
-        </span>
+      <div className="fact-row">
+        <p><strong>{top25}</strong><span>metrics in the top 25%</span></p>
+        <p><strong>{bottom25}</strong><span>in the bottom 25%</span></p>
+        <p><strong>{allMetrics.length}</strong><span>total</span></p>
       </div>
 
       {/* Domain panels */}
@@ -31,6 +27,7 @@ export function ReportCardGrid({ report }: ReportCardGridProps) {
         <DomainPanel
           key={panel.domain}
           panel={panel}
+          isUnionTerritory={UNION_TERRITORIES.has(report.state.id)}
           defaultOpen={i < 4} // First 4 panels open by default
         />
       ))}

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
@@ -55,40 +54,28 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
     <section ref={ref} id="water-stress" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Water stress
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           India is the world's largest groundwater user. Punjab extracts 165% of what naturally recharges — meaning the water table drops every year. According to NITI Aayog, 21 major cities may run dry by 2030.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Solutions exist. Rajasthan's community johads (traditional earthen dams for rainwater harvesting) have recharged groundwater across thousands of villages. Chennai made rooftop rainwater harvesting mandatory after its 2019 crisis. Several states have expanded drip irrigation to cut agricultural water use. The challenge is scaling what works.
-        </motion.p>
+        </p>
 
         {/* Groundwater stage summary pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        <div
           className="mb-8 flex flex-wrap gap-3"
         >
           {(['Over-Exploited', 'Semi-Critical', 'Safe'] as const).map((stage) => (
@@ -106,7 +93,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
               </div>
             ) : null
           ))}
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           {/* Categorical choropleth */}

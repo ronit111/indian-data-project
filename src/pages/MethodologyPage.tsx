@@ -1,18 +1,8 @@
 import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 
 /** Dot color per section — consistent color language */
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--saffron)',
-  'Tax Calculator': 'var(--saffron)',
-  'Number Formatting': 'var(--cyan)',
-  'Per-Capita Calculations': 'var(--cyan)',
-  'Open Data License': 'var(--cyan)',
-  'Limitations': 'var(--gold)',
-};
-
 const SECTIONS = [
   {
     title: 'Data Sources',
@@ -24,7 +14,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               Budget at a Glance, Receipt Budget, Expenditure Profile and Demands for Grants
               from{' '}
@@ -40,13 +30,13 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               Population projections by the National Commission on Population (Table 11, as on 1 July)
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://www.indiabudget.gov.in/budget_archive/"
@@ -61,7 +51,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               Expenditure Profile, Statement 3A — ministry-level Budget Estimates,
               Revised Estimates, and Actuals for Budget vs Actual tracking
@@ -81,25 +71,25 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>Standard deduction (₹75,000 new / ₹50,000 old)</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>Rebate under section 156 (section 87A in the old Act)</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>Surcharge slabs for high incomes, capped at 25% in the New regime</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>4% Health and Education Cess</span>
           </li>
         </ul>
         <div
           className="mt-5 rounded-lg px-5 py-4"
-          style={{ background: 'var(--bg-surface)', borderLeft: '3px solid var(--gold)' }}
+          style={{ background: 'var(--bg-surface)', }}
         >
           <p className="text-sm font-medium mb-1" style={{ color: 'var(--gold)' }}>Note</p>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -154,20 +144,20 @@ const SECTIONS = [
     content: (
       <ul className="space-y-3">
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             Current-year figures are Budget Estimates. Revised Estimates and Actuals are shown
             for prior years in the Budget vs Actual section (latest actuals: FY 2024-25).
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             Ministry-level aggregation simplifies the actual 100+ demand-for-grants structure.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             The state map shows each state's share of central taxes only (Receipt Budget, Annex 4).
             Grants, loans and scheme money sent to states are not split by state in the Budget.
@@ -175,7 +165,7 @@ const SECTIONS = [
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             The "Follow the money" flow shows the Centre's finances <strong>net of states'
             share of central taxes</strong>. This is the constitutional pass-through the Centre
@@ -189,28 +179,15 @@ const SECTIONS = [
   },
 ];
 
-function MethodologyCard({ section, index }: { section: typeof SECTIONS[number]; index: number }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const dotColor = SECTION_COLORS[section.title] || 'var(--text-muted)';
-  const isLimitations = section.title === 'Limitations';
+function MethodologyCard({ section }: { section: typeof SECTIONS[number] }) {
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-        borderLeft: isLimitations ? '3px solid var(--gold)' : undefined,
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
         <h2
-          className="text-lg font-semibold"
+          className="text-2xl font-bold"
           style={{ color: 'var(--text-primary)' }}
         >
           {section.title}
@@ -219,7 +196,7 @@ function MethodologyCard({ section, index }: { section: typeof SECTIONS[number];
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -241,13 +218,13 @@ export default function MethodologyPage() {
 
       {/* Page header — Pattern A */}
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-8 md:pt-14 md:pb-10"
+        className="page-x page-read pt-10 pb-8 md:pt-14 md:pb-10"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -258,12 +235,12 @@ export default function MethodologyPage() {
       </motion.div>
 
       {/* Content cards — scroll-triggered */}
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-6">
-        {SECTIONS.map((section, i) => (
-          <MethodologyCard key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-6">
+        {SECTIONS.map((section) => (
+          <MethodologyCard key={section.title} section={section} />
         ))}
 
-        <p className="text-xs text-center pt-4" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs pt-4" style={{ color: 'var(--text-muted)' }}>
           Source: Union Budget {BUDGET_YEAR}, Ministry of Finance, Government of India
         </p>
       </div>

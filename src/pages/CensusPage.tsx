@@ -20,7 +20,7 @@ export default function CensusPage() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-24 space-y-12">
+      <div className="page-x py-24 space-y-12">
         <SkeletonChart height={400} />
         <SkeletonChart height={300} />
         <SkeletonChart height={300} />
@@ -30,7 +30,7 @@ export default function CensusPage() {
 
   if (error) {
     return (
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-24 text-center">
+      <div className="page-x py-24 text-center">
         <p style={{ color: 'var(--text-secondary)' }}>Failed to load census data.</p>
         <button
           className="mt-4 px-4 py-2 rounded-lg text-sm"

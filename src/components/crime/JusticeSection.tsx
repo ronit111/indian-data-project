@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
@@ -25,23 +24,17 @@ export function JusticeSection({ data }: JusticeSectionProps) {
     <section ref={ref} id="justice-pipeline" className="composition">
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The justice pipeline
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           15 out of 100. That is the number you should carry with you. For every 100 crimes reported in 2023, courts delivered 15 convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -82,10 +75,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         </div>
 
         {/* Stat cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
+        <div
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"
         >
           <div
@@ -130,26 +120,20 @@ export function JusticeSection({ data }: JusticeSectionProps) {
               Pendency rate: {data.funnel.pendencyRate}%
             </p>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+        <p
           className="text-annotation mt-8 max-w-xl"
         >
           Conviction rates in the UK and Japan exceed 70%. India is expanding fast-track courts, e-FIRs, and virtual hearings — but with just {data.trialDuration.judgesPerMillion} judges per million citizens (global average: ~50), the system needs fundamental expansion, not efficiency tweaks.
-        </motion.p>
+        </p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.65 }}
+        <p
           className="text-annotation mt-6 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
           62 lakh crimes. 4.48 lakh against women. 1.73 lakh dead on roads. 22 lakh cybercrime complaints. 155 police per lakh people. 15 convictions for every 100 crimes reported in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
-        </motion.p>
+        </p>
 
         <RelatedTopics sectionId="justice-pipeline" domain="crime" />
 

@@ -3,6 +3,7 @@
  * Creates a 1200x630 one-stat image with source attribution + deep link.
  */
 
+import { cardStyle } from './cardStyle.ts';
 import type { HeroStat } from './chartRegistry.ts';
 import { DOMAIN_META } from './chartRegistry.ts';
 
@@ -18,7 +19,6 @@ export interface ShareCardOptions {
 export async function generateShareCard(options: ShareCardOptions): Promise<Blob> {
   const { domain, sectionId, stat } = options;
   const meta = DOMAIN_META[domain];
-  const accent = meta?.accent ?? '#FF6B35';
   const domainName = meta?.name ?? domain;
 
   const canvas = document.createElement('canvas');
@@ -28,47 +28,37 @@ export async function generateShareCard(options: ShareCardOptions): Promise<Blob
   if (!ctx) throw new Error('Canvas 2D context unavailable');
 
   // Background
-  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
-  bgGrad.addColorStop(0, '#06080f');
-  bgGrad.addColorStop(1, '#0e1420');
-  ctx.fillStyle = bgGrad;
+  const c = cardStyle(domain);
+  ctx.fillStyle = c.ground;
   ctx.fillRect(0, 0, 1200, 630);
 
-  // Top accent bar
-  const accentGrad = ctx.createLinearGradient(0, 0, 1200, 0);
-  accentGrad.addColorStop(0, accent);
-  accentGrad.addColorStop(0.7, accent + '88');
-  accentGrad.addColorStop(1, accent + '22');
-  ctx.fillStyle = accentGrad;
-  ctx.fillRect(0, 0, 1200, 4);
-
   // Domain label
-  ctx.fillStyle = accent;
-  ctx.font = '600 20px -apple-system, sans-serif';
-  ctx.fillText(domainName.toUpperCase(), 80, 80);
+  ctx.fillStyle = c.mark;
+  ctx.font = c.font(20, 600);
+  ctx.fillText(domainName, 80, 80);
 
   // Stat label
-  ctx.fillStyle = '#b0b8c4';
-  ctx.font = '500 28px -apple-system, sans-serif';
+  ctx.fillStyle = c.soft;
+  ctx.font = c.figure(28, 500);
   ctx.fillText(stat.label, 80, 180);
 
   // Hero value
-  ctx.fillStyle = '#f0ece6';
-  ctx.font = 'bold 80px -apple-system, sans-serif';
+  ctx.fillStyle = c.ink;
+  ctx.font = c.figure(80, 700);
   // Handle long values by reducing font size
   const valueWidth = ctx.measureText(stat.value).width;
   if (valueWidth > 900) {
-    ctx.font = 'bold 56px -apple-system, sans-serif';
+    ctx.font = c.figure(56, 700);
   }
   ctx.fillText(stat.value, 80, 280);
 
   // Context line
-  ctx.fillStyle = '#5c6a7e';
-  ctx.font = '24px -apple-system, sans-serif';
+  ctx.fillStyle = c.soft;
+  ctx.font = c.figure(24);
   wrapText(ctx, stat.context, 80, 340, 1040, 34);
 
   // Separator
-  ctx.strokeStyle = '#1a2230';
+  ctx.strokeStyle = c.rule;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(80, 540);
@@ -77,13 +67,13 @@ export async function generateShareCard(options: ShareCardOptions): Promise<Blob
 
   // Deep link
   const deepLink = `indiandataproject.org${meta?.basePath ?? ''}#${sectionId}`;
-  ctx.fillStyle = '#5c6a7e';
-  ctx.font = '18px -apple-system, sans-serif';
+  ctx.fillStyle = c.soft;
+  ctx.font = c.font(18);
   ctx.fillText(deepLink, 80, 580);
 
   // Branding
-  ctx.fillStyle = accent;
-  ctx.font = 'bold 18px -apple-system, sans-serif';
+  ctx.fillStyle = c.mark;
+  ctx.font = c.font(18, 700);
   const brand = 'Indian Data Project';
   const brandW = ctx.measureText(brand).width;
   ctx.fillText(brand, 1120 - brandW, 580);

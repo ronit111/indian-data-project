@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { LineChart } from '../viz/LineChart.tsx';
 import type { ForexData } from '../../lib/data/schema.ts';
@@ -21,23 +20,17 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
     <section ref={ref} id="exchange-rate" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The rupee's tightrope
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           India runs a "dirty float" — the rupee is not fixed, but RBI intervenes to prevent sharp swings. A weaker rupee (rising line) makes imports more expensive but exports more competitive. A stronger rupee does the opposite. The long-term weakening from ₹45 to ₹85 per dollar reflects India's higher inflation relative to the US — a mathematical reality, not mismanagement. The RBI's job is to prevent panic, not to target a specific level.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -57,10 +50,7 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
         />
         </ChartActionsWrapper>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+        <div
           className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
           style={{
             background: 'var(--bg-raised)',
@@ -70,7 +60,7 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
           <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
             1 USD = ₹{latestRate} (avg. {latestYear})
           </span>
-        </motion.div>
+        </div>
 
         <p className="source-attribution">
           Source: {data.exchangeRate.source}

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { AreaChart, type AreaSeries, type OverlayLine } from '../viz/AreaChart.tsx';
 import type { ExternalData } from '../../lib/data/schema.ts';
@@ -39,23 +38,17 @@ export function ExternalSection({ external }: ExternalSectionProps) {
     <section ref={ref} id="external" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           India and the world
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           India's trade deficit is structural, not cyclical: we import oil, electronics, and gold; we export IT services and some manufacturing. The Current Account Deficit (CAD) is the gap between what India earns from the world and what it pays. Remittances from Indians working abroad are the single biggest cushion. Forex reserves are the war chest that keeps a global oil shock from immediately spiking your petrol price.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -70,10 +63,7 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         </ChartActionsWrapper>
 
         {/* Forex reserves callout */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+        <div
           className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
           style={{
             background: 'var(--bg-raised)',
@@ -83,7 +73,7 @@ export function ExternalSection({ external }: ExternalSectionProps) {
           <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
             Forex reserves: ${external.series[external.series.length - 1]?.forexReserves ?? '—'} billion ({external.series[external.series.length - 1]?.year})
           </span>
-        </motion.div>
+        </div>
 
         <p className="source-attribution">
           Source: {external.source}

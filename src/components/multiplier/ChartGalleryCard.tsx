@@ -67,95 +67,31 @@ export function ChartGalleryCard({ entry }: ChartGalleryCardProps) {
   };
 
   return (
-    <div
-      className="relative h-full rounded-xl overflow-hidden transition-transform duration-200 hover:-translate-y-1"
-      style={{ background: 'var(--bg-surface)' }}
-    >
-      {/* Accent bar */}
-      <div className="h-0.5" style={{ background: entry.accentColor }} />
-
-      <div className="p-5">
-        {/* Badges */}
-        <div className="flex items-center gap-2 mb-3">
-          <span
-            className="px-2 py-0.5 rounded-md text-xs font-bold"
-            style={{ background: `color-mix(in srgb, ${entry.accentColor} 13%, transparent)`, color: entry.accentColor }}
-          >
-            {domainName}
-          </span>
-          <span
-            className="px-2 py-0.5 rounded-md text-xs font-medium"
-            style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
-          >
-            {CHART_TYPE_LABELS[entry.chartType] ?? entry.chartType}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3
-          className="text-sm font-bold mb-1 leading-snug"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {entry.title}
-        </h3>
-
-        {/* Source */}
-        <p className="text-xs mb-4 line-clamp-2" style={{ color: 'var(--text-muted)' }}>
-          {entry.source}
-        </p>
-
-        {/* Preview button */}
-        <button
-          onClick={handlePreview}
-          className="w-full mb-3 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors"
-          style={{
-            background: 'var(--bg-raised)',
-            color: entry.accentColor,
-            border: `1px solid color-mix(in srgb, ${entry.accentColor} 19%, transparent)`,
-          }}
-        >
-          Open chart preview
-        </button>
-
-        {/* Actions */}
-        <div className="flex items-center gap-1">
-          <ActionButton label="Embed" onClick={handleEmbed} />
-          <ActionButton label={csvLoading ? '...' : 'CSV'} onClick={handleCSV} />
-          <ActionButton label="Link" onClick={handlePermalink} />
-          <div className="relative">
-            <ActionButton label="Cite" onClick={() => setShowCitation(!showCitation)} />
-            {showCitation && (
-              <CitationPopover entry={entry} onClose={() => setShowCitation(false)} />
-            )}
-          </div>
-        </div>
+    <div className="topic-item relative" data-chart={entry.chartType}>
+      <p className="topic-kind"><i data-story={entry.domain} aria-hidden="true" />{domainName}, {(CHART_TYPE_LABELS[entry.chartType] ?? entry.chartType).toLowerCase()}</p>
+      <h3>{entry.title}</h3>
+      <p className="line-clamp-2">{entry.source}</p>
+      <div className="text-actions">
+        <button onClick={handlePreview}>Open chart</button>
+        <button onClick={handleEmbed}>Embed</button>
+        <button onClick={handleCSV}>{csvLoading ? 'Saving' : 'CSV'}</button>
+        <button onClick={handlePermalink}>Link</button>
+        <span className="relative">
+          <button onClick={() => setShowCitation(!showCitation)} aria-expanded={showCitation}>Cite</button>
+          {showCitation && <CitationPopover entry={entry} onClose={() => setShowCitation(false)} />}
+        </span>
+      </div>
 
         {/* Feedback flash */}
         {feedback && (
           <div
-            className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-md text-xs font-medium"
+            role="status"
+            className="absolute bottom-1 left-0 px-3 py-1 rounded-md text-xs font-medium"
             style={{ background: 'var(--positive)', color: 'var(--bg-void)' }}
           >
             {feedback}
           </div>
         )}
-      </div>
     </div>
-  );
-}
-
-function ActionButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button
-      onClick={onClick}
-      className="flex-1 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors"
-      style={{
-        background: 'var(--bg-raised)',
-        color: 'var(--text-secondary)',
-        border: 'none',
-      }}
-    >
-      {label}
-    </button>
   );
 }

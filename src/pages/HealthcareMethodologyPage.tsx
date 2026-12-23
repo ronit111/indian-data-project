@@ -1,16 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
-
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--rose)',
-  'Infrastructure Indicators': 'var(--rose)',
-  'Spending Indicators': 'var(--rose-light)',
-  'Disease & Immunization Indicators': 'var(--rose)',
-  'Data Vintage': 'var(--gold)',
-  'Overlap with Census Domain': 'var(--rose-light)',
-  'Limitations': 'var(--saffron)',
-};
 
 const SECTIONS = [
   {
@@ -22,7 +11,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--rose)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--rose)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000-2024, automated).{' '}
               <a
@@ -38,7 +27,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--rose)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--rose)' }}>Tier 2 — National Health Profile 2022</strong> (state-level infrastructure, curated).{' '}
               <a
@@ -54,7 +43,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--rose)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--rose)' }}>Tier 2 — NFHS-6</strong> (state-level immunization, 2023-24, curated).{' '}
               <a
@@ -208,19 +197,19 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--rose)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Infrastructure</strong> — Hospital beds, physicians, nurses, PHCs, CHCs, sub-centres, doctors at PHC.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--rose)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Spending</strong> — Health expenditure as % of GDP, per capita spending, out-of-pocket burden, government health expenditure.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--rose)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Disease & Immunization</strong> — DPT coverage, measles coverage, TB incidence, HIV prevalence, births attended by skilled staff, full immunization by state.
             </span>
@@ -238,31 +227,31 @@ const SECTIONS = [
       <>
         <ul className="space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>NHP infrastructure data may not capture the private sector fully.</strong> The National Health Profile primarily covers government healthcare facilities. India's private healthcare sector is substantial (estimated 60-70% of all healthcare delivery) but not systematically enumerated in NHP.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>NFHS-6 fact sheets are provisional.</strong> The immunization data (2023-24) is the latest survey-based coverage, but fact sheet figures are provisional and may be revised in the full report. <strong>Manipur was not surveyed in NFHS-6</strong>, so its four immunization values are retained from NFHS-5 (2019-21). Universal Immunization Programme administrative data from MoHFW may be more current but is not structured for cross-state comparison.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>TB and HIV data has reporting gaps.</strong> TB incidence is estimated by WHO (not directly measured) using modelling that applies to country-level aggregates. State-level TB burden is not available from World Bank. HIV prevalence data is based on sentinel surveillance and modelling, not universal testing.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>World Bank health spending data lags by ~2 years.</strong> The most recent health expenditure figures available are typically from 2021 or earlier. India's National Health Accounts (NHA) released by MOSPI may have more recent estimates, but these are not yet available via automated API.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>State-level spending data is not available.</strong> Per-state health expenditure (as % of GSDP) is not in our current data sources. This would require state budget analysis similar to the State Finances domain.
             </span>
@@ -275,33 +264,17 @@ const SECTIONS = [
 
 function MethodologySection({
   section,
-  index,
 }: {
   section: (typeof SECTIONS)[number];
-  index: number;
 }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const accent = SECTION_COLORS[section.title] || 'var(--rose)';
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <span
-          className="w-2 h-2 rounded-full flex-shrink-0"
-          style={{ background: accent }}
-        />
         <h2
-          className="text-lg font-semibold"
+          className="text-2xl font-bold"
           style={{ color: 'var(--text-primary)' }}
         >
           {section.title}
@@ -310,7 +283,7 @@ function MethodologySection({
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -331,7 +304,7 @@ export default function HealthcareMethodologyPage() {
       />
 
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-4 md:pt-14 md:pb-6"
+        className="page-x page-read pt-10 pb-4 md:pt-14 md:pb-6"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -343,7 +316,7 @@ export default function HealthcareMethodologyPage() {
           Healthcare
         </p>
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -356,13 +329,13 @@ export default function HealthcareMethodologyPage() {
         </p>
       </motion.div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-4">
-        {SECTIONS.map((section, i) => (
-          <MethodologySection key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-4">
+        {SECTIONS.map((section) => (
+          <MethodologySection key={section.title} section={section} />
         ))}
 
         <p
-          className="text-xs text-center pt-4"
+          className="text-xs pt-4"
           style={{ color: 'var(--text-muted)' }}
         >
           Questions about methodology? Check the source links above or open an issue on{' '}

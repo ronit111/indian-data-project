@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
 import { formatRsCrore } from '../../lib/format.ts';
@@ -9,8 +8,6 @@ import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 interface BudgetVsActualSectionProps {
   data: BudgetVsActualData;
 }
-
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 // Color thresholds for deviation
 const COLOR_OVERSPEND = 'var(--saffron)';  // overspent
@@ -75,30 +72,21 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
       <div className="story-section">
         <div className="story-head">
         <div className="mb-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+          <h2
             className="text-composition"
           >
             <span style={{ color: 'var(--text-primary)' }}>{'Promises vs '}</span>
             reality
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.15 }}
+          <p
             className="story-deck"
           >
             How well does the government spend what it plans?
-          </motion.p>
+          </p>
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.25 }}
+        <p
           className="text-annotation mb-6 max-w-2xl"
         >
           {`In FY ${selectedYear}, ${overspenders} ${overspenders === 1 ? 'ministry' : 'ministries'} overspent their budget estimate`}
@@ -106,15 +94,12 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
           {biggestUnderspend && biggestUnderspend.deviation < -5
             ? `. ${biggestUnderspend.name} saw the largest gap at ${biggestUnderspend.deviation}%.`
             : '.'}
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
         {/* Year selector */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: EASE_OUT_EXPO, delay: 0.3 }}
+        <div
           className="mb-6 flex items-center gap-3"
         >
           <span className="text-caption" style={{ color: 'var(--text-muted)' }}>Fiscal Year:</span>
@@ -134,13 +119,10 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Deviation chart */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.35 }}
+        <div
         >
           <p className="text-caption mb-3" style={{ color: 'var(--text-muted)' }}>
             Actual vs Budget Estimate — % deviation
@@ -160,7 +142,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
               ariaLabel={`Spending against plan by ministry, ${selectedYear}`}
             />
           </ChartActionsWrapper>
-        </motion.div>
+        </div>
 
         {/* Legend */}
         <div className="flex flex-wrap gap-4 mt-4 mb-6">
@@ -171,10 +153,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
 
         {/* Key insight callout */}
         {biggestOverspend && biggestUnderspend && (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.5 }}
+          <div
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6"
           >
             <InsightCard
@@ -189,7 +168,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
               value={`${biggestUnderspend.deviation}%`}
               color={COLOR_UNDERSPEND}
             />
-          </motion.div>
+          </div>
         )}
 
         <p className="source-attribution">

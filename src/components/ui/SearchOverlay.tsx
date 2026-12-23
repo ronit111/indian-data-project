@@ -2,6 +2,7 @@ import { BUDGET_YEAR } from '../../lib/budgetYear.ts';
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
+import { rankByWords, searchWords } from '../../lib/searchRank.ts';
 import { useUIStore } from '../../store/uiStore.ts';
 import { useBudgetStore } from '../../store/budgetStore.ts';
 import { useBudgetData } from '../../hooks/useBudgetData.ts';
@@ -15,14 +16,6 @@ interface SearchItem {
   subtitle: string;
   route: string;
 }
-
-const BADGE_STYLES: Record<SearchItem['type'], { bg: string; color: string }> = {
-  ministry: { bg: 'var(--saffron-dim)', color: 'var(--saffron)' },
-  scheme: { bg: 'rgba(16,185,129,0.15)', color: 'var(--positive)' },
-  page: { bg: 'color-mix(in srgb, var(--blue) 15%, transparent)', color: 'var(--blue)' },
-  term: { bg: 'rgba(167,139,250,0.15)', color: 'var(--violet-light)' },
-  question: { bg: 'rgba(251,191,36,0.15)', color: 'var(--amber-light)' },
-};
 
 function glossaryTermToSearchItem(term: GlossaryTerm, domain: string): SearchItem {
   return {
@@ -208,7 +201,8 @@ export function SearchOverlay() {
       if (q.trim().length === 0) {
         setResults(searchItems.filter((s) => s.type === 'page'));
       } else {
-        setResults(fuse.search(q).map((r) => r.item).slice(0, 10));
+        const ranked = rankByWords(searchItems, q);
+        setResults((ranked.length ? ranked : fuse.search(searchWords(q).join(' ')).map((r) => r.item)).slice(0, 12));
       }
     },
     [searchItems, fuse]
@@ -280,16 +274,16 @@ export function SearchOverlay() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh]"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[6vh] sm:pt-[12vh]"
       onClick={() => setSearchOpen(false)}
       role="dialog"
       aria-modal="true"
       aria-label="Search"
     >
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-black/60" />
       <div
         ref={dialogPanelRef}
-        className="relative w-full max-w-lg mx-4 rounded-xl shadow-2xl overflow-hidden"
+        className="relative w-full max-w-2xl mx-4 rounded-md shadow-xl overflow-hidden"
         style={{
           background: 'var(--bg-surface)',
           border: 'var(--border-subtle)',
@@ -319,7 +313,7 @@ export function SearchOverlay() {
               }
             }}
             placeholder="Ask a question, or search ministries, schemes, terms..."
-            className="w-full px-3 py-4 bg-transparent border-none outline-none text-sm"
+            className="w-full px-3 py-4 bg-transparent border-none outline-none text-lg"
             style={{ color: 'var(--text-primary)' }}
             role="combobox"
             aria-expanded={results.length > 0}
@@ -335,14 +329,13 @@ export function SearchOverlay() {
           </kbd>
         </div>
 
-        <div ref={listRef} id="search-results" role="listbox" className="max-h-80 overflow-y-auto p-2">
+        <div ref={listRef} id="search-results" role="listbox" className="max-h-[62vh] overflow-y-auto p-2">
           {results.length === 0 && query.length > 0 && (
             <p className="text-sm px-3 py-4 text-center" style={{ color: 'var(--text-muted)' }}>
               No results found
             </p>
           )}
           {results.map((item, idx) => {
-            const badge = BADGE_STYLES[item.type];
             const isActive = idx === activeIndex;
             return (
               <button
@@ -361,16 +354,11 @@ export function SearchOverlay() {
                 className="w-full text-left px-3 py-2.5 rounded-lg transition-colors flex items-start gap-3 cursor-pointer bg-transparent border-none"
                 style={{ background: isActive ? 'var(--bg-raised)' : 'transparent' }}
               >
-                <span
-                  className="mt-0.5 text-xs font-mono px-1.5 py-0.5 rounded"
-                  style={{ background: badge.bg, color: badge.color }}
-                >
-                  {item.type}
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{item.name}</span>
+                  <span className="block text-sm line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{item.subtitle}</span>
                 </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium truncate" style={{ color: 'var(--text-primary)' }}>{item.name}</p>
-                  <p className="text-xs mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>{item.subtitle}</p>
-                </div>
+                <span className="text-xs pt-1" style={{ color: 'var(--text-secondary)' }}>{item.type}</span>
               </button>
             );
           })}

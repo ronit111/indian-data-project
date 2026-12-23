@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
 import type { ResultsData } from '../../lib/data/schema.ts';
@@ -41,24 +40,18 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
     <section ref={ref} id="party-landscape" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           How India's political map changed
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Congress dominated for 30 years, winning 75% of seats in 1957. The system fractured after 1977 — coalitions ruled for 25 years. Then BJP's 2014 wave restored single-party dominance.
           In 2024, the INDIA alliance pushed BJP below majority for the first time in a decade.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

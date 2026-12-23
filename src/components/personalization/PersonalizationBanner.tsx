@@ -59,7 +59,7 @@ export function PersonalizationBanner() {
         className="overflow-hidden"
         style={{ background: 'var(--bg-raised)', borderBottom: 'var(--border-subtle)' }}
       >
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 flex items-center justify-between h-10">
+        <div className="page-x page-work flex items-center justify-between h-10">
           <div className="flex items-center gap-2">
             <span
               className="w-1.5 h-1.5 rounded-full"

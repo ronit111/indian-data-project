@@ -46,14 +46,11 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
     <section ref={ref} id="carbon-footprint" className="composition">
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Carbon footprint
-        </motion.h2>
+        </h2>
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -67,10 +64,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
         <div className="story-body">
 
         {/* Peer reference context */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        <div
           className="mb-8 flex flex-wrap gap-4"
         >
           {[
@@ -89,7 +83,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
               <span className="text-caption" style={{ color: 'var(--text-muted)' }}>{peer.label}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
 
         {co2Series.length > 0 && (
           <div className="mb-8">

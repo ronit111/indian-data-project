@@ -1,16 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
-
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--violet)',
-  'Population Indicators': 'var(--violet)',
-  'Health Indicators': 'var(--violet-light)',
-  'Literacy Indicators': 'var(--violet)',
-  'Data Vintage Transparency': 'var(--gold)',
-  'Data Freshness': 'var(--violet-light)',
-  'Limitations': 'var(--saffron)',
-};
 
 const SECTIONS = [
   {
@@ -22,7 +11,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--violet)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000–2024, automated).{' '}
               <a
@@ -38,7 +27,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--violet)' }}>Tier 2 — NPC Population Projections</strong> (state-level, projected 2026, curated).{' '}
               <a
@@ -54,7 +43,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--violet)' }}>Tier 2 — NFHS-6</strong> (state-level, 2023-24, curated).{' '}
               <a
@@ -70,7 +59,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--violet)' }}>Tier 2 — SRS 2024</strong> (state-level, 2024, curated).{' '}
               <a
@@ -86,7 +75,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--violet)' }}>Tier 3 — Census of India 2011</strong> (state-level, 2011, baseline).{' '}
               <a
@@ -177,19 +166,19 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Literacy Rate</strong> — Percentage of persons aged 7+ who can read and write with understanding in any language (Census definition). National: 74.04% (2011). World Bank indicator SE.ADT.LITR.ZS uses 15+ definition.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.68pp (2011), down from 21.59pp (2001).
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Sex Ratio</strong> — Number of females per 1,000 males. Census 2011 national: 943. Above 1,000 indicates more females (only Kerala at 1,084 in 2011).
             </span>
@@ -242,25 +231,25 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>World Bank indicators</strong> — Auto-refreshed semi-annually (January + July) via GitHub Actions. World Bank data has a ~1 year lag.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>SRS data</strong> — Updated manually when the Registrar General publishes the annual SRS Statistical Report (typically mid-year following the reference year).
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>NFHS data</strong> — Updated when a new round is published. NFHS-6 (2023-24) is the current round; NFHS-7 timing is not yet announced.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--violet)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Census data</strong> — Static until Census 2027 results are published (expected 2028-29).
             </span>
@@ -275,37 +264,37 @@ const SECTIONS = [
       <>
         <ul className="space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Census 2011 is 14+ years old.</strong> State-level literacy, density, and sex ratio figures are from 2011. State population uses NPC 2026 projections (not enumerated counts). The actual current values for literacy and urbanization are likely different — particularly for fast-urbanizing and high-growth states.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>NPC projections are not census counts.</strong> State population figures are statistical projections based on Census 2011 baseline plus state-specific fertility, mortality, and migration assumptions. Actual populations may differ — the projections were published in 2020 and do not account for COVID-19 migration effects or post-2020 demographic shifts. Census 2027 will provide actual enumerated counts.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Bifurcated states.</strong> Census 2011 was conducted before the formation of Telangana (2014) and the reorganization of J&K into two UTs (2019). State figures for these entities are derived from district-level aggregations.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>World Bank literacy data is sparse.</strong> India doesn't conduct annual literacy surveys, so WB has only a handful of data points (from NSS/NSSO rounds). The literacy time series may show gaps or discontinuities.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Different survey definitions.</strong> Census defines literacy for age 7+, while World Bank (UNESCO) uses 15+. NFHS measures "women's literacy" for ages 15-49. These are not directly comparable across sources.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>SRS is sample-based.</strong> Unlike the Census which is a complete enumeration, SRS is a dual-record system using a sample of ~8.5 million people. State-level estimates have confidence intervals that are not shown here.
             </span>
@@ -318,33 +307,17 @@ const SECTIONS = [
 
 function MethodologySection({
   section,
-  index,
 }: {
   section: (typeof SECTIONS)[number];
-  index: number;
 }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const accent = SECTION_COLORS[section.title] || 'var(--violet)';
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <span
-          className="w-2 h-2 rounded-full flex-shrink-0"
-          style={{ background: accent }}
-        />
         <h2
-          className="text-lg font-semibold"
+          className="text-2xl font-bold"
           style={{ color: 'var(--text-primary)' }}
         >
           {section.title}
@@ -353,7 +326,7 @@ function MethodologySection({
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -374,7 +347,7 @@ export default function CensusMethodologyPage() {
       />
 
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-4 md:pt-14 md:pb-6"
+        className="page-x page-read pt-10 pb-4 md:pt-14 md:pb-6"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -386,7 +359,7 @@ export default function CensusMethodologyPage() {
           Census & Demographics
         </p>
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -399,13 +372,13 @@ export default function CensusMethodologyPage() {
         </p>
       </motion.div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-4">
-        {SECTIONS.map((section, i) => (
-          <MethodologySection key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-4">
+        {SECTIONS.map((section) => (
+          <MethodologySection key={section.title} section={section} />
         ))}
 
         <p
-          className="text-xs text-center pt-4"
+          className="text-xs pt-4"
           style={{ color: 'var(--text-muted)' }}
         >
           Questions about methodology? Check the source links above or open an issue on{' '}

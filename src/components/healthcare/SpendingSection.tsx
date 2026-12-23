@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
@@ -9,8 +8,6 @@ import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import { AnimatedCounter } from '../viz/AnimatedCounter.tsx';
 
 const MIN_POINTS = 3;
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 interface SpendingSectionProps {
   data: HealthSpendingData;
   forex?: ForexData | null;
@@ -92,23 +89,17 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
     <section ref={ref} id="spending" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+        <h2
           className="text-composition mb-2"
         >
           The spending story
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           India spends 3.3% of GDP on health — far below peers (US 18%, UK 12%, China 7%). This is not a poverty-driven inevitability: Sri Lanka and Thailand, with smaller economies, spend a higher share. The choice to underspend translates directly into the infrastructure deficit in the previous section — fewer hospital beds, fewer doctors, larger caseloads. The ₹21/day figure below is the per-citizen consequence of that choice.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -132,20 +123,14 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
         {perCapitaINR && (
           <>
             <div className="mt-16 mb-3">
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, ease: EASE_OUT_EXPO, delay: 0.2 }}
+              <p
                 className="text-xs font-mono mb-4"
                 style={{ color: 'var(--text-muted)' }}
               >
                 What does that mean for you?
-              </motion.p>
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 }}
+              <div
                 style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', lineHeight: 1, letterSpacing: '-0.02em' }}
                 className="font-extrabold"
               >
@@ -157,26 +142,20 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
                     duration={2}
                   />
                 </span>
-              </motion.div>
+              </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.42 }}
+              <p
                 className="text-composition mt-2"
               >
                 on your health, every day
-              </motion.p>
+              </p>
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.5 }}
+            <p
               className="text-annotation mb-10 max-w-xl"
             >
               {`India spends ₹${perCapitaINR.latest.value.toLocaleString('en-IN')} per citizen per year on health (public + private combined). That's less per day than what most Indians spend on a cup of chai.`}
-            </motion.p>
+            </p>
 
             {perCapitaSeries.length > 0 && (
               <div className="mb-8">

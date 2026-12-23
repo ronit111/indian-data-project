@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
@@ -39,31 +38,22 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
     <section ref={ref} id="money-muscle" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Money &amp; muscle in Parliament
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           These numbers come from the candidates themselves. Not allegations. Not media reports. Sworn affidavits filed under oath with the Election Commission of India. {criminal.pctAny}% of elected MPs declared criminal cases. {criminal.pctSerious}% face serious charges — murder, attempt to murder, kidnapping, rape. The average MP declared assets of ₹{assets.avgCrore.toFixed(0)} crore. The 64 crore people who showed up chose this Parliament.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
         {/* Summary stat cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        <div
           className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10"
         >
           <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
@@ -98,7 +88,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
               Post-graduates
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Wealthiest MPs */}
         {wealthBars.length > 0 && (
@@ -135,10 +125,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         )}
 
         {/* Education breakdown — inline donut-style display */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+        <div
           className="mt-10 p-5 rounded-lg"
           style={{ background: 'var(--bg-raised)' }}
         >
@@ -173,7 +160,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
               Below graduate ({education.belowGraduate}%)
             </span>
           </div>
-        </motion.div>
+        </div>
 
         <RelatedTopics sectionId="candidates" domain="elections" />
 

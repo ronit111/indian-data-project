@@ -1,15 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
-
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--blue)',
-  'Enrollment Indicators': 'var(--blue)',
-  'Quality Indicators': 'var(--blue-light)',
-  'Spending Indicators': 'var(--blue)',
-  'Data Vintage': 'var(--gold)',
-  'Limitations': 'var(--saffron)',
-};
 
 const SECTIONS = [
   {
@@ -21,7 +11,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--blue)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--blue)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000–2024, automated).{' '}
               <a
@@ -37,7 +27,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--blue)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--blue)' }}>Tier 2 — UDISE+ 2024-25</strong> (state-level, curated).{' '}
               <a
@@ -53,7 +43,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--blue)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--blue)' }}>Tier 2 — ASER 2024</strong> (state-level, curated).{' '}
               <a
@@ -205,37 +195,37 @@ const SECTIONS = [
       <>
         <ul className="space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>GER can exceed 100%.</strong> Gross Enrollment Ratio includes over-age and under-age students. A GER of 110% at primary level means there are more enrolled students than the official primary-age population, due to late entries, repeaters, or early enrollees.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>ASER covers rural India only.</strong> The Annual Status of Education Report surveys rural households. Urban learning outcomes are not captured. Since urban schools generally perform better, ASER figures may underestimate national averages. ASER 2023 included an urban module for the first time, but state-level urban data is limited.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>UDISE+ is self-reported by schools.</strong> Schools submit their own data to UDISE+. While cross-checks exist, there are known issues with inflation of enrollment numbers and underreporting of dropout rates, particularly in states where school funding is tied to enrollment counts.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>State boundaries vary across surveys.</strong> Some datasets report Telangana separately (post-2014), while older World Bank data uses combined Andhra Pradesh figures. J&K data may be reported as a single unit or split into J&K and Ladakh depending on the source year.
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Spending data is aggregate.</strong> Education expenditure includes all levels (primary through tertiary) and both central and state government spending. It does not break down private household spending on education, which in India is substantial (estimated 2-3% of GDP additionally).
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>World Bank data has gaps.</strong> Not all indicators have continuous annual data. Some series (tertiary enrollment, spending) have intermittent reporting years. Time series charts may show interpolated or discontinuous segments where data is sparse.
             </span>
@@ -248,33 +238,17 @@ const SECTIONS = [
 
 function MethodologySection({
   section,
-  index,
 }: {
   section: (typeof SECTIONS)[number];
-  index: number;
 }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const accent = SECTION_COLORS[section.title] || 'var(--blue)';
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <span
-          className="w-2 h-2 rounded-full flex-shrink-0"
-          style={{ background: accent }}
-        />
         <h2
-          className="text-lg font-semibold"
+          className="text-2xl font-bold"
           style={{ color: 'var(--text-primary)' }}
         >
           {section.title}
@@ -283,7 +257,7 @@ function MethodologySection({
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -304,7 +278,7 @@ export default function EducationMethodologyPage() {
       />
 
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-4 md:pt-14 md:pb-6"
+        className="page-x page-read pt-10 pb-4 md:pt-14 md:pb-6"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -316,7 +290,7 @@ export default function EducationMethodologyPage() {
           Education
         </p>
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -329,13 +303,13 @@ export default function EducationMethodologyPage() {
         </p>
       </motion.div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-4">
-        {SECTIONS.map((section, i) => (
-          <MethodologySection key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-4">
+        {SECTIONS.map((section) => (
+          <MethodologySection key={section.title} section={section} />
         ))}
 
         <p
-          className="text-xs text-center pt-4"
+          className="text-xs pt-4"
           style={{ color: 'var(--text-muted)' }}
         >
           Questions about methodology? Check the source links above or open an issue on{' '}

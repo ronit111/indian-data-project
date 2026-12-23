@@ -37,7 +37,7 @@ export function CodeBlock({ code, language, copyable = true }: CodeBlockProps) {
         )}
       </div>
       <pre className="p-4 overflow-x-auto text-sm leading-relaxed" style={{ margin: 0 }}>
-        <code className="font-mono" style={{ color: 'var(--text-secondary)' }}>
+        <code style={{ color: 'var(--text-secondary)' }}>
           {code}
         </code>
       </pre>

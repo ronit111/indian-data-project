@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useChartWidth } from '../../hooks/useChartWidth.ts';
 import { CHART_FONT, LABEL } from '../../lib/chartText.ts';
 import { hemicycle } from '../../lib/hemicycle.ts';
@@ -89,32 +88,23 @@ export function LokSabha2024Section({ data }: LokSabha2024SectionProps) {
     <section ref={ref} id="lok-sabha-2024" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Lok Sabha 2024 — the verdict
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           BJP won {data.parties2024[0]?.seats ?? 240} seats — {majorityMark - (data.parties2024[0]?.seats ?? 240)} short of the {majorityMark}-seat majority. The INDIA alliance won {indiaAlliance} seats, with Congress nearly doubling from 52 to 99.
           NDA governs with {NDA} seats, relying on TDP (Telugu Desam Party) and JD(U) (Janata Dal United).
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
         {/* Parliament Hemicycle */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        <div
           className="mb-8"
         >
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
@@ -123,7 +113,7 @@ export function LokSabha2024Section({ data }: LokSabha2024SectionProps) {
           <ChartActionsWrapper registryKey="elections/lok-sabha-2024" data={data}>
             <ParliamentHemicycle parties={data.parties2024} majority={majorityMark} />
           </ChartActionsWrapper>
-        </motion.div>
+        </div>
 
         <div className="fact-row">
           <p><strong>{NDA}</strong><span>NDA (BJP + allies)</span></p>

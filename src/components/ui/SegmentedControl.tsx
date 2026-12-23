@@ -15,8 +15,7 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   return (
     <div
-      className={`inline-flex rounded-lg p-1 ${className}`}
-      style={{ background: 'var(--bg-raised)' }}
+      className={`segments ${className}`}
       role="radiogroup"
     >
       {options.map((option) => (
@@ -25,16 +24,16 @@ export function SegmentedControl<T extends string>({
           role="radio"
           aria-checked={value === option.value}
           onClick={() => onChange(option.value)}
-          className="relative px-4 py-2 text-sm font-medium rounded-md transition-colors"
+          className="relative px-4 py-2 font-semibold transition-colors"
           style={{
-            color: value === option.value ? 'var(--text-primary)' : 'var(--text-muted)',
+            color: value === option.value ? 'var(--ground)' : 'var(--ink)',
           }}
         >
           {value === option.value && (
             <motion.div
               layoutId="segment-indicator"
-              className="absolute inset-0 rounded-md"
-              style={{ background: 'var(--bg-hover)' }}
+              className="absolute inset-0"
+              style={{ background: 'var(--ink)' }}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             />
           )}

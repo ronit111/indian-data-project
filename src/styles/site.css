@@ -15,7 +15,8 @@
 
 
 @theme {
-  --text-xs: 0.8125rem;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
   --radius-lg: 4px;
   --radius-xl: 6px;
   --radius-2xl: 6px;
@@ -222,4 +223,57 @@
     .site-footer nav ul:last-child { columns: 1; }
     .site-colophon { grid-template-columns: 1fr auto; padding-right: 4rem; }
   }
+}
+
+@layer components {
+  /* ─── Every other page: the same left edge, title and ruled sections ─── */
+  .page-x { max-width: 1360px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .page-x { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .page-x { padding-inline: 3rem; } }
+  .page-read > * { max-width: 46rem; }
+  .page-work > * { max-width: 68rem; }
+  .page-title { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: clamp(2.5rem, 5.4vw, 4.5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; color: var(--ink); }
+  .panel { padding: 1.25rem 0 1.75rem; border-top: 1px solid var(--rule); }
+  .topic-item .topic-kind { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.35rem; font-size: 0.9375rem; }
+  .topic-kind i { width: 0.9rem; height: 0.9rem; background: var(--ground); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+  .text-actions { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 0.5rem; }
+  .text-actions button { padding: 0.5rem 0; background: none; border: 0; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); text-underline-offset: 4px; cursor: pointer; }
+  .text-actions button:hover { text-decoration-color: currentColor; }
+
+  /* ─── Tax calculator ─── */
+  .calc { display: grid; gap: 2rem 4rem; }
+  .calc > * { min-width: 0; }
+  .income-field { display: flex; align-items: baseline; gap: 0.3rem; border-bottom: 3px solid var(--ink); font-family: var(--font-display); font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .income-field:focus-within { border-color: var(--mark); }
+  .income-field input { flex: 1; min-width: 0; padding: 0; background: none; border: 0; outline: none; color: inherit; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; }
+  .calc-answer { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: 1.75rem; }
+  .calc-answer p { margin: 0; font-size: 1.125rem; }
+  .calc-answer p > * { display: block; }
+  .calc-answer strong { font-family: var(--font-display); font-size: clamp(3.25rem, 14vw, 6.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--mark); font-variant-numeric: tabular-nums; }
+  .share-rows { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
+  .share-rows li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: center; }
+  .share-rows strong { font-family: var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+  .share-rows i { height: 0.75rem; }
+  .share-rows b { display: block; height: 100%; background: var(--mark); transition: width 300ms ease; }
+  .share-rows small { min-width: 3.5rem; text-align: right; font-size: 0.9375rem; color: var(--text-secondary); }
+  @media (min-width: 900px) {
+    .calc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .calc-input { position: sticky; top: 5.5rem; align-self: start; }
+  }
+  .calc-total { margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .field { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; background: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 4px; color: var(--ink); font: inherit; font-weight: 600; }
+  .field.w-auto { width: auto; }
+  .split-bar { height: 2rem; background: color-mix(in srgb, var(--mark) 32%, var(--ground)); }
+  .split-bar i { display: block; height: 100%; background: var(--mark); transition: width 300ms ease; }
+  .rate-rows { margin: 0; padding: 0; list-style: none; }
+  .rate-rows li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; padding: 0.8rem 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .rate-rows li:first-child { border-top: 0; }
+  .rate-rows li[aria-current] { padding-inline: 0.75rem; background: var(--bg-raised); }
+  .rate-rows i { position: relative; grid-column: 1 / -1; height: 0.75rem; background: linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 100% no-repeat; }
+  .rate-rows b { position: absolute; top: 0; bottom: 0; background: var(--mark); transition: width 300ms ease; }
+  .rate-rows small { grid-column: 1 / -1; font-size: 1rem; color: var(--text-secondary); }
+  @media (min-width: 640px) { .page-work .field, #state-selector { max-width: 28rem; } }
+  .nav-label { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .segments { display: inline-flex; max-width: 100%; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; }
+  @media (max-width: 640px) { .segments { flex-wrap: wrap; } .segments > button { flex: 1 0 auto; padding-inline: 0.75rem; } }
 }

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { ChoroplethMap } from '../viz/ChoroplethMap.tsx';
 import type { StatewiseData } from '../../lib/data/schema.ts';
@@ -28,28 +27,19 @@ export function MapSection({ statewise }: MapSectionProps) {
       <div className="story-section">
           {/* Annotation panel */}
           <div className="story-head">
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            <h2
               className="text-composition mb-4"
             >
               {`${formatLakhCrore(statewise.totalTransfers)} to states`}
-            </motion.h2>
+            </h2>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            <p
               className="text-annotation mb-8"
             >
               {"The states' share of the taxes the Centre collects, split by the Finance Commission formula. States can spend it as they choose. Colour shows the amount per person. Union Territories, in grey, have no share."}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            <div
               className="space-y-4"
             >
               <div className="story-fact">
@@ -67,7 +57,7 @@ export function MapSection({ statewise }: MapSectionProps) {
                   ₹{formatIndianNumber(topPerCapita.perCapita)}/person
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             <p className="source-attribution mt-8">
               {`Source: Union Budget ${statewise.year}, Receipt Budget Annex 4. Population: National Commission on Population projections.`}

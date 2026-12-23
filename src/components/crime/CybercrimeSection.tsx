@@ -99,25 +99,19 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
     <section ref={ref} id="cybercrime" className="composition">
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The digital crime wave
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           {lastYear ? `${(lastYear.cases / 1000).toFixed(0)}K` : '—'} cybercrime FIRs in 2023 — {multiplier ?? '—'}x growth in {data.ncrbTrend.length - 1} years.
           The Indian Cyber Crime Coordination Centre (I4C) portal received 22.68 lakh complaints — 26 times the number of FIRs registered.
           Online fraud alone accounts for ~69% of registered cases.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -145,15 +139,12 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
           firs={lastYear?.cases ?? 0}
           isVisible={isVisible}
         />
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.5 }}
+        <p
           className="text-xs mb-8 italic max-w-lg"
           style={{ color: 'var(--text-muted)' }}
         >
           Financial loss via I4C: ₹{data.i4cFinancialLossCrore.toLocaleString('en-IN')} Cr (2022). {data.i4cNote}
-        </motion.p>
+        </p>
 
         {/* Crime types */}
         <div className="mt-8">

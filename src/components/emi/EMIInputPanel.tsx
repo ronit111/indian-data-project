@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useSpring, useTransform, motion } from 'framer-motion';
 import { useEMICalculatorStore, LOAN_RANGES } from '../../store/emiCalculatorStore.ts';
 import { SegmentedControl } from '../ui/SegmentedControl.tsx';
 import { formatIndianNumber } from '../../lib/format.ts';
@@ -28,23 +26,16 @@ export function EMIInputPanel({ effectiveRate, repoRate, spread }: EMIInputPanel
   const range = LOAN_RANGES[loanType];
   const amountPct = ((loanAmount - range.minAmount) / (range.maxAmount - range.minAmount)) * 100;
 
-  const springAmount = useSpring(loanAmount, { stiffness: 120, damping: 20 });
-  const displayAmount = useTransform(springAmount, (v) => formatAmountShort(Math.round(v)));
-  useEffect(() => { springAmount.set(loanAmount); }, [loanAmount, springAmount]);
-
   return (
     <div className="space-y-6">
       {/* Loan type selector */}
-      <div className="flex justify-center">
+      <div className="flex">
         <SegmentedControl options={LOAN_OPTIONS} value={loanType} onChange={setLoanType} />
       </div>
 
-      {/* Hero amount display */}
-      <div className="text-center py-2">
-        <p className="text-xs mb-2" style={{ color: 'var(--text-muted)' }}>Loan Amount</p>
-        <p className="font-mono font-extrabold leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--text-primary)' }}>
-          <motion.span>{displayAmount}</motion.span>
-        </p>
+      <div>
+        <p className="font-semibold">Loan amount</p>
+        <p className="calc-total">{formatAmountShort(loanAmount)}</p>
       </div>
 
       {/* Amount slider */}
@@ -89,8 +80,8 @@ export function EMIInputPanel({ effectiveRate, repoRate, spread }: EMIInputPanel
 
       {/* Rate display */}
       <div
-        className="rounded-lg p-4"
-        style={{ background: 'var(--bg-surface)', border: 'var(--border-subtle)' }}
+        className="pt-4 border-t"
+        style={{ borderColor: 'var(--rule)' }}
       >
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Interest Rate</span>

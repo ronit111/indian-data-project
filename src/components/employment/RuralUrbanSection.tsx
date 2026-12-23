@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { UnemploymentData } from '../../lib/data/schema.ts';
@@ -30,23 +29,17 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
     <section ref={ref} id="rural-urban" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           Rural vs Urban
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Unemployment varies enormously across states — from about 1% in Gujarat and Madhya Pradesh to over 8% in Goa and 7% in Kerala. Lower headline rates in rural states often mask massive underemployment in agriculture.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

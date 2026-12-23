@@ -112,23 +112,17 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
     <section ref={ref} id="age" className="composition">
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+        <h2
           className="text-composition mb-2"
         >
           A young nation's window
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Economists call it the "demographic dividend" — a period when the working-age share of the population is at its peak, and the dependency burden is lowest. India is in that window now: about 68 of every 100 Indians are between 15 and 64. But this is a countdown, not a celebration. The working-age share peaks around 2035 and then the elderly share starts climbing — permanently. The states that fail to educate, employ, and keep healthy their working-age population over the next decade will miss the window entirely.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

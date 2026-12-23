@@ -6,8 +6,7 @@ export function ClassroomModeToggle() {
 
   return (
     <div
-      className="rounded-xl p-6"
-      style={{ background: 'var(--bg-surface)', border: '1px solid var(--bg-raised)' }}
+      className="panel"
     >
       <div className="flex items-center justify-between mb-4">
         <div>

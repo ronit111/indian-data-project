@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
@@ -46,23 +45,17 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
     <section ref={ref} id="gender-gap" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The gender gap in Parliament
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Half the voters. {latest.womenMPs} out of {latest.totalSeats} MPs — just {latest.pct}%. The line on this chart is nearly flat across 67 years of elections. The highest was {peak.pct}% in {peak.year}. The 33% reservation law passed in 2023 after 27 years of failed attempts — but it won't take effect until after delimitation and a new Census, conditions that may not be met for a decade. The dashed line at 33% sits {gap.toFixed(1)} percentage points above where India actually is. That distance is not a gap. It is a structural failure.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 
@@ -81,10 +74,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         </div>
 
         {/* Reservation Act callout */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+        <div
           className="story-fact"
         >
           <p className="font-semibold">
@@ -96,17 +86,14 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
           <p className="text-xs font-mono mt-3" style={{ color: 'var(--text-muted)' }}>
             Global average: ~27% women in national parliaments. India: {latest.pct}%.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+        <p
           className="text-annotation mt-8 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
           96.88 crore people are eligible to choose their representatives. They show up in extraordinary numbers. What they get in return — a Parliament where nearly half the members face criminal cases and 6 in 7 are men — is the gap between India's democratic ambition and its democratic reality. The ballot box works. Everything around it needs work.
-        </motion.p>
+        </p>
 
         <RelatedTopics sectionId="representation" domain="elections" />
         <CrossDomainLink domain="elections" sectionId="gender-gap" />

@@ -1,16 +1,10 @@
+import { cardStyle } from '../../lib/cardStyle.ts';
 import { useCallback, useRef, useState } from 'react';
 import type { StateReportCard } from '../../lib/stateReportEngine.ts';
 
 interface ReportShareCardProps {
   report: StateReportCard;
 }
-
-const QUARTILE_COLORS: Record<number, string> = {
-  1: '#4ADE80', // top 25%
-  2: '#FFC857', // 26-50%
-  3: '#F59E0B', // 51-75%
-  4: '#F43F5E', // bottom 25%
-};
 
 export function ReportShareCard({ report }: ReportShareCardProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -26,36 +20,27 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
     canvas.height = 630;
 
     // Background
-    const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
-    gradient.addColorStop(0, '#06080f');
-    gradient.addColorStop(1, '#0e1420');
-    ctx.fillStyle = gradient;
+    const c = cardStyle('states');
+    ctx.fillStyle = c.ground;
     ctx.fillRect(0, 0, 1200, 630);
 
-    // Top accent line (emerald)
-    const accentGrad = ctx.createLinearGradient(0, 0, 1200, 0);
-    accentGrad.addColorStop(0, '#4ADE80');
-    accentGrad.addColorStop(1, '#86EFAC');
-    ctx.fillStyle = accentGrad;
-    ctx.fillRect(0, 0, 1200, 3);
-
     // Header
-    ctx.fillStyle = '#b0b8c4';
-    ctx.font = '500 18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18, 500);
     ctx.fillText('Indian Data Project', 60, 48);
 
     // State name hero
-    ctx.fillStyle = '#4ADE80';
-    ctx.font = 'bold 48px Inter, sans-serif';
+    ctx.fillStyle = c.mark;
+    ctx.font = c.figure(48, 700);
     ctx.fillText(report.state.name, 60, 110);
 
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '20px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(20);
     const availableDomains = report.panels.filter((p) => p.dataAvailable).length;
     ctx.fillText(`State Report Card · ${availableDomains} domains`, 60, 145);
 
     // Separator
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 170);
@@ -67,7 +52,7 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
       .filter((p) => p.dataAvailable && p.metrics.length > 0)
       .map((panel) => {
         const best = panel.metrics.find((m) => m.value !== null) ?? panel.metrics[0];
-        return { domain: panel.title, metric: best, accent: panel.accentColor };
+        return { domain: panel.title, metric: best };
       })
       .slice(0, 9); // max 3x3 grid
 
@@ -83,13 +68,13 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
       const y = startY + row * cellH;
 
       // Domain label
-      ctx.fillStyle = item.accent;
-      ctx.font = '600 12px Inter, sans-serif';
-      ctx.fillText(item.domain.toUpperCase(), x, y + 16);
+      ctx.fillStyle = c.soft;
+      ctx.font = c.font(12, 600);
+      ctx.fillText(item.domain, x, y + 16);
 
       // Metric label + value
-      ctx.fillStyle = '#f0ece6';
-      ctx.font = '600 18px Inter, sans-serif';
+      ctx.fillStyle = c.ink;
+      ctx.font = c.font(18, 600);
       const valueStr = item.metric.value !== null
         ? (item.metric.def.formatFn
           ? item.metric.def.formatFn(item.metric.value)
@@ -100,32 +85,31 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
       // Rank badge
       if (item.metric.value !== null) {
         const rankText = `#${item.metric.rank}/${item.metric.totalStates}`;
-        const badgeColor = QUARTILE_COLORS[item.metric.quartile] ?? '#5c6a7e';
         const rankW = ctx.measureText(rankText).width;
 
-        ctx.fillStyle = badgeColor + '22';
+        ctx.fillStyle = c.bar;
         if (ctx.roundRect) {
           ctx.beginPath();
           ctx.roundRect(x + 280 - rankW - 8, y + 25, rankW + 16, 22, 4);
           ctx.fill();
         }
 
-        ctx.fillStyle = badgeColor;
-        ctx.font = 'bold 13px JetBrains Mono, monospace';
+        ctx.fillStyle = c.ink;
+        ctx.font = c.figure(13, 700);
         ctx.fillText(rankText, x + 280 - rankW, y + 41);
       }
     });
 
     // Footer
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 560);
     ctx.lineTo(1140, 560);
     ctx.stroke();
 
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18);
     ctx.fillText('indiandataproject.org/states/your-state', 60, 590);
 
     return canvas;
@@ -173,7 +157,7 @@ export function ReportShareCard({ report }: ReportShareCardProps) {
         style={{
           background: status !== 'idle' ? 'var(--positive-dim)' : 'transparent',
           color: status !== 'idle' ? 'var(--positive)' : 'var(--text-secondary)',
-          border: status !== 'idle' ? '1px solid rgba(52, 211, 153, 0.3)' : '1px solid rgba(255, 255, 255, 0.10)',
+          border: status !== 'idle' ? '1px solid var(--positive)' : '1px solid var(--rule)',
         }}
       >
         <span className="flex items-center gap-2">

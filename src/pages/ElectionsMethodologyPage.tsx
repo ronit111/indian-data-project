@@ -12,7 +12,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--indigo)' }}>Election Commission of India (ECI)</strong> — The constitutional authority for all elections.{' '}
               <a href="https://eci.gov.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
@@ -22,7 +22,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--indigo)' }}>TCPD Lok Dhaba (Ashoka University)</strong> — Compiled, machine-readable electoral dataset.{' '}
               <a href="https://lokdhaba.ashoka.edu.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
@@ -32,7 +32,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--indigo)' }}>ADR / MyNeta</strong> — Candidate affidavit analysis.{' '}
               <a href="https://adrindia.org/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
@@ -42,7 +42,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong style={{ color: 'var(--indigo)' }}>Lok Sabha Secretariat + PRS Legislative Research</strong> — Women's representation data.{' '}
               <a href="https://prsindia.org/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
@@ -64,27 +64,27 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#00BFFF' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>INC (Congress)</strong> — Indian National Congress and its historical factions (Congress(I), Congress(O) etc.).</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>BJP</strong> — Bharatiya Janata Party. Includes Jan Sangh (pre-1980, its predecessor).</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--crimson)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Left</strong> — CPI, CPI(M), RSP, Forward Bloc, and other Left parties.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#A855F7' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Janata Family</strong> — Janata Party, Janata Dal, JD(U), RJD, JD(S), INLD. The "merger and split" family from 1977 onward.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--teal)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Regional</strong> — DMK, AIADMK, TMC, TDP, BJD, Shiv Sena, YSRCP, NCP, TRS/BRS, AGP, etc. Parties with strong state-level bases.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#9CA3AF' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Others</strong> — Independents and smaller unrecognized parties.</span>
           </li>
         </ul>
@@ -103,15 +103,15 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Criminal cases</strong> — Includes FIRs and pending cases. "Serious cases" includes IPC sections related to murder, attempt to murder, kidnapping, robbery, extortion, and crimes against women. These are allegations, not convictions.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Assets</strong> — Self-declared total assets (movable + immovable) of the candidate and spouse. Does not include assets of other family members. Actual wealth may differ significantly from declared figures.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--indigo)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Education</strong> — Self-declared highest educational qualification. Categories: Post-graduate and above, Graduate, and Below graduate.</span>
           </li>
         </ul>
@@ -124,19 +124,19 @@ const SECTIONS = [
       <>
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>Turnout and seat data: 2nd Lok Sabha (1957) to 18th Lok Sabha (2024). The 1st Lok Sabha (1951-52) is excluded because it was India's first-ever general election with different constituency structures.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>ADR candidate analysis: 18th Lok Sabha (2024) only. Historical affidavit data is less reliable and inconsistently digitized.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>Women MPs data: 1957-2024 (17 elections). Source: Lok Sabha Secretariat statistical handbook + PRS compilations.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>Total constituencies changed over time: 494 (1957), 520 (1967), 542 (1977), 529 (1989), 521 (1991), 543 (1996 onward). Seat counts in the evolution chart reflect actual totals per election.</span>
           </li>
         </ul>
@@ -149,23 +149,23 @@ const SECTIONS = [
       <>
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Lok Sabha only</strong> — This domain covers general elections to the lower house of Parliament. State assembly elections, Rajya Sabha, and local body elections are not included.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Criminal cases ≠ convictions</strong> — Many cases are politically motivated or languish in courts for decades. A declared criminal case does not mean the MP is guilty. India's conviction rate for politicians is notably low.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>FPTP distortion</strong> — Seat counts don't reflect popular support. A party can win 0 seats with millions of votes (BSP 2014: 4.1% votes, 0 seats). Conversely, a regional party can win 20+ seats with 2% national share due to geographic concentration.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Party groupings are editorial</strong> — The 8-category grouping (INC, BJP, Left, Janata, BSP, SP, Regional, Others) is our editorial choice to show trends. Individual party-level data is available for 2024.</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>No expenditure data</strong> — Election spending data is opaque in India. While ECI sets spending limits, actual expenditure (including undisclosed spending) is not reliably available.</span>
           </li>
         </ul>
@@ -174,22 +174,19 @@ const SECTIONS = [
   },
 ];
 
-function MethodSection({ section, index }: { section: typeof SECTIONS[number]; index: number }) {
+function MethodSection({ section }: { section: typeof SECTIONS[number] }) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
 
   return (
     <section ref={ref} className="composition">
-      <div className="max-w-3xl mx-auto px-6 sm:px-8">
+      <div className="page-x page-read">
 
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-xl font-bold mb-4"
           style={{ color: 'var(--indigo)' }}
         >
           {section.title}
-        </motion.h2>
+        </h2>
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -220,7 +217,7 @@ export default function ElectionsMethodologyPage() {
         image="/og-elections.png"
       />
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 md:pt-14">
+      <div className="page-x page-read pt-10 md:pt-14">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -240,8 +237,8 @@ export default function ElectionsMethodologyPage() {
         </motion.p>
       </div>
 
-      {SECTIONS.map((section, i) => (
-        <MethodSection key={section.title} section={section} index={i} />
+      {SECTIONS.map((section) => (
+        <MethodSection key={section.title} section={section} />
       ))}
     </motion.div>
   );

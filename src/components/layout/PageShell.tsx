@@ -5,7 +5,6 @@ import { Header } from './Header.tsx';
 import { MobileNav } from './MobileNav.tsx';
 import { Footer } from './Footer.tsx';
 import { SearchOverlay } from '../ui/SearchOverlay.tsx';
-import { FeedbackButton } from '../ui/FeedbackButton.tsx';
 import { BackToTop } from '../ui/BackToTop.tsx';
 import { PersonalizationBanner } from '../personalization/PersonalizationBanner.tsx';
 import { STORIES } from '../../lib/stories.ts';
@@ -65,7 +64,6 @@ export function PageShell({ children }: { children: ReactNode }) {
       <PersonalizationBanner />
       <main id="main-content" className="flex-1 pt-16">{children}</main>
       <Footer />
-      <FeedbackButton />
       <BackToTop />
       <MobileNav />
     </div>

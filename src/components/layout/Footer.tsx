@@ -107,6 +107,10 @@ export function Footer() {
   const { pathname } = useLocation();
   const story = storyForPath(pathname);
   const source = story && SOURCES[story.id];
+  const issue = new URLSearchParams({
+    title: `Data issue on ${pathname}`,
+    body: `Page: ${pathname}\n\nWhat looks wrong?\n\n\nWhat should it say instead? (if you know)\n\n`,
+  });
 
   return (
     <footer className="site-footer">
@@ -127,6 +131,9 @@ export function Footer() {
         ) : (
           <p>Open-source civic tech. Real government data, made accessible. Not affiliated with GoI.</p>
         )}
+        <p>
+          <a href={`${REPO}/issues/new?${issue}`} target="_blank" rel="noopener noreferrer">Report incorrect data</a>
+        </p>
         <p><a href={REPO} target="_blank" rel="noopener noreferrer">AGPL-3.0, open source</a></p>
       </div>
     </footer>

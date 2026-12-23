@@ -128,23 +128,17 @@ export function LiteracySection({ data }: LiteracySectionProps) {
     <section ref={ref} id="literacy" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+        <h2
           className="text-composition mb-2"
         >
           The literacy revolution
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           Kerala's literacy rate approaches 94%, rivaling developed nations. Bihar sits near 62%. The gender gap is narrowing — from 26 percentage points in 2001 to about 14 now — but it remains the defining divide.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

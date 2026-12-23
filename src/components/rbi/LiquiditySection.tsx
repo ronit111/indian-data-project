@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { LineChart } from '../viz/LineChart.tsx';
 import type { LiquidityData } from '../../lib/data/schema.ts';
@@ -15,23 +14,17 @@ export function LiquiditySection({ data }: LiquiditySectionProps) {
     <section ref={ref} id="liquidity" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
         <div className="story-head">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <h2
           className="text-composition mb-2"
         >
           The money supply tap
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           M3 — broad money — is the total money in the economy: cash in wallets, savings accounts, fixed deposits, everything. RBI controls the tap through OMOs (Open Market Operations — buying bonds to pump money in, selling to pull it out), CRR (locking a fraction of every deposit with RBI), and SLR (forcing banks to park a fraction in government bonds). When M3 grows faster than GDP, there's too much money chasing too few goods — inflation. When it grows slower, the economy starves for credit.
-        </motion.p>
+        </p>
         </div>
         <div className="story-body">
 

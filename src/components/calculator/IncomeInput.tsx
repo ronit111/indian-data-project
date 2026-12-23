@@ -1,10 +1,18 @@
-import { useEffect } from 'react';
-import { useSpring, useTransform, motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useCalculatorStore } from '../../store/calculatorStore.ts';
 import { SegmentedControl } from '../ui/SegmentedControl.tsx';
 import { formatLPA, formatIndianNumber } from '../../lib/format.ts';
 
 const PRESETS = [500000, 1000000, 2500000, 5000000, 10000000, 50000000];
+
+const MAX = 100000000;
+/** Most incomes sit well below ₹1 crore, so the slider gives them most of its length. */
+const toPosition = (income: number) => Math.pow(Math.min(income, MAX) / MAX, 1 / 4) * 1000;
+const toIncome = (position: number) => {
+  const raw = Math.pow(position / 1000, 4) * MAX;
+  const step = raw < 5000000 ? 25000 : raw < 20000000 ? 100000 : 1000000;
+  return Math.round(raw / step) * step;
+};
 
 const REGIME_OPTIONS: { value: 'new' | 'old'; label: string }[] = [
   { value: 'new', label: 'New Regime' },
@@ -13,15 +21,7 @@ const REGIME_OPTIONS: { value: 'new' | 'old'; label: string }[] = [
 
 export function IncomeInput() {
   const { income, regime, oldRegimeDeductions, setIncome, setRegime, setOldRegimeDeductions } = useCalculatorStore();
-  const pct = (income / 100000000) * 100;
-
-  // Smooth spring animation for the displayed income number
-  const springIncome = useSpring(income, { stiffness: 120, damping: 20 });
-  const displayIncome = useTransform(springIncome, (v) => formatIndianNumber(Math.round(v)));
-
-  useEffect(() => {
-    springIncome.set(income);
-  }, [income, springIncome]);
+  const position = toPosition(income);
 
   const handleDeductionsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value.replace(/[^0-9]/g, '');
@@ -30,55 +30,52 @@ export function IncomeInput() {
 
   return (
     <div className="space-y-8">
-      {/* Hero income display */}
-      <div className="text-center py-4">
-        <p className="text-caption mb-3">Your Annual Income</p>
-        <p
-          className="font-mono font-extrabold leading-none"
-          style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', color: 'var(--text-primary)' }}
-        >
-          <span className="text-annotation" style={{ fontSize: '0.45em', verticalAlign: 'baseline' }}>
-            Rs{' '}
-          </span>
-          <motion.span>{displayIncome}</motion.span>
-        </p>
-        <p className="text-annotation mt-2">{formatLPA(income)}</p>
+      <div>
+        <label htmlFor="income" className="font-semibold">Your annual income</label>
+        <div className="income-field">
+          <span aria-hidden="true">₹</span>
+          <input
+            id="income"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            value={income === 0 ? '' : formatIndianNumber(income)}
+            placeholder="0"
+            onChange={(e) => setIncome(Math.min(MAX, Number(e.target.value.replace(/[^0-9]/g, ''))))}
+          />
+        </div>
       </div>
 
-      {/* Custom slider */}
-      <div className="px-1">
+      <div>
         <input
           type="range"
           min={0}
-          max={100000000}
-          step={50000}
-          value={income}
-          onChange={(e) => setIncome(Number(e.target.value))}
+          max={1000}
+          step={2}
+          value={position}
+          onChange={(e) => setIncome(toIncome(Number(e.target.value)))}
           className="income-slider"
-          style={
-            {
-              '--fill-pct': `${pct}%`,
-            } as React.CSSProperties
-          }
+          style={{ '--fill-pct': `${position / 10}%` } as React.CSSProperties}
           aria-label="Annual income"
+          aria-valuetext={`₹${formatIndianNumber(income)}`}
         />
-        <div className="flex justify-between text-caption font-mono mt-2">
+        <div className="flex justify-between text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>
           <span>₹0</span>
-          <span>₹10 Cr</span>
+          <span>₹10 crore</span>
         </div>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex flex-wrap gap-2">
         {PRESETS.map((preset) => (
           <button
             key={preset}
             onClick={() => setIncome(preset)}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer"
+            className="px-3 py-2 rounded text-sm font-medium transition-colors duration-150 cursor-pointer"
             style={{
               background: income === preset ? 'var(--bg-hover)' : 'var(--bg-raised)',
               color: income === preset ? 'var(--text-primary)' : 'var(--text-secondary)',
-              border: income === preset ? '1px solid var(--cyan)' : 'var(--border-subtle)',
+              border: income === preset ? '1px solid var(--ink)' : 'var(--border-subtle)',
             }}
           >
             {formatLPA(preset)}
@@ -87,7 +84,7 @@ export function IncomeInput() {
       </div>
 
       {/* Regime selector */}
-      <div className="flex justify-center">
+      <div className="flex">
         <SegmentedControl options={REGIME_OPTIONS} value={regime} onChange={setRegime} />
       </div>
 
@@ -115,7 +112,7 @@ export function IncomeInput() {
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-xs"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    Rs
+                    ₹
                   </span>
                   <input
                     type="text"

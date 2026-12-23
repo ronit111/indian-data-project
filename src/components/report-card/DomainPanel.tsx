@@ -6,9 +6,10 @@ import { MetricRow } from './MetricRow.tsx';
 interface DomainPanelProps {
   panel: DomainPanelType;
   defaultOpen?: boolean;
+  isUnionTerritory?: boolean;
 }
 
-export function DomainPanel({ panel, defaultOpen = true }: DomainPanelProps) {
+export function DomainPanel({ panel, defaultOpen = true, isUnionTerritory = false }: DomainPanelProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   const validMetrics = panel.metrics.filter((m) => m.value != null);
@@ -16,23 +17,18 @@ export function DomainPanel({ panel, defaultOpen = true }: DomainPanelProps) {
 
   return (
     <div
-      className="rounded-xl overflow-hidden"
-      style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
+      className="border-t" style={{ borderColor: 'var(--rule)' }}
     >
       {/* Panel header */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-4 md:p-5 text-left"
-        style={{ borderBottom: isOpen ? 'var(--border-subtle)' : 'none' }}
+        className="w-full flex items-center justify-between py-4 text-left cursor-pointer"
+        aria-expanded={isOpen}
       >
         <div className="flex items-center gap-3">
           <span
-            className="w-3 h-3 rounded-full"
-            style={{ background: panel.accentColor }}
-          />
-          <span
-            className="text-sm font-semibold"
-            style={{ color: 'var(--text-primary)' }}
+            className="text-xl font-bold"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             {panel.title}
           </span>
@@ -70,23 +66,18 @@ export function DomainPanel({ panel, defaultOpen = true }: DomainPanelProps) {
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div className="px-4 md:px-5 pb-4 md:pb-5">
+            <div className="pb-5">
               {!panel.dataAvailable ? (
                 <p
-                  className="text-xs py-4 text-center"
+                  className="py-2"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  Data not yet available for this state. Some surveys don't cover all states, or data is being updated.
+                  {isUnionTerritory && panel.title === 'Share of Central Taxes'
+                    ? 'Union Territories do not get a share of central taxes. The Finance Commission divides that pool among the 28 states only.'
+                    : "Data not yet available for this state. Some surveys don't cover all states, or data is being updated."}
                 </p>
               ) : (
-                validMetrics.map((metric, i) => (
-                  <MetricRow
-                    key={metric.def.key}
-                    metric={metric}
-                    accentColor={panel.accentColor}
-                    index={i}
-                  />
-                ))
+                validMetrics.map((metric) => <MetricRow key={metric.def.key} metric={metric} />)
               )}
             </div>
           </motion.div>
