@@ -65,23 +65,15 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
 
         {/* Peer reference context */}
         <div
-          className="mb-8 flex flex-wrap gap-4"
+          className="fact-row"
         >
           {[
-            { label: 'India', value: '1.9t', color: 'var(--teal)' },
-            { label: 'World Avg', value: '4.7t', color: 'var(--text-muted)' },
-            { label: 'China', value: '8.0t', color: 'var(--amber)' },
-            { label: 'US', value: '14.0t', color: 'var(--negative)' },
+            { label: 'India', value: '1.9t' },
+            { label: 'World Avg', value: '4.7t' },
+            { label: 'China', value: '8.0t' },
+            { label: 'US', value: '14.0t' },
           ].map((peer) => (
-            <div
-              key={peer.label}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg"
-              style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-            >
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: peer.color }} />
-              <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>{peer.value}</span>
-              <span className="text-caption" style={{ color: 'var(--text-muted)' }}>{peer.label}</span>
-            </div>
+            <p key={peer.label}><strong>{peer.value}</strong><span>{peer.label}</span></p>
           ))}
         </div>
 

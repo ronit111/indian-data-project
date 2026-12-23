@@ -1,9 +1,7 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
-import { SmallMultiples } from '../viz/SmallMultiples.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import type { PoliceData } from '../../lib/data/schema.ts';
 
@@ -57,77 +55,35 @@ export function PoliceSection({ data }: PoliceSectionProps) {
         {/* Small multiples: state ratios */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            State-wise police ratio — dashed line = UN recommended (222)
+            Police per lakh people, by state
           </p>
           <ChartActionsWrapper registryKey="crime/police" data={data}>
-            <SmallMultiples columns={{ sm: 2, md: 3, lg: 4 }}>
-              {sortedStates.map((s) => {
-                const maxVal = Math.max(data.unRecommended * 1.2, ...sortedStates.map((st) => st.actual));
-                const barW = (s.actual / maxVal) * 100;
-                const targetW = (data.unRecommended / maxVal) * 100;
-                const meetsTarget = s.actual >= data.unRecommended;
-                return (
-                  <div key={s.id} className="py-2">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-mono truncate" style={{ color: 'var(--text-secondary)' }}>{s.name}</span>
-                      <span className="text-xs font-mono ml-1" style={{ color: meetsTarget ? 'var(--crimson)' : 'var(--text-muted)' }}>{s.actual.toFixed(0)}</span>
-                    </div>
-                    <div className="relative h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-raised)' }}>
-                      <motion.div
-                        className="absolute inset-y-0 left-0 rounded-full"
-                        style={{ background: meetsTarget ? 'var(--crimson)' : 'var(--crimson-dim)' }}
-                        initial={{ width: 0 }}
-                        animate={isVisible ? { width: `${barW}%` } : {}}
-                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                      />
-                      <div
-                        className="absolute inset-y-0 w-px"
-                        style={{ left: `${targetW}%`, background: 'var(--text-muted)', opacity: 0.5 }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </SmallMultiples>
+            <HorizontalBarChart
+              items={sortedStates.map((s) => ({
+                id: s.id,
+                label: s.name,
+                value: s.actual,
+                color: s.actual >= data.unRecommended ? 'var(--mark)' : 'color-mix(in srgb, var(--mark) 55%, var(--ground))',
+              }))}
+              target={{ value: data.unRecommended, label: `UN recommends ${data.unRecommended}`, color: 'var(--ink)' }}
+              isVisible={isVisible}
+              formatValue={(v) => v.toFixed(0)}
+              unit=""
+              ariaLabel="Police per lakh people by state, against the UN recommendation"
+            />
           </ChartActionsWrapper>
         </div>
 
-        {/* Women in police — annotated stat */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-6 mt-8"
-        >
-          <div
-            className="flex-1 p-5 rounded-xl"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-              Women in Police Force
-            </p>
-            <p className="text-3xl font-mono font-bold" style={{ color: 'var(--crimson)' }}>
-              {data.womenPolicePct}%
-            </p>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              {(data.womenPoliceTotal / 100000).toFixed(1)} lakh out of {(data.actualStrength / 100000).toFixed(1)} lakh total
-            </p>
-          </div>
-          <div
-            className="flex-1 p-5 rounded-xl"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-              Vacancy
-            </p>
-            <p className="text-3xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
-              {data.vacancyPct}%
-            </p>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              {(data.sanctionedStrength - data.actualStrength).toLocaleString('en-IN')} posts unfilled
-            </p>
-          </div>
-        </motion.div>
+        <div className="fact-row">
+          <p>
+            <strong>{data.womenPolicePct}%</strong>
+            <span>Women in the police force: {(data.womenPoliceTotal / 100000).toFixed(1)} lakh out of {(data.actualStrength / 100000).toFixed(1)} lakh</span>
+          </p>
+          <p>
+            <strong>{data.vacancyPct}%</strong>
+            <span>Vacancy: {(data.sanctionedStrength - data.actualStrength).toLocaleString('en-IN')} posts unfilled</span>
+          </p>
+        </div>
 
         <RelatedTopics sectionId="police-infrastructure" domain="crime" />
 

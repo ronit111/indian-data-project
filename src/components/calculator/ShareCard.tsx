@@ -73,37 +73,19 @@ export function ShareCard({ breakdown, regime, shares }: ShareCardProps) {
       ctx.stroke();
 
       topShares.forEach((share, i) => {
-        const y = startY + 40 + i * 52;
+        const y = startY + 48 + i * 74;
         const amount = Math.round(breakdown.totalTax * (share.percentOfExpenditure / 100));
-        const barWidth = (share.percentOfExpenditure / topShares[0].percentOfExpenditure) * 420;
 
-        // Bar
-        ctx.fillStyle = c.mark;
-        ctx.globalAlpha = 0.3;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(startX, y, barWidth, 24, 4);
-        } else {
-          ctx.rect(startX, y, barWidth, 24);
-        }
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        // Percent inside bar
-        ctx.fillStyle = c.mark;
-        ctx.font = c.font(13, 700);
-        ctx.fillText(`${share.percentOfExpenditure}%`, startX + 8, y + 17);
-
-        // Name and amount
         ctx.fillStyle = c.ink;
-        ctx.font = c.font(15, 600);
-        ctx.fillText(share.name, startX, y + 44);
+        ctx.font = c.font(22, 600);
+        ctx.fillText(share.name, startX, y);
 
-        ctx.fillStyle = c.soft;
-        ctx.font = c.figure(14);
+        ctx.font = c.figure(22);
         const amountText = `₹${formatIndianNumber(amount)}`;
-        const amountWidth = ctx.measureText(amountText).width;
-        ctx.fillText(amountText, 1140 - amountWidth, y + 44);
+        ctx.fillText(amountText, 1140 - ctx.measureText(amountText).width, y);
+
+        ctx.fillStyle = c.mark;
+        ctx.fillRect(startX, y + 12, (share.percentOfExpenditure / topShares[0].percentOfExpenditure) * 480, 18);
       });
     }
 

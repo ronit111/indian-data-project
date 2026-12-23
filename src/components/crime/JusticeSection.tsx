@@ -74,52 +74,10 @@ export function JusticeSection({ data }: JusticeSectionProps) {
           </ChartActionsWrapper>
         </div>
 
-        {/* Stat cards */}
-        <div
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"
-        >
-          <div
-            className="p-5 rounded-xl"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-              Avg Trial Duration
-            </p>
-            <p className="text-3xl font-mono font-bold" style={{ color: 'var(--crimson)' }}>
-              {data.trialDuration.avgYears} yrs
-            </p>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              {data.trialDuration.casesOver10Years}% pending 10+ years
-            </p>
-          </div>
-          <div
-            className="p-5 rounded-xl"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-              Judges per Million
-            </p>
-            <p className="text-3xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
-              {data.trialDuration.judgesPerMillion}
-            </p>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Global average: ~50 per million
-            </p>
-          </div>
-          <div
-            className="p-5 rounded-xl"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-              Pending Cases
-            </p>
-            <p className="text-3xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
-              {(data.funnel.pendingTrial / 100000).toFixed(1)}L
-            </p>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Pendency rate: {data.funnel.pendencyRate}%
-            </p>
-          </div>
+        <div className="fact-row">
+          <p><strong>{data.trialDuration.avgYears} yrs</strong><span>Average trial. {data.trialDuration.casesOver10Years}% are pending 10+ years</span></p>
+          <p><strong>{data.trialDuration.judgesPerMillion}</strong><span>Judges per million people. Global average: ~50</span></p>
+          <p><strong>{(data.funnel.pendingTrial / 100000).toFixed(1)}L</strong><span>Pending cases. Pendency rate: {data.funnel.pendencyRate}%</span></p>
         </div>
 
         <p

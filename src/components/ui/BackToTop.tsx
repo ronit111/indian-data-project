@@ -32,7 +32,7 @@ export function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <div className={`fixed left-4 bottom-20 md:bottom-6 z-40 ${reading ? 'away-on-phones' : ''}`}>
+        <div className={`hidden md:block fixed right-6 bottom-6 z-40 ${reading ? 'away-on-phones' : ''}`}>
         <motion.button
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

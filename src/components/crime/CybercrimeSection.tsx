@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -11,61 +10,19 @@ interface CybercrimeSectionProps {
   data: CybercrimeData;
 }
 
-function GapVisualization({ complaints, firs, isVisible }: { complaints: number; firs: number; isVisible: boolean }) {
-  const ratio = complaints > 0 ? ((firs / complaints) * 100).toFixed(1) : '—';
+function GapVisualization({ complaints, firs }: { complaints: number; firs: number }) {
+  const share = complaints > 0 ? (firs / complaints) * 100 : 0;
 
   return (
-    <div className="flex flex-col sm:flex-row gap-6 items-stretch my-8">
-      {/* I4C Complaints */}
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={isVisible ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="flex-1 p-5 rounded-xl"
-        style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-      >
-        <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-          I4C Portal Complaints
-        </p>
-        <p className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--crimson)' }}>
-          {(complaints / 100000).toFixed(1)}L
-        </p>
-        <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-          citizen-reported online
-        </p>
-      </motion.div>
-
-      {/* Arrow / connector */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={isVisible ? { opacity: 1, scale: 1 } : {}}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="flex items-center justify-center"
-      >
-        <div className="px-3 py-2 rounded-md text-xs font-mono font-bold"
-          style={{ background: 'var(--crimson-dim)', color: 'var(--crimson-light)', border: '1px solid color-mix(in srgb, var(--crimson) 25%, transparent)' }}>
-          Only {ratio}% become FIRs
-        </div>
-      </motion.div>
-
-      {/* NCRB FIRs */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={isVisible ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-        className="flex-1 p-5 rounded-xl"
-        style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-      >
-        <p className="text-xs font-mono mb-2" style={{ color: 'var(--text-muted)' }}>
-          NCRB (National Crime Records Bureau) FIRs
-        </p>
-        <p className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
-          {(firs / 1000).toFixed(1)}K
-        </p>
-        <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-          formally investigated
-        </p>
-      </motion.div>
+    <div className="my-6">
+      <div className="split-bar" role="img" aria-label={`${share.toFixed(1)}% of complaints become FIRs`}>
+        <i style={{ width: `${share}%` }} />
+      </div>
+      <p className="mt-2 text-xl font-bold">Only {share.toFixed(1)}% become FIRs</p>
+      <div className="fact-row">
+        <p><strong>{(complaints / 100000).toFixed(1)}L</strong><span>Complaints on the I4C portal, reported online by citizens</span></p>
+        <p><strong>{(firs / 1000).toFixed(1)}K</strong><span>FIRs in NCRB (National Crime Records Bureau) data, formally investigated</span></p>
+      </div>
     </div>
   );
 }
@@ -137,7 +94,6 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         <GapVisualization
           complaints={data.i4cComplaints}
           firs={lastYear?.cases ?? 0}
-          isVisible={isVisible}
         />
         <p
           className="text-xs mb-8 italic max-w-lg"

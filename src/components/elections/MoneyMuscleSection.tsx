@@ -52,42 +52,11 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         </div>
         <div className="story-body">
 
-        {/* Summary stat cards */}
-        <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10"
-        >
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--negative)' }}>
-              {criminal.withAnyCases}
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              MPs with criminal cases
-            </p>
-          </div>
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--saffron)' }}>
-              {criminal.withSeriousCases}
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Serious charges
-            </p>
-          </div>
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--gold)' }}>
-              ₹{assets.avgCrore}Cr
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Avg declared assets
-            </p>
-          </div>
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--indigo)' }}>
-              {education.postGradAndAbove}%
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Post-graduates
-            </p>
-          </div>
+        <div className="fact-row">
+          <p><strong>{criminal.withAnyCases}</strong><span>MPs with criminal cases</span></p>
+          <p><strong>{criminal.withSeriousCases}</strong><span>Face serious charges</span></p>
+          <p><strong>₹{assets.avgCrore}Cr</strong><span>Average declared assets</span></p>
+          <p><strong>{education.postGradAndAbove}%</strong><span>Post-graduates</span></p>
         </div>
 
         {/* Wealthiest MPs */}
@@ -126,15 +95,14 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
 
         {/* Education breakdown — inline donut-style display */}
         <div
-          className="mt-10 p-5 rounded-lg"
-          style={{ background: 'var(--bg-raised)' }}
+          className="mt-10"
         >
           <p className="text-xs font-mono mb-4" style={{ color: 'var(--text-muted)' }}>
             Education profile of 543 MPs
           </p>
-          <div className="flex items-center gap-1 h-6 rounded-full overflow-hidden mb-3">
+          <div className="flex items-center gap-0.5 h-6 mb-3">
             <div
-              className="h-full rounded-l-full"
+              className="h-full"
               style={{ width: `${education.postGradAndAbove}%`, background: 'var(--indigo)' }}
             />
             <div
@@ -142,7 +110,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
               style={{ width: `${education.graduate}%`, background: 'var(--indigo-light)' }}
             />
             <div
-              className="h-full rounded-r-full"
+              className="h-full"
               style={{ width: `${education.belowGraduate}%`, background: 'var(--text-muted)' }}
             />
           </div>

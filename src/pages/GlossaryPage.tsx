@@ -210,10 +210,10 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       // Brief highlight
-      el.style.boxShadow = `0 0 0 2px ${config.accent}`;
+      el.style.boxShadow = `0 0 0 2px var(--mark)`;
       setTimeout(() => { el.style.boxShadow = ''; }, 1500);
     }
-  }, [config.accent]);
+  }, []);
 
   const terms = glossary?.terms ?? [];
   const filtered = filter

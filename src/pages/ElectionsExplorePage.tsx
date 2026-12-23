@@ -82,7 +82,7 @@ export default function ElectionsExplorePage() {
         id: s.id,
         label: s.name,
         value: s.value,
-        color: s.value > 70 ? 'var(--indigo)' : s.value > 60 ? 'var(--indigo-light)' : 'var(--text-muted)',
+        color: 'var(--mark)',
       }));
   }, [activeIndicator]);
 

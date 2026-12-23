@@ -102,7 +102,7 @@ export function EMIShareCard({ breakdown, loanType, loanAmount, tenureYears, rep
 
       ctx.fillStyle = diff > 0 ? c.mark : c.mark;
       ctx.font = c.figure(22, 700);
-      ctx.fillText(`${diff > 0 ? '+' : ''}₹${formatIndianNumber(Math.abs(diff))}/mo`, x, 500);
+      ctx.fillText(`${diff > 0 ? '+' : diff < 0 ? '−' : ''}₹${formatIndianNumber(Math.abs(diff))}/mo`, x, 500);
     });
 
     // Footer

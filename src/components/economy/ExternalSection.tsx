@@ -63,17 +63,9 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         </ChartActionsWrapper>
 
         {/* Forex reserves callout */}
-        <div
-          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
-          style={{
-            background: 'var(--bg-raised)',
-            border: 'var(--border-subtle)',
-          }}
-        >
-          <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
+        <p className="mt-6 text-xl font-bold">
             Forex reserves: ${external.series[external.series.length - 1]?.forexReserves ?? '—'} billion ({external.series[external.series.length - 1]?.year})
-          </span>
-        </div>
+          </p>
 
         <p className="source-attribution">
           Source: {external.source}

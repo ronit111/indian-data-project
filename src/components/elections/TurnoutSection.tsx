@@ -61,24 +61,11 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
         <div className="story-body">
 
         {/* Event annotations as chips */}
-        <div
-          className="flex flex-wrap gap-2 mb-6"
-        >
+        <ul className="year-list">
           {data.events.map((e) => (
-            <span
-              key={e.year}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono"
-              style={{
-                background: 'var(--indigo-dim)',
-                color: 'var(--indigo-light)',
-                border: '1px solid color-mix(in srgb, var(--indigo) 20%, transparent)',
-              }}
-            >
-              <span className="font-bold">{e.year}</span>
-              <span style={{ color: 'var(--text-secondary)' }}>{e.event}</span>
-            </span>
+            <li key={e.year}><strong>{e.year}</strong> {e.event}</li>
           ))}
-        </div>
+        </ul>
 
         <div className="mb-8">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>

@@ -76,14 +76,13 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
 
         {/* Groundwater stage summary pills */}
         <div
-          className="mb-8 flex flex-wrap gap-3"
+          className="mb-8 flex flex-wrap gap-x-6 gap-y-2"
         >
           {(['Over-Exploited', 'Semi-Critical', 'Safe'] as const).map((stage) => (
             stageCounts[stage] ? (
               <div
                 key={stage}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg"
-                style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
+                className="flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: STAGE_COLORS[stage] }} />
                 <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>

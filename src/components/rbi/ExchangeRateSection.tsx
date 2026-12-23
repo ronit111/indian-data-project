@@ -50,17 +50,9 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
         />
         </ChartActionsWrapper>
 
-        <div
-          className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-md"
-          style={{
-            background: 'var(--bg-raised)',
-            border: 'var(--border-subtle)',
-          }}
-        >
-          <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
+        <p className="mt-6 text-xl font-bold">
             1 USD = ₹{latestRate} (avg. {latestYear})
-          </span>
-        </div>
+          </p>
 
         <p className="source-attribution">
           Source: {data.exchangeRate.source}

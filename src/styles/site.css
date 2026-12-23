@@ -276,4 +276,7 @@
   .nav-label { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
   .segments { display: inline-flex; max-width: 100%; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; }
   @media (max-width: 640px) { .segments { flex-wrap: wrap; } .segments > button { flex: 1 0 auto; padding-inline: 0.75rem; } }
+  .year-list { margin: 0 0 2rem; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; }
+  .year-list li { padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+  .year-list strong { margin-right: 0.35rem; font-family: var(--font-display); }
 }

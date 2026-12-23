@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
+import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { ResultsData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
@@ -13,7 +13,7 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
 
   // Build stacked area series for seat evolution
   // Order: INC at bottom (starts large), BJP, then others on top
-  const seatSeries: AreaSeries[] = useMemo(() => {
+  const seatSeries: LineSeries[] = useMemo(() => {
     if (data.seatEvolution.length === 0) return [];
 
     // Render order: bottom to top — INC first (dominant early), then BJP, then others
@@ -33,7 +33,7 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
           })),
         };
       })
-      .filter((s): s is AreaSeries => s !== null);
+      .filter((s): s is LineSeries => s !== null);
   }, [data]);
 
   return (
@@ -61,7 +61,7 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
               Lok Sabha seat share by party, 1957–2024
             </p>
             <ChartActionsWrapper registryKey="elections/party-landscape" data={data}>
-              <AreaChart
+              <LineChart
                 series={seatSeries}
                 isVisible={isVisible}
                 formatValue={(v) => `${v}`}

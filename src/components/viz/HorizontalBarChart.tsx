@@ -153,7 +153,10 @@ export function HorizontalBarChart({
           const half = textWidth(target.label, TICK, 600) / 2;
           return (
             <g pointerEvents="none">
-              <line x1={tx} x2={tx} y1={20} y2={H} stroke={target.color} strokeWidth={1.5} strokeDasharray="5 4" />
+              {rows.map(({ item, barsH, head, h }, i) => {
+                const y1 = narrow ? tops[i] + head : tops[i] + (h - barsH) / 2;
+                return <line key={item.id} x1={tx} x2={tx} y1={i === 0 && !narrow ? 20 : y1 - 4} y2={y1 + barsH + 4} stroke={target.color} strokeWidth={2} />;
+              })}
               <text x={Math.min(Math.max(tx, half), width - half)} y={13} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill={target.color}>{target.label}</text>
             </g>
           );

@@ -125,8 +125,7 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
 
         {!hasStateAQI && cityDots.length === 0 && (
           <div
-            className="mt-10 p-5 rounded-lg max-w-2xl"
-            style={{ background: 'var(--bg-raised)', border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)' }}
+            className="panel mt-10 max-w-2xl"
           >
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               City &amp; state air quality
