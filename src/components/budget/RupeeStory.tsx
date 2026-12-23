@@ -17,6 +17,10 @@ interface RupeeStoryProps {
 // Literal colours, not CSS variables: PNG export resolves variables on :root only.
 const GOLD = '#FFB52E';
 const PAPER = '#FFF3E2';
+const CLOTH = '#6D0F1E';
+
+/** Keep in step with the same query in rupee-story.css */
+const SIDE_BY_SIDE = '(min-width: 1024px), (min-width: 640px) and (max-height: 500px)';
 
 type StepId = 'whole' | 'deficit' | 'revenue' | 'pot' | 'spending' | 'interest';
 
@@ -47,8 +51,7 @@ function useActiveStep() {
     const read = () => {
       frame = 0;
       // Phones read below the chart, desktops read beside it
-      const { clientHeight, clientWidth } = document.documentElement;
-      const line = clientHeight * (clientWidth >= 1024 ? 0.55 : 0.78);
+      const line = document.documentElement.clientHeight * (window.matchMedia(SIDE_BY_SIDE).matches ? 0.55 : 0.78);
       let current: StepId = 'whole';
       ref.current?.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
         if (el.getBoundingClientRect().top <= line) current = el.dataset.step as StepId;
@@ -149,7 +152,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
         <div className="rupee-stage">
           <div className="rupee-canvas" ref={stageRef}>
             <ChartActionsWrapper registryKey={chart.key} data={chart.data} srTable={false}>
-              <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg">
+              <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg" data-export-bg={CLOTH}>
                 {scene.points.map((p, i) => {
                   const hollow = showDebt && i >= earnedPaise;
                   const dim = focusId !== null && owner[i] !== focusId;
@@ -172,11 +175,11 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                 })}
                 {scene.clusters.map((c) => (
                   <g key={`${active}-${c.id}`} className="rupee-label" style={{ opacity: focusId && focusId !== c.id ? 0.45 : 1 }}>
-                    <text x={c.cx} y={c.labelY} textAnchor="middle" fill={PAPER} fontSize={16} fontWeight={700}>
+                    <text x={c.cx} y={c.labelY} textAnchor="middle" fill={PAPER} fontSize={layout.type.paise} fontWeight={700}>
                       {`${c.paise} paise`}
                     </text>
                     {c.lines.map((line, i) => (
-                      <text key={i} x={c.cx} y={c.labelY + 16 + i * 15} textAnchor="middle" fill={PAPER} fontSize={13} fillOpacity={0.82}>
+                      <text key={i} x={c.cx} y={c.labelY + layout.type.line * (i + 1)} textAnchor="middle" fill={PAPER} fontSize={layout.type.name} fillOpacity={0.82}>
                         {line}
                       </text>
                     ))}
@@ -191,7 +194,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                 className="rupee-hit"
                 aria-pressed={pickedId === c.id}
                 aria-label={detail(c)}
-                style={{ left: c.cx - Math.max(c.r, 40), top: c.cy - c.r, width: Math.max(c.r, 40) * 2, height: c.labelY + 16 + c.lines.length * 15 - (c.cy - c.r) }}
+                style={{ left: c.cx - Math.max(c.r, 40), top: c.cy - c.r, width: Math.max(c.r, 40) * 2, height: c.labelY + layout.type.line * (c.lines.length + 0.5) - (c.cy - c.r) }}
                 onMouseEnter={() => setPicked({ step: active, id: c.id })}
                 onMouseLeave={() => setPicked(null)}
                 onFocus={() => setPicked({ step: active, id: c.id })}
@@ -229,7 +232,10 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
           </Step>
 
           <Step id="deficit" anchor="deficit">
-            <h2 className="rupee-title">{`${earnedPaise} paise is earned. ${model.borrowedPaise} paise is borrowed.`}</h2>
+            <h2 className="rupee-title">
+              <span className="block">{`${earnedPaise} paise is earned. `}</span>
+              <span className="block">{`${model.borrowedPaise} paise is borrowed.`}</span>
+            </h2>
             <table className="rupee-ledger">
               <caption className="sr-only">How earnings and borrowing add up to total spending, in ₹ crore</caption>
               <tbody>

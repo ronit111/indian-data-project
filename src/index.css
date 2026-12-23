@@ -533,6 +533,17 @@
   }
 }
 
+/* ─── Floating buttons on phones ──────────────────────────────── */
+/* They covered the text being read, so they step aside on the way down and return
+   when the reader scrolls up. Keyboard focus always brings them back. */
+@media (max-width: 767px), (max-height: 500px) {
+  .away-on-phones:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+}
+
 /* ─── Source popover on phones ────────────────────────────────── */
 /* Unlayered on purpose: it has to beat the positioning utilities. Anchored to the
    figure it ran off the side of the screen, so phones get a sheet instead. */

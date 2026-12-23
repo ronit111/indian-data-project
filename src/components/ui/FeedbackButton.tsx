@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useScrollingDown } from '../../hooks/useScrollingDown.ts';
 
 const REPO = 'ronit111/indian-data-project';
 
 export function FeedbackButton() {
   const location = useLocation();
   const [showTooltip, setShowTooltip] = useState(false);
+  const reading = useScrollingDown();
 
   const handleClick = () => {
     const page = location.pathname || '/';
@@ -22,7 +24,7 @@ export function FeedbackButton() {
   };
 
   return (
-    <div className="fixed right-4 bottom-20 md:bottom-6 z-40">
+    <div className={`fixed right-4 bottom-20 md:bottom-6 z-40 ${reading ? 'away-on-phones' : ''}`}>
       <div className="relative">
         <AnimatePresence>
           {showTooltip && (

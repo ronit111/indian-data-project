@@ -4,6 +4,28 @@ A reference document for maintaining visual and tonal consistency across the pro
 
 ---
 
+## Current Direction (from December 2026)
+
+**Turn every big number into things you can count.** Each story gets one unit, drawn as dots. The same dots stay on screen and rearrange as the reader scrolls, so the movement explains the number.
+
+The Union Budget story is the first in this direction, and only its opening scene (`RupeeStory.tsx`). Every other page still follows the older rules below until it is redesigned. **Where the two disagree, this section wins for new and redesigned work.**
+
+| Rule | In practice |
+|------|-------------|
+| One unit per story | Budget: one rupee as 100 paise. Dots never change size between scenes, or they can't be compared. |
+| One background per story | Set with `data-story` on `<html>`, so the header and footer follow. Budget: account-book red `#6D0F1E`, dots `#FFB52E`, text `#FFF3E2`. |
+| One meaning per mark | Budget: a solid dot is earned, a hollow dot is borrowed. Never colour alone. |
+| Text and chart share the screen | Side by side on desktop. Chart above text on phones. |
+| Charts are drawn in real pixels | Measure the container and set the viewBox to match. Chart text is never below 13px on a phone. |
+| Dots are counted from the data | Shares are allocated at runtime so they add up to 100. State the rounding, and name anything too small for a dot. |
+| Motion moves data | Animate only what changes meaning. With reduced motion on, scenes switch at once. |
+
+Headings and labels use Anek Latin (Ek Type, OFL), subset in `src/assets/fonts/`. Figures use the same typeface with tabular numerals.
+
+Do not carry these into redesigned pages: the shared navy, gradient-filled numbers, glows, and 01/02/03 section numbers.
+
+---
+
 ## Design Philosophy
 
 Three principles guide every visual decision:
@@ -96,7 +118,7 @@ Each homepage section has its own constrained palette:
 
 | Role | Font | Fallback |
 |------|------|----------|
-| Body | Inter (Variable) | system-ui, -apple-system, sans-serif |
+| Body | Source Sans 3 (Variable) | system-ui, -apple-system, sans-serif |
 | Mono/Numbers | JetBrains Mono (Variable) | Fira Code, monospace |
 
 ### Type Scale — Numbers as Heroes
@@ -271,6 +293,7 @@ Conversational but precise. Use "paisa" and "rupee" framing to make abstract num
 | `src/components/ui/SectionNumber.tsx` | Numbered section markers |
 | `src/components/layout/Header.tsx` | Glass header with scroll-aware opacity |
 | `src/components/layout/Footer.tsx` | Minimal footer |
-| `src/components/home/HeroSection.tsx` | Hero with radial glow + animated counter |
+| `src/components/budget/RupeeStory.tsx` | Budget opening: one rupee as 100 dots |
+| `src/lib/rupee.ts` | Dot allocation and layout |
 | `src/components/home/CTASection.tsx` | GlowCard CTA cards |
 | `src/hooks/useScrollTrigger.ts` | IntersectionObserver for section entrances |

@@ -82,8 +82,12 @@ export function wholeRupee(w: number, h: number, spacing: number): Scene {
   return { points, clusters: [] };
 }
 
-const NAME_LINE = 15;
-const LABEL_TOP = 22;
+/** Label sizes in real pixels: compact on phones, larger where the stage has room. */
+export interface LabelType { paise: number; name: number; line: number; top: number; char: number }
+const labelType = (w: number): LabelType =>
+  w < 560
+    ? { paise: 16, name: 13, line: 15, top: 22, char: 6.4 }
+    : { paise: 20, name: 15, line: 18, top: 27, char: 7.4 };
 
 function wrap(name: string, maxChars: number): string[] {
   return name.split(' ').reduce<string[]>((lines, word) => {
@@ -96,13 +100,13 @@ function wrap(name: string, maxChars: number): string[] {
 }
 
 /** Shelf-pack clusters into centred rows. Returns null when they don't fit. */
-function shelves(groups: PaiseGroup[], w: number, h: number, spacing: number): Cluster[] | null {
-  const gap = w < 480 ? 6 : 20;
-  const minCell = w < 480 ? 84 : 112;
+function shelves(groups: PaiseGroup[], w: number, h: number, spacing: number, minCell: number): Cluster[] | null {
+  const gap = w < 560 ? 6 : 20;
+  const type = labelType(w);
   const cells = groups.map((g) => {
     const r = spacing * pack(g.paise).radius;
     const width = Math.max(r * 2, minCell);
-    return { g, r, width, lines: wrap(g.name, Math.floor(width / 6.4)) };
+    return { g, r, width, lines: wrap(g.name, Math.floor(width / type.char)) };
   });
   const rows: (typeof cells)[] = [];
   let used = Infinity;
@@ -111,13 +115,13 @@ function shelves(groups: PaiseGroup[], w: number, h: number, spacing: number): C
     rows[rows.length - 1].push(c);
     used += gap + c.width;
   }
-  const rowGap = w < 480 ? 10 : 26;
+  const rowGap = w < 560 ? 10 : 26;
   const heights = rows.map((row) => ({
     dots: Math.max(...row.map((c) => c.r * 2)),
-    label: LABEL_TOP + Math.max(...row.map((c) => c.lines.length)) * NAME_LINE,
+    label: type.top + Math.max(...row.map((c) => c.lines.length)) * type.line,
   }));
   const total = heights.reduce((s, x) => s + x.dots + x.label, 0) + rowGap * (rows.length - 1);
-  if (total > h || cells.some((c) => c.width > w)) return null;
+  if (total > h - 6 || cells.some((c) => c.width > w)) return null;
 
   let y = (h - total) / 2;
   return rows.flatMap((row, ri) => {
@@ -126,7 +130,7 @@ function shelves(groups: PaiseGroup[], w: number, h: number, spacing: number): C
     const { dots, label } = heights[ri];
     const out = row.map((c) => {
       const cluster: Cluster = {
-        ...c.g, cx: x + c.width / 2, cy: y + dots - c.r, r: c.r, labelY: y + dots + LABEL_TOP - 4, lines: c.lines,
+        ...c.g, cx: x + c.width / 2, cy: y + dots - c.r, r: c.r, labelY: y + dots + type.top - 4, lines: c.lines,
       };
       x += c.width + gap;
       return cluster;
@@ -148,13 +152,22 @@ function place(clusters: Cluster[], spacing: number): Scene {
  * between scenes, or the reader can't compare them.
  */
 export function layoutScenes(groupSets: PaiseGroup[][], w: number, h: number) {
+  // Roomy label columns first; narrower ones let small and sideways phones still fit every group
+  const columns = w < 560 ? [84, 76, 68] : [124, 104, 84];
   for (let spacing = Math.min(w, h) / 12; spacing > 2; spacing -= 0.25) {
-    const sets = groupSets.map((g) => shelves(g.filter((x) => x.paise > 0), w, h, spacing));
+    const sets = groupSets.map((g) => {
+      const shown = g.filter((x) => x.paise > 0);
+      for (const cell of columns) {
+        const fit = shelves(shown, w, h, spacing, cell);
+        if (fit) return fit;
+      }
+      return null;
+    });
     if (sets.every((s): s is Cluster[] => s !== null)) {
-      return { dot: spacing * 0.43, whole: wholeRupee(w, h, spacing), scenes: sets.map((s) => place(s, spacing)) };
+      return { dot: spacing * 0.43, type: labelType(w), whole: wholeRupee(w, h, spacing), scenes: sets.map((s) => place(s, spacing)) };
     }
   }
   const spacing = Math.min(w, h) / 12;
   const whole = wholeRupee(w, h, spacing);
-  return { dot: spacing * 0.43, whole, scenes: groupSets.map(() => whole) };
+  return { dot: spacing * 0.43, type: labelType(w), whole, scenes: groupSets.map(() => whole) };
 }
