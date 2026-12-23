@@ -182,7 +182,7 @@ export function PerCapitaSection({ summary, expenditure }: PerCapitaSectionProps
         </motion.div>
 
         <p className="source-attribution">
-          {'Source: Union Budget 2025-26, Expenditure Budget. Population estimate: 145 crore.'}
+          {`Source: Union Budget ${summary.year}, Expenditure Profile. Population: ${(summary.population / 1e7).toFixed(1)} crore (National Commission on Population projection).`}
         </p>
       </div>
     </section>

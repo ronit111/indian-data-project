@@ -12,6 +12,8 @@ Never declare a chain the code doesn't implement.
 
 from typing import Any, Callable
 
+from src.extract.curated import load_budget
+
 # ── shared step factories ─────────────────────────────────────────────
 
 
@@ -80,34 +82,48 @@ MOSPI_API = lambda name, when=None: api(f"MOSPI eSankhyiki API ({name})",
 def budget_figures(files: dict[str, dict]) -> dict[str, dict]:
     s = files["summary.json"]
     published = s.get("lastUpdated")
-    afs = doc("Union Budget 2025-26 — Annual Financial Statement",
-              "Ministry of Finance, Government of India",
-              "https://www.indiabudget.gov.in/budget2025-26/doc/AFS/allafs.pdf")
-    cur = curation("Curated by this pipeline from the official document", published)
+    raw = load_budget(s["year"])
+    sources = raw["sources"]
+
+    def official(key: str, publisher: str = "Ministry of Finance, Government of India") -> dict:
+        source = sources[key]
+        name = source["title"] if key == "npc-projections" else (
+            f"Union Budget {s['year']} — {source['title']}")
+        return {**doc(name, source.get("publisher", publisher), source["url"]),
+                "retrieved": source["retrieved"], "sha256": source["sha256"]}
+
+    glance = official(raw["summary"]["source"])
+    people = official(raw["summary"]["populationSource"])
+    cur = curation("Read by script from the official PDF and checked against its totals",
+                   published)
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.totalExpenditure",
             "Total central expenditure (net)", "₹ crore", s["totalExpenditure"],
-            [afs, cur],
+            [glance, cur],
             [Check("Invariant: perCapitaExpenditure × population ≈ totalExpenditure",
                    lambda f: abs(f["summary.json"]["perCapitaExpenditure"]
                                  * f["summary.json"]["population"] / 1e7
                                  - f["summary.json"]["totalExpenditure"])
                    / f["summary.json"]["totalExpenditure"] < 0.01),
-             Check("Sankey central node equals summary total",
-                   lambda f: sum(l["value"] for l in f["sankey.json"]["links"]
-                                 if l.get("target") == "central-govt")
-                   == f["summary.json"]["totalExpenditure"])],
+             Check("Receipts flowing into the Sankey equal the total (±₹1 crore, rounding)",
+                   lambda f: abs(sum(l["value"] for l in f["sankey.json"]["links"]
+                                     if l.get("target") == "central-govt")
+                                 - f["summary.json"]["totalExpenditure"]) <= 1)],
             basis="Net of tax devolution to states — matches the official Total "
                   "Expenditure headline. Gross framing would double-count devolution.")
     _figure(figures, files, "summary.totalReceipts", "Total receipts (net)",
-            "₹ crore", s["totalReceipts"], [afs, cur],
+            "₹ crore", s["totalReceipts"], [glance, cur],
             [Check("revenueReceipts + capitalReceipts = totalReceipts",
                    lambda f: f["summary.json"]["revenueReceipts"]
                    + f["summary.json"]["capitalReceipts"]
-                   == f["summary.json"]["totalReceipts"])])
+                   == f["summary.json"]["totalReceipts"]),
+             Check("totalExpenditure − totalReceipts = fiscalDeficit (±₹2 crore, rounding)",
+                   lambda f: abs(f["summary.json"]["totalExpenditure"]
+                                 - f["summary.json"]["totalReceipts"]
+                                 - f["summary.json"]["fiscalDeficit"]) <= 2)])
     _figure(figures, files, "summary.fiscalDeficitPercentGDP",
             "Fiscal deficit as % of GDP", "%", s["fiscalDeficitPercentGDP"],
-            [afs, cur],
+            [glance, cur],
             [Check("fiscalDeficit ÷ GDP ≈ published percentage (±0.1pp)",
                    lambda f: abs(f["summary.json"]["fiscalDeficit"]
                                  / f["summary.json"]["gdp"] * 100
@@ -115,7 +131,7 @@ def budget_figures(files: dict[str, dict]) -> dict[str, dict]:
     _figure(figures, files, "summary.perCapitaDailyExpenditure",
             "Government spend per person per day", "₹",
             s["perCapitaDailyExpenditure"],
-            [afs, derivation("totalExpenditure ÷ population ÷ 365")],
+            [glance, people, derivation("totalExpenditure ÷ population ÷ 365")],
             [Check("perCapitaExpenditure ÷ 365 ≈ daily figure (±₹1)",
                    lambda f: abs(f["summary.json"]["perCapitaExpenditure"] / 365
                                  - f["summary.json"]["perCapitaDailyExpenditure"]) < 1)])

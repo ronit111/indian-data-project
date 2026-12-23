@@ -50,7 +50,7 @@ export function HeroSection({ summary }: HeroSectionProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0 }}
           className="text-section-num tracking-[0.2em] uppercase mb-8"
         >
-          {'Union Budget 2025-26'}
+          {`Union Budget ${summary.year}`}
         </motion.h1>
 
         {/* Tagline */}

@@ -19,18 +19,10 @@ def build_sankey(
         total_expenditure: total expenditure in Rs crore
         year: budget year string
 
-    Framing (Decision D1): NET. The curated receipts are NET to the Centre
-    (already net of the ~41% tax devolution to states under the Finance
-    Commission), so total_inflows == total_expenditure and the Sankey shows the
-    Centre's spendable pool — matching the Budget's "Total Expenditure"
-    headline (Rs 50,65,345 Cr) and the per-capita figures derived from it.
-    Constitutional tax devolution is a pass-through the Centre cannot spend, so
-    it is excluded; discretionary grants/CSS remain as "Transfers to States".
-
-    The states_share guard below stays only as a safety net: if a future data
-    change feeds GROSS receipts (total_inflows > total_expenditure), it would
-    re-add a "States' Share of Taxes" outflow to keep the diagram balanced.
-    With the current net receipts, states_share == 0 and no such node is added.
+    Framing (Decision D1): NET. Receipts are net of the states' share of
+    central taxes, so they add up to the Budget's "Total Expenditure"
+    headline. "Transfers to States" is the grants and loans paid on top of that share.
+    Gross receipts would break the balance, so they are rejected.
     """
     nodes = []
     links = []
@@ -60,21 +52,9 @@ def build_sankey(
         "value": round(total_inflows),
     })
 
-    # States' share of taxes (constitutional devolution under Finance Commission)
-    states_share = round(total_inflows - total_expenditure)
-    if states_share > 0:
-        nodes.append({
-            "id": "states-tax-share",
-            "name": "States' Share of Taxes",
-            "group": "expenditure",
-            "value": states_share,
-        })
-        links.append({
-            "source": "central-govt",
-            "target": "states-tax-share",
-            "value": states_share,
-            "verified": True,
-        })
+    gap = total_inflows - total_expenditure
+    if abs(gap) > 1:  # categories are each rounded to a crore
+        raise ValueError(f"Receipts miss total expenditure by Rs {gap:,.0f} crore")
 
     # Expenditure nodes (right side)
     named_total = 0

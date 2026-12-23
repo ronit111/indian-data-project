@@ -3,7 +3,7 @@
   "nav": {
     "hub": "हब",
     "home": "होम",
-    "budget": "बजट 2025-26",
+    "budget": "बजट 2026-27",
     "story": "कहानी",
     "explore": "डेटा",
     "calculator": "आपका हिस्सा",
@@ -16,10 +16,10 @@
   },
   "footer": {
     "dataFrom": "डेटा स्रोत:",
-    "openBudgetsIndia": "Open Budgets India",
+    "openBudgetsIndia": "केंद्रीय बजट दस्तावेज़",
     "godl": "GODL",
     "notAffiliated": "भारत सरकार से असम्बद्ध",
-    "budgetYear": "केंद्रीय बजट 2025-26",
+    "budgetYear": "केंद्रीय बजट 2026-27",
     "hubTagline": "ओपन-सोर्स सिविक टेक। असली सरकारी डेटा, सबके लिए सुलभ।",
     "license": "AGPL-3.0 · ओपन सोर्स"
   },

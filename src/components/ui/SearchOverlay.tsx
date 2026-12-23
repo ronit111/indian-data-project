@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../../lib/budgetYear.ts';
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
@@ -60,7 +61,7 @@ export function SearchOverlay() {
   // Load glossary terms and citizen questions once
   useEffect(() => {
     Promise.all([
-      loadGlossary('budget', '2025-26').catch(() => null),
+      loadGlossary('budget', BUDGET_YEAR).catch(() => null),
       loadGlossary('economy', '2025-26').catch(() => null),
       loadGlossary('rbi', '2025-26').catch(() => null),
       loadGlossary('states', '2025-26').catch(() => null),
@@ -132,7 +133,7 @@ export function SearchOverlay() {
       { type: 'page', id: 'topic-agri', name: 'Agriculture & Food Security', subtitle: 'Productivity paradox, food prices, sustainability', route: '/topics/agriculture-food' },
       { type: 'page', id: 'topic-water', name: 'Water Crisis', subtitle: 'Groundwater stress, quality deficit, urban challenge', route: '/topics/water-crisis' },
       { type: 'page', id: 'home', name: 'Home', subtitle: 'Data domain portal and stories', route: '/' },
-      { type: 'page', id: 'budget', name: 'Budget Story', subtitle: 'Union Budget 2025-26 visual narrative', route: '/budget' },
+      { type: 'page', id: 'budget', name: 'Budget Story', subtitle: `Union Budget ${BUDGET_YEAR} visual narrative`, route: '/budget' },
       { type: 'page', id: 'budget-explore', name: 'Budget Explorer', subtitle: 'Sortable table of all ministries', route: '/budget/explore' },
       { type: 'page', id: 'calculator', name: 'Tax Calculator', subtitle: 'Find where your taxes go', route: '/budget/calculator' },
       { type: 'page', id: 'budget-methodology', name: 'Budget Methodology', subtitle: 'Budget data sources and notes', route: '/budget/methodology' },

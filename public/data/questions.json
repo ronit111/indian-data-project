@@ -3,7 +3,7 @@
     "id": "budget-how-much-spend",
     "domain": "budget",
     "question": "How much does the government spend in a year?",
-    "answer": "India's total budget expenditure for 2025-26 is ₹50.65 lakh crore.",
+    "answer": "India's total budget expenditure for 2026-27 is ₹53.47 lakh crore.",
     "sectionId": "expenditure",
     "route": "/budget#expenditure"
   },
@@ -11,7 +11,7 @@
     "id": "budget-revenue-sources",
     "domain": "budget",
     "question": "Where does the government get its money from?",
-    "answer": "Income tax, GST, corporate tax, and borrowing — 31 paise of every rupee is borrowed.",
+    "answer": "Income tax, corporate tax, GST, and borrowing — 32 paise of every rupee is borrowed.",
     "sectionId": "revenue",
     "route": "/budget#revenue"
   },
@@ -19,7 +19,7 @@
     "id": "budget-why-borrow",
     "domain": "budget",
     "question": "Why does the government borrow so much?",
-    "answer": "Tax revenue doesn't cover all spending — the fiscal deficit is 4.4% of GDP.",
+    "answer": "Tax revenue doesn't cover all spending — the fiscal deficit is 4.3% of GDP.",
     "sectionId": "deficit",
     "route": "/budget#deficit"
   },
@@ -27,7 +27,7 @@
     "id": "budget-spend-per-day",
     "domain": "budget",
     "question": "How much does the government spend on me per day?",
-    "answer": "About ₹96 per day per citizen, covering everything from defence to subsidies.",
+    "answer": "About ₹103 per day per citizen, covering everything from defence to subsidies.",
     "sectionId": "percapita",
     "route": "/budget#percapita"
   },
@@ -35,7 +35,7 @@
     "id": "budget-defence-vs-education",
     "domain": "budget",
     "question": "How much of my tax money goes to defence vs education?",
-    "answer": "Defence gets the largest share of central spending; see the full rupee breakdown.",
+    "answer": "Defence gets about 15 paise of every rupee the centre spends, and education about 3 paise.",
     "sectionId": "flow",
     "route": "/budget#flow"
   },
@@ -51,7 +51,7 @@
     "id": "budget-size-over-time",
     "domain": "budget",
     "question": "How has the budget size changed over the years?",
-    "answer": "Total expenditure has grown from ₹17L Cr in 2014-15 to ₹50.65L Cr in 2025-26.",
+    "answer": "Total expenditure has grown from ₹16.6L Cr in 2014-15 to ₹53.5L Cr in 2026-27.",
     "sectionId": "trends",
     "route": "/budget#trends"
   },
@@ -67,7 +67,7 @@
     "id": "budget-state-allocation",
     "domain": "budget",
     "question": "How much does my state get from the central budget?",
-    "answer": "State allocations vary — explore the state-wise distribution map to find yours.",
+    "answer": "Each state gets a share of central taxes set by the Finance Commission — find yours on the map.",
     "sectionId": "map",
     "route": "/budget#map"
   },
@@ -75,7 +75,7 @@
     "id": "budget-fiscal-deficit-simple",
     "domain": "budget",
     "question": "What is fiscal deficit in simple terms?",
-    "answer": "It means the government spends more than it earns — the gap is 4.4% of GDP.",
+    "answer": "It means the government spends more than it earns — the gap is 4.3% of GDP.",
     "sectionId": "deficit",
     "route": "/budget#deficit"
   },
@@ -91,15 +91,15 @@
     "id": "budget-deficit-trend",
     "domain": "budget",
     "question": "Is the budget deficit getting better or worse?",
-    "answer": "It has improved from 6.7% in 2021-22 to 4.4% in 2025-26 — a declining trend.",
+    "answer": "It has improved from 6.7% in 2021-22 to 4.3% in 2026-27 — a declining trend.",
     "sectionId": "trends",
     "route": "/budget#trends"
   },
   {
-    "id": "budget-31-paise",
+    "id": "budget-borrowed-paise",
     "domain": "budget",
-    "question": "31 paise borrowed per rupee — what does that mean?",
-    "answer": "For every rupee the government spends, 31 paise comes from borrowing, not taxes.",
+    "question": "32 paise borrowed per rupee — what does that mean?",
+    "answer": "For every rupee the government spends, 32 paise comes from borrowing, not taxes.",
     "sectionId": "revenue",
     "route": "/budget#revenue"
   },

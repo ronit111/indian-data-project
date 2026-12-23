@@ -2,6 +2,18 @@
 
 All notable changes to the Indian Data Project.
 
+## [0.23.0] - Unreleased
+
+### Union Budget 2026-27
+
+- Budget pages, tax calculator and data files now show 2026-27; 2025-26 data stays at its existing addresses
+- Every budget figure for both years re-curated from named official tables, with source and row recorded next to it
+- Ministry figures no longer double count: interest, subsidies and transfers to states are separate from the ministries that pay them
+- State map now shows each state's share of central taxes for all 28 states (Receipt Budget, Annex 4)
+- Trends rebuilt from 20 Budgets (2005-06 to 2026-27), each year marked actual, revised or budget estimate
+- Tax calculator caps the New regime surcharge at 25%
+- Removed the Open Budgets India fetch, which supplied no published figure
+
 ## [0.22.0] - 2026-03-06
 
 ### Narrative Arc Overhaul

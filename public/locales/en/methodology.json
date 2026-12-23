@@ -4,14 +4,14 @@
   "sections": {
     "dataSources": {
       "title": "Data Sources",
-      "intro": "All budget figures are sourced from the Union Budget 2025-26 documents published by the Ministry of Finance. The primary data pipeline pulls from:",
-      "openBudgets": "Open Budgets India for structured budget data",
+      "intro": "All budget figures are sourced from the Union Budget 2026-27 documents published by the Ministry of Finance. The primary data pipeline pulls from:",
+      "openBudgets": "Budget at a Glance for headline totals and historical trends",
       "unionBudget": "Union Budget documents (Expenditure Budget Vol. 1 & 2, Receipt Budget, Finance Bill) from indiabudget.gov.in",
-      "population": "Population estimates from Census projections and RBI reports"
+      "population": "Population projections by the National Commission on Population"
     },
     "taxCalculator": {
       "title": "Tax Calculator",
-      "intro": "The tax computation follows the Income Tax Act slab rates for AY 2026-27 (FY 2025-26). Both Old and New regime rates are implemented with:",
+      "intro": "The tax computation follows the Income Tax Act slab rates for tax year 2026-27. Both Old and New regime rates are implemented with:",
       "standardDeduction": "Standard deduction (Rs 75,000 new / Rs 50,000 old)",
       "rebate": "Section 87A rebate",
       "surcharge": "Surcharge slabs for high incomes",
@@ -20,11 +20,11 @@
     },
     "numberFormatting": {
       "title": "Number Formatting",
-      "content": "All numbers use the Indian numbering system (lakhs and crores), formatted as per convention: 50,65,345 (not 5,021,536). Large amounts are displayed in \"lakh crore\" where appropriate."
+      "content": "All numbers use the Indian numbering system (lakhs and crores), formatted as per convention: 53,47,315 (not 5,347,315). Large amounts are displayed in \"lakh crore\" where appropriate."
     },
     "perCapita": {
       "title": "Per-Capita Calculations",
-      "content": "Per-capita figures use an estimated population of 145 crore (1.45 billion) for 2025-26. This is an approximation based on Census projections and may differ from the actual figure when the next Census is conducted."
+      "content": "Per-capita figures use the National Commission on Population's projection for 1 July of the Budget year: 142.7 crore for 2026-27. The actual figure may differ when the next Census is published."
     },
     "license": {
       "title": "Open Data License",
@@ -32,10 +32,10 @@
     },
     "limitations": {
       "title": "Limitations",
-      "budgetEstimates": "Budget Estimates only. Revised Estimates and Actuals are not yet available for 2025-26.",
+      "budgetEstimates": "Budget Estimates only. Revised Estimates and Actuals are not yet available for 2026-27.",
       "ministryAggregation": "Ministry-level aggregation simplifies the actual 100+ demand-for-grants structure.",
-      "stateTransfers": "State transfer figures are approximations. Actual Finance Commission devolution follows a complex formula."
+      "stateTransfers": "The state map shows each state's share of central taxes only (Receipt Budget, Annex 4). Union Territories have no share."
     }
   },
-  "source": "Source: Union Budget 2025-26, Ministry of Finance, Government of India"
+  "source": "Source: Union Budget 2026-27, Ministry of Finance, Government of India"
 }

@@ -157,12 +157,11 @@ export interface TaxRegime {
   slabs: TaxSlab[]
   standardDeduction: number
   rebateLimit: number
-  surchargeMaxRate?: number
+  surchargeMaxRate: number
 }
 
 export interface TaxSlabsData {
-  assessmentYear: string         // "2026-27"
-  financialYear: string          // "2025-26"
+  financialYear: string          // "2026-27"
   regimes: {
     new: TaxRegime
     old: TaxRegime
@@ -175,8 +174,6 @@ export interface ExpenditureShare {
   id: string                     // ministry id
   name: string
   percentOfExpenditure: number
-  humanContext?: string
-  humanContextMultiplier?: number
 }
 
 export interface ExpenditureSharesData {
@@ -184,9 +181,10 @@ export interface ExpenditureSharesData {
   shares: ExpenditureShare[]
 }
 
-// ─── Budget Trends (20-Year Historical) ───────────────────────────
+// ─── Budget Trends (since 2005-06) ────────────────────────────────
 export interface BudgetTrendYear {
   year: string;
+  estimate: 'actual' | 'revised' | 'budget';
   expenditure: number;           // Rs crore
   receipts: number;              // Rs crore
   fiscalDeficit: number;         // Rs crore
@@ -204,8 +202,8 @@ export interface BudgetTrendsData {
 export interface BudgetVsActualYear {
   year: string;
   be: number;                    // Budget Estimate, Rs crore
-  re: number | null;             // Revised Estimate
-  actual: number | null;         // Actual expenditure
+  re?: number | null;            // Revised Estimate
+  actual?: number | null;        // Actual expenditure
 }
 
 export interface MinistryBudgetHistory {

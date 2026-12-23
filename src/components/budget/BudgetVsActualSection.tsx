@@ -36,20 +36,20 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
     const years = new Set<string>();
     for (const m of data.ministries) {
       for (const h of m.history) {
-        if (h.actual !== null) years.add(h.year);
+        if (h.actual != null) years.add(h.year);
       }
     }
     return Array.from(years).sort().reverse();
   }, [data]);
 
-  const [selectedYear, setSelectedYear] = useState(yearsWithActuals[0] || '2023-24');
+  const [selectedYear, setSelectedYear] = useState(yearsWithActuals[0] ?? '');
 
   // Compute deviations for selected year
   const deviations: DeviationItem[] = useMemo(() => {
     return data.ministries
       .map((m) => {
         const yearData = m.history.find((h) => h.year === selectedYear);
-        if (!yearData || yearData.actual === null) return null;
+        if (!yearData || yearData.actual == null) return null;
         const deviation = ((yearData.actual - yearData.be) / yearData.be) * 100;
         const absDeviation = Math.abs(deviation);
         const color = absDeviation <= 5 ? COLOR_ONTRACK : deviation > 0 ? COLOR_OVERSPEND : COLOR_UNDERSPEND;
@@ -183,7 +183,7 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
         )}
 
         <p className="source-attribution">
-          Source: Expenditure Budget Vol-1, Statement 3A (various years), indiabudget.gov.in
+          Source: Expenditure Profile, Statement 3A (various years), indiabudget.gov.in
         </p>
       </div>
     </section>

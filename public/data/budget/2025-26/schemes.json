@@ -2,54 +2,64 @@
   "year": "2025-26",
   "schemes": [
     {
+      "id": "food-subsidy",
+      "name": "Food Subsidy (NFSA)",
+      "ministry": "subsidies",
+      "ministryName": "Subsidies (Food, Fertilizer, Fuel)",
+      "allocation": 203420,
+      "previousYear": 205250,
+      "yoyChange": -0.9,
+      "humanContext": "Free foodgrain under the National Food Security Act"
+    },
+    {
       "id": "mgnrega",
       "name": "MGNREGA",
       "ministry": "rural-development",
       "ministryName": "Rural Development",
       "allocation": 86000,
-      "previousYear": 73000,
-      "yoyChange": 17.8,
-      "humanContext": "Guaranteed 100 days of wages for 14.6 crore rural households"
+      "previousYear": 86000,
+      "yoyChange": 0.0,
+      "humanContext": "Guaranteed wage employment for rural households"
     },
     {
       "id": "pm-kisan",
       "name": "PM-KISAN",
       "ministry": "agriculture",
-      "ministryName": "Agriculture",
-      "allocation": 60000,
+      "ministryName": "Agriculture & Farmers Welfare",
+      "allocation": 63500,
       "previousYear": 60000,
-      "yoyChange": 0.0,
-      "humanContext": "Rs 6,000/year directly to 8 crore farmer bank accounts"
+      "yoyChange": 5.8,
+      "humanContext": "Income support paid directly to farmer families"
     },
     {
       "id": "pmay-g",
-      "name": "PMAY-Gramin (Rural Housing)",
+      "name": "PMAY-G (Rural Housing)",
       "ministry": "rural-development",
       "ministryName": "Rural Development",
-      "allocation": 54500,
-      "previousYear": 48000,
-      "yoyChange": 13.5,
-      "humanContext": "Rs 1.2 lakh per house for families below poverty line"
+      "allocation": 54832,
+      "previousYear": 54500,
+      "yoyChange": 0.6,
+      "humanContext": "Help for rural families to build a permanent house"
     },
     {
       "id": "samagra-shiksha",
-      "name": "Samagra Shiksha Abhiyan",
+      "name": "Samagra Shiksha",
       "ministry": "education",
       "ministryName": "Education",
-      "allocation": 37500,
-      "previousYear": 35000,
-      "yoyChange": 7.1,
-      "humanContext": "Unified program covering 11.6 lakh schools, pre-primary to class 12"
+      "allocation": 41250,
+      "previousYear": 37500,
+      "yoyChange": 10.0,
+      "humanContext": "One programme for school education, from pre-primary to class 12"
     },
     {
       "id": "nhm",
       "name": "National Health Mission",
       "ministry": "health",
-      "ministryName": "Health",
-      "allocation": 36000,
-      "previousYear": 33000,
-      "yoyChange": 9.1,
-      "humanContext": "Primary healthcare for 70% of India's population in rural areas"
+      "ministryName": "Health & Family Welfare",
+      "allocation": 37227,
+      "previousYear": 36000,
+      "yoyChange": 3.4,
+      "humanContext": "Funds primary and public healthcare run by the states"
     },
     {
       "id": "pmgsy",
@@ -57,49 +67,39 @@
       "ministry": "rural-development",
       "ministryName": "Rural Development",
       "allocation": 19000,
-      "previousYear": 18000,
-      "yoyChange": 5.6,
-      "humanContext": "Connecting 178,000+ unconnected habitations with all-weather roads"
-    },
-    {
-      "id": "crop-insurance",
-      "name": "PM Fasal Bima Yojana",
-      "ministry": "agriculture",
-      "ministryName": "Agriculture",
-      "allocation": 15500,
-      "previousYear": 14000,
-      "yoyChange": 10.7,
-      "humanContext": "Crop insurance for 5.5 crore farmers at just 2% premium"
+      "previousYear": 12000,
+      "yoyChange": 58.3,
+      "humanContext": "All-weather roads to unconnected villages"
     },
     {
       "id": "mid-day-meal",
       "name": "PM POSHAN (Mid-Day Meal)",
       "ministry": "education",
       "ministryName": "Education",
-      "allocation": 12800,
-      "previousYear": 11600,
-      "yoyChange": 10.3,
-      "humanContext": "Hot meals for 12 crore schoolchildren every school day"
+      "allocation": 12500,
+      "previousYear": 12467,
+      "yoyChange": 0.3,
+      "humanContext": "Hot cooked meals for children in government schools"
+    },
+    {
+      "id": "crop-insurance",
+      "name": "PM Fasal Bima Yojana",
+      "ministry": "agriculture",
+      "ministryName": "Agriculture & Farmers Welfare",
+      "allocation": 12242,
+      "previousYear": 14600,
+      "yoyChange": -16.1,
+      "humanContext": "Subsidised crop insurance for farmers"
     },
     {
       "id": "ayushman-bharat",
-      "name": "Ayushman Bharat",
+      "name": "Ayushman Bharat PM-JAY",
       "ministry": "health",
-      "ministryName": "Health",
-      "allocation": 7500,
-      "previousYear": 7200,
-      "yoyChange": 4.2,
-      "humanContext": "Rs 5 lakh free health insurance for 55 crore citizens"
-    },
-    {
-      "id": "food-subsidy",
-      "name": "Food Subsidy (NFSA)",
-      "ministry": "subsidies",
-      "ministryName": "Consumer Affairs",
-      "allocation": 205000,
-      "previousYear": 197000,
-      "yoyChange": 4.1,
-      "humanContext": "5 kg free food grains/month to 80 crore people"
+      "ministryName": "Health & Family Welfare",
+      "allocation": 9406,
+      "previousYear": 7300,
+      "yoyChange": 28.8,
+      "humanContext": "Health insurance cover for hospital treatment"
     }
   ]
 }

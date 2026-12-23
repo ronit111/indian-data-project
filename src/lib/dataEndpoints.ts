@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from './budgetYear.ts';
 import type { DataEndpoint } from './multiplierTypes.ts';
 
 export const DATA_ENDPOINTS: DataEndpoint[] = [
@@ -5,102 +6,102 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
   {
     domain: 'budget',
     file: 'summary.json',
-    path: '/data/budget/2025-26/summary.json',
+    path: `/data/budget/${BUDGET_YEAR}/summary.json`,
     description:
       'Headline Union Budget figures including total expenditure, receipts, fiscal deficit, GDP context, and per-capita spending.',
     schema: 'BudgetSummary',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'receipts.json',
-    path: '/data/budget/2025-26/receipts.json',
+    path: `/data/budget/${BUDGET_YEAR}/receipts.json`,
     description:
       'Breakdown of total government receipts by major categories such as revenue and capital receipts.',
     schema: 'ReceiptsData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'expenditure.json',
-    path: '/data/budget/2025-26/expenditure.json',
+    path: `/data/budget/${BUDGET_YEAR}/expenditure.json`,
     description:
       'Total Union expenditure with ministry-level allocations for the fiscal year.',
     schema: 'ExpenditureData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'sankey.json',
-    path: '/data/budget/2025-26/sankey.json',
+    path: `/data/budget/${BUDGET_YEAR}/sankey.json`,
     description:
       'Flow network of budget receipts-to-expenditure linkages encoded as Sankey nodes and links.',
     schema: 'SankeyData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'treemap.json',
-    path: '/data/budget/2025-26/treemap.json',
+    path: `/data/budget/${BUDGET_YEAR}/treemap.json`,
     description:
       'Hierarchical composition of budget allocations structured for treemap visualization.',
     schema: 'TreemapData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'statewise.json',
-    path: '/data/budget/2025-26/statewise.json',
+    path: `/data/budget/${BUDGET_YEAR}/statewise.json`,
     description:
-      'State-wise transfer amounts and total central transfers across states.',
+      "Each state's share of central taxes, in total and per person.",
     schema: 'StatewiseData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'schemes.json',
-    path: '/data/budget/2025-26/schemes.json',
+    path: `/data/budget/${BUDGET_YEAR}/schemes.json`,
     description:
       'Major central schemes with allocation amounts and year-wise scheme details.',
     schema: 'SchemesData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'trends.json',
-    path: '/data/budget/2025-26/trends.json',
+    path: `/data/budget/${BUDGET_YEAR}/trends.json`,
     description:
       'Time-series of key budget aggregates used for long-run fiscal trend analysis.',
     schema: 'BudgetTrendsData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'budget-vs-actual.json',
-    path: '/data/budget/2025-26/budget-vs-actual.json',
+    path: `/data/budget/${BUDGET_YEAR}/budget-vs-actual.json`,
     description:
       'Year-wise comparison of budget estimates versus actual spending by ministry.',
     schema: 'BudgetVsActualData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
   {
     domain: 'budget',
     file: 'glossary.json',
-    path: '/data/budget/2025-26/glossary.json',
+    path: `/data/budget/${BUDGET_YEAR}/glossary.json`,
     description:
       'Definitions of budget and public-finance terms used across the budget dataset.',
     schema: 'GlossaryData',
-    source: 'Open Budgets India',
-    sourceUrl: 'https://openbudgetsindia.org',
+    source: 'Union Budget documents, Ministry of Finance',
+    sourceUrl: 'https://www.indiabudget.gov.in',
   },
 
   // Economy

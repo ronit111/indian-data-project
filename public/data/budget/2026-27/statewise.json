@@ -1,0 +1,231 @@
+{
+  "year": "2026-27",
+  "totalTransfers": 1526255,
+  "note": "Each state's share of central taxes, the largest transfer from the Centre. Union Territories, including Jammu & Kashmir and Delhi, have no share under the Finance Commission formula. Grants to states are not included.",
+  "states": [
+    {
+      "id": "UP",
+      "name": "Uttar Pradesh",
+      "transfer": 268911,
+      "perCapita": 11045.0,
+      "percentOfTotal": 17.6,
+      "population": 243466000
+    },
+    {
+      "id": "BR",
+      "name": "Bihar",
+      "transfer": 151832,
+      "perCapita": 11429.0,
+      "percentOfTotal": 9.9,
+      "population": 132850000
+    },
+    {
+      "id": "MP",
+      "name": "Madhya Pradesh",
+      "transfer": 112134,
+      "perCapita": 12464.0,
+      "percentOfTotal": 7.3,
+      "population": 89965000
+    },
+    {
+      "id": "WB",
+      "name": "West Bengal",
+      "transfer": 110119,
+      "perCapita": 10943.0,
+      "percentOfTotal": 7.2,
+      "population": 100631000
+    },
+    {
+      "id": "MH",
+      "name": "Maharashtra",
+      "transfer": 98306,
+      "perCapita": 7586.0,
+      "percentOfTotal": 6.4,
+      "population": 129584000
+    },
+    {
+      "id": "RJ",
+      "name": "Rajasthan",
+      "transfer": 90446,
+      "perCapita": 10783.0,
+      "percentOfTotal": 5.9,
+      "population": 83879000
+    },
+    {
+      "id": "OD",
+      "name": "Odisha",
+      "transfer": 67460,
+      "perCapita": 15092.0,
+      "percentOfTotal": 4.4,
+      "population": 44699000
+    },
+    {
+      "id": "AP",
+      "name": "Andhra Pradesh",
+      "transfer": 64362,
+      "perCapita": 11977.0,
+      "percentOfTotal": 4.2,
+      "population": 53740000
+    },
+    {
+      "id": "KA",
+      "name": "Karnataka",
+      "transfer": 63050,
+      "perCapita": 9128.0,
+      "percentOfTotal": 4.1,
+      "population": 69074000
+    },
+    {
+      "id": "TN",
+      "name": "Tamil Nadu",
+      "transfer": 62531,
+      "perCapita": 8060.0,
+      "percentOfTotal": 4.1,
+      "population": 77582000
+    },
+    {
+      "id": "GJ",
+      "name": "Gujarat",
+      "transfer": 57311,
+      "perCapita": 7709.0,
+      "percentOfTotal": 3.8,
+      "population": 74343000
+    },
+    {
+      "id": "JH",
+      "name": "Jharkhand",
+      "transfer": 51236,
+      "perCapita": 12464.0,
+      "percentOfTotal": 3.4,
+      "population": 41108000
+    },
+    {
+      "id": "CG",
+      "name": "Chhattisgarh",
+      "transfer": 50427,
+      "perCapita": 16105.0,
+      "percentOfTotal": 3.3,
+      "population": 31311000
+    },
+    {
+      "id": "AS",
+      "name": "Assam",
+      "transfer": 49725,
+      "perCapita": 13507.0,
+      "percentOfTotal": 3.3,
+      "population": 36815000
+    },
+    {
+      "id": "KL",
+      "name": "Kerala",
+      "transfer": 36355,
+      "perCapita": 10032.0,
+      "percentOfTotal": 2.4,
+      "population": 36239000
+    },
+    {
+      "id": "TS",
+      "name": "Telangana",
+      "transfer": 33181,
+      "perCapita": 8582.0,
+      "percentOfTotal": 2.2,
+      "population": 38665000
+    },
+    {
+      "id": "PB",
+      "name": "Punjab",
+      "transfer": 30464,
+      "perCapita": 9711.0,
+      "percentOfTotal": 2.0,
+      "population": 31370000
+    },
+    {
+      "id": "HR",
+      "name": "Haryana",
+      "transfer": 20772,
+      "perCapita": 6613.0,
+      "percentOfTotal": 1.4,
+      "population": 31409000
+    },
+    {
+      "id": "AR",
+      "name": "Arunachal Pradesh",
+      "transfer": 20665,
+      "perCapita": 128517.0,
+      "percentOfTotal": 1.4,
+      "population": 1608000
+    },
+    {
+      "id": "UK",
+      "name": "Uttarakhand",
+      "transfer": 17415,
+      "perCapita": 14478.0,
+      "percentOfTotal": 1.1,
+      "population": 12028000
+    },
+    {
+      "id": "HP",
+      "name": "Himachal Pradesh",
+      "transfer": 13950,
+      "perCapita": 18384.0,
+      "percentOfTotal": 0.9,
+      "population": 7588000
+    },
+    {
+      "id": "TR",
+      "name": "Tripura",
+      "transfer": 9783,
+      "perCapita": 22922.0,
+      "percentOfTotal": 0.6,
+      "population": 4268000
+    },
+    {
+      "id": "ML",
+      "name": "Meghalaya",
+      "transfer": 9631,
+      "perCapita": 27939.0,
+      "percentOfTotal": 0.6,
+      "population": 3447000
+    },
+    {
+      "id": "MN",
+      "name": "Manipur",
+      "transfer": 9554,
+      "perCapita": 28796.0,
+      "percentOfTotal": 0.6,
+      "population": 3318000
+    },
+    {
+      "id": "MZ",
+      "name": "Mizoram",
+      "transfer": 8608,
+      "perCapita": 67514.0,
+      "percentOfTotal": 0.6,
+      "population": 1275000
+    },
+    {
+      "id": "NL",
+      "name": "Nagaland",
+      "transfer": 7341,
+      "perCapita": 31932.0,
+      "percentOfTotal": 0.5,
+      "population": 2299000
+    },
+    {
+      "id": "GA",
+      "name": "Goa",
+      "transfer": 5571,
+      "perCapita": 34796.0,
+      "percentOfTotal": 0.4,
+      "population": 1601000
+    },
+    {
+      "id": "SK",
+      "name": "Sikkim",
+      "transfer": 5113,
+      "perCapita": 72115.0,
+      "percentOfTotal": 0.3,
+      "population": 709000
+    }
+  ]
+}

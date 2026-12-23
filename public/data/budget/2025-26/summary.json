@@ -6,10 +6,10 @@
   "capitalReceipts": 76000,
   "fiscalDeficit": 1568936,
   "fiscalDeficitPercentGDP": 4.4,
-  "gdp": 35698000,
-  "population": 1450000000,
-  "perCapitaExpenditure": 34933.0,
-  "perCapitaDailyExpenditure": 95.71,
-  "lastUpdated": "2026-06-02",
-  "source": "https://openbudgetsindia.org/"
+  "population": 1415156000,
+  "perCapitaExpenditure": 35794.0,
+  "perCapitaDailyExpenditure": 98.06,
+  "gdp": 35697923,
+  "lastUpdated": "2026-12-23",
+  "source": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf"
 }

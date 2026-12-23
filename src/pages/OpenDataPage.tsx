@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useState, useMemo } from 'react';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { CodeBlock } from '../components/multiplier/CodeBlock.tsx';
@@ -9,16 +10,16 @@ const DOMAIN_KEYS = [...new Set(DATA_ENDPOINTS.map((e) => e.domain))].filter(
   (d) => d !== 'all'
 );
 
-const CURL_EXAMPLE = `curl -s https://indiandataproject.org/data/budget/2025-26/summary.json | jq .`;
+const CURL_EXAMPLE = `curl -s https://indiandataproject.org/data/budget/${BUDGET_YEAR}/summary.json | jq .`;
 
 const PYTHON_EXAMPLE = `import requests
 
-url = "https://indiandataproject.org/data/budget/2025-26/summary.json"
+url = "https://indiandataproject.org/data/budget/${BUDGET_YEAR}/summary.json"
 data = requests.get(url).json()
 print(f"Total Expenditure: ₹{data['totalExpenditure']} lakh crore")`;
 
 const JS_EXAMPLE = `const res = await fetch(
-  "https://indiandataproject.org/data/budget/2025-26/summary.json"
+  "https://indiandataproject.org/data/budget/${BUDGET_YEAR}/summary.json"
 );
 const data = await res.json();
 console.log(\`Total Expenditure: ₹\${data.totalExpenditure} lakh crore\`);`;

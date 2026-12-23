@@ -1,7 +1,7 @@
 {
   "domain": "budget",
   "year": "2025-26",
-  "generated": "2026-07-03",
+  "generated": "2026-12-23",
   "spec": 1,
   "figures": {
     "summary.totalExpenditure": {
@@ -11,15 +11,17 @@
       "chain": [
         {
           "kind": "document",
-          "name": "Union Budget 2025-26 — Annual Financial Statement",
+          "name": "Union Budget 2025-26 — Budget at a Glance (statement 1)",
           "publisher": "Ministry of Finance, Government of India",
-          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/AFS/allafs.pdf"
+          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "eb49127d4b774a1c6cfa6076f56f0dc64cbff308c29ef1e598f3f042c6ceab0e"
         },
         {
           "kind": "curation",
-          "name": "Curated by this pipeline from the official document",
+          "name": "Read by script from the official PDF and checked against its totals",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-23"
         },
         {
           "kind": "check",
@@ -28,7 +30,7 @@
         },
         {
           "kind": "check",
-          "name": "Sankey central node equals summary total",
+          "name": "Receipts flowing into the Sankey equal the total (±₹1 crore, rounding)",
           "status": "pass"
         }
       ],
@@ -41,19 +43,26 @@
       "chain": [
         {
           "kind": "document",
-          "name": "Union Budget 2025-26 — Annual Financial Statement",
+          "name": "Union Budget 2025-26 — Budget at a Glance (statement 1)",
           "publisher": "Ministry of Finance, Government of India",
-          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/AFS/allafs.pdf"
+          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "eb49127d4b774a1c6cfa6076f56f0dc64cbff308c29ef1e598f3f042c6ceab0e"
         },
         {
           "kind": "curation",
-          "name": "Curated by this pipeline from the official document",
+          "name": "Read by script from the official PDF and checked against its totals",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-23"
         },
         {
           "kind": "check",
           "name": "revenueReceipts + capitalReceipts = totalReceipts",
+          "status": "pass"
+        },
+        {
+          "kind": "check",
+          "name": "totalExpenditure − totalReceipts = fiscalDeficit (±₹2 crore, rounding)",
           "status": "pass"
         }
       ]
@@ -65,15 +74,17 @@
       "chain": [
         {
           "kind": "document",
-          "name": "Union Budget 2025-26 — Annual Financial Statement",
+          "name": "Union Budget 2025-26 — Budget at a Glance (statement 1)",
           "publisher": "Ministry of Finance, Government of India",
-          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/AFS/allafs.pdf"
+          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "eb49127d4b774a1c6cfa6076f56f0dc64cbff308c29ef1e598f3f042c6ceab0e"
         },
         {
           "kind": "curation",
-          "name": "Curated by this pipeline from the official document",
+          "name": "Read by script from the official PDF and checked against its totals",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-23"
         },
         {
           "kind": "check",
@@ -83,15 +94,25 @@
       ]
     },
     "summary.perCapitaDailyExpenditure": {
-      "value": 95.71,
+      "value": 98.06,
       "unit": "₹",
       "label": "Government spend per person per day",
       "chain": [
         {
           "kind": "document",
-          "name": "Union Budget 2025-26 — Annual Financial Statement",
+          "name": "Union Budget 2025-26 — Budget at a Glance (statement 1)",
           "publisher": "Ministry of Finance, Government of India",
-          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/AFS/allafs.pdf"
+          "url": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "eb49127d4b774a1c6cfa6076f56f0dc64cbff308c29ef1e598f3f042c6ceab0e"
+        },
+        {
+          "kind": "document",
+          "name": "Population Projections for India and States 2011-2036, Table 11 (as on 1 July)",
+          "publisher": "National Commission on Population, Ministry of Health & Family Welfare",
+          "url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
+          "retrieved": "2026-12-23",
+          "sha256": "9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b"
         },
         {
           "kind": "derivation",

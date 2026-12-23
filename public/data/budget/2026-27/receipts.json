@@ -1,0 +1,71 @@
+{
+  "year": "2026-27",
+  "total": 5347315,
+  "note": "Taxes are net of the states' share.",
+  "categories": [
+    {
+      "id": "income-tax",
+      "name": "Income Tax",
+      "amount": 922847,
+      "percentOfTotal": 17.3,
+      "previousYear": 908026,
+      "yoyChange": 1.6
+    },
+    {
+      "id": "corporate-tax",
+      "name": "Corporate Tax",
+      "amount": 782965,
+      "percentOfTotal": 14.6,
+      "previousYear": 684805,
+      "yoyChange": 14.3
+    },
+    {
+      "id": "gst",
+      "name": "GST",
+      "amount": 601590,
+      "percentOfTotal": 11.3,
+      "previousYear": 763890,
+      "yoyChange": -21.2
+    },
+    {
+      "id": "customs",
+      "name": "Customs Duty",
+      "amount": 189770,
+      "percentOfTotal": 3.5,
+      "previousYear": 174528,
+      "yoyChange": 8.7
+    },
+    {
+      "id": "excise",
+      "name": "Excise Duty",
+      "amount": 354221,
+      "percentOfTotal": 6.6,
+      "previousYear": 303398,
+      "yoyChange": 16.8
+    },
+    {
+      "id": "other-taxes",
+      "name": "Other Taxes (net)",
+      "amount": 15529,
+      "percentOfTotal": 0.3,
+      "previousYear": 2762,
+      "yoyChange": 462.2
+    },
+    {
+      "id": "non-tax-revenue",
+      "name": "Non-Tax & Other Revenue",
+      "amount": 784625,
+      "percentOfTotal": 14.7,
+      "previousYear": 659000,
+      "yoyChange": 19.1
+    },
+    {
+      "id": "borrowings",
+      "name": "Borrowings & Other Liabilities",
+      "amount": 1695768,
+      "percentOfTotal": 31.7,
+      "previousYear": 1568936,
+      "yoyChange": 8.1
+    }
+  ]
+}

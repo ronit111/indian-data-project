@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { usePersonalizationStore } from '../store/personalizationStore.ts';
@@ -50,7 +51,7 @@ export default function StateReportCardPage() {
       { key: 'gsdp', fn: () => loadGSDP(year) },
       { key: 'revenue', fn: () => loadStateRevenue(year) },
       { key: 'fiscalHealth', fn: () => loadFiscalHealth(year) },
-      { key: 'statewise', fn: () => loadStatewise(year) },
+      { key: 'statewise', fn: () => loadStatewise(BUDGET_YEAR) },
       { key: 'population', fn: () => loadPopulation(year) },
       { key: 'literacy', fn: () => loadLiteracyData(year) },
       { key: 'health', fn: () => loadHealthData(year) },
@@ -187,7 +188,7 @@ export default function StateReportCardPage() {
         <p className="text-xs text-center mt-12" style={{ color: 'var(--text-muted)' }}>
           Sources: RBI Handbook (GSDP, Revenue, Fiscal Health), Census 2011 + NPC 2026 (Demographics),
           UDISE+ 2024-25 (Education), PLFS 2025 (Employment), NHP 2022 + NFHS-6 (Healthcare),
-          Union Budget 2025-26 (Budget Allocation), FSI + CGWB (Environment), ECI (Elections).
+          Union Budget {BUDGET_YEAR} (Share of Central Taxes), FSI + CGWB (Environment), ECI (Elections).
         </p>
       </div>
     </motion.div>

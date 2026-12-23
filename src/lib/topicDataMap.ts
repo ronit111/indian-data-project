@@ -3,6 +3,7 @@
  * Used by useTopicData to resolve which JSON files to fetch.
  */
 
+import { BUDGET_YEAR } from './budgetYear.ts';
 import type { DomainDataKey } from './topicConfig.ts';
 import {
   loadSummary,
@@ -82,15 +83,15 @@ interface LoaderEntry {
 
 export const DOMAIN_DATA_MAP: Record<DomainDataKey, LoaderEntry> = {
   // Budget
-  'budget/summary': { loader: loadSummary, year: '2025-26' },
-  'budget/receipts': { loader: loadReceipts, year: '2025-26' },
-  'budget/expenditure': { loader: loadExpenditure, year: '2025-26' },
-  'budget/sankey': { loader: loadSankey, year: '2025-26' },
-  'budget/treemap': { loader: loadTreemap, year: '2025-26' },
-  'budget/statewise': { loader: loadStatewise, year: '2025-26' },
-  'budget/schemes': { loader: loadSchemes, year: '2025-26' },
-  'budget/trends': { loader: loadBudgetTrends, year: '2025-26' },
-  'budget/budget-vs-actual': { loader: loadBudgetVsActual, year: '2025-26' },
+  'budget/summary': { loader: loadSummary, year: BUDGET_YEAR },
+  'budget/receipts': { loader: loadReceipts, year: BUDGET_YEAR },
+  'budget/expenditure': { loader: loadExpenditure, year: BUDGET_YEAR },
+  'budget/sankey': { loader: loadSankey, year: BUDGET_YEAR },
+  'budget/treemap': { loader: loadTreemap, year: BUDGET_YEAR },
+  'budget/statewise': { loader: loadStatewise, year: BUDGET_YEAR },
+  'budget/schemes': { loader: loadSchemes, year: BUDGET_YEAR },
+  'budget/trends': { loader: loadBudgetTrends, year: BUDGET_YEAR },
+  'budget/budget-vs-actual': { loader: loadBudgetVsActual, year: BUDGET_YEAR },
   // Economy
   'economy/summary': { loader: loadEconomySummary, year: '2025-26' },
   'economy/gdp-growth': { loader: loadGDPGrowth, year: '2025-26' },

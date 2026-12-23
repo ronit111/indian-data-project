@@ -1,0 +1,577 @@
+{
+ "year": "2025-26",
+ "unit": "Rs crore",
+ "estimate": "Budget Estimates",
+ "sources": {
+  "budget-at-a-glance": {
+   "title": "Budget at a Glance (statement 1)",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "eb49127d4b774a1c6cfa6076f56f0dc64cbff308c29ef1e598f3f042c6ceab0e",
+   "retrieved": "2026-12-23"
+  },
+  "abstract-of-receipts": {
+   "title": "Receipt Budget, Abstract of Receipts",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/rec/ar.pdf",
+   "sha256": "1cf4fb114a1fd5869f0079861df56569521d81e04f7079321cf76d8755171148",
+   "retrieved": "2026-12-23"
+  },
+  "annex-4": {
+   "title": "Receipt Budget, Annex 4 (state-wise distribution of net proceeds of taxes)",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/rec/annex4.pdf",
+   "sha256": "a6b8bcc95fe87d82ccf89480b3b38fd3ff5860fe5502a1dc9c052eb5459bdc7c",
+   "retrieved": "2026-12-23"
+  },
+  "statement-3a": {
+   "title": "Expenditure Profile, Statement 3A (demand-wise expenditure)",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/eb/stat3a.pdf",
+   "sha256": "b59057f574f3d09a5a091cc5d09dd6d5ffcb35bc90fc1a960a819faed81adaa9",
+   "retrieved": "2026-12-23"
+  },
+  "statement-7": {
+   "title": "Expenditure Profile, Statement 7 (subsidies)",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/eb/stat7.pdf",
+   "sha256": "6555bc336d0a5b476a81447a7b9c0b2591be9a17044dc25b0eb0fd5929d5720c",
+   "retrieved": "2026-12-23"
+  },
+  "demands-for-grants": {
+   "title": "Expenditure Budget, Notes on Demands for Grants",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/eb/allsbe.pdf",
+   "sha256": "138bdfa3daa23d14f8a40a0fcf0b8964829cf4727f2089771060294c31725478",
+   "retrieved": "2026-12-23"
+  },
+  "npc-projections": {
+   "title": "Population Projections for India and States 2011-2036, Table 11 (as on 1 July)",
+   "publisher": "National Commission on Population, Ministry of Health & Family Welfare",
+   "url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
+   "sha256": "9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b",
+   "retrieved": "2026-12-23"
+  }
+ },
+ "summary": {
+  "revenueReceipts": 3420409,
+  "loanRecoveries": 29000,
+  "otherCapitalReceipts": 47000,
+  "totalExpenditure": 5065345,
+  "fiscalDeficit": 1568936,
+  "fiscalDeficitPercentGDP": 4.4,
+  "gdp": 35697923,
+  "population": 1415156000,
+  "source": "budget-at-a-glance",
+  "populationSource": "npc-projections"
+ },
+ "receipts": [
+  {
+   "id": "income-tax",
+   "name": "Income Tax",
+   "gross": 1438000.0,
+   "statesShare": 529974.13,
+   "previousGross": 1187000.0,
+   "previousStatesShare": 431330.15,
+   "source": [
+    "abstract-of-receipts",
+    "annex-4"
+   ],
+   "row": "Taxes on Income"
+  },
+  {
+   "id": "corporate-tax",
+   "name": "Corporate Tax",
+   "gross": 1082000.0,
+   "statesShare": 397195.07,
+   "previousGross": 1020000.0,
+   "previousStatesShare": 374512.33,
+   "source": [
+    "abstract-of-receipts",
+    "annex-4"
+   ],
+   "row": "Corporation Tax"
+  },
+  {
+   "id": "gst",
+   "name": "GST",
+   "gross": 1178000.0,
+   "statesShare": 414110.0,
+   "previousGross": 1061899.0,
+   "previousStatesShare": 372606.65,
+   "source": [
+    "abstract-of-receipts",
+    "annex-4"
+   ],
+   "row": "Goods and Services Tax"
+  },
+  {
+   "id": "customs",
+   "name": "Customs Duty",
+   "gross": 240000.0,
+   "statesShare": 65472.12,
+   "previousGross": 237745.0,
+   "previousStatesShare": 55064.38,
+   "source": [
+    "abstract-of-receipts",
+    "annex-4"
+   ],
+   "row": "Customs"
+  },
+  {
+   "id": "excise",
+   "name": "Excise Duty",
+   "gross": 317000.0,
+   "statesShare": 13601.79,
+   "previousGross": null,
+   "previousStatesShare": null,
+   "source": [
+    "abstract-of-receipts",
+    "annex-4"
+   ],
+   "row": "Union Excise Duties"
+  },
+  {
+   "id": "other-taxes",
+   "name": "Other Taxes (net)",
+   "gross": 4853.0,
+   "statesShare": 2091.0,
+   "previousGross": null,
+   "previousStatesShare": null,
+   "source": [
+    "abstract-of-receipts",
+    "annex-4"
+   ],
+   "row": "Other Taxes and Duties + Taxes of Union Territories - NCCD transferred to the National Disaster Response Fund"
+  },
+  {
+   "id": "non-tax-revenue",
+   "name": "Non-Tax & Other Revenue",
+   "gross": 659000.0,
+   "statesShare": 0,
+   "previousGross": 623700.99,
+   "previousStatesShare": 0,
+   "source": [
+    "abstract-of-receipts"
+   ],
+   "row": "Total Non Tax Revenue + Total Non-debt Receipts"
+  },
+  {
+   "id": "borrowings",
+   "name": "Borrowings & Other Liabilities",
+   "gross": 1568936.0,
+   "statesShare": 0,
+   "previousGross": 1613312.0,
+   "previousStatesShare": 0,
+   "source": [
+    "budget-at-a-glance"
+   ],
+   "row": "Row 7, Borrowings and Other Liabilities"
+  }
+ ],
+ "ministries": [
+  {
+   "id": "interest-payments",
+   "name": "Interest Payments",
+   "value": 1276337.98,
+   "previous": 1162940.29,
+   "source": "statement-3a",
+   "row": "Demand 39",
+   "schemes": []
+  },
+  {
+   "id": "defence",
+   "name": "Ministry of Defence",
+   "value": 681210.27,
+   "previous": 621940.85,
+   "source": "statement-3a",
+   "row": "Demands 19-22",
+   "schemes": [
+    {
+     "id": "defence-revenue",
+     "name": "Defence Services (Revenue)",
+     "value": 311732.3,
+     "previous": 282772.67,
+     "source": "statement-3a",
+     "row": "Demand 20"
+    },
+    {
+     "id": "defence-capital",
+     "name": "Capital Outlay on Defence Services",
+     "value": 180000.0,
+     "previous": 172000.0,
+     "source": "statement-3a",
+     "row": "Demand 21"
+    },
+    {
+     "id": "defence-pensions",
+     "name": "Defence Pensions",
+     "value": 160795.0,
+     "previous": 141205.0,
+     "source": "statement-3a",
+     "row": "Demand 22"
+    }
+   ]
+  },
+  {
+   "id": "rural-development",
+   "name": "Ministry of Rural Development",
+   "value": 190405.53,
+   "previous": 180233.43,
+   "source": "statement-3a",
+   "row": "Demands 87-88",
+   "schemes": [
+    {
+     "id": "mgnrega",
+     "name": "MGNREGA",
+     "value": 86000.0,
+     "previous": 86000.0,
+     "source": "demands-for-grants",
+     "row": "Demand 87, MGNREGA Programme Component"
+    },
+    {
+     "id": "pmay-g",
+     "name": "PMAY-G (Rural Housing)",
+     "value": 54832.0,
+     "previous": 54500.14,
+     "source": "demands-for-grants",
+     "row": "Demand 87, Total PMAY-G"
+    },
+    {
+     "id": "pmgsy",
+     "name": "PMGSY (Rural Roads)",
+     "value": 19000.0,
+     "previous": 12000.0,
+     "source": "demands-for-grants",
+     "row": "Demand 87, PMGSY Net"
+    }
+   ]
+  },
+  {
+   "id": "agriculture",
+   "name": "Ministry of Agriculture & Farmers Welfare",
+   "value": 137756.55,
+   "previous": 132469.86,
+   "source": "statement-3a",
+   "row": "Demands 1-2",
+   "schemes": [
+    {
+     "id": "pm-kisan",
+     "name": "PM-KISAN",
+     "value": 63500.0,
+     "previous": 60000.0,
+     "source": "demands-for-grants",
+     "row": "Demand 1, PM-KISAN"
+    },
+    {
+     "id": "crop-insurance",
+     "name": "PM Fasal Bima Yojana",
+     "value": 12242.27,
+     "previous": 14600.0,
+     "source": "demands-for-grants",
+     "row": "Demand 1, line 3.02"
+    }
+   ]
+  },
+  {
+   "id": "education",
+   "name": "Ministry of Education",
+   "value": 128650.05,
+   "previous": 120627.87,
+   "source": "statement-3a",
+   "row": "Demands 25-26",
+   "schemes": [
+    {
+     "id": "higher-education",
+     "name": "Higher Education",
+     "value": 50077.95,
+     "previous": 47619.77,
+     "source": "statement-3a",
+     "row": "Demand 26"
+    },
+    {
+     "id": "samagra-shiksha",
+     "name": "Samagra Shiksha",
+     "value": 41249.98,
+     "previous": 37499.99,
+     "source": "demands-for-grants",
+     "row": "Demand 25, Samagra Shiksha"
+    },
+    {
+     "id": "mid-day-meal",
+     "name": "PM POSHAN (Mid-Day Meal)",
+     "value": 12500.0,
+     "previous": 12467.39,
+     "source": "demands-for-grants",
+     "row": "Demand 25, PM POSHAN"
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Ministry of Health & Family Welfare",
+   "value": 99858.56,
+   "previous": 90958.63,
+   "source": "statement-3a",
+   "row": "Demands 46-47",
+   "schemes": [
+    {
+     "id": "nhm",
+     "name": "National Health Mission",
+     "value": 37226.92,
+     "previous": 36000.0,
+     "source": "demands-for-grants",
+     "row": "Demand 46, Total National Health Mission"
+    },
+    {
+     "id": "ayushman-bharat",
+     "name": "Ayushman Bharat PM-JAY",
+     "value": 9406.0,
+     "previous": 7300.0,
+     "source": "demands-for-grants",
+     "row": "Demand 46, PM-JAY (net of reserve-fund transfers)"
+    }
+   ]
+  },
+  {
+   "id": "railways",
+   "name": "Ministry of Railways",
+   "value": 255445.18,
+   "previous": 255393.0,
+   "source": "statement-3a",
+   "row": "Demand 85",
+   "schemes": []
+  },
+  {
+   "id": "home-affairs",
+   "name": "Ministry of Home Affairs",
+   "value": 233210.68,
+   "previous": 219643.31,
+   "source": "statement-3a",
+   "row": "Demands 49-59",
+   "schemes": []
+  },
+  {
+   "id": "road-transport",
+   "name": "Ministry of Road Transport & Highways",
+   "value": 287333.16,
+   "previous": 278000.0,
+   "source": "statement-3a",
+   "row": "Demand 86",
+   "schemes": []
+  },
+  {
+   "id": "transfers-to-states",
+   "name": "Transfers to States",
+   "value": 328042.48,
+   "previous": 322787.06,
+   "source": "statement-3a",
+   "row": "Demand 42",
+   "schemes": []
+  },
+  {
+   "id": "subsidies",
+   "name": "Subsidies (Food, Fertilizer, Fuel)",
+   "value": 383407.21,
+   "previous": 381174.82,
+   "source": "statement-7",
+   "row": "Food + Fertiliser + Petroleum",
+   "schemes": [
+    {
+     "id": "food-subsidy",
+     "name": "Food Subsidy",
+     "value": 203420.0,
+     "previous": 205250.01,
+     "source": "statement-7",
+     "row": "Food"
+    },
+    {
+     "id": "fertilizer-subsidy",
+     "name": "Fertilizer Subsidy",
+     "value": 167887.2,
+     "previous": 163999.8,
+     "source": "statement-7",
+     "row": "Fertiliser"
+    },
+    {
+     "id": "fuel-subsidy",
+     "name": "Petroleum Subsidy",
+     "value": 12100.01,
+     "previous": 11925.01,
+     "source": "statement-7",
+     "row": "Petroleum"
+    }
+   ]
+  }
+ ],
+ "unlistedSchemes": [],
+ "statewise": {
+  "source": "annex-4",
+  "populationSource": "npc-projections",
+  "total": 1422444.11,
+  "states": [
+   {
+    "id": "AP",
+    "name": "Andhra Pradesh",
+    "value": 57566.31,
+    "population": 53586000
+   },
+   {
+    "id": "AR",
+    "name": "Arunachal Pradesh",
+    "value": 24992.35,
+    "population": 1594000
+   },
+   {
+    "id": "AS",
+    "name": "Assam",
+    "value": 44494.04,
+    "population": 36493000
+   },
+   {
+    "id": "BR",
+    "name": "Bihar",
+    "value": 143069.43,
+    "population": 131041000
+   },
+   {
+    "id": "CG",
+    "name": "Chhattisgarh",
+    "value": 48462.68,
+    "population": 30982000
+   },
+   {
+    "id": "GA",
+    "name": "Goa",
+    "value": 5490.62,
+    "population": 1593000
+   },
+   {
+    "id": "GJ",
+    "name": "Gujarat",
+    "value": 49472.62,
+    "population": 73513000
+   },
+   {
+    "id": "HR",
+    "name": "Haryana",
+    "value": 15547.32,
+    "population": 31057000
+   },
+   {
+    "id": "HP",
+    "name": "Himachal Pradesh",
+    "value": 11806.3,
+    "population": 7555000
+   },
+   {
+    "id": "JH",
+    "name": "Jharkhand",
+    "value": 47040.22,
+    "population": 40626000
+   },
+   {
+    "id": "KA",
+    "name": "Karnataka",
+    "value": 51876.54,
+    "population": 68679000
+   },
+   {
+    "id": "KL",
+    "name": "Kerala",
+    "value": 27382.06,
+    "population": 36111000
+   },
+   {
+    "id": "MP",
+    "name": "Madhya Pradesh",
+    "value": 111661.87,
+    "population": 88985000
+   },
+   {
+    "id": "MH",
+    "name": "Maharashtra",
+    "value": 89855.8,
+    "population": 128659000
+   },
+   {
+    "id": "MN",
+    "name": "Manipur",
+    "value": 10184.7,
+    "population": 3289000
+   },
+   {
+    "id": "ML",
+    "name": "Meghalaya",
+    "value": 10910.14,
+    "population": 3417000
+   },
+   {
+    "id": "MZ",
+    "name": "Mizoram",
+    "value": 7112.23,
+    "population": 1264000
+   },
+   {
+    "id": "NL",
+    "name": "Nagaland",
+    "value": 8093.7,
+    "population": 2279000
+   },
+   {
+    "id": "OD",
+    "name": "Odisha",
+    "value": 64408.27,
+    "population": 44591000
+   },
+   {
+    "id": "PB",
+    "name": "Punjab",
+    "value": 25703.57,
+    "population": 31188000
+   },
+   {
+    "id": "RJ",
+    "name": "Rajasthan",
+    "value": 85716.48,
+    "population": 83060000
+   },
+   {
+    "id": "SK",
+    "name": "Sikkim",
+    "value": 5519.09,
+    "population": 703000
+   },
+   {
+    "id": "TN",
+    "name": "Tamil Nadu",
+    "value": 58021.5,
+    "population": 77394000
+   },
+   {
+    "id": "TS",
+    "name": "Telangana",
+    "value": 29899.77,
+    "population": 38499000
+   },
+   {
+    "id": "TR",
+    "name": "Tripura",
+    "value": 10070.9,
+    "population": 4232000
+   },
+   {
+    "id": "UP",
+    "name": "Uttar Pradesh",
+    "value": 255172.21,
+    "population": 241265000
+   },
+   {
+    "id": "UK",
+    "name": "Uttarakhand",
+    "value": 15902.92,
+    "population": 11913000
+   },
+   {
+    "id": "WB",
+    "name": "West Bengal",
+    "value": 107010.47,
+    "population": 100202000
+   }
+  ]
+ }
+}

@@ -4,23 +4,25 @@ import json
 
 import pytest
 
+from src.extract.curated import BUDGET_YEARS, LATEST_BUDGET_YEAR, load_budget
 from src.publish import provenance as prov
 from src.publish import provenance_registry as reg
 
 
 GOOD_SUMMARY = {
+    "year": "2025-26",
     "totalExpenditure": 5065345,
     "totalReceipts": 3496409,
     "revenueReceipts": 3420409,
     "capitalReceipts": 76000,
     "fiscalDeficit": 1568936,
     "fiscalDeficitPercentGDP": 4.4,
-    "gdp": 35698000,
-    "population": 1450000000,
-    "perCapitaExpenditure": 34933.0,
-    "perCapitaDailyExpenditure": 95.71,
+    "gdp": 35697923,
+    "population": 1415156000,
+    "perCapitaExpenditure": 35794.0,
+    "perCapitaDailyExpenditure": 98.06,
     "lastUpdated": "2026-06-02",
-    "source": "https://openbudgetsindia.org/",
+    "source": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
 }
 
 GOOD_SANKEY = {
@@ -50,8 +52,8 @@ def test_budget_figures_all_checks_pass():
     for entry in figures.values():
         kinds = [step["kind"] for step in entry["chain"]]
         assert kinds[0] == "document"
-        assert kinds[1] in ("curation", "derivation")
-        assert all(k == "check" for k in kinds[2:])
+        assert "curation" in kinds or "derivation" in kinds
+        assert kinds[-1] == "check"
         assert all(
             step["status"] == "pass"
             for step in entry["chain"] if step["kind"] == "check"
@@ -72,20 +74,22 @@ def test_published_date_propagates_from_last_updated():
 
 
 def test_chain_never_claims_api_provenance():
-    # The budget pipeline publishes curated values; the OBI CKAN fetch is
-    # informational only. A chain claiming 'api' would be fabricated.
+    # The budget pipeline publishes figures curated from official PDFs.
+    # A chain claiming 'api' would be fabricated.
     figures = reg.budget_figures(_files())
     for entry in figures.values():
         assert all(step["kind"] != "api" for step in entry["chain"])
 
 
-def test_afs_url_is_year_scoped():
-    # The unscoped /doc/AFS/ URL is overwritten every Budget Day.
-    # Read the module's own file so the test passes from any working
-    # directory (CI runs pytest from pipeline/, not the repo root).
-    with open(reg.__file__, encoding="utf-8") as f:
-        s_reg = f.read()
-    assert "budget2025-26" in s_reg
+@pytest.mark.parametrize("year", BUDGET_YEARS)
+def test_every_budget_source_is_pinned(year):
+    # The unscoped /doc/ URLs are overwritten every Budget Day, so past years
+    # must use the archive path and every source must carry a file hash.
+    for source in load_budget(year)["sources"].values():
+        assert len(source["sha256"]) == 64
+        assert source["retrieved"]
+        if "indiabudget.gov.in" in source["url"] and year != LATEST_BUDGET_YEAR:
+            assert f"/budget{year}/" in source["url"]
 
 
 def test_failing_invariant_aborts_generation():
@@ -106,9 +110,10 @@ def test_sankey_central_total_reads_inflow():
     assert sum(l['value'] for l in GOOD_SANKEY['links'] if l.get('target') == 'central-govt') == 5065345
 
 
-def test_real_published_data_generates_clean_sidecar():
+@pytest.mark.parametrize("year", BUDGET_YEARS)
+def test_real_published_data_generates_clean_sidecar(year):
     """End-to-end against the actual committed public/data JSONs."""
-    sidecar = prov.build_provenance("budget", "2025-26")
+    sidecar = prov.build_provenance("budget", year)
     assert sidecar["spec"] == 1
     assert len(sidecar["figures"]) == 4
     total = sidecar["figures"]["summary.totalExpenditure"]

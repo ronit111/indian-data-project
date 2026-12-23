@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../../lib/budgetYear.ts';
 import { Link, useLocation } from 'react-router-dom';
 import { type MouseEvent } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -41,7 +42,7 @@ export function Header() {
 
   // Context-aware title: show story name when inside a data story
   const headerTitle = isBudgetSection
-    ? 'Budget 2025-26'
+    ? `Budget ${BUDGET_YEAR}`
     : isEconomySection
       ? 'Economic Survey 2025-26'
       : isRBISection

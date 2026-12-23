@@ -58,7 +58,7 @@ export function MapSection({ statewise }: MapSectionProps) {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
               className="text-annotation mb-8"
             >
-              {"Nearly 1 in 4 rupees of central spending flows directly to state governments. Colour intensity shows per-capita transfer — what each citizen's share looks like."}
+              {"The states' share of the taxes the Centre collects, split by the Finance Commission formula. States can spend it as they choose. Colour shows the amount per person. Union Territories, in grey, have no share."}
             </motion.p>
 
             <motion.div
@@ -68,7 +68,7 @@ export function MapSection({ statewise }: MapSectionProps) {
               className="space-y-4"
             >
               <div className="rounded-lg p-4" style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}>
-                <p className="text-caption uppercase tracking-wider mb-1">{'Largest total transfer'}</p>
+                <p className="text-caption uppercase tracking-wider mb-1">{'Largest share'}</p>
                 <p className="font-semibold text-base" style={{ color: 'var(--saffron)' }}>{topState.name}</p>
                 <p className="font-mono text-sm" style={{ color: 'var(--text-secondary)' }}>
                   ₹{formatIndianNumber(topState.transfer)} Cr
@@ -76,7 +76,7 @@ export function MapSection({ statewise }: MapSectionProps) {
               </div>
 
               <div className="rounded-lg p-4" style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}>
-                <p className="text-caption uppercase tracking-wider mb-1">{'Highest per capita'}</p>
+                <p className="text-caption uppercase tracking-wider mb-1">{'Highest per person'}</p>
                 <p className="font-semibold text-base" style={{ color: 'var(--cyan)' }}>{topPerCapita.name}</p>
                 <p className="font-mono text-sm" style={{ color: 'var(--text-secondary)' }}>
                   ₹{formatIndianNumber(topPerCapita.perCapita)}/person
@@ -85,7 +85,7 @@ export function MapSection({ statewise }: MapSectionProps) {
             </motion.div>
 
             <p className="source-attribution mt-8">
-              {'Source: Union Budget 2025-26, Finance Commission'}
+              {`Source: Union Budget ${statewise.year}, Receipt Budget Annex 4. Population: National Commission on Population projections.`}
             </p>
           </div>
 

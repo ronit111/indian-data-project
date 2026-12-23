@@ -130,9 +130,8 @@ Checks include:
 ## Verified Domains (No Action Needed)
 
 ### Budget
-- Total expenditure Rs 50,65,345 crore — EXACT MATCH with Budget at a Glance
-- Fiscal deficit 4.4% of GDP — EXACT MATCH
-- Per capita daily expenditure arithmetic — CORRECT
+- Re-curated 23 December 2026 from the official tables for both 2025-26 and 2026-27; each figure names its table in `pipeline/src/extract/budget/*.json`
+- The March 2026 audit checked only the headline totals. Ministry, receipt, state and historical figures did not match the official tables and were replaced
 
 ### RBI
 - Repo rate 5.25% — VERIFIED (Feb 2026 MPC)

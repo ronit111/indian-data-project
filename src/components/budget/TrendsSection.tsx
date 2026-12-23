@@ -68,6 +68,10 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
   const lastExp = trends.series[trends.series.length - 1]?.expenditure ?? 1;
   const growthMultiple = (lastExp / firstExp).toFixed(1);
 
+  const estimates = trends.series
+    .filter((d) => d.estimate !== 'actual')
+    .map((d) => `${d.year} is a ${d.estimate} estimate`);
+
   return (
     <section ref={ref} id="trends" className="composition">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -81,7 +85,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
             style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}
             className="font-extrabold"
           >
-            <span className="gradient-text-saffron">20 years</span>
+            <span className="gradient-text-saffron">{`${trends.series.length} years`}</span>
             <span style={{ color: 'var(--text-primary)' }}>{' of India\u2019s budget'}</span>
           </motion.div>
 
@@ -101,7 +105,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.25 }}
           className="text-annotation mb-8 max-w-2xl"
         >
-          {`Government spending has grown ${growthMultiple}x since FY 2005-06, but receipts have consistently lagged behind. The gap widened dramatically in 2020-21 when COVID pushed the fiscal deficit to ${covidDeficit}% of GDP \u2014 the highest in decades.`}
+          {`Government spending has grown ${growthMultiple}x since FY ${trends.series[0]?.year}, but receipts have consistently lagged behind. The gap widened dramatically in 2020-21 when COVID pushed the fiscal deficit to ${covidDeficit}% of GDP \u2014 the highest in decades.`}
         </motion.p>
 
         {/* Chart 1: Expenditure vs Receipts */}
@@ -154,7 +158,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
           <StatPill label="Spending growth" value={`${growthMultiple}x`} color="var(--saffron)" />
           <StatPill label="COVID peak deficit" value={`${covidDeficit}%`} color="var(--cyan)" />
           <StatPill
-            label="FY 2025-26 target"
+            label={`FY ${trends.year} target`}
             value={`${trends.series[trends.series.length - 1]?.fiscalDeficitPctGDP}%`}
             color="var(--gold)"
           />
@@ -164,7 +168,8 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
 
 
         <p className="source-attribution">
-          Source: Budget at a Glance, indiabudget.gov.in (various years)
+          Source: Budget at a Glance, indiabudget.gov.in (Budgets 2007-08 to {trends.year}).
+          {estimates.length > 0 && ` ${estimates.join('; ')}; earlier years are actuals.`}
         </p>
       </div>
     </section>

@@ -3,6 +3,8 @@ Pydantic models matching the TypeScript schema contract.
 Used to validate pipeline output before writing JSON.
 """
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
@@ -161,10 +163,10 @@ class TaxRegime(BaseModel):
     slabs: list[TaxSlab]
     standardDeduction: float
     rebateLimit: float
+    surchargeMaxRate: float
 
 
 class TaxSlabsData(BaseModel):
-    assessmentYear: str
     financialYear: str
     regimes: dict[str, TaxRegime]  # {"new": TaxRegime, "old": TaxRegime}
     cess: float
@@ -175,8 +177,6 @@ class ExpenditureShare(BaseModel):
     id: str
     name: str
     percentOfExpenditure: float
-    humanContext: str
-    humanContextMultiplier: float
 
 
 class ExpenditureSharesData(BaseModel):
@@ -184,9 +184,10 @@ class ExpenditureSharesData(BaseModel):
     shares: list[ExpenditureShare]
 
 
-# ─── Budget Trends (20-Year Historical) ──────────────────────────
+# ─── Budget Trends (since 2005-06) ───────────────────────────────
 class BudgetTrendYear(BaseModel):
     year: str
+    estimate: Literal["actual", "revised", "budget"]
     expenditure: float           # Rs crore
     receipts: float              # Rs crore
     fiscalDeficit: float         # Rs crore

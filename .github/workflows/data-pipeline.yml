@@ -64,7 +64,7 @@ jobs:
           git add public/data/
           git commit -m "data: update budget data $(date +%Y-%m-%d)
 
-          Automated pipeline run. Source: Open Budgets India CKAN API.
+          Automated pipeline run. Source: Union Budget documents (indiabudget.gov.in).
           Triggered by: ${{ github.event_name }}"
           git push
 

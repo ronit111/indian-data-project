@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../../lib/budgetYear.ts';
 import { Link, useLocation } from 'react-router-dom';
 
 export function Footer() {
@@ -49,13 +50,13 @@ export function Footer() {
           <p className="text-caption text-center md:text-left">
             Data from{' '}
             <a
-              href="https://openbudgetsindia.org/"
+              href="https://www.indiabudget.gov.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="link-hover"
               style={{ color: 'var(--text-muted)' }}
             >
-              Open Budgets India
+              Union Budget documents
             </a>
             {' '}&middot;{' '}
             <a
@@ -423,7 +424,7 @@ export function Footer() {
         )}
         <p className="text-caption font-mono" style={{ color: 'var(--text-muted)' }}>
           {isBudget ? (
-            'Union Budget 2025-26'
+            `Union Budget ${BUDGET_YEAR}`
           ) : isEconomy ? (
             'Economic Survey 2025-26'
           ) : isRBI ? (

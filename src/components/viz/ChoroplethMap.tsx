@@ -1,14 +1,17 @@
 import { useMemo, useState, useEffect } from 'react';
 import { geoMercator, geoPath } from 'd3-geo';
-import { interpolateRgb } from 'd3-interpolate';
+import { piecewise, interpolateRgb } from 'd3-interpolate';
 import * as topojson from 'topojson-client';
 import type { StateTransfer } from '../../lib/data/schema.ts';
 import { formatRsCrore, formatIndianNumber } from '../../lib/format.ts';
-import { TOPO_NAME_TO_BUDGET_CODE, NE_STATES, STATES_WITHOUT_BUDGET_DATA } from '../../lib/stateMapping.ts';
+import { TOPO_NAME_TO_BUDGET_CODE, STATES_WITHOUT_BUDGET_DATA } from '../../lib/stateMapping.ts';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { FeatureCollection, Feature, Geometry } from 'geojson';
+
+/** Low to high; the map and its legend both use these. */
+const COLOR_STOPS = ['#1f3a44', '#4AEADC', '#FF6B35'];
 
 interface ChoroplethMapProps {
   states: StateTransfer[];
@@ -47,9 +50,6 @@ export function ChoroplethMap({ states, isVisible, ariaLabel }: ChoroplethMapPro
     [states]
   );
 
-  // NE combined data
-  const neData = stateMap.get('NE');
-
   // Convert TopoJSON to GeoJSON features
   const { features, pathGenerator } = useMemo(() => {
     if (!topoData) return { features: [] as Feature<Geometry, StateProperties>[], pathGenerator: null };
@@ -64,30 +64,20 @@ export function ChoroplethMap({ states, isVisible, ariaLabel }: ChoroplethMapPro
     return { features: geoJSON.features, pathGenerator: path };
   }, [topoData]);
 
-  // Color scale: diverging saffron → neutral → cyan
+  // Log scale: small north-eastern states get up to 19 times the per-person
+  // amount of the lowest state, which would flatten every other state's colour.
   const colorScale = useMemo(() => {
     const perCapitas = states.map((s) => s.perCapita);
-    const min = Math.min(...perCapitas);
-    const max = Math.max(...perCapitas);
-    const mid = (min + max) / 2;
-
-    return (value: number) => {
-      if (value <= mid) {
-        const t = (value - min) / (mid - min || 1);
-        return interpolateRgb('#4AEADC', '#1a2230')(1 - t);
-      } else {
-        const t = (value - mid) / (max - mid || 1);
-        return interpolateRgb('#1a2230', '#FF6B35')(t);
-      }
-    };
+    const min = Math.log(Math.min(...perCapitas));
+    const max = Math.log(Math.max(...perCapitas));
+    const ramp = piecewise(interpolateRgb, COLOR_STOPS);
+    return (value: number) => ramp((Math.log(value) - min) / (max - min || 1));
   }, [states]);
 
   // Lookup budget data for a TopoJSON state
   function getStateData(stName: string): StateTransfer | undefined {
     const budgetCode = TOPO_NAME_TO_BUDGET_CODE[stName];
-    if (budgetCode) return stateMap.get(budgetCode);
-    if (NE_STATES.includes(stName) && neData) return neData;
-    return undefined;
+    return budgetCode ? stateMap.get(budgetCode) : undefined;
   }
 
   if (!topoData || !pathGenerator) {
@@ -117,7 +107,6 @@ export function ChoroplethMap({ states, isVisible, ariaLabel }: ChoroplethMapPro
             const stName = feature.properties.st_nm;
             const d = pathGenerator(feature) || '';
             const stateData = getStateData(stName);
-            const isNE = NE_STATES.includes(stName);
             const noData = STATES_WITHOUT_BUDGET_DATA.includes(stName);
             const fill = stateData
               ? colorScale(stateData.perCapita)
@@ -144,7 +133,7 @@ export function ChoroplethMap({ states, isVisible, ariaLabel }: ChoroplethMapPro
                 onMouseEnter={(e) => {
                   setHoveredState(stName);
                   if (stateData) {
-                    tooltip.show({ ...stateData, topoName: isNE ? `${stName} (NE Combined)` : stName }, e);
+                    tooltip.show({ ...stateData, topoName: stName }, e);
                   }
                 }}
                 onMouseMove={tooltip.move}
@@ -164,11 +153,11 @@ export function ChoroplethMap({ states, isVisible, ariaLabel }: ChoroplethMapPro
         <div
           className="h-2 rounded-full flex-1 max-w-48"
           style={{
-            background: `linear-gradient(to right, #4AEADC, #1a2230, #FF6B35)`,
+            background: `linear-gradient(to right, ${COLOR_STOPS.join(', ')})`,
           }}
         />
         <span className="text-caption">₹{formatIndianNumber(maxPC)}</span>
-        <span className="text-caption ml-1">(per capita)</span>
+        <span className="text-caption ml-1">(per person, log scale)</span>
       </div>
 
       <Tooltip
@@ -176,9 +165,9 @@ export function ChoroplethMap({ states, isVisible, ariaLabel }: ChoroplethMapPro
           tooltip.data && (
             <>
               <TooltipTitle>{tooltip.data.topoName || tooltip.data.name}</TooltipTitle>
-              <TooltipRow label="Transfer" value={formatRsCrore(tooltip.data.transfer)} />
+              <TooltipRow label="Share of taxes" value={formatRsCrore(tooltip.data.transfer)} />
               <TooltipRow label="Per capita" value={`₹${formatIndianNumber(tooltip.data.perCapita)}`} />
-              <TooltipRow label="Share" value={`${tooltip.data.percentOfTotal}%`} />
+              <TooltipRow label="Of all states" value={`${tooltip.data.percentOfTotal}%`} />
             </>
           )
         }

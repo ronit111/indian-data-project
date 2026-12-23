@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -538,7 +539,7 @@ export default function HubPage() {
   const [crimeSummary, setCrimeSummary] = useState<CrimeSummary | null>(null);
 
   useEffect(() => {
-    loadSummary('2025-26').then(setSummary).catch(() => {});
+    loadSummary(BUDGET_YEAR).then(setSummary).catch(() => {});
     loadEconomySummary('2025-26').then(setEconomySummary).catch(() => {});
     loadRBISummary('2025-26').then(setRbiSummary).catch(() => {});
     loadStatesSummary('2025-26').then(setStatesSummary).catch(() => {});
@@ -604,8 +605,8 @@ export default function HubPage() {
           id="budget"
           to="/budget"
           sectionNumber="01"
-          title="Union Budget 2025-26"
-          description="Where ₹50 lakh crore goes. Revenue sources, ministry-wise spending, state transfers, and your personal tax share."
+          title={`Union Budget ${BUDGET_YEAR}`}
+          description="Where ₹53 lakh crore goes. Revenue sources, ministry-wise spending, state transfers, and your personal tax share."
           accentColor="var(--saffron)"
           accentVar="--saffron"
           ctaText="Explore the budget"

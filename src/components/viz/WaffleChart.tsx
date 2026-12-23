@@ -20,6 +20,7 @@ const CATEGORY_TO_COLOR: Record<string, string> = {
   'gst': 'var(--gold)',
   'customs': 'var(--gold)',
   'excise': 'var(--gold)',
+  'other-taxes': 'var(--gold)',
   'borrowings': 'var(--cyan)',
   'non-tax-revenue': 'var(--text-muted)',
 };
@@ -30,6 +31,7 @@ const CATEGORY_GROUP: Record<string, string> = {
   'gst': 'indirect-tax',
   'customs': 'indirect-tax',
   'excise': 'indirect-tax',
+  'other-taxes': 'indirect-tax',
   'borrowings': 'borrowings',
   'non-tax-revenue': 'non-tax',
 };
@@ -127,24 +129,6 @@ export function WaffleChart({ categories, isVisible, highlightCategory }: Waffle
               />
             );
           })}
-
-          {/* IIB-style inline annotations on the chart */}
-          {isVisible && !activeCat && (
-            <g className="pointer-events-none">
-              <WaffleAnnotation
-                x={95} y={15}
-                text={`${Math.round(categories.filter(c => ['income-tax','corporate-tax'].includes(c.id)).reduce((s,c) => s + c.percentOfTotal, 0))}% from direct taxes`}
-                color="var(--saffron)"
-                anchor="end"
-              />
-              <WaffleAnnotation
-                x={95} y={95}
-                text={`${Math.round(categories.find(c => c.id === 'borrowings')?.percentOfTotal || 0)} paise borrowed`}
-                color="var(--cyan)"
-                anchor="end"
-              />
-            </g>
-          )}
         </svg>
       </div>
 
@@ -163,26 +147,6 @@ export function WaffleChart({ categories, isVisible, highlightCategory }: Waffle
         y={tooltip.position.y}
       />
     </div>
-  );
-}
-
-/** IIB-style inline annotation positioned on the chart */
-function WaffleAnnotation({ x, y, text, color, anchor = 'start' }: {
-  x: number; y: number; text: string; color: string; anchor?: 'start' | 'middle' | 'end';
-}) {
-  return (
-    <text
-      x={x} y={y}
-      textAnchor={anchor}
-      fill={color}
-      fontSize={3.2}
-      fontFamily="var(--font-body)"
-      fontWeight={600}
-      opacity={0.95}
-      style={{ filter: 'drop-shadow(0 0 2px rgba(6,8,15,0.9))' }}
-    >
-      {text}
-    </text>
   );
 }
 

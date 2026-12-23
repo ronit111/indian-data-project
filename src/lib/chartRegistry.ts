@@ -3,6 +3,8 @@
  * Used by ChartActions (PNG/CSV/embed/permalink), embed routes, and share cards.
  */
 
+import { BUDGET_YEAR } from './budgetYear.ts';
+
 // ─── Types ───────────────────────────────────────────────────────────
 
 export type ChartType =
@@ -57,7 +59,7 @@ export const DOMAIN_META: Record<string, DomainMeta> = {
     accent: '#FF6B35',
     accentLight: '#ff8c5a',
     basePath: '/budget',
-    defaultYear: '2025-26',
+    defaultYear: BUDGET_YEAR,
   },
   economy: {
     name: 'Economic Survey',

@@ -36,20 +36,20 @@ const ROUTES = [
   // ── Budget ──────────────────────────────────────────────────────
   {
     path: '/budget',
-    title: 'Union Budget 2025-26 — Where Your Tax Money Goes',
-    description: "Interactive visual breakdown of India's Union Budget 2025-26. Revenue sources, ministry-wise spending, state transfers, and your personal tax share.",
+    title: 'Union Budget 2026-27 — Where Your Tax Money Goes',
+    description: "Interactive visual breakdown of India's Union Budget 2026-27. Revenue sources, ministry-wise spending, state transfers, and your personal tax share.",
     image: '/og-budget.png',
   },
   {
     path: '/budget/explore',
     title: 'Budget Data Explorer — Ministry-wise Spending | Indian Data Project',
-    description: "Explore India's Union Budget 2025-26 ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV.",
+    description: "Explore India's Union Budget 2026-27 ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV.",
     image: '/og-budget.png',
   },
   {
     path: '/budget/calculator',
-    title: 'Income Tax Calculator FY 2025-26 — Where Your Tax Rupees Go',
-    description: 'Calculate your income tax under Old and New regimes for FY 2025-26. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries.',
+    title: 'Income Tax Calculator FY 2026-27 — Where Your Tax Rupees Go',
+    description: 'Calculate your income tax under Old and New regimes for FY 2026-27. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries.',
     image: '/og-budget.png',
   },
   {
@@ -60,7 +60,7 @@ const ROUTES = [
   },
   {
     path: '/budget/glossary',
-    title: 'Glossary — Budget 2025-26 — Indian Data Project',
+    title: 'Glossary — Budget 2026-27 — Indian Data Project',
     description: 'Plain-language definitions of Union Budget terms: fiscal deficit, revenue receipts, capital expenditure, cess, devolution, and more.',
     image: '/og-budget.png',
   },

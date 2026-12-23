@@ -1,0 +1,117 @@
+{
+ "financialYear": "2026-27",
+ "sources": [
+  {
+   "title": "Income Tax Department, Tax rates (as amended by the Finance Act, 2026)",
+   "url": "https://wm.incometaxindia.gov.in/w/%E2%80%8Btax-rates-2",
+   "retrieved": "2026-12-23",
+   "covers": "slabs, surcharge, 25% surcharge cap in the new regime, cess"
+  },
+  {
+   "title": "Income-tax Act 2025, section 156 (rebate)",
+   "url": "https://wm.incometaxindia.gov.in/w/section-156-84",
+   "retrieved": "2026-12-23",
+   "covers": "rebateLimit"
+  },
+  {
+   "title": "Income-tax Act 2025, section 19 (standard deduction)",
+   "url": "https://wm.incometaxindia.gov.in/w/section-19-199",
+   "retrieved": "2026-12-23",
+   "covers": "standardDeduction"
+  }
+ ],
+ "regimes": {
+  "new": {
+   "slabs": [
+    {
+     "from": 0,
+     "to": 400000,
+     "rate": 0
+    },
+    {
+     "from": 400001,
+     "to": 800000,
+     "rate": 5
+    },
+    {
+     "from": 800001,
+     "to": 1200000,
+     "rate": 10
+    },
+    {
+     "from": 1200001,
+     "to": 1600000,
+     "rate": 15
+    },
+    {
+     "from": 1600001,
+     "to": 2000000,
+     "rate": 20
+    },
+    {
+     "from": 2000001,
+     "to": 2400000,
+     "rate": 25
+    },
+    {
+     "from": 2400001,
+     "to": null,
+     "rate": 30
+    }
+   ],
+   "standardDeduction": 75000,
+   "rebateLimit": 1200000,
+   "surchargeMaxRate": 25
+  },
+  "old": {
+   "slabs": [
+    {
+     "from": 0,
+     "to": 250000,
+     "rate": 0
+    },
+    {
+     "from": 250001,
+     "to": 500000,
+     "rate": 5
+    },
+    {
+     "from": 500001,
+     "to": 1000000,
+     "rate": 20
+    },
+    {
+     "from": 1000001,
+     "to": null,
+     "rate": 30
+    }
+   ],
+   "standardDeduction": 50000,
+   "rebateLimit": 500000,
+   "surchargeMaxRate": 37
+  }
+ },
+ "cess": 4,
+ "surchargeSlabs": [
+  {
+   "from": 5000001,
+   "to": 10000000,
+   "rate": 10
+  },
+  {
+   "from": 10000001,
+   "to": 20000000,
+   "rate": 15
+  },
+  {
+   "from": 20000001,
+   "to": 50000000,
+   "rate": 25
+  },
+  {
+   "from": 50000001,
+   "to": null,
+   "rate": 37
+  }
+ ]
+}

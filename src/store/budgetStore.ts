@@ -1,3 +1,4 @@
+import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { create } from 'zustand';
 
 interface BudgetState {
@@ -8,7 +9,7 @@ interface BudgetState {
 }
 
 export const useBudgetStore = create<BudgetState>((set) => ({
-  selectedYear: '2025-26',
+  selectedYear: BUDGET_YEAR,
   selectedMinistryId: null,
   setSelectedYear: (year) => set({ selectedYear: year }),
   setSelectedMinistryId: (id) => set({ selectedMinistryId: id }),

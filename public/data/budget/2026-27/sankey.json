@@ -1,0 +1,253 @@
+{
+  "year": "2026-27",
+  "nodes": [
+    {
+      "id": "income-tax",
+      "name": "Income Tax",
+      "group": "revenue",
+      "value": 922847
+    },
+    {
+      "id": "corporate-tax",
+      "name": "Corporate Tax",
+      "group": "revenue",
+      "value": 782965
+    },
+    {
+      "id": "gst",
+      "name": "GST",
+      "group": "revenue",
+      "value": 601590
+    },
+    {
+      "id": "customs",
+      "name": "Customs Duty",
+      "group": "revenue",
+      "value": 189770
+    },
+    {
+      "id": "excise",
+      "name": "Excise Duty",
+      "group": "revenue",
+      "value": 354221
+    },
+    {
+      "id": "other-taxes",
+      "name": "Other Taxes (net)",
+      "group": "revenue",
+      "value": 15529
+    },
+    {
+      "id": "non-tax-revenue",
+      "name": "Non-Tax & Other Revenue",
+      "group": "revenue",
+      "value": 784625
+    },
+    {
+      "id": "borrowings",
+      "name": "Borrowings & Other Liabilities",
+      "group": "revenue",
+      "value": 1695768
+    },
+    {
+      "id": "central-govt",
+      "name": "Central Government",
+      "group": "center",
+      "value": 5347315
+    },
+    {
+      "id": "interest-payments",
+      "name": "Interest Payments",
+      "group": "expenditure",
+      "value": 1403972
+    },
+    {
+      "id": "defence",
+      "name": "Defence",
+      "group": "expenditure",
+      "value": 784678
+    },
+    {
+      "id": "rural-development",
+      "name": "Rural Development",
+      "group": "expenditure",
+      "value": 197023
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture & Farmers Welfare",
+      "group": "expenditure",
+      "value": 140529
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "group": "expenditure",
+      "value": 139289
+    },
+    {
+      "id": "health",
+      "name": "Health & Family Welfare",
+      "group": "expenditure",
+      "value": 106530
+    },
+    {
+      "id": "railways",
+      "name": "Railways",
+      "group": "expenditure",
+      "value": 281377
+    },
+    {
+      "id": "home-affairs",
+      "name": "Home Affairs",
+      "group": "expenditure",
+      "value": 255234
+    },
+    {
+      "id": "road-transport",
+      "name": "Road Transport & Highways",
+      "group": "expenditure",
+      "value": 309875
+    },
+    {
+      "id": "transfers-to-states",
+      "name": "Transfers to States",
+      "group": "expenditure",
+      "value": 394184
+    },
+    {
+      "id": "subsidies",
+      "name": "Subsidies",
+      "group": "expenditure",
+      "value": 410513
+    },
+    {
+      "id": "other-expenditure",
+      "name": "Other",
+      "group": "expenditure",
+      "value": 924111
+    }
+  ],
+  "links": [
+    {
+      "source": "income-tax",
+      "target": "central-govt",
+      "value": 922847,
+      "verified": true
+    },
+    {
+      "source": "corporate-tax",
+      "target": "central-govt",
+      "value": 782965,
+      "verified": true
+    },
+    {
+      "source": "gst",
+      "target": "central-govt",
+      "value": 601590,
+      "verified": true
+    },
+    {
+      "source": "customs",
+      "target": "central-govt",
+      "value": 189770,
+      "verified": true
+    },
+    {
+      "source": "excise",
+      "target": "central-govt",
+      "value": 354221,
+      "verified": true
+    },
+    {
+      "source": "other-taxes",
+      "target": "central-govt",
+      "value": 15529,
+      "verified": true
+    },
+    {
+      "source": "non-tax-revenue",
+      "target": "central-govt",
+      "value": 784625,
+      "verified": true
+    },
+    {
+      "source": "borrowings",
+      "target": "central-govt",
+      "value": 1695768,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "interest-payments",
+      "value": 1403972,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "defence",
+      "value": 784678,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "rural-development",
+      "value": 197023,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "agriculture",
+      "value": 140529,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "education",
+      "value": 139289,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "health",
+      "value": 106530,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "railways",
+      "value": 281377,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "home-affairs",
+      "value": 255234,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "road-transport",
+      "value": 309875,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "transfers-to-states",
+      "value": 394184,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "subsidies",
+      "value": 410513,
+      "verified": true
+    },
+    {
+      "source": "central-govt",
+      "target": "other-expenditure",
+      "value": 924111,
+      "verified": true
+    }
+  ]
+}

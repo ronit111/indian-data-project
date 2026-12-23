@@ -1,0 +1,416 @@
+{
+ "unit": "Rs crore",
+ "note": "2005-06 is based on provisional actuals, as printed in Budget 2007-08.",
+ "sources": {
+  "2007-08": {
+   "title": "Budget at a Glance, Union Budget 2007-08",
+   "url": "https://www.indiabudget.gov.in/budget_archive/ub2007-08/bag/bag1.pdf",
+   "sha256": "347f7dd8c815449e46016fc92643bdb9aa4041d95168b427e4616b0d9f103299",
+   "retrieved": "2026-12-23"
+  },
+  "2008-09": {
+   "title": "Budget at a Glance, Union Budget 2008-09",
+   "url": "https://www.indiabudget.gov.in/budget_archive/ub2008-09/bag/bag1.htm",
+   "sha256": "8c5f65012a8daacafcd264d3a08b87b406056985c0f85fdc49f95332af18d9b1",
+   "retrieved": "2026-12-23"
+  },
+  "2009-10": {
+   "title": "Budget at a Glance, Union Budget 2009-10",
+   "url": "https://www.indiabudget.gov.in/budget_archive/ub2009-10/bag/bag1.htm",
+   "sha256": "12683c612125b524207354b0b195fec93a9e88c179126d8d3f71904e00974ebb",
+   "retrieved": "2026-12-23"
+  },
+  "2010-11": {
+   "title": "Budget at a Glance, Union Budget 2010-11",
+   "url": "https://www.indiabudget.gov.in/budget_archive/ub2010-11/bag/bag1.htm",
+   "sha256": "d5889e9aa614be7919a07aa2079717a997ecefe8064c44efcc8496ff9bd5dfeb",
+   "retrieved": "2026-12-23"
+  },
+  "2011-12": {
+   "title": "Budget at a Glance, Union Budget 2011-12",
+   "url": "https://www.indiabudget.gov.in/budget2011-2012/ub2011-12/bag/bag1.pdf",
+   "sha256": "33b364f77269a75635ed14d179178ca99dd0972ad1e893cec7dd9aa3741fa65b",
+   "retrieved": "2026-12-23"
+  },
+  "2012-13": {
+   "title": "Budget at a Glance, Union Budget 2012-13",
+   "url": "https://www.indiabudget.gov.in/budget2012-2013/ub2012-13/bag/bag1.pdf",
+   "sha256": "fabf5ecfbcb1927329bfbf8553c43ffcc2b1debaead363186877de0d6a00b00b",
+   "retrieved": "2026-12-23"
+  },
+  "2013-14": {
+   "title": "Budget at a Glance, Union Budget 2013-14",
+   "url": "https://www.indiabudget.gov.in/budget2013-2014/ub2013-14/bag/bag1.pdf",
+   "sha256": "83a8f93c10790f06f8a484c108a7c86ad8bc115c4ef2106a92728db4f8d408b2",
+   "retrieved": "2026-12-23"
+  },
+  "2014-15": {
+   "title": "Budget at a Glance, Union Budget 2014-15",
+   "url": "https://www.indiabudget.gov.in/budget2014-2015/ub2014-15/bag/bag1.pdf",
+   "sha256": "1bf97f0fc365041c34e2b3206e4815960ee5c645be22c02ac7fad92c0c0b68df",
+   "retrieved": "2026-12-23"
+  },
+  "2015-16": {
+   "title": "Budget at a Glance, Union Budget 2015-16",
+   "url": "https://www.indiabudget.gov.in/budget2015-2016/ub2015-16/bag/bag1.pdf",
+   "sha256": "aad004d519d555599cbafe3da18af08538f31a8a1e01362b2bb98965f5d88912",
+   "retrieved": "2026-12-23"
+  },
+  "2016-17": {
+   "title": "Budget at a Glance, Union Budget 2016-17",
+   "url": "https://www.indiabudget.gov.in/budget2016-2017/ub2016-17/bag/bag11.pdf",
+   "sha256": "85f2e904fc2d6280cee31d457606d3bf421673600af527f8c8b62662f90041f1",
+   "retrieved": "2026-12-23"
+  },
+  "2017-18": {
+   "title": "Budget at a Glance, Union Budget 2017-18",
+   "url": "https://www.indiabudget.gov.in/budget2017-2018/ub2017-18/bag/bag1.pdf",
+   "sha256": "c217dc71043865d2f78d080cc5e875f3569687e23c0008d71ea1df45ee524e67",
+   "retrieved": "2026-12-23"
+  },
+  "2018-19": {
+   "title": "Budget at a Glance, Union Budget 2018-19",
+   "url": "https://www.indiabudget.gov.in/budget2018-2019/ub2018-19/bag/bag1.pdf",
+   "sha256": "0d3b2c1904cf2c9af52956eb42556a23c1cfce4a8e813cb42839e58397249a91",
+   "retrieved": "2026-12-23"
+  },
+  "2019-20": {
+   "title": "Budget at a Glance, Union Budget 2019-20",
+   "url": "https://www.indiabudget.gov.in/budget2019-20/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "81e8ab5b98e7b497b2b30c7e592c70c35bb33e04f2c21cecbc10b212d9273dcf",
+   "retrieved": "2026-12-23"
+  },
+  "2020-21": {
+   "title": "Budget at a Glance, Union Budget 2020-21",
+   "url": "https://www.indiabudget.gov.in/budget2020-21/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "1f2eba79d60e40e928abc4068b4d3b4929940efadfa0b3bfa62f6c0acb8c3dff",
+   "retrieved": "2026-12-23"
+  },
+  "2021-22": {
+   "title": "Budget at a Glance, Union Budget 2021-22",
+   "url": "https://www.indiabudget.gov.in/budget2021-22/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "89bb053ce6c312e025bbbd25cf9ffff82cf5a014642bac3132fc79b3968153ae",
+   "retrieved": "2026-12-23"
+  },
+  "2022-23": {
+   "title": "Budget at a Glance, Union Budget 2022-23",
+   "url": "https://www.indiabudget.gov.in/budget2022-23/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "9ad916187020c7e3a6d7e03da439ca6720b662bc1ac6261323b97091d954078e",
+   "retrieved": "2026-12-23"
+  },
+  "2023-24": {
+   "title": "Budget at a Glance, Union Budget 2023-24",
+   "url": "https://www.indiabudget.gov.in/budget2023-24/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "a388738767dfd6582bc46e5d3324094e2fc995e883a90b151af5c9c0e204e052",
+   "retrieved": "2026-12-23"
+  },
+  "2024-25": {
+   "title": "Budget at a Glance, Union Budget 2024-25",
+   "url": "https://www.indiabudget.gov.in/budget2024-25/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "356fb4c90cc919ff578373c6dfc56e3115be2e6f49cc22a42f62094aae0b772d",
+   "retrieved": "2026-12-23"
+  },
+  "2025-26": {
+   "title": "Budget at a Glance, Union Budget 2025-26",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "eb49127d4b774a1c6cfa6076f56f0dc64cbff308c29ef1e598f3f042c6ceab0e",
+   "retrieved": "2026-12-23"
+  },
+  "2026-27": {
+   "title": "Budget at a Glance, Union Budget 2026-27",
+   "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf",
+   "sha256": "9b6e8f27d7f8b980e029e15bb43b93b80e89b88f825cd662e4d2b32ee2803d53",
+   "retrieved": "2026-12-23"
+  }
+ },
+ "series": [
+  {
+   "year": "2005-06",
+   "estimate": "actual",
+   "expenditure": 506123,
+   "revenueReceipts": 347462,
+   "loanRecoveries": 10645,
+   "otherCapitalReceipts": 1581,
+   "fiscalDeficit": 146435,
+   "fiscalDeficitPctGDP": 4.1,
+   "revenueDeficitPctGDP": 2.6,
+   "budget": "2007-08"
+  },
+  {
+   "year": "2006-07",
+   "estimate": "actual",
+   "expenditure": 583387,
+   "revenueReceipts": 434387,
+   "loanRecoveries": 5893,
+   "otherCapitalReceipts": 534,
+   "fiscalDeficit": 142573,
+   "fiscalDeficitPctGDP": 3.5,
+   "revenueDeficitPctGDP": 1.9,
+   "budget": "2008-09"
+  },
+  {
+   "year": "2007-08",
+   "estimate": "actual",
+   "expenditure": 712671,
+   "revenueReceipts": 541864,
+   "loanRecoveries": 5100,
+   "otherCapitalReceipts": 38795,
+   "fiscalDeficit": 126912,
+   "fiscalDeficitPctGDP": 2.7,
+   "revenueDeficitPctGDP": 1.1,
+   "budget": "2009-10"
+  },
+  {
+   "year": "2008-09",
+   "estimate": "actual",
+   "expenditure": 883956,
+   "revenueReceipts": 540259,
+   "loanRecoveries": 6139,
+   "otherCapitalReceipts": 566,
+   "fiscalDeficit": 336992,
+   "fiscalDeficitPctGDP": 6.0,
+   "revenueDeficitPctGDP": 4.5,
+   "budget": "2010-11"
+  },
+  {
+   "year": "2009-10",
+   "estimate": "actual",
+   "expenditure": 1024487,
+   "revenueReceipts": 572811,
+   "loanRecoveries": 8613,
+   "otherCapitalReceipts": 24581,
+   "fiscalDeficit": 418482,
+   "fiscalDeficitPctGDP": 6.4,
+   "revenueDeficitPctGDP": 5.2,
+   "budget": "2011-12"
+  },
+  {
+   "year": "2010-11",
+   "estimate": "actual",
+   "expenditure": 1197328,
+   "revenueReceipts": 788471,
+   "loanRecoveries": 12420,
+   "otherCapitalReceipts": 22846,
+   "fiscalDeficit": 373591,
+   "fiscalDeficitPctGDP": 4.9,
+   "revenueDeficitPctGDP": 3.3,
+   "budget": "2012-13"
+  },
+  {
+   "year": "2011-12",
+   "estimate": "actual",
+   "expenditure": 1304365,
+   "revenueReceipts": 751437,
+   "loanRecoveries": 18850,
+   "otherCapitalReceipts": 18088,
+   "fiscalDeficit": 515990,
+   "fiscalDeficitPctGDP": 5.7,
+   "revenueDeficitPctGDP": 4.4,
+   "budget": "2013-14"
+  },
+  {
+   "year": "2012-13",
+   "estimate": "actual",
+   "expenditure": 1410372,
+   "revenueReceipts": 879232,
+   "loanRecoveries": 15060,
+   "otherCapitalReceipts": 25890,
+   "fiscalDeficit": 490190,
+   "fiscalDeficitPctGDP": 4.8,
+   "revenueDeficitPctGDP": 3.6,
+   "budget": "2014-15"
+  },
+  {
+   "year": "2013-14",
+   "estimate": "actual",
+   "expenditure": 1559447,
+   "revenueReceipts": 1014724,
+   "loanRecoveries": 12497,
+   "otherCapitalReceipts": 29368,
+   "fiscalDeficit": 502858,
+   "fiscalDeficitPctGDP": 4.4,
+   "revenueDeficitPctGDP": 3.1,
+   "budget": "2015-16"
+  },
+  {
+   "year": "2014-15",
+   "estimate": "actual",
+   "expenditure": 1663673,
+   "revenueReceipts": 1101472,
+   "loanRecoveries": 13738,
+   "otherCapitalReceipts": 37737,
+   "fiscalDeficit": 510725,
+   "fiscalDeficitPctGDP": 4.1,
+   "revenueDeficitPctGDP": 2.9,
+   "budget": "2016-17"
+  },
+  {
+   "year": "2015-16",
+   "estimate": "actual",
+   "expenditure": 1790783,
+   "revenueReceipts": 1195025,
+   "loanRecoveries": 20835,
+   "otherCapitalReceipts": 42132,
+   "fiscalDeficit": 532791,
+   "fiscalDeficitPctGDP": 3.9,
+   "revenueDeficitPctGDP": 2.5,
+   "budget": "2017-18"
+  },
+  {
+   "year": "2016-17",
+   "estimate": "actual",
+   "expenditure": 1975194,
+   "revenueReceipts": 1374203,
+   "loanRecoveries": 17630,
+   "otherCapitalReceipts": 47743,
+   "fiscalDeficit": 535618,
+   "fiscalDeficitPctGDP": 3.5,
+   "revenueDeficitPctGDP": 2.1,
+   "budget": "2018-19"
+  },
+  {
+   "year": "2017-18",
+   "estimate": "actual",
+   "expenditure": 2141973,
+   "revenueReceipts": 1435233,
+   "loanRecoveries": 15633,
+   "otherCapitalReceipts": 100045,
+   "fiscalDeficit": 591062,
+   "fiscalDeficitPctGDP": 3.5,
+   "revenueDeficitPctGDP": 2.6,
+   "budget": "2019-20"
+  },
+  {
+   "year": "2018-19",
+   "estimate": "actual",
+   "expenditure": 2315113,
+   "revenueReceipts": 1552916,
+   "loanRecoveries": 18052,
+   "otherCapitalReceipts": 94727,
+   "fiscalDeficit": 649418,
+   "fiscalDeficitPctGDP": 3.4,
+   "revenueDeficitPctGDP": 2.4,
+   "budget": "2020-21"
+  },
+  {
+   "year": "2019-20",
+   "estimate": "actual",
+   "expenditure": 2686330,
+   "revenueReceipts": 1684059,
+   "loanRecoveries": 18316,
+   "otherCapitalReceipts": 50304,
+   "fiscalDeficit": 933651,
+   "fiscalDeficitPctGDP": 4.6,
+   "revenueDeficitPctGDP": 3.3,
+   "budget": "2021-22"
+  },
+  {
+   "year": "2020-21",
+   "estimate": "actual",
+   "expenditure": 3509836,
+   "revenueReceipts": 1633920,
+   "loanRecoveries": 19729,
+   "otherCapitalReceipts": 37897,
+   "fiscalDeficit": 1818291,
+   "fiscalDeficitPctGDP": 9.2,
+   "revenueDeficitPctGDP": 7.3,
+   "budget": "2022-23"
+  },
+  {
+   "year": "2021-22",
+   "estimate": "actual",
+   "expenditure": 3793801,
+   "revenueReceipts": 2169905,
+   "loanRecoveries": 24737,
+   "otherCapitalReceipts": 14638,
+   "fiscalDeficit": 1584521,
+   "fiscalDeficitPctGDP": 6.7,
+   "revenueDeficitPctGDP": 4.4,
+   "budget": "2023-24"
+  },
+  {
+   "year": "2022-23",
+   "estimate": "actual",
+   "expenditure": 4193157,
+   "revenueReceipts": 2383206,
+   "loanRecoveries": 26161,
+   "otherCapitalReceipts": 46035,
+   "fiscalDeficit": 1737755,
+   "fiscalDeficitPctGDP": 6.4,
+   "revenueDeficitPctGDP": 4.0,
+   "budget": "2024-25"
+  },
+  {
+   "year": "2023-24",
+   "estimate": "actual",
+   "expenditure": 4443447,
+   "revenueReceipts": 2729036,
+   "loanRecoveries": 26646,
+   "otherCapitalReceipts": 33122,
+   "fiscalDeficit": 1654643,
+   "fiscalDeficitPctGDP": 5.6,
+   "revenueDeficitPctGDP": 2.6,
+   "budget": "2025-26"
+  },
+  {
+   "year": "2024-25",
+   "estimate": "revised",
+   "expenditure": 4716487,
+   "revenueReceipts": 3087960,
+   "loanRecoveries": 26000,
+   "otherCapitalReceipts": 33000,
+   "fiscalDeficit": 1569527,
+   "fiscalDeficitPctGDP": 4.8,
+   "revenueDeficitPctGDP": 1.9,
+   "budget": "2025-26"
+  },
+  {
+   "year": "2025-26",
+   "estimate": "budget",
+   "expenditure": 5065345,
+   "revenueReceipts": 3420409,
+   "loanRecoveries": 29000,
+   "otherCapitalReceipts": 47000,
+   "fiscalDeficit": 1568936,
+   "fiscalDeficitPctGDP": 4.4,
+   "revenueDeficitPctGDP": 1.5,
+   "budget": "2025-26"
+  },
+  {
+   "year": "2024-25",
+   "estimate": "actual",
+   "expenditure": 4652867,
+   "revenueReceipts": 3036619,
+   "loanRecoveries": 24617,
+   "otherCapitalReceipts": 17202,
+   "fiscalDeficit": 1574431,
+   "fiscalDeficitPctGDP": 4.8,
+   "revenueDeficitPctGDP": 1.7,
+   "budget": "2026-27"
+  },
+  {
+   "year": "2025-26",
+   "estimate": "revised",
+   "expenditure": 4964842,
+   "revenueReceipts": 3342323,
+   "loanRecoveries": 30190,
+   "otherCapitalReceipts": 33837,
+   "fiscalDeficit": 1558492,
+   "fiscalDeficitPctGDP": 4.4,
+   "revenueDeficitPctGDP": 1.5,
+   "budget": "2026-27"
+  },
+  {
+   "year": "2026-27",
+   "estimate": "budget",
+   "expenditure": 5347315,
+   "revenueReceipts": 3533150,
+   "loanRecoveries": 38397,
+   "otherCapitalReceipts": 80000,
+   "fiscalDeficit": 1695768,
+   "fiscalDeficitPctGDP": 4.3,
+   "revenueDeficitPctGDP": 1.5,
+   "budget": "2026-27"
+  }
+ ]
+}
