@@ -28,6 +28,14 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | `budget/budget-vs-actual.json` | `pipeline/src/extract/budget/` | Expenditure Profile, Statement 3A of each Budget | 10 ministries x 8 FYs | Annual: Union Budget (Feb 1) |
 | `budget/income-tax.json` | `pipeline/src/extract/budget/` | Income Tax Department rate pages | Tax year 2026-27 | Annual: Finance Act |
 
+**Changing the budget year.** `BUDGET_YEARS` and `src/lib/budgetYear.ts` move the data paths and most labels. These still need a hand edit each year:
+
+- `public/data/budget/<year>/glossary.json` (hand-written; the glossary page and search fail without it)
+- `public/data/questions.json`, `public/llms.txt`, `public/sitemap.xml`, `public/locales/`, `index.html`
+- `src/lib/storyKitConfigs/budget-breakdown.ts`, `src/lib/lessonPlanConfigs/`, `src/lib/topicConfigs/`, and the budget text in `HubPage.tsx`, `JournalistsPage.tsx` and `MethodologyPage.tsx`
+- `scripts/inject-og.mjs`, and `scripts/generate-og.mjs` for the share image
+- the budget path in `.github/workflows/data-freshness-monitor.yml`
+
 ### Economy Domain
 
 | Constant | File | Source | Data Vintage | Update Trigger |
