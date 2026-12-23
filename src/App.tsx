@@ -257,7 +257,8 @@ export default function App() {
   // always fresh when the user navigates away (click or browser back).
   useEffect(() => {
     let ticking = false;
-    const key = location.key;
+    // The first page of every visit has the same key, so the path tells them apart
+    const key = location.key + location.pathname;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
@@ -268,7 +269,7 @@ export default function App() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [location.key]);
+  }, [location.key, location.pathname]);
 
   // On route change: restore scroll for POP (back/forward), scroll to top for PUSH
   useEffect(() => {
@@ -277,13 +278,17 @@ export default function App() {
 
     // Browser back/forward (POP): restore saved scroll position
     if (navigationType === 'POP') {
-      const saved = getSavedScrollPosition(location.key);
+      const saved = getSavedScrollPosition(location.key + location.pathname);
       if (saved !== null) {
-        // Delay so the lazy-loaded page has rendered
-        const timer = setTimeout(() => {
+        // Wait until the page's data has loaded and it is tall enough, for up to 3 seconds
+        let tries = 0;
+        const timer = setInterval(() => {
+          const tall = document.documentElement.scrollHeight - window.innerHeight >= saved;
+          if (!tall && ++tries < 30) return;
+          clearInterval(timer);
           window.scrollTo(0, saved);
         }, 100);
-        return () => clearTimeout(timer);
+        return () => clearInterval(timer);
       }
     }
 
