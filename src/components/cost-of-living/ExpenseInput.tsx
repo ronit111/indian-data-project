@@ -75,7 +75,7 @@ export function ExpenseInput() {
                     onChange={(e) =>
                       setExpenseAmount(exp.id, Math.max(0, Number(e.target.value)))
                     }
-                    className="w-28 px-2 py-1.5 rounded text-xs font-mono text-right outline-none"
+                    className="w-28 px-2 py-1.5 rounded text-xs font-mono text-right"
                     style={{
                       background: 'var(--bg-void)',
                       border: 'var(--border-subtle)',

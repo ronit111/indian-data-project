@@ -41,7 +41,9 @@ function extent(values: number[], pad: number, zero: boolean): [number, number] 
   const max = Math.max(...values);
   const room = (max - min || Math.abs(max) || 1) * pad;
   // Values that cannot go below zero never get a negative axis
-  return [min >= 0 && (zero || min - room < 0) ? 0 : min - room, max + room];
+  // Shares of a whole stop at 100, so their axis does too
+  const high = max <= 100 && max + room > 100 ? 100 : max + room;
+  return [min >= 0 && (zero || min - room < 0) ? 0 : min - room, high];
 }
 
 /** Lines and shaded areas over time. LineChart and AreaChart are both thin wrappers over this. */
@@ -62,12 +64,17 @@ export function TimeChart({
   const right = series.filter((s) => s.rightAxis);
   const seriesUnit = (s: TimeSeries) => s.unit ?? unit;
   const period = periodFormatter(years);
+  // The caption above the axis already names the unit, so labels on the lines don't repeat it
+  const labelUnit = (s: TimeSeries) => {
+    const u = seriesUnit(s);
+    return u && u === unit ? (u.startsWith('%') ? '%' : '') : u;
+  };
 
   // ── Labels at the end of each line: its name and latest value
   const ends = series.filter((s) => s.data.length).map((s) => {
     const last = s.data[s.data.length - 1];
     const stale = last.year !== years[years.length - 1];
-    const value = withUnit(formatValue(last.value), seriesUnit(s)) + (stale ? ` (${period(last.year)})` : '');
+    const value = withUnit(formatValue(last.value), labelUnit(s)) + (stale ? ` (${period(last.year)})` : '');
     return { s, last, value };
   });
   const showNames = !narrow && series.length > 1;
@@ -149,7 +156,6 @@ export function TimeChart({
           {band && (
             <g style={fade(200)}>
               <rect x={0} width={innerW} y={yScale(band.upper)} height={yScale(band.lower) - yScale(band.upper)} fill={band.color} fillOpacity={0.14} />
-              <text x={6} y={yScale(band.upper) - 6} fontSize={TICK} fontFamily={CHART_FONT} fill={band.color}>{band.label}</text>
             </g>
           )}
           {yTicks.map((t) => (
@@ -194,6 +200,10 @@ export function TimeChart({
               </g>
             );
           })}
+
+          {band && (
+            <text x={6} y={yScale(band.upper) - 6} fontSize={TICK} fontFamily={CHART_FONT} fill={band.color} stroke="var(--ground)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" style={fade(200)}>{band.label}</text>
+          )}
 
           {endLabels && blocks.map((b, i) => {
             const anchorY = scaleFor(b.s)(b.last.value);

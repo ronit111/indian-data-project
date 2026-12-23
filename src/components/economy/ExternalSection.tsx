@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { AreaChart, type AreaSeries, type OverlayLine } from '../viz/AreaChart.tsx';
+import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { ExternalData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
@@ -11,7 +11,7 @@ interface ExternalSectionProps {
 export function ExternalSection({ external }: ExternalSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
-  const areaSeries: AreaSeries[] = useMemo(() => [
+  const tradeSeries: LineSeries[] = useMemo(() => [
     {
       id: 'exports',
       name: 'Exports (% GDP)',
@@ -26,13 +26,12 @@ export function ExternalSection({ external }: ExternalSectionProps) {
     },
   ], [external]);
 
-  const overlay: OverlayLine = useMemo(() => ({
+  const balance: LineSeries[] = useMemo(() => [{
     id: 'cad',
     name: 'Current Account Deficit',
     color: 'var(--gold)',
     data: external.series.map((d) => ({ year: d.year, value: d.cadPctGDP })),
-    unit: '% GDP',
-  }), [external]);
+  }], [external]);
 
   return (
     <section ref={ref} id="external" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -53,14 +52,13 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/external" data={external}>
-          <AreaChart
-          series={areaSeries}
-          overlay={overlay}
-          isVisible={isVisible}
-          formatValue={(v) => v.toFixed(1)}
-          unit="% GDP"
-        />
+          <LineChart series={tradeSeries} isVisible={isVisible} formatValue={(v) => v.toFixed(1)} unit="% GDP" />
         </ChartActionsWrapper>
+
+        <div className="mt-10">
+          <p className="text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Current Account Deficit (% GDP). Below zero, India pays out more than it earns.</p>
+          <LineChart series={balance} isVisible={isVisible} formatValue={(v) => v.toFixed(1)} unit="%" referenceLine={0} height={260} />
+        </div>
 
         {/* Forex reserves callout */}
         <p className="mt-6 text-xl font-bold">

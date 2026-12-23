@@ -37,7 +37,19 @@ export function SourceChain({
   const figure = useProvenance(domain, year, figureKey);
   const [pinned, setPinned] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
+  const popRef = useRef<HTMLSpanElement>(null);
   const popId = useId();
+
+  /** Slide the popover sideways so all of it stays on screen, wherever the figure sits. */
+  const keepOnScreen = () => {
+    const pop = popRef.current;
+    if (!pop) return;
+    pop.style.marginLeft = '0px';
+    const box = pop.getBoundingClientRect();
+    const edge = 12;
+    const shift = Math.max(edge - box.left, Math.min(0, document.documentElement.clientWidth - edge - box.right));
+    pop.style.marginLeft = `${shift}px`;
+  };
 
   // Tap-to-pin: close on any outside click / Escape
   useEffect(() => {
@@ -64,13 +76,14 @@ export function SourceChain({
   const documentStep = figure.chain.find((s) => s.kind === 'document');
 
   return (
-    <span ref={rootRef} className={`source-chain group relative inline-block ${className}`}>
+    <span ref={rootRef} className={`source-chain group relative inline-block ${className}`} onPointerEnter={keepOnScreen}>
       <button
         type="button"
         aria-expanded={pinned}
         aria-describedby={popId}
         onClick={(e) => {
           e.stopPropagation();
+          keepOnScreen();
           setPinned((p) => !p);
         }}
         className="source-chain-trigger cursor-help border-0 bg-transparent p-0 font-inherit text-inherit"
@@ -85,9 +98,10 @@ export function SourceChain({
 
       <span
         id={popId}
+        ref={popRef}
         role="tooltip"
         aria-hidden={!pinned}
-        className={`source-chain-pop pointer-events-none absolute left-1/2 z-30 w-80 -translate-x-1/2 rounded-xl px-5 py-4 text-left opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:opacity-100 ${
+        className={`source-chain-pop pointer-events-none absolute left-1/2 z-30 w-80 -translate-x-1/2 rounded-xl px-5 py-4 text-left opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 ${
  pinned ? 'pointer-events-auto opacity-100' : ''
  } ${placement === 'top' ? 'bottom-full mb-3' : 'top-full mt-3'}`}
         style={{

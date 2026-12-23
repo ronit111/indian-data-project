@@ -49,7 +49,6 @@ export function StateSelector({ className = '', size = 'md', showLabel = true, v
           background: 'var(--bg-raised)',
           border: 'var(--border-subtle)',
           color: selectedStateId ? 'var(--text-primary)' : 'var(--text-muted)',
-          outline: 'none',
         }}
       >
         <option value="">Select your state</option>

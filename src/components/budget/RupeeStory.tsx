@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { BudgetSummary, ReceiptsData, TreemapData } from '../../lib/data/schema.ts';
-import { allocatePaise, layoutScenes, type Cluster } from '../../lib/rupee.ts';
+import { allocatePaise, layoutScenes, type PaiseRow } from '../../lib/rupee.ts';
 import { getChartEntry } from '../../lib/chartRegistry.ts';
 import { formatIndianNumber, formatRsCrore } from '../../lib/format.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -124,10 +124,10 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
 
   const pickedId = picked?.step === active ? picked.id : null;
   const focusId = pickedId ?? (active === 'interest' ? 'interest-payments' : null);
-  const pickedCluster = scene.clusters.find((c) => c.id === pickedId);
+  const pickedRow = scene.rows.find((c) => c.id === pickedId);
 
-  // Which cluster each paisa belongs to in this scene, in dot order
-  const owner = scene.clusters.flatMap((c) => Array.from({ length: c.paise }, () => c.id));
+  // Which row each paisa belongs to in this scene, in dot order
+  const owner = scene.rows.flatMap((c) => Array.from({ length: c.paise }, () => c.id));
   const showDebt = active === 'deficit' || active === 'revenue';
 
   const chart = active === 'revenue'
@@ -136,7 +136,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
       ? { key: 'budget/expenditure', data: treemap as unknown }
       : { key: 'budget/deficit', data: summary as unknown };
 
-  const detail = (c: Cluster) => `${c.name}: ${c.paise} paise of every rupee, ${formatRsCrore(c.amount)}`;
+  const detail = (c: PaiseRow) => `${c.name}: ${c.paise} paise of every rupee, ${formatRsCrore(c.amount)}`;
 
   return (
     <section className="rupee" aria-label="One rupee of the Union Budget">
@@ -165,30 +165,15 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                     />
                   );
                 })}
-                {scene.clusters.map((c) => (
+                {scene.rows.map((c) => (
                   <g key={`${active}-${c.id}`} className="rupee-label" style={{ opacity: focusId && focusId !== c.id ? 0.7 : 1 }}>
-                    {c.row ? (
-                      <>
-                        <text x={0} y={c.labelY} fill="var(--ink)" fontSize={14}>{c.name}</text>
-                        <text x={w} y={c.labelY} textAnchor="end" fill="var(--ink)" fontSize={14} fontWeight={700}>{`${c.paise} paise`}</text>
-                      </>
-                    ) : (
-                      <>
-                        <text x={c.cx} y={c.labelY} textAnchor="middle" fill="var(--ink)" fontSize={layout.type.paise} fontWeight={700}>
-                          {`${c.paise} paise`}
-                        </text>
-                        {c.lines.map((line, i) => (
-                          <text key={i} x={c.cx} y={c.labelY + layout.type.line * (i + 1)} textAnchor="middle" fill="var(--ink)" fontSize={layout.type.name} fillOpacity={0.9}>
-                            {line}
-                          </text>
-                        ))}
-                      </>
-                    )}
+                    <text x={0} y={c.textY} fill="var(--ink)" fontSize={layout.font}>{c.name}</text>
+                    <text x={w} y={c.textY} textAnchor="end" fill="var(--ink)" fontSize={layout.font} fontWeight={700}>{`${c.paise} paise`}</text>
                   </g>
                 ))}
               </svg>
             </ChartActionsWrapper>
-            {scene.clusters.map((c) => (
+            {scene.rows.map((c) => (
               <button
                 key={`${active}-${c.id}`}
                 type="button"
@@ -205,9 +190,9 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
             ))}
           </div>
           <p className="rupee-readout" aria-hidden="true">
-            {pickedCluster
-              ? <><strong>{pickedCluster.name}</strong>{` ${formatRsCrore(pickedCluster.amount)}`}</>
-              : scene.clusters.length > 0 ? 'Pick a group to see it in crore' : ''}
+            {pickedRow
+              ? <><strong>{pickedRow.name}</strong>{` ${formatRsCrore(pickedRow.amount)}`}</>
+              : scene.rows.length > 0 ? 'Pick a group to see it in crore' : ''}
           </p>
         </div>
 

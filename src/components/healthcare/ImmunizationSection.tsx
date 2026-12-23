@@ -28,7 +28,8 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
       series.push({
         id: 'measles',
         name: 'Measles',
-        color: 'var(--rose-light)',
+        color: 'var(--text-secondary)',
+        dashed: true,
         data: data.measlesTimeSeries,
       });
     }

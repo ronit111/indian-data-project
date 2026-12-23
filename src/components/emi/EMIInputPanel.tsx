@@ -112,7 +112,7 @@ export function EMIInputPanel({ effectiveRate, repoRate, spread }: EMIInputPanel
               step={0.05}
               value={customRate}
               onChange={(e) => setCustomRate(Number(e.target.value))}
-              className="w-20 px-2 py-1 rounded text-xs font-mono outline-none"
+              className="w-20 px-2 py-1 rounded text-xs font-mono"
               style={{ background: 'var(--bg-void)', border: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               aria-label="Custom interest rate"
             />

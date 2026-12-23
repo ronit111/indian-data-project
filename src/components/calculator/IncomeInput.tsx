@@ -120,7 +120,7 @@ export function IncomeInput() {
                     value={oldRegimeDeductions === 0 ? '' : formatIndianNumber(oldRegimeDeductions)}
                     onChange={handleDeductionsChange}
                     placeholder="0"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg font-mono text-sm outline-none transition-colors"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-lg font-mono text-sm transition-colors"
                     style={{
                       background: 'var(--bg-void)',
                       color: 'var(--text-primary)',

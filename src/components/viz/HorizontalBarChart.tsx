@@ -121,6 +121,10 @@ export function HorizontalBarChart({
               {bars.map((v, k) => {
                 const by = barsTop + k * step;
                 const w = Math.abs(x(v) - zero);
+                // A value that would sit across the target mark starts just past it instead
+                const after = x(v) + 7;
+                const tx = target ? x(target.value) : -1;
+                const valueX = after < tx + 7 && after + textWidth(show(v), LABEL, 700) > tx - 4 ? tx + 7 : after;
                 return (
                   <g key={k}>
                     <rect
@@ -132,7 +136,7 @@ export function HorizontalBarChart({
                     />
                     {inlineValue && (
                       <text
-                        x={v < 0 ? x(v) - 7 : x(v) + 7} y={by + barH / 2} dy="0.35em" textAnchor={v < 0 ? 'end' : 'start'}
+                        x={v < 0 ? x(v) - 7 : valueX} y={by + barH / 2} dy="0.35em" textAnchor={v < 0 ? 'end' : 'start'}
                         fontSize={LABEL} fontWeight={k === 0 ? 700 : 400} fontFamily={CHART_FONT}
                         fill={k === 0 ? 'var(--text-primary)' : 'var(--text-secondary)'} style={{ ...TABULAR, ...fade(i) }}
                       >

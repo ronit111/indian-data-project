@@ -25,7 +25,7 @@ export function StoryOpening({ domain, title, figure, figureKey, year, caption, 
         <p className="opening-number" data-long={figure.length > 7 || undefined}>
           {figureKey
             ? <SourceChain domain={domain} year={year} figureKey={figureKey} placement="bottom">{figure}</SourceChain>
-            : figure}
+            : <span className="opening-value">{figure}</span>}
           <span>{caption}</span>
         </p>
         <p className="opening-lede">{lede}</p>

@@ -90,7 +90,6 @@ export default function HealthcareExplorePage() {
     return activeIndicator.states
       .filter((s) => s.value > 0)
       .sort((a, b) => b.value - a.value)
-      .slice(0, 25)
       .map((s) => ({
         id: s.id,
         label: s.name,
