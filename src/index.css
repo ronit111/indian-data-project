@@ -130,6 +130,13 @@
     overflow-x: hidden;
   }
 
+  /* Hidden data tables and popovers must not widen the page: on phones that pushed
+     the search button and bottom menu off-screen. `clip` keeps sticky working. */
+  #main-content {
+    position: relative;
+    overflow-x: clip;
+  }
+
   /* Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
@@ -523,5 +530,20 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Source popover on phones ────────────────────────────────── */
+/* Unlayered on purpose: it has to beat the positioning utilities. Anchored to the
+   figure it ran off the side of the screen, so phones get a sheet instead. */
+@media (max-width: 767px) {
+  .source-chain-pop {
+    position: fixed;
+    inset: auto 12px 128px 12px;
+    width: auto;
+    margin: 0;
+    translate: none;
+    max-height: 60svh;
+    overflow-y: auto;
   }
 }

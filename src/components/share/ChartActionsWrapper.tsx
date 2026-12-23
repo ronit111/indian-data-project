@@ -16,6 +16,8 @@ interface ChartActionsWrapperProps {
   registryKey: string;
   /** Domain data to pass to toTabular/heroStat */
   data: unknown;
+  /** Set false when the page already renders this chart's data table itself */
+  srTable?: boolean;
   children: ReactNode;
 }
 
@@ -40,7 +42,7 @@ function scheduleSrTableElection(registryKey: string) {
   });
 }
 
-export function ChartActionsWrapper({ registryKey, data, children }: ChartActionsWrapperProps) {
+export function ChartActionsWrapper({ registryKey, data, srTable = true, children }: ChartActionsWrapperProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [hovered, setHovered] = useState(false);
@@ -52,6 +54,7 @@ export function ChartActionsWrapper({ registryKey, data, children }: ChartAction
   const [ownsTable, setOwnsTable] = useState(false);
 
   useEffect(() => {
+    if (!srTable) return;
     const claimant: SrTableClaimant = { id: instanceId.current!, setOwns: setOwnsTable };
     const claimants = srTableClaimants.get(registryKey) ?? [];
     claimants.push(claimant);
@@ -65,7 +68,7 @@ export function ChartActionsWrapper({ registryKey, data, children }: ChartAction
       if (list.length === 0) srTableClaimants.delete(registryKey);
       else scheduleSrTableElection(registryKey);
     };
-  }, [registryKey]);
+  }, [registryKey, srTable]);
 
   const handleMobileTap = useCallback(() => {
     if (!svgRef.current && containerRef.current) {
@@ -146,7 +149,7 @@ export function ChartActionsWrapper({ registryKey, data, children }: ChartAction
 
       {/* Screen-reader-only data table: the chart's data made accessible to
           assistive tech and crawlers. Built from the registry's toTabular(). */}
-      {ownsTable && accessibleTable && (
+      {srTable && ownsTable && accessibleTable && (
         <table className="sr-only">
           <caption>{entry.title} — data table. Source: {entry.source}</caption>
           <thead>

@@ -1,0 +1,100 @@
+/* Anek Latin (Ek Type, OFL), cut down to the characters this story uses */
+@font-face {
+  font-family: 'Anek Story';
+  src: url('../../assets/fonts/anek-story.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Story';
+  src: url('../../assets/fonts/anek-story-rupee.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
+/* The budget story is bound in the red cloth of a bahi-khata, the account book
+   the Union Budget is carried in. Set on <html>, so header and footer follow. */
+:root[data-story='budget'] {
+  --bg-void: #1c070c;
+  --bg-surface: #280c13;
+  --bg-raised: #3a141d;
+  --bg-hover: #4d1d28;
+  --bg-glass: rgba(40, 12, 19, 0.9);
+  --text-primary: #fff3e2;
+  --text-secondary: #dfc6bb;
+  --text-muted: #b5958c;
+  --header-bg: #6d0f1e;
+}
+
+@layer components {
+  .rupee {
+    --cloth: #6d0f1e;
+    --paper: #fff3e2;
+    --turmeric: #ffb52e;
+    --stage-h: 50svh;
+    background: var(--cloth);
+    color: var(--paper);
+    font-family: 'Anek Story', var(--font-body);
+    margin-top: -4rem;
+  }
+  .rupee-grid { max-width: 1320px; margin: 0 auto; }
+
+  .rupee-stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: calc(var(--stage-h) + 4rem);
+    padding: 4.5rem 12px 0;
+    background: var(--cloth);
+    display: flex;
+    flex-direction: column;
+  }
+  .rupee-canvas { position: relative; flex: 1; min-height: 0; }
+  .rupee-svg { display: block; overflow: visible; position: absolute; inset: 0; font-family: 'Anek Story', var(--font-body); }
+  .rupee-dot {
+    transition:
+      transform 900ms var(--ease-in-out),
+      fill-opacity 500ms ease,
+      stroke-width 500ms ease,
+      opacity 300ms ease;
+  }
+  .rupee-label { animation: rupee-label 450ms 750ms ease both; transition: opacity 200ms ease; }
+  .rupee-hit { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 12px; }
+  .rupee-hit:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+  .rupee-readout { height: 1.75rem; margin: 0; text-align: center; font-size: 0.9375rem; color: #f1cfc0; font-variant-numeric: tabular-nums; }
+  .rupee-readout strong { color: var(--paper); }
+
+  .rupee-step { min-height: 78svh; padding: 1.5rem 1.5rem 3rem; scroll-margin-top: calc(var(--stage-h) + 4rem); }
+  .rupee-copy { max-width: 32rem; margin: 0 auto; }
+  .rupee-kicker { font-size: 1.375rem; font-weight: 600; line-height: 1.2; margin: 0 0 0.25rem; }
+  .rupee-figure { font-size: clamp(3rem, 15vw, 6.75rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--turmeric); }
+  .rupee-figure > span:last-child { display: block; font-size: 0.36em; letter-spacing: -0.01em; font-weight: 600; margin-top: 0.2em; }
+  .rupee-title { font-size: clamp(1.75rem, 4.2vw, 3.5rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
+  .rupee-text { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; margin: 0 0 0.75rem; color: #fbe3d3; max-width: 30em; }
+  .rupee-source { font-size: 0.8125rem; line-height: 1.45; margin: 1.25rem 0 0; color: #eabfb0; }
+
+  /* Topic links set their own accent inline; on the red cloth they need to be plain and legible */
+  .rupee-copy a { color: var(--paper) !important; background: none !important; border-color: rgba(255, 243, 226, 0.45) !important; font-size: 0.875rem; }
+
+  .rupee-ledger { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: clamp(1.25rem, 2.2vw, 1.875rem); font-variant-numeric: tabular-nums; }
+  .rupee-ledger th { text-align: left; font-weight: 500; padding: 0.3em 0; }
+  .rupee-ledger td { text-align: right; font-weight: 700; padding: 0.3em 0; }
+  .rupee-ledger tr:last-child > * { border-top: 2px solid var(--paper); }
+  .rupee-key { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--turmeric); margin-right: 0.5em; }
+  .rupee-key-debt { background: none; box-shadow: inset 0 0 0 2px var(--paper); }
+
+  @media (min-width: 1024px) {
+    .rupee-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; padding: 0 3rem; }
+    .rupee-steps { grid-column: 1; grid-row: 1; }
+    .rupee-stage { grid-column: 2; grid-row: 1; height: 100vh; padding: 6rem 0 1.5rem; }
+    .rupee-step { min-height: 100vh; padding: 5rem 0 2rem; display: flex; align-items: center; scroll-margin-top: 0; }
+    .rupee-copy { margin: 0; width: 100%; }
+  }
+}
+
+@keyframes rupee-label { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rupee-dot, .rupee-label { transition-delay: 0ms !important; animation-delay: 0ms !important; }
+}

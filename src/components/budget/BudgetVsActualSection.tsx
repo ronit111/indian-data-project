@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { scaleLinear } from 'd3-scale';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
 import type { BudgetVsActualData } from '../../lib/data/schema.ts';
@@ -75,8 +74,6 @@ export function BudgetVsActualSection({ data }: BudgetVsActualSectionProps) {
   return (
     <section ref={ref} id="budget-vs-actual" className="composition">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

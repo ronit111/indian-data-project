@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 
 function GlowCard({
   to,
@@ -86,8 +85,6 @@ export function CTASection() {
   return (
     <section ref={ref} className="composition">
       <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
-        <SectionNumber number={9} className="mb-6 block text-center" isVisible={isVisible} />
-
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
