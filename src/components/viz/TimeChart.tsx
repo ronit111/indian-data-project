@@ -31,6 +31,8 @@ interface TimeChartProps {
   isVisible: boolean;
   formatValue?: (v: number) => string;
   unit?: string;
+  /** Printed above the axis, and so in the exported image too. Defaults to the unit. */
+  caption?: string;
   ariaLabel: string;
 }
 
@@ -48,7 +50,7 @@ function extent(values: number[], pad: number, zero: boolean): [number, number] 
 
 /** Lines and shaded areas over time. LineChart and AreaChart are both thin wrappers over this. */
 export function TimeChart({
-  series, band, referenceLine, height, isVisible, formatValue = (v) => `${v}`, unit = '%', ariaLabel,
+  series, band, referenceLine, height, isVisible, formatValue = (v) => `${v}`, unit = '%', caption: ownCaption, ariaLabel,
 }: TimeChartProps) {
   const [ref, width] = useChartWidth();
   const tooltip = useTooltip<{ year: string }>();
@@ -85,7 +87,7 @@ export function TimeChart({
   });
 
   const tickUnit = unit === '%' ? '%' : '';
-  const caption = unit && unit !== '%' ? unit : '';
+  const caption = ownCaption ?? (unit && unit !== '%' ? unit : '');
   const top = caption ? 34 : 14;
   const bottom = 34;
   const innerH = H - top - bottom;

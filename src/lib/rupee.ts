@@ -57,14 +57,14 @@ export function wholeRupee(w: number, h: number, spacing: number): Scene {
 }
 
 /** Real pixels: compact on phones, larger where the stage has room. */
-const labelSize = (w: number) => (w < 560 ? 14 : 17);
+const labelSize = (w: number, beside = false) => (w >= 560 ? 17 : beside ? 13 : 14);
 
 /**
  * One row per group, every run of coins starting at the same edge so lengths compare.
  * Coins sit under the name, or beside it (`beside`) where the screen is too short for that.
  */
 function rowsOf(groups: PaiseGroup[], w: number, h: number, spacing: number, beside: boolean): Scene | null {
-  const font = labelSize(w);
+  const font = labelSize(w, beside);
   const text = font + 3;
   const longest = Math.max(...groups.map((g) => g.paise));
   const nameW = beside ? Math.max(...groups.map((g) => g.name.length)) * font * 0.5 + 10 : 0;
@@ -88,12 +88,12 @@ export function layoutScenes(groupSets: PaiseGroup[][], w: number, h: number) {
   // The rows need small coins, so the opening rupee is drawn larger and shrinks once
   const open = Math.min(w, h) / (w < 560 ? 11 : 13);
   const whole = wholeRupee(w, h, open);
-  const base = { openDot: open * 0.43, font: labelSize(w), whole };
+  const base = { openDot: open * 0.43, whole };
   for (const beside of [false, true]) {
     for (let spacing = Math.min(w, h) / 12; spacing > (beside ? 3 : 6); spacing -= 0.25) {
       const scenes = groupSets.map((g) => rowsOf(g.filter((x) => x.paise > 0), w, h, spacing, beside));
-      if (scenes.every((s): s is Scene => s !== null)) return { ...base, dot: spacing * 0.43, scenes };
+      if (scenes.every((s): s is Scene => s !== null)) return { ...base, font: labelSize(w, beside), dot: spacing * 0.43, scenes };
     }
   }
-  return { ...base, dot: open * 0.43, scenes: groupSets.map(() => whole) };
+  return { ...base, font: labelSize(w), dot: open * 0.43, scenes: groupSets.map(() => whole) };
 }

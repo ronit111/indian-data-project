@@ -87,7 +87,7 @@ export function Header() {
           </svg>
         </button>
 
-        <nav className="hidden md:flex items-center gap-2">
+        <nav className="hidden md:flex items-center lg:gap-2">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.to;
             return (
@@ -95,7 +95,7 @@ export function Header() {
                 key={link.to}
                 to={link.to}
                 onClick={(e) => handleNavClick(e, link.to)}
-                className="relative px-4 py-2 text-sm font-medium no-underline rounded-lg transition-colors duration-150 hover:bg-[var(--bg-raised)]"
+                className="relative px-3 lg:px-4 py-2 text-sm font-medium whitespace-nowrap no-underline rounded-lg transition-colors duration-150 hover:bg-[var(--bg-raised)]"
                 style={{
                   color: isActive
                     ? 'var(--text-primary)'

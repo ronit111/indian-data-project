@@ -141,6 +141,6 @@ export async function shareCard(options: ShareCardOptions): Promise<'shared' | '
   link.href = url;
   link.download = filename;
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
   return 'downloaded';
 }

@@ -45,7 +45,7 @@ export default function FindYourSharePage() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="page-x page-work py-10 md:py-14"
+        className="page-x page-work py-10 md:py-14 min-h-screen"
       >
         <SkeletonChart height={200} />
         <div className="grid lg:grid-cols-2 gap-8 mt-8">

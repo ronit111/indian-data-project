@@ -151,6 +151,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                   return (
                     <circle
                       key={i}
+                      r={layout.dot}
                                             fill="var(--mark)"
                       fillOpacity={hollow ? 0 : 1}
                       stroke={hollow ? 'var(--ink)' : 'var(--mark)'}
@@ -271,16 +272,16 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
             <Step id="interest" anchor="spending">
               <h2 className="rupee-title">{`${interest.paise} paise pays interest on old loans`}</h2>
               <p className="rupee-text">
-                {`Taxes and loans go into one account, and this is the largest named thing they pay for: ${formatRsCrore(interest.amount)}. That equals ${Math.round((interest.amount / summary.fiscalDeficit) * 100)}% of what the government will borrow in the same year.`}
+                {`Taxes and loans go into one account. ${model.spending[0].id === interest.id ? 'The largest named thing it pays for is interest' : 'Interest is one of the things it pays for'}: ${formatRsCrore(interest.amount)}. That equals ${Math.round((interest.amount / summary.fiscalDeficit) * 100)}% of what the government will borrow in the same year.`}
               </p>
               <p className="rupee-source">{`Source: Union Budget ${treemap.year}, Expenditure Profile and Budget at a Glance`}</p>
             </Step>
           )}
 
           <Step id="spending" anchor={interest ? undefined : 'spending'}>
-            <h2 className="rupee-title">The rest of the rupee</h2>
+            <h2 className="rupee-title">Where all 100 paise go</h2>
             <p className="rupee-text">
-              The same 100 paise, sorted by where they go.
+              Interest first, then everything else the same rupee pays for.
             </p>
             <p className="rupee-source">{`Source: Union Budget ${treemap.year}, Expenditure Profile. Paise are rounded to add up to 100.`}</p>
           </Step>

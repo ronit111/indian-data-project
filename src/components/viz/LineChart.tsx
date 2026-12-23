@@ -19,6 +19,7 @@ interface LineChartProps {
   isVisible: boolean;
   formatValue?: (v: number) => string;
   unit?: string;
+  caption?: string;
   ariaLabel?: string;
 }
 

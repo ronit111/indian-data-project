@@ -59,6 +59,9 @@
   /* Short phones: give the dots more of the screen so every group keeps its label */
   @media (max-width: 1023px) and (max-height: 700px) { .rupee { --stage-h: 58svh; } }
 
+  /* Tablets held upright: the rows share the text's column */
+  @media (min-width: 640px) and (max-width: 1023px) { .rupee-canvas { width: 100%; max-width: 32rem; margin-inline: auto; } }
+
   /* Side by side on desktops, and on phones held sideways */
   @media (min-width: 1024px), (min-width: 640px) and (max-height: 500px) {
     .rupee-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; padding: 0 3rem; }
@@ -68,8 +71,9 @@
     .rupee-copy { margin: 0; width: 100%; }
   }
   @media (min-width: 640px) and (max-height: 500px) {
-    .rupee-grid { column-gap: 1.5rem; padding: 0 1.25rem; }
+    .rupee-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 1.5rem; padding: 0 1.25rem; }
     .rupee-stage { padding: 4.25rem 0 3.5rem; }
+    .rupee-figure { font-size: min(5.6vw, 3rem); }
     .rupee-readout { height: 1.25rem; }
   }
 }

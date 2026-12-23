@@ -25,5 +25,5 @@ export function downloadCSV(data: TabularData, filename: string): void {
   link.href = url;
   link.download = filename.endsWith('.csv') ? filename : `${filename}.csv`;
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

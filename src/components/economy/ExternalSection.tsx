@@ -56,8 +56,9 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         </ChartActionsWrapper>
 
         <div className="mt-10">
-          <p className="text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Current Account Deficit (% GDP). Below zero, India pays out more than it earns.</p>
-          <LineChart series={balance} isVisible={isVisible} formatValue={(v) => v.toFixed(1)} unit="%" referenceLine={0} height={260} />
+          <ChartActionsWrapper registryKey="economy/external" data={external} srTable={false}>
+            <LineChart series={balance} isVisible={isVisible} formatValue={(v) => v.toFixed(1)} unit="%" caption="Current Account Deficit, % of GDP" referenceLine={0} height={260} />
+          </ChartActionsWrapper>
         </div>
 
         {/* Forex reserves callout */}

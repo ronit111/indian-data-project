@@ -103,6 +103,7 @@ Square, or 4px on controls. Circles are for things being counted.
 
 - **Opening** (`src/components/story`): the number, then its marks. Counts come from the data at runtime.
 - **Charts** (`src/components/viz`): drawn in real pixels from the measured width. Labels sit on the data. Wrap each in `ChartActionsWrapper` so it can be downloaded, linked and embedded.
+- **Counted marks**: one size within a scene, so counts compare. The budget's coins are drawn large for the whole rupee, then shrink once to fit the rows; every row scene shares one size.
 - **Facts** (`.fact-row`): a figure with one line under it.
 - **Share images** (`src/lib/cardStyle.ts`): take the story's own colours.
 - **Motion**: only when data moves or a state changes. Text never waits to appear. With reduced motion on, everything switches at once.
