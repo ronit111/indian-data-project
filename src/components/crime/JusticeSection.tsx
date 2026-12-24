@@ -55,7 +55,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
           </ChartActionsWrapper>
           <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
             Stages 1–3 are police disposals during 2023; stages 4–5 are court disposals the same
-            year, drawn largely from the 1.8 crore cases already pending trial. A same-year
+            year, drawn largely from the {formatCount(data.funnel.totalForTrial)} cases before the courts. A same-year
             cross-section of the system — not one batch of cases tracked end to end.
           </p>
         </div>

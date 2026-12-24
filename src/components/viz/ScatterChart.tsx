@@ -65,7 +65,8 @@ export function ScatterChart({
       const py = y(d.y);
       for (const start of [px + 11, px - 11 - w]) {
         const box: [number, number, number, number] = [start, py - 9, start + w, py + 9];
-        const free = start >= 0 && start + w <= innerW && boxes.every((b) => box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]);
+        const clearOfDots = data.every((o) => o.id === d.id || x(o.x) + 7 < box[0] || x(o.x) - 7 > box[2] || y(o.y) + 7 < box[1] || y(o.y) - 7 > box[3]);
+        const free = clearOfDots && start >= 0 && start + w <= innerW && boxes.every((b) => box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]);
         if (free) { boxes.push(box); return [{ id: d.id, x: start, y: py, text: d.label }]; }
       }
       return [];
