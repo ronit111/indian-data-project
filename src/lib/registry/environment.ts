@@ -36,7 +36,7 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'forest-cover',
-  title: 'Forest Cover — India\'s Green Balance Sheet',
+  title: 'Forest area as a share of India\'s land',
   source: 'World Bank, ISFR 2023',
   accentColor: ACCENT,
   dataFiles: [`${base}/forest.json`],
@@ -44,7 +44,7 @@ registerChart({
   toTabular: (data) => {
     const d = data as ForestData;
     return {
-      headers: ['Year', 'Forest Cover (% of land)'],
+      headers: ['Year', 'Forest area (% of land area, World Bank)'],
       rows: d.forestPctTimeSeries.map((p) => [p.year, p.value]),
     };
   },
@@ -53,7 +53,7 @@ registerChart({
     const latest = d.forestPctTimeSeries[d.forestPctTimeSeries.length - 1];
     if (!latest) return null;
     return {
-      label: 'Forest Cover',
+      label: 'Forest area',
       value: `${latest.value.toFixed(1)}%`,
       context: `Share of India's land area, World Bank, ${latest.year}. India's own survey (ISFR 2023) counts 21.76% of geographical area.`,
     };

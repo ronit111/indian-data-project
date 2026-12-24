@@ -114,6 +114,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
               data={fatalityDots}
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}`}
+              valueLabel="Deaths per lakh people"
               accentColor="var(--crimson)"
             />
           </ChartActionsWrapper>
