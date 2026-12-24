@@ -8,8 +8,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# 31 states in this file: 156.1 crore. Technical Group projection for the
-# same states, 1 July 2022 (Table 11): about 137.4 crore.
+# 31 states in this file: 156.1 crore. Technical Group projection for all
+# India in 2022: 137.4 crore.
 POPULATION_NOTE = (
     "Not a count of people. This is GSDP divided by per-person NSDP, and NSDP is the smaller "
     "of the two, so it runs about 14% above the official projections. It is used only as a "

@@ -230,7 +230,7 @@ export const inflationCost: TopicDef = {
                 accent: 'var(--cyan)',
               },
               {
-                label: 'GDP Growth',
+                label: 'GDP Growth, 2024-25',
                 value: e ? `${e.realGDPGrowth}%` : '—',
                 accent: 'var(--emerald)',
               },
