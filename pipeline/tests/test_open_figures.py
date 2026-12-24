@@ -68,3 +68,13 @@ def test_dnh_and_dd_sum_to_the_merged_projection():
 
     pop = {s["id"]: s["population"] for s in NPC_2026_PROJECTIONS}
     assert (pop["DN"], pop["DD"], pop["DN"] + pop["DD"]) == (859000, 734000, 1593000)
+
+
+def test_month_with_a_rate_but_no_index_counts(monkeypatch):
+    """MoSPI gives housing a rate but no index for April to September 2019."""
+    from src.economy.sources import mospi
+
+    row = {"group": "Housing", "subgroup": "Housing-Overall", "state": "All India", "index": None, "inflation": "4.76"}
+    monkeypatch.setattr(mospi, "fetch_single_page", lambda *a, page, **k: ([row] if page == 1 else [], {}))
+    month = mospi._fetch_month(2019, 4)
+    assert month[("Housing", "Housing-Overall")]["inflation"] == 4.76
