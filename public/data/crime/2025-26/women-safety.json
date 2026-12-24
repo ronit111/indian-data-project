@@ -3,13 +3,13 @@
   "nationalTrend": [
     {
       "year": "2014",
-      "total": 337922,
-      "rate": 56.3
+      "total": 339457,
+      "rate": 56.6
     },
     {
       "year": "2015",
-      "total": 327394,
-      "rate": 53.9
+      "total": 329243,
+      "rate": 54.2
     },
     {
       "year": "2016",
@@ -28,8 +28,8 @@
     },
     {
       "year": "2019",
-      "total": 405861,
-      "rate": 62.4
+      "total": 405326,
+      "rate": 62.3
     },
     {
       "year": "2020",
@@ -50,227 +50,244 @@
       "year": "2023",
       "total": 448211,
       "rate": 66.2
+    },
+    {
+      "year": "2024",
+      "total": 441534,
+      "rate": 64.6
     }
   ],
   "crimeTypes": [
     {
       "id": "cruelty",
       "name": "Cruelty by Husband/Relatives",
-      "cases": 133676,
-      "pct": 29.8
+      "cases": 120227,
+      "pct": 27.2
+    },
+    {
+      "id": "assault",
+      "name": "Assault, Harassment & Stalking",
+      "cases": 83908,
+      "pct": 19.0
     },
     {
       "id": "kidnapping",
       "name": "Kidnapping & Abduction of Women",
-      "cases": 88605,
-      "pct": 19.8
-    },
-    {
-      "id": "assault",
-      "name": "Assault to Outrage Modesty",
-      "cases": 83891,
-      "pct": 18.7
+      "cases": 67829,
+      "pct": 15.4
     },
     {
       "id": "pocso",
       "name": "POCSO (Child Sexual Offences)",
-      "cases": 66232,
-      "pct": 14.8
+      "cases": 67809,
+      "pct": 15.4
     },
     {
       "id": "rape",
       "name": "Rape",
-      "cases": 29670,
+      "cases": 29536,
+      "pct": 6.7
+    },
+    {
+      "id": "forced-marriage",
+      "name": "Abduction to Compel Marriage",
+      "cases": 28949,
       "pct": 6.6
     },
     {
       "id": "dowry-death",
       "name": "Dowry Deaths",
-      "cases": 6156,
-      "pct": 1.4
+      "cases": 5737,
+      "pct": 1.3
     },
     {
       "id": "other-women",
       "name": "Other Crimes Against Women",
-      "cases": 39981,
-      "pct": 8.9
+      "cases": 37539,
+      "pct": 8.5
     }
   ],
   "stateRates": [
     {
       "id": "DL",
       "name": "Delhi",
-      "rate": 133.6,
-      "total": 13439
+      "rate": 130.7,
+      "total": 13396
     },
     {
       "id": "TS",
       "name": "Telangana",
-      "rate": 124.9,
-      "total": 23678
-    },
-    {
-      "id": "RJ",
-      "name": "Rajasthan",
-      "rate": 114.8,
-      "total": 45450
+      "rate": 128.6,
+      "total": 24495
     },
     {
       "id": "OD",
       "name": "Odisha",
-      "rate": 112.4,
-      "total": 25914
+      "rate": 118.3,
+      "total": 27449
     },
     {
       "id": "HR",
       "name": "Haryana",
-      "rate": 110.3,
-      "total": 15758
+      "rate": 96.4,
+      "total": 13945
+    },
+    {
+      "id": "RJ",
+      "name": "Rajasthan",
+      "rate": 91.3,
+      "total": 36563
     },
     {
       "id": "KL",
       "name": "Kerala",
-      "rate": 86.1,
-      "total": 16025
-    },
-    {
-      "id": "AP",
-      "name": "Andhra Pradesh",
-      "rate": 84.2,
-      "total": 22418
+      "rate": 80.5,
+      "total": 15037
     },
     {
       "id": "MH",
       "name": "Maharashtra",
-      "rate": 77.5,
-      "total": 47101
+      "rate": 78.3,
+      "total": 47954
     },
     {
       "id": "MP",
       "name": "Madhya Pradesh",
-      "rate": 76.8,
-      "total": 32342
+      "rate": 77.0,
+      "total": 32832
+    },
+    {
+      "id": "AP",
+      "name": "Andhra Pradesh",
+      "rate": 74.7,
+      "total": 19952
     },
     {
       "id": "WB",
       "name": "West Bengal",
-      "rate": 71.3,
-      "total": 34691
+      "rate": 70.3,
+      "total": 34360
     },
     {
       "id": "AS",
       "name": "Assam",
-      "rate": 68.6,
-      "total": 12070
-    },
-    {
-      "id": "UK",
-      "name": "Uttarakhand",
-      "rate": 66.9,
-      "total": 3808
+      "rate": 59.3,
+      "total": 10546
     },
     {
       "id": "KA",
       "name": "Karnataka",
-      "rate": 60.9,
-      "total": 20336
+      "rate": 59.3,
+      "total": 19945
+    },
+    {
+      "id": "UK",
+      "name": "Uttarakhand",
+      "rate": 58.2,
+      "total": 3342
     },
     {
       "id": "UP",
       "name": "Uttar Pradesh",
-      "rate": 58.6,
-      "total": 66381
+      "rate": 58.0,
+      "total": 66398
     },
     {
       "id": "CG",
       "name": "Chhattisgarh",
-      "rate": 53.2,
-      "total": 8035
+      "rate": 56.3,
+      "total": 8601
     },
     {
-      "id": "HP",
-      "name": "Himachal Pradesh",
-      "rate": 43.5,
-      "total": 1604
-    },
-    {
-      "id": "AR",
-      "name": "Arunachal Pradesh",
-      "rate": 42.8,
-      "total": 326
-    },
-    {
-      "id": "SK",
-      "name": "Sikkim",
-      "rate": 41.0,
-      "total": 134
-    },
-    {
-      "id": "TR",
-      "name": "Tripura",
-      "rate": 38.7,
-      "total": 791
-    },
-    {
-      "id": "BR",
-      "name": "Bihar",
-      "rate": 37.5,
-      "total": 22952
-    },
-    {
-      "id": "ML",
-      "name": "Meghalaya",
-      "rate": 37.5,
-      "total": 628
+      "id": "JK",
+      "name": "Jammu & Kashmir",
+      "rate": 51.4,
+      "total": 3366
     },
     {
       "id": "GA",
       "name": "Goa",
-      "rate": 36.5,
-      "total": 286
+      "rate": 45.2,
+      "total": 356
     },
     {
-      "id": "JH",
-      "name": "Jharkhand",
-      "rate": 36.1,
-      "total": 6989
+      "id": "BR",
+      "name": "Bihar",
+      "rate": 44.1,
+      "total": 27359
     },
     {
-      "id": "PB",
-      "name": "Punjab",
-      "rate": 35.9,
-      "total": 5258
+      "id": "HP",
+      "name": "Himachal Pradesh",
+      "rate": 43.3,
+      "total": 1605
+    },
+    {
+      "id": "AR",
+      "name": "Arunachal Pradesh",
+      "rate": 41.8,
+      "total": 321
     },
     {
       "id": "MZ",
       "name": "Mizoram",
-      "rate": 29.9,
-      "total": 184
+      "rate": 41.7,
+      "total": 259
+    },
+    {
+      "id": "SK",
+      "name": "Sikkim",
+      "rate": 39.7,
+      "total": 131
+    },
+    {
+      "id": "ML",
+      "name": "Meghalaya",
+      "rate": 38.9,
+      "total": 658
+    },
+    {
+      "id": "PB",
+      "name": "Punjab",
+      "rate": 36.3,
+      "total": 5348
+    },
+    {
+      "id": "TR",
+      "name": "Tripura",
+      "rate": 34.7,
+      "total": 716
+    },
+    {
+      "id": "JH",
+      "name": "Jharkhand",
+      "rate": 32.5,
+      "total": 6367
     },
     {
       "id": "TN",
       "name": "Tamil Nadu",
-      "rate": 23.2,
-      "total": 8943
+      "rate": 29.4,
+      "total": 11363
     },
     {
       "id": "GJ",
       "name": "Gujarat",
-      "rate": 22.9,
-      "total": 7805
+      "rate": 22.0,
+      "total": 7606
     },
     {
       "id": "MN",
       "name": "Manipur",
-      "rate": 12.5,
-      "total": 201
+      "rate": 12.0,
+      "total": 195
     },
     {
       "id": "NL",
       "name": "Nagaland",
-      "rate": 5.2,
+      "rate": 5.1,
       "total": 56
     }
   ],
-  "source": "NCRB Crime in India 2023, Chapter 5"
+  "source": "NCRB Crime in India 2024, Chapter 3A"
 }

@@ -14,7 +14,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--crimson)' }}>National Crime Records Bureau (NCRB)</strong> — Crime in India 2023.{' '}
+              <strong style={{ color: 'var(--crimson)' }}>National Crime Records Bureau (NCRB)</strong> — Crime in India 2024.{' '}
               <a href="https://ncrb.gov.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--crimson)' }}>
                 ncrb.gov.in
               </a>{' '}
@@ -24,19 +24,19 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--crimson)' }}>Ministry of Road Transport &amp; Highways (MoRTH)</strong> — Road Accidents in India 2023.{' '}
-              <a href="https://morth.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--crimson)' }}>
-                morth.nic.in
+              <strong style={{ color: 'var(--crimson)' }}>Ministry of Road Transport &amp; Highways (MoRTH)</strong> — Road Accidents in India 2024.{' '}
+              <a href="https://morth.gov.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--crimson)' }}>
+                morth.gov.in
               </a>{' '}
-              — Comprehensive road accident data compiled from police and transport department records. More detailed than NCRB motor vehicle accident data.
+              — Comprehensive road accident data compiled from the police departments of every state and union territory.
             </span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--crimson)' }}>Bureau of Police Research &amp; Development (BPRD)</strong> — Data on Police Organisations (as on 01.01.2023).{' '}
-              <a href="https://bprd.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--crimson)' }}>
-                bprd.nic.in
+              <strong style={{ color: 'var(--crimson)' }}>Bureau of Police Research &amp; Development (BPRD)</strong> — Data on Police Organisations (as on 01.01.2024).{' '}
+              <a href="https://bprd.mha.gov.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--crimson)' }}>
+                bprd.mha.gov.in
               </a>{' '}
               — Police workforce statistics: sanctioned vs actual strength, state-wise ratios, gender composition, vacancies.
             </span>
@@ -73,7 +73,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Two crime categories</strong> — IPC crimes (Indian Penal Code, now Bharatiya Nyaya Sanhita) and SLL crimes (Special &amp; Local Laws like NDPS, Arms Act, POCSO). Our data uses the 2023 IPC classification since BNS took effect only in July 2024.</span>
+            <span><strong>Two crime categories</strong> — IPC crimes (Indian Penal Code, now Bharatiya Nyaya Sanhita) and SLL crimes (Special &amp; Local Laws like NDPS, Arms Act, POCSO). The BNS replaced the IPC on 1 July 2024, so the 2024 figures add IPC cases from the first half of the year to BNS cases from the second.</span>
           </li>
         </ul>
       </>
@@ -84,20 +84,20 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          Kerala consistently records India's highest crime rate (~1,631 per lakh in 2023, 3.6x the national average), yet ranks among the safest states in citizen surveys. This "paradox" is well-documented:
+          Kerala records India's highest crime rate: 1,389 per lakh in 2024, 3.3 times the national figure. A high rate does not by itself mean a less safe place, because it counts registered cases:
         </p>
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Better reporting</strong> — Higher literacy and awareness leads to more crimes being reported. Kerala's police-population ratio (151 per lakh) is near the national average (155), and a low barrier to filing FIRs means more crimes get recorded.</span>
+            <span><strong>Better reporting</strong> — The easier it is to file an FIR, the more crimes get recorded. Kerala's police-population ratio (153 per lakh) is close to the national figure (155), so police numbers alone do not explain its rate.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Accessible policing</strong> — More police stations per capita, women-friendly stations, and online FIR filing increase registration rates.</span>
+            <span><strong>Cases are followed up</strong> — Kerala's police filed chargesheets in 97.7% of the cases they finished in 2024, against 80.3% nationally.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Compare with caution</strong> — States with low rates (Bihar at 277, UP at 335) may have higher underreporting due to fewer police stations, social barriers, and lower awareness. Crime rate alone is a poor proxy for safety.</span>
+            <span><strong>Compare with caution</strong> — States with low rates (Bihar at 273, UP at 297) may be missing more crimes that were never reported or registered. Crime rate alone is a poor proxy for safety.</span>
           </li>
         </ul>
       </>
@@ -110,19 +110,19 @@ const SECTIONS = [
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>NCRB Crime in India: <strong>2023</strong> (published October 2025). National trend data from 2014 to 2023 (10 data points). This is the latest available edition.</span>
+            <span>NCRB Crime in India: <strong>2024</strong>, the latest edition. National trend from 2014 to 2024. Each older year comes from the last edition that prints it, because NCRB revises its counts. Rates are as printed, and the population estimates behind them changed between editions.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>MoRTH Road Accidents: <strong>2023</strong>. National trend from 2014 to 2023. State fatality rates for 2023.</span>
+            <span>MoRTH Road Accidents: <strong>2024</strong>. National trend from 2014 to 2024, using the 2024 report, which revised the counts for 2015 to 2020. State fatality rates divide each state's deaths by the 2024 population NCRB uses.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>BPRD Police Data: <strong>as on 01.01.2023</strong>. Sanctioned and actual police strength, state-wise ratios, women in police.</span>
+            <span>BPRD Police Data: <strong>as on 01.01.2024</strong>. Sanctioned and actual police strength, state-wise ratios, women in police.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Cybercrime: NCRB FIR data from 2017-2023. National portal financial fraud complaints, losses and FIRs for 2021-2025, from the Ministry of Home Affairs reply to Lok Sabha question 251 (21 July 2026).</span>
+            <span>Cybercrime: NCRB FIR data from 2017-2024. National portal financial fraud complaints, losses and FIRs for 2021-2025, from the Ministry of Home Affairs reply to Lok Sabha question 251 (21 July 2026).</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -139,7 +139,7 @@ const SECTIONS = [
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Underreporting</strong> — NCRB captures only crimes that become FIRs. The National Crime Victimization Survey (2019) estimated actual crime incidence is significantly higher than registered crimes. Crimes against women and lower-caste communities are particularly underreported.</span>
+            <span><strong>Underreporting</strong> — NCRB captures only crimes that become FIRs. Crimes against women are especially underreported: in the National Family Health Survey of 2019-21, 77% of women who had faced physical or sexual violence had neither sought help nor told anyone.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -147,11 +147,11 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Classification changes</strong> — The transition from IPC to BNS (2024) will make future comparisons with pre-2024 data challenging. Some offences have been reclassified or merged.</span>
+            <span><strong>Classification changes</strong> — The move from the IPC to the BNS changed several crime heads in July 2024. Simple hurt is no longer counted from that date, snatching is separate from theft, and abduction to compel marriage is separate from kidnapping. The totals for those heads cannot be compared with 2023.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>COVID-19 effect</strong> — The 2020 total was inflated by a surge in SLL registrations (lockdown and disaster-management violations) even as some conventional IPC offences fell, so the headline spike does not mean conventional crime rose. Totals normalised through 2021–2023.</span>
+            <span><strong>COVID-19 effect</strong> — The 2020 total was inflated by a surge in SLL registrations (lockdown and disaster-management violations) even as some conventional IPC offences fell, so the headline spike does not mean conventional crime rose. Totals came down after that.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />

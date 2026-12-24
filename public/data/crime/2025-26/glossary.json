@@ -6,8 +6,8 @@
       "id": "ipc",
       "term": "Indian Penal Code (IPC)",
       "simple": "India's main criminal law, covering offences like murder, theft, assault, and fraud. Replaced by the Bharatiya Nyaya Sanhita (BNS) in 2024.",
-      "detail": "The IPC was enacted in 1860 during British rule and remained India's primary criminal code for 164 years. It defines offences, punishments, and exceptions. NCRB categorizes all crimes as either IPC crimes or Special & Local Laws (SLL) crimes. In 2023, IPC crimes accounted for 60.3% of all registered crimes. The IPC was replaced by the Bharatiya Nyaya Sanhita (BNS, 2023) effective July 1, 2024, though NCRB data through 2023 still uses IPC categories.",
-      "inContext": "37.6 lakh IPC crimes in 2023 (60.3% of total). Replaced by BNS from July 2024.",
+      "detail": "The IPC was enacted in 1860 during British rule and was India's main criminal code for 164 years. The Bharatiya Nyaya Sanhita (BNS, 2023) replaced it on 1 July 2024. NCRB's 2024 report therefore counts offences up to 30 June under the IPC and later ones under the BNS, and adds the two together. That total was 35.4 lakh cases, 60.2% of all registered crimes. Some heads changed with the law: simple hurt is no longer counted from July, and snatching became an offence of its own.",
+      "inContext": "35.4 lakh IPC/BNS crimes in 2024 (60.2% of the total): 19.0 lakh under the IPC, 16.4 lakh under the BNS.",
       "relatedTerms": [
         "sll",
         "fir",
@@ -18,8 +18,8 @@
       "id": "sll",
       "term": "Special & Local Laws (SLL)",
       "simple": "Crimes under specific laws like NDPS (drugs), Arms Act, SC/ST Act, POCSO, and state-level regulations — separate from the main IPC.",
-      "detail": "SLL crimes are offences under laws other than the IPC. Major SLL categories include: NDPS Act (narcotics), Arms Act, SC/ST (Prevention of Atrocities) Act, POCSO (child sexual offences), IT Act (cybercrime), Excise Act, Gambling Act, and various state-specific laws. SLL crimes made up 39.7% of total cognizable crimes in 2023 (24.8 lakh cases). Some laws like POCSO carry stricter penalties than equivalent IPC sections.",
-      "inContext": "24.8 lakh SLL crimes in 2023 (39.7% of total). Includes NDPS, Arms Act, POCSO, IT Act.",
+      "detail": "SLL crimes are offences under laws other than the IPC and the BNS. Major SLL categories include: NDPS Act (narcotics), Arms Act, SC/ST (Prevention of Atrocities) Act, POCSO (child sexual offences), IT Act (cybercrime), Excise Act, Gambling Act, and various state-specific laws. SLL crimes made up 39.8% of total cognizable crimes in 2024 (23.4 lakh cases). Some laws like POCSO carry stricter penalties than the equivalent IPC or BNS sections.",
+      "inContext": "23.4 lakh SLL crimes in 2024 (39.8% of total). Includes NDPS, Arms Act, POCSO, IT Act.",
       "relatedTerms": [
         "ipc",
         "pocso"
@@ -30,7 +30,7 @@
       "term": "First Information Report (FIR)",
       "simple": "The official document filed at a police station when a cognizable crime is reported. It starts the legal process.",
       "detail": "An FIR is filed under Section 154 of CrPC (now Section 173 of BNSS) when information about a cognizable offence reaches the police. Filing an FIR is mandatory — refusal is punishable. The FIR captures the complainant's statement, the nature of the crime, and known details. It triggers investigation and is the basis for NCRB crime statistics. Zero FIRs (filed at any station regardless of jurisdiction) were introduced to reduce victims being turned away. E-FIR filing is available in some states.",
-      "inContext": "62.4 lakh FIRs registered in 2023. Zero FIR ensures no jurisdictional refusal.",
+      "inContext": "58.9 lakh cases registered in 2024. A Zero FIR can be filed at any police station.",
       "relatedTerms": [
         "cognizable",
         "chargesheet"
@@ -51,8 +51,8 @@
       "id": "chargesheet",
       "term": "Chargesheet (Charge Sheet)",
       "simple": "A police report filed in court after investigation, formally accusing someone of a crime with evidence. Also called a 'final report.'",
-      "detail": "After investigation, police file a chargesheet (Section 173 CrPC / Section 193 BNSS) if they find sufficient evidence, or a closure report if not. The chargesheet includes charges, evidence, witness statements, and forensic reports. In 2023, the chargesheet rate for IPC crimes was 72.7% — meaning ~27% of disposed cases were closed without charges. A high chargesheet rate indicates investigative completion, not necessarily justice — chargesheeted cases still face trial delays. The chargesheet must be filed within 60-90 days (depending on offence severity) or the accused gets default bail.",
-      "inContext": "72.7% chargesheet rate in 2023. Filed within 60-90 days or accused gets default bail.",
+      "detail": "After investigation, police file a chargesheet (Section 173 CrPC / Section 193 BNSS) if they find sufficient evidence, or a closure report if not. The chargesheet includes charges, evidence, witness statements, and forensic reports. In 2024, the chargesheet rate for IPC/BNS crimes was 72.1%, so about 28% of the cases police finished were closed without charges. A high chargesheet rate shows investigations being completed, not necessarily justice, since chargesheeted cases still wait for trial. The chargesheet must be filed within 60 to 90 days, depending on how serious the offence is, or the accused can claim default bail.",
+      "inContext": "72.1% chargesheet rate in 2024. Filed within 60-90 days, or the accused can claim default bail.",
       "relatedTerms": [
         "fir",
         "conviction-rate"
@@ -61,9 +61,9 @@
     {
       "id": "conviction-rate",
       "term": "Conviction Rate",
-      "simple": "The percentage of completed trials that result in the accused being found guilty. India's rate is about 54%.",
-      "detail": "Conviction rate = (cases convicted / cases in which trials were completed) × 100. India's 54.0% conviction rate for IPC crimes (2023) counts only completed trials, not the huge pending backlog. The US federal conviction rate is ~93% (but most cases are plea bargains — rare in India). Low conviction reflects investigation quality, evidence standards, witness protection gaps, and overloaded courts. Rates vary widely by crime: NDPS (~84%) and the Excise Act (~83%) are high; rape (~23%) and kidnapping (~20%) are low. The rate also varies wildly by state.",
-      "inContext": "54.0% for IPC crimes in 2023 (907,028 of 16.8 lakh completed trials). US federal rate (~93%) includes plea bargains.",
+      "simple": "The percentage of completed trials that result in the accused being found guilty. India's rate is about 53%.",
+      "detail": "Conviction rate = (cases convicted / cases in which trials were completed) × 100. India's 53.3% rate for IPC/BNS crimes (2024) counts only completed trials, not the large pending backlog. Rates vary widely by crime. In 2024 they were high under the NDPS Act (81.9%) and the Excise Act (80.6%), and low for rape (24.4%) and kidnapping and abduction (26.8%). They also vary by state.",
+      "inContext": "53.3% for IPC/BNS crimes in 2024 (8,45,098 of 15.8 lakh completed trials).",
       "relatedTerms": [
         "chargesheet",
         "pendency"
@@ -72,9 +72,9 @@
     {
       "id": "pendency",
       "term": "Case Pendency",
-      "simple": "Cases stuck in the court system waiting for trial. About 1.59 crore IPC cases were pending at the end of 2023.",
-      "detail": "Pendency is the backlog of cases awaiting disposal. In 2023, 88.3% of all IPC cases at courts were pending at year-end (about 1.59 crore cases). Causes: judge vacancies (India has ~21 judges per million vs global average of ~50), slow investigation, adjournments, witness unavailability, and procedural delays. The National Judicial Data Grid (NJDG) tracks pendency in real time. Fast-track courts and e-courts have been set up to address the backlog.",
-      "inContext": "About 1.59 crore IPC cases pending (88.3%). Only 16.8 lakh trials completed in 2023. 21 judges per million population.",
+      "simple": "Cases stuck in the court system waiting for trial. About 1.66 crore IPC/BNS cases were pending at the end of 2024.",
+      "detail": "Pendency is the backlog of cases awaiting disposal. In 2024, 90.3% of all IPC/BNS cases before the courts were still pending at year-end (about 1.66 crore cases). Of these, 36.2% had waited more than three years and 2.4% more than ten. India has about 22 sanctioned judges per million people; the Law Commission recommended 50. The National Judicial Data Grid (NJDG) tracks pendency in real time.",
+      "inContext": "About 1.66 crore IPC/BNS cases pending (90.3%). 15.8 lakh trials completed in 2024. 22 judges per million people.",
       "relatedTerms": [
         "conviction-rate",
         "chargesheet"
@@ -84,8 +84,8 @@
       "id": "pocso",
       "term": "POCSO Act",
       "simple": "The Protection of Children from Sexual Offences Act (2012) — a special law for crimes against children under 18.",
-      "detail": "POCSO was enacted in 2012 to address child sexual abuse with gender-neutral provisions. It covers penetrative assault, sexual assault, sexual harassment, and pornography involving children. Key features: child-friendly procedures (no repeated questioning, in-camera trials, identity protection), mandatory reporting, and presumption of guilt (accused must prove innocence). Special POCSO courts must complete trials within 1 year. In practice, conviction rates under POCSO are around 35-40% and trials often exceed the 1-year mandate.",
-      "inContext": "Gender-neutral. Mandatory reporting. Special courts must complete trials in 1 year.",
+      "detail": "POCSO was enacted in 2012 to address child sexual abuse with gender-neutral provisions. It covers penetrative assault, sexual assault, sexual harassment, and pornography involving children. Key features: child-friendly procedures (no repeated questioning, in-camera trials, identity protection), mandatory reporting, and, for the main offences, a presumption against the accused unless they prove otherwise. Special courts are meant to complete trials within one year as far as possible. In 2024, 32.3% of completed POCSO trials ended in conviction, and 2.87 lakh cases were pending.",
+      "inContext": "Gender-neutral. Mandatory reporting. 32.3% conviction rate in 2024.",
       "relatedTerms": [
         "sll",
         "conviction-rate"
@@ -107,8 +107,8 @@
       "id": "crime-rate",
       "term": "Crime Rate",
       "simple": "The number of crimes per 1 lakh (100,000) population. Makes crime numbers comparable across states of different sizes.",
-      "detail": "Crime rate = (total cognizable crimes / mid-year population) × 100,000. It normalizes for population, making states comparable. India's overall crime rate was 448.3 in 2023. Kerala's rate (1,631) is highest but largely reflects better reporting and policing — not worse safety. Bihar's rate (277) is low partly due to underreporting. Crime rate is limited: it doesn't capture severity (one murder counts the same as one theft), underreporting, or demographic factors. Always interpret alongside reporting culture, police coverage, and urbanization.",
-      "inContext": "India: 448.3 per lakh (2023). Kerala: 1,631 (high reporting). Bihar: 277 (underreporting).",
+      "detail": "Crime rate = (total cognizable crimes / mid-year population) × 100,000. It normalizes for population, making states comparable. India's overall crime rate was 418.9 in 2024. Kerala's rate (1,389) is the highest, which largely reflects how readily cases are registered there. Bihar's rate (273) is low, partly because fewer crimes are reported. Crime rate is limited: it doesn't capture severity (one murder counts the same as one theft), underreporting, or demographic factors. Always read it alongside reporting culture, police coverage, and urbanization.",
+      "inContext": "India: 418.9 per lakh (2024). Kerala: 1,389. Bihar: 273.",
       "relatedTerms": [
         "ncrb",
         "cognizable"
@@ -118,8 +118,8 @@
       "id": "dowry-death",
       "term": "Dowry Death (Section 304B IPC)",
       "simple": "Death of a woman within 7 years of marriage due to dowry harassment — treated as murder under Indian law.",
-      "detail": "Section 304B IPC (now Section 80 BNS) defines dowry death: if a woman dies within 7 years of marriage under unnatural circumstances, and it's shown she was subjected to cruelty or harassment for dowry, the husband/in-laws are presumed guilty. Punishment: 7 years to life imprisonment. In 2023, 6,156 dowry deaths were registered — about 17 per day. This is widely considered an undercount. The Dowry Prohibition Act (1961) criminalizes giving and taking dowry, but enforcement is weak. States with highest dowry deaths: UP, Bihar, MP.",
-      "inContext": "6,156 cases in 2023 (~17 per day). UP, Bihar, MP have highest numbers.",
+      "detail": "Section 304B IPC (now Section 80 BNS) defines dowry death: if a woman dies within 7 years of marriage under unnatural circumstances, and it's shown she was subjected to cruelty or harassment for dowry, the husband or in-laws are presumed to have caused it. Punishment: 7 years to life imprisonment. In 2024, 5,737 dowry deaths were registered, about 16 a day. The Dowry Prohibition Act (1961) criminalizes giving and taking dowry. Uttar Pradesh (2,038) and Bihar (1,078) recorded more than half of the cases.",
+      "inContext": "5,737 cases in 2024 (about 16 a day). Uttar Pradesh and Bihar recorded more than half.",
       "relatedTerms": [
         "ipc",
         "fir"
@@ -129,8 +129,8 @@
       "id": "morth",
       "term": "MoRTH (Ministry of Road Transport & Highways)",
       "simple": "The central ministry responsible for road safety policy. Publishes the annual 'Road Accidents in India' report.",
-      "detail": "MoRTH road accident data is more comprehensive than NCRB motor vehicle accident FIRs because MoRTH includes accidents not registered as FIRs and uses state transport department records in addition to police records. In 2023: 4.81 lakh accidents, 1.73 lakh deaths, 4.63 lakh injuries. India has about 1% of the world's vehicles but accounts for ~11% of global road fatality deaths. Over-speeding accounts for ~68% of accidents. The Motor Vehicles (Amendment) Act 2019 significantly increased penalties for traffic violations.",
-      "inContext": "1.73 lakh road deaths in 2023. India: 1% of vehicles, 11% of global road deaths.",
+      "detail": "MoRTH compiles road accident data from the police departments of every state and union territory. In 2024 it counted 4.88 lakh accidents, 1.77 lakh deaths and 4.71 lakh injuries. That is 12.6 deaths for every lakh people. Over-speeding was recorded in 70.7% of accidents. The 2024 report also revised the counts for 2015 to 2020. The Motor Vehicles (Amendment) Act 2019 raised penalties for traffic violations.",
+      "inContext": "1.77 lakh road deaths in 2024, or 12.6 per lakh people.",
       "relatedTerms": [
         "ncrb"
       ]
@@ -150,8 +150,8 @@
       "id": "bprd",
       "term": "BPRD (Bureau of Police Research & Development)",
       "simple": "A government research body that publishes data on police strength, infrastructure, and modernization across all states.",
-      "detail": "BPRD was established in 1970 under MHA. It publishes the annual 'Data on Police Organisations' report — the definitive source for police workforce statistics. Key metrics: sanctioned vs actual strength (21.4% vacancy as on 01.01.2023), police-population ratios by state, women in police (12.3%), training infrastructure, and technology adoption. BPRD also runs training programs and conducts research on policing challenges. The UN recommends 222 police per lakh population — India's actual ratio is 155, with Bihar as low as 81 per lakh.",
-      "inContext": "21.4% police vacancy (01.01.2023). UN recommends 222 per lakh; India has 155. Bihar: 81.",
+      "detail": "BPRD was established in 1970 under MHA. It publishes the annual 'Data on Police Organisations' report — the definitive source for police workforce statistics. Key metrics: sanctioned vs actual strength (21.5% vacancy as on 01.01.2024), police-population ratios by state, women in police (12.6%), training infrastructure, and technology adoption. BPRD also runs training programs and conducts research on policing challenges. States have sanctioned 197 police per lakh people; the actual figure is 155, and in Bihar it is 80.",
+      "inContext": "21.5% police vacancy (01.01.2024). 197 sanctioned per lakh people, 155 in place. Bihar: 80.",
       "relatedTerms": [
         "ncrb",
         "i4c"
@@ -160,9 +160,9 @@
     {
       "id": "kerala-paradox",
       "term": "Kerala Paradox (Reporting Effect)",
-      "simple": "Kerala has India's highest crime rate but also the best policing — high numbers often mean better reporting, not worse safety.",
-      "detail": "Kerala's crime rate (1,631 per lakh in 2023) is ~3.6x the national average, yet Kerala consistently ranks among India's safest states in citizen surveys. The paradox is explained by: a better-educated population more likely to report crimes, stronger women's rights awareness (more domestic violence and harassment FIRs), high charge-sheeting (97.9%), and inclusive policing practices that lower the barrier to filing an FIR. Conversely, states like Bihar (277) have low rates partly due to underreporting, social barriers to filing FIRs, and fewer police per capita (81 per lakh vs 155 national). Crime rate alone is a poor safety indicator.",
-      "inContext": "Kerala: 1,631 rate but highest literacy and reporting. Bihar: 277 rate but high underreporting.",
+      "simple": "Kerala has India's highest crime rate, but a high rate often means more crimes are registered, not that a place is less safe.",
+      "detail": "Kerala's crime rate (1,389 per lakh in 2024) is about 3.3 times the national average. Crime rates count registered cases, so they rise when people report more and police register more. Kerala's police filed chargesheets in 97.7% of the cases they finished, against 80.3% nationally. States like Bihar (273) have low rates partly because fewer crimes reach a police station, and Bihar has fewer police per person (80 per lakh against 155 nationally). Crime rate alone is a poor measure of safety.",
+      "inContext": "Kerala: 1,389 per lakh, with 97.7% chargesheeting. Bihar: 273.",
       "relatedTerms": [
         "crime-rate",
         "ncrb"

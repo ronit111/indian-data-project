@@ -279,9 +279,9 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 4,
       title: 'Safety & Violence',
       annotation:
-        '4.48 lakh crimes against women were registered in 2023 — cruelty by husband, kidnapping, and assault lead the categories. The reported number is widely believed to be a fraction of the actual incidence due to stigma and institutional barriers to filing complaints.',
+        '4.42 lakh crimes against women were registered in 2024 — cruelty by husband and assault lead the categories. The reported number is widely believed to be a fraction of the actual incidence due to stigma and institutional barriers to filing complaints.',
       domains: ['crime'],
-      sources: ['NCRB "Crime in India" 2023'],
+      sources: ['NCRB "Crime in India" 2024'],
       charts: [
         {
           chartType: 'area',
@@ -305,7 +305,7 @@ export const womenInIndia: TopicDef = {
         },
         {
           chartType: 'horizontal-bar',
-          chartTitle: 'Share of reported crimes against women, by type (2023)',
+          chartTitle: 'Share of reported crimes against women, by type (2024)',
           unit: '%',
           whole: true,
           accent: 'var(--crimson)',
@@ -360,7 +360,7 @@ export const womenInIndia: TopicDef = {
       label: 'Crime & Safety',
       route: '/crime',
       domain: 'crime',
-      description: 'Crimes against women — 4.48 lakh cases in 2023',
+      description: 'Crimes against women — 4.42 lakh cases in 2024',
     },
   ],
 };

@@ -1,25 +1,25 @@
 {
   "domain": "crime",
   "year": "2025-26",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "spec": 1,
   "figures": {
     "summary.totalCrimes": {
-      "value": 6241569,
+      "value": 5885867,
       "unit": "cases",
-      "label": "Cognizable crimes registered (2023)",
+      "label": "Cognizable crimes registered (2024)",
       "chain": [
         {
           "kind": "document",
-          "name": "NCRB — Crime in India 2023 (published October 2025)",
+          "name": "NCRB — Crime in India 2024",
           "publisher": "National Crime Records Bureau, Ministry of Home Affairs",
           "url": "https://www.ncrb.gov.in/"
         },
         {
           "kind": "curation",
-          "name": "Hand-curated from the printed tables; refreshed June 2026 against the primary PDFs",
+          "name": "Hand-curated from the printed tables; refreshed December 2026 against the primary PDFs",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "kind": "check",
@@ -28,28 +28,28 @@
         },
         {
           "kind": "check",
-          "name": "2023 trend point equals the summary total",
+          "name": "2024 trend point equals the summary total",
           "status": "pass"
         }
       ],
-      "basis": "NCRB Table 1.1: IPC 37,63,102 + SLL 24,78,467."
+      "basis": "NCRB Table 1.1: IPC/BNS 35,44,608 + SLL 23,41,259."
     },
     "summary.convictionRatePct": {
-      "value": 54.0,
+      "value": 53.3,
       "unit": "%",
-      "label": "IPC conviction rate (of completed trials)",
+      "label": "IPC/BNS conviction rate (of completed trials)",
       "chain": [
         {
           "kind": "document",
-          "name": "NCRB — Crime in India 2023, Part III (court disposal, Table 18A.1)",
+          "name": "NCRB — Crime in India 2024, Volume III (court disposal, Table 18A.1)",
           "publisher": "National Crime Records Bureau",
           "url": "https://www.ncrb.gov.in/"
         },
         {
           "kind": "curation",
-          "name": "Hand-curated from the printed tables; refreshed June 2026 against the primary PDFs",
+          "name": "Hand-curated from the printed tables; refreshed December 2026 against the primary PDFs",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "kind": "check",
@@ -62,44 +62,49 @@
     "summary.convictionsPer100IpcCases": {
       "value": 24,
       "unit": "per 100",
-      "label": "IPC convictions per 100 IPC cases registered in the same year (2023)",
+      "label": "IPC/BNS convictions per 100 IPC/BNS cases registered in the same year (2024)",
       "chain": [
         {
           "kind": "document",
-          "name": "NCRB — Crime in India 2023 (published October 2025)",
+          "name": "NCRB — Crime in India 2024",
           "publisher": "National Crime Records Bureau, Ministry of Home Affairs",
           "url": "https://www.ncrb.gov.in/"
         },
         {
           "kind": "curation",
-          "name": "Hand-curated from the printed tables; refreshed June 2026 against the primary PDFs",
+          "name": "Hand-curated from the printed tables; refreshed December 2026 against the primary PDFs",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "kind": "check",
-          "name": "Recomputes from convictions and the 2023 IPC cases in the trend",
+          "name": "Recomputes from convictions and the 2024 IPC/BNS cases in the trend",
           "status": "pass"
         }
       ],
-      "basis": "9,07,028 IPC convictions ÷ 37,63,102 IPC cases registered. Most convictions close cases from earlier years."
+      "basis": "8,45,098 convictions ÷ 35,44,608 IPC/BNS cases registered. Most convictions close cases from earlier years."
     },
     "summary.roadDeaths": {
-      "value": 172890,
+      "value": 177175,
       "unit": "deaths",
-      "label": "Road accident deaths (2023)",
+      "label": "Road accident deaths (2024)",
       "chain": [
         {
           "kind": "document",
-          "name": "MoRTH — Road Accidents in India 2023",
+          "name": "MoRTH — Road Accidents in India 2024",
           "publisher": "Ministry of Road Transport & Highways",
           "url": "https://morth.gov.in/"
         },
         {
           "kind": "curation",
-          "name": "Hand-curated from the printed tables; refreshed June 2026 against the primary PDFs",
+          "name": "Hand-curated from the printed tables; refreshed December 2026 against the primary PDFs",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
+        },
+        {
+          "kind": "check",
+          "name": "Matches the 2024 point of the published road trend",
+          "status": "pass"
         }
       ]
     }

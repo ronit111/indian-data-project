@@ -34,7 +34,6 @@ def build_police(
         "vacancyPct": national["vacancyPct"],
         "sanctionedRatePerLakh": national["sanctionedRatePerLakh"],
         "actualRatePerLakh": national["actualRatePerLakh"],
-        "unRecommended": national["unRecommended"],
         "womenPolicePct": national["womenPolicePct"],
         "womenPoliceTotal": national["womenPoliceTotal"],
         "stateRatios": states,

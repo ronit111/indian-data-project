@@ -26,6 +26,25 @@ def test_convictions_and_registrations_are_the_same_kind_and_year():
     assert round(JUSTICE_PIPELINE["convicted"] / latest["ipc"] * 100) == 24
 
 
+def test_crime_totals_add_up():
+    from src.crime.sources import curated as c
+
+    assert all(t["ipc"] + t["sll"] == t["total"] for t in c.NATIONAL_CRIME_TREND)
+    assert sum(x["cases"] for x in c.IPC_CRIME_COMPOSITION) == c.NATIONAL_CRIME_TREND[-1]["ipc"]
+    assert sum(x["cases"] for x in c.WOMEN_CRIME_TYPES) == c.WOMEN_CRIME_TREND[-1]["total"]
+    assert sum(x["cases"] for x in c.CYBERCRIME_TYPES) == c.CYBERCRIME_TREND[-1]["cases"]
+    j = c.JUSTICE_PIPELINE
+    assert j["convicted"] + j["acquitted"] + j["discharged"] == j["casesTrialCompleted"]
+    assert sum(c.PENDING_TRIALS_BY_AGE.values()) == j["pendingTrial"]
+
+
+def test_every_crime_series_ends_in_the_same_year():
+    from src.crime.sources import curated as c
+
+    series = (c.NATIONAL_CRIME_TREND, c.WOMEN_CRIME_TREND, c.ROAD_ACCIDENT_TREND, c.CYBERCRIME_TREND)
+    assert {t[-1]["year"] for t in series} == {c.JUSTICE_PIPELINE["year"]}
+
+
 def test_m3_does_not_use_the_handbook_figure_with_the_moved_date():
     assert M3_GROWTH["2025-26"] == 10.7
 

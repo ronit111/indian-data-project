@@ -113,14 +113,14 @@ This is an independent civic project built by one person, not affiliated with or
 - /elections/glossary — Plain-language definitions of election terms: Lok Sabha, FPTP, constituency, EVM, NOTA, ECI, MCC, affidavit, ADR, delimitation, coalition, Nari Shakti Vandan Adhiniyam.
 
 ### Crime & Safety Domain
-- /crime — Scrollytelling narrative (6 sections): crime overview (IPC/SLL split, national trend, state choropleth), crimes against women (4.48 lakh cases, cruelty and kidnapping lead), road accidents (1.73 lakh killed, 474 daily, over-speeding 68%), cybercrime (4x growth since 2017, 3 in 100 online fraud complaints became FIRs), police infrastructure (155 per lakh vs UN 222, 12.3% women), justice pipeline (funnel from FIR to conviction, 54% of completed trials convict, 3.5 year avg trial)
+- /crime — Scrollytelling narrative (6 sections): crime overview (IPC/BNS and SLL split, national trend, state choropleth), crimes against women (4.42 lakh cases, cruelty and assault lead), road accidents (1.77 lakh killed in 2024, 484 daily, over-speeding 71%), cybercrime (4.7x growth since 2017, 3 in 100 online fraud complaints became FIRs), police infrastructure (155 per lakh vs 197 sanctioned, 12.6% women), justice pipeline (funnel from FIR to conviction, 53% of completed trials convict, 54% of completed trials took over a year)
 - /crime/explore — State-wise crime indicators: overall rates, women crime rates, road fatalities, police-population ratio, vacancies
-- /crime/methodology — NCRB methodology (FIR-based, cognizable only), underreporting caveats, Kerala paradox, MoRTH road data, World Bank homicide data, 2023 data vintage
+- /crime/methodology — NCRB methodology (FIR-based, cognizable only), underreporting caveats, Kerala paradox, MoRTH road data, World Bank homicide data, 2024 data vintage
 - /crime/glossary — Plain-language definitions: FIR, chargesheet, cognizable offence, IPC, SLL, conviction rate, cybercrime, and more.
 
 ### Cross-Domain Topics
 - /topics — Hub page with 11 curated cross-domain topic cards. Each topic weaves data from 2-5 domains into a narrative view.
-- /topics/women-in-india — Women in India: political voice (women MPs 1957-2024), economic participation (female LFPR), education & health gaps, safety & violence (4.48L crimes against women). Domains: Elections, Employment, Education, Census, Healthcare, Crime.
+- /topics/women-in-india — Women in India: political voice (women MPs 1957-2024), economic participation (female LFPR), education & health gaps, safety & violence (4.42L crimes against women). Domains: Elections, Employment, Education, Census, Healthcare, Crime.
 - /topics/fiscal-health — India's Fiscal Health: GDP growth engine, spending vs borrowing (fiscal deficit % GDP), RBI monetary policy lever. Domains: Budget, Economy, RBI, States.
 - /topics/inflation-cost — Inflation & Cost of Living: CPI price trajectory, RBI rate response, fiscal connection. Domains: Economy, RBI, Budget.
 - /topics/education-employment — Education to Employment Pipeline: enrollment scale (secondary GER), jobs gap (unemployment rate), education spending. Domains: Education, Employment, Census, Budget.
@@ -206,18 +206,18 @@ This is an independent civic project built by one person, not affiliated with or
 - TB incidence: 187 per 100,000 (2024, WHO-derived World Bank series; highest global burden)
 - Data sources: NHP 2022 (CBHI), NFHS-6 (2023-24), World Bank Open Data
 
-### Crime & Safety (NCRB 2023)
-- Total cognizable crimes 2023: 62,41,569
-- Crime rate: 448.3 per lakh population
-- Crimes against women: 4,48,211 (rate: 66.2 per lakh women)
-- Road accident deaths: 1,72,890 (474 per day)
-- Conviction rate: 54% of completed trials (about 24 same-year convictions per 100 IPC cases registered)
-- Chargesheet rate: 72.7%
-- Cybercrime FIRs: 86,420 in 2023 (NCRB). Separately, 65.89 lakh financial fraud complaints on the national portal in 2021–2025 led to 1.96 lakh FIRs (Home Ministry, July 2026)
-- Police-population ratio: 154.8 per lakh (UN recommended: 222)
-- Women in police: 12.3% (2,63,762)
-- Average trial duration: 3.5 years
-- Data sources: NCRB "Crime in India" 2023, MoRTH 2023, BPRD 2023, I4C, World Bank
+### Crime & Safety (NCRB 2024)
+- Total cognizable crimes 2024: 58,85,867
+- Crime rate: 418.9 per lakh population
+- Crimes against women: 4,41,534 (rate: 64.6 per lakh women)
+- Road accident deaths: 1,77,175 (484 per day)
+- Conviction rate: 53.3% of completed trials (about 24 same-year convictions per 100 IPC/BNS cases registered)
+- Chargesheet rate: 72.1%
+- Cybercrime FIRs: 1,01,928 in 2024 (NCRB). Separately, 65.89 lakh financial fraud complaints on the national portal in 2021–2025 led to 1.96 lakh FIRs (Home Ministry, July 2026)
+- Police-population ratio: 155 per lakh (197 sanctioned)
+- Women in police: 12.6% (2,72,535)
+- Trials completed in 2024 that took over a year: 53.9%
+- Data sources: NCRB "Crime in India" 2024, MoRTH 2024, BPRD (as on 01.01.2024), I4C, World Bank
 
 ### Elections (Lok Sabha 1957-2024)
 - Total electors 2024: 96.88 crore (968.8 million)
@@ -343,7 +343,7 @@ This is an independent civic project built by one person, not affiliated with or
 
 ### Crime
 - /data/crime/2025-26/summary.json — Crime headline numbers (total crimes, crime rate, conviction rate, road deaths, cybercrime)
-- /data/crime/2025-26/overview.json — National crime trend 2014-2022, IPC composition, state crime rates
+- /data/crime/2025-26/overview.json — National crime trend 2014-2024, IPC/BNS cases by type, state crime rates
 - /data/crime/2025-26/women-safety.json — Crimes against women trend, crime types, state rates
 - /data/crime/2025-26/road-accidents.json — Road accident trend, causes, state fatality rates
 - /data/crime/2025-26/cybercrime.json — NCRB FIR trend, I4C complaints, crime types
@@ -408,7 +408,7 @@ Available embed URLs (examples):
 - /embed/employment/participation — Labour Force Participation
 - /embed/healthcare/infrastructure — Healthcare Infrastructure
 - /embed/elections/turnout — Voter Turnout Trends
-- /embed/crime/overview — Crime Overview (national trend, IPC composition)
+- /embed/crime/overview — Crime Overview (national trend, IPC/BNS cases by type)
 
 Embed pages render with minimal chrome (no header/footer), responsive to container width, dark background, source attribution, and a link back to the full portal.
 

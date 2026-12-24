@@ -4,14 +4,17 @@ import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
-import type { JusticeData } from '../../lib/data/schema.ts';
+import type { CrimeSummary, JusticeData } from '../../lib/data/schema.ts';
 
 interface JusticeSectionProps {
   data: JusticeData;
+  summary: CrimeSummary | null;
 }
 
-export function JusticeSection({ data }: JusticeSectionProps) {
+export function JusticeSection({ data, summary }: JusticeSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
+
+  const year = summary?.dataYear ?? 'the latest year';
 
   const funnelStages: BarItem[] = useMemo(() => [
     { label: 'Cases for Investigation', value: data.funnel.totalForInvestigation },
@@ -34,7 +37,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          For every 100 cases registered under the Indian Penal Code (IPC) in 2023, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
+          For every 100 IPC/BNS cases registered in {year}, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage. Among trials that finish, {data.funnel.convictionRate}% end in a conviction. {data.trialDuration.completedOver1YearPct}% of the trials completed in {year} took more than a year, and {data.trialDuration.completedOver3YearsPct}% took more than three. Of the cases still waiting, {data.trialDuration.pendingOver3YearsPct}% have been pending for over three years.
         </p>
         </div>
         <div className="story-body">
@@ -42,7 +45,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         {/* Justice funnel */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            How cases drain away — 2023 police and court disposals (same-year cross-section, not one cohort)
+            How cases drain away — {year} police and court disposals (same-year cross-section, not one cohort)
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
             <HorizontalBarChart
@@ -54,7 +57,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             />
           </ChartActionsWrapper>
           <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
-            Stages 1–3 are police disposals during 2023; stages 4–5 are court disposals the same
+            Stages 1–3 are police disposals during {year}; stages 4–5 are court disposals the same
             year, drawn largely from the {formatCount(data.funnel.pendingAtStart)} cases already waiting for trial when
             the year began. A same-year
             cross-section of the system — not one batch of cases tracked end to end.
@@ -64,7 +67,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         {/* Conviction rate bullet */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Of 100 trials completed in 2023, how many ended in a conviction
+            Of 100 trials completed in {year}, how many ended in a conviction
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
             <HorizontalBarChart
@@ -77,22 +80,22 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         </div>
 
         <div className="fact-row">
-          <p><strong>{data.trialDuration.avgYears} yrs</strong><span>Average trial. {data.trialDuration.casesOver10Years}% are pending 10+ years</span></p>
-          <p><strong>{data.trialDuration.judgesPerMillion}</strong><span>Judges per million people. Global average: ~50</span></p>
+          <p><strong>{data.trialDuration.pendingOver5YearsPct}%</strong><span>Pending trials older than 5 years. {data.trialDuration.pendingOver10YearsPct}% are older than 10</span></p>
+          <p><strong>{data.trialDuration.judgesPerMillion}</strong><span>Judges per million people. The Law Commission recommended {data.trialDuration.judgesPerMillionTarget}</span></p>
           <p><strong>{formatCount(data.funnel.pendingTrial)}</strong><span>Pending cases. Pendency rate: {data.funnel.pendencyRate}%</span></p>
         </div>
 
         <p
           className="text-annotation mt-8 max-w-xl"
         >
-          Conviction rates in the UK and Japan exceed 70%. India is expanding fast-track courts, e-FIRs, and virtual hearings.
+          Judges: Ministry of Law and Justice, Rajya Sabha question 704, 5 February 2026. It counts sanctioned posts against the 2011 census.
         </p>
 
         <p
           className="text-annotation mt-6 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          62 lakh crimes. 4.48 lakh against women. 1.73 lakh dead on roads. 86,420 cybercrime cases. 155 police per lakh people. {data.funnel.convictionsPer100IpcCases} convictions for every 100 IPC cases registered in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
+          {summary ? `${formatCount(summary.totalCrimes)} crimes. ${formatCount(summary.womenCrimes)} against women. ${formatCount(summary.roadDeaths)} dead on roads. ${formatCount(summary.cybercrimes)} cybercrime cases. ${Math.round(summary.policeRatioActual)} police per lakh people. ` : ''}{data.funnel.convictionsPer100IpcCases} convictions for every 100 IPC/BNS cases registered in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
         </p>
 
         <RelatedTopics sectionId="justice-pipeline" domain="crime" />

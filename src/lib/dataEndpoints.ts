@@ -744,7 +744,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     file: 'overview.json',
     path: '/data/crime/2025-26/overview.json',
     description:
-      'National crime trend (IPC vs SLL), IPC composition by type, state crime rates, and homicide rate.',
+      'National crime trend (IPC/BNS and SLL), IPC/BNS cases by type, state crime rates, and homicide rate.',
     schema: 'CrimeOverviewData',
     source: 'NCRB + World Bank',
     sourceUrl: 'https://ncrb.gov.in',
@@ -756,7 +756,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Crimes against women — national trend, crime types breakdown, and state-wise rates per lakh women.',
     schema: 'WomenSafetyData',
-    source: 'NCRB Crime in India 2023',
+    source: 'NCRB Crime in India 2024',
     sourceUrl: 'https://ncrb.gov.in',
   },
   {
@@ -766,8 +766,8 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Road accident deaths and injuries trend, cause breakdown, and state fatality rates.',
     schema: 'RoadAccidentData',
-    source: 'MoRTH Road Accidents in India 2023',
-    sourceUrl: 'https://morth.nic.in',
+    source: 'MoRTH Road Accidents in India 2024',
+    sourceUrl: 'https://morth.gov.in',
   },
   {
     domain: 'crime',
@@ -786,17 +786,17 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Police strength, vacancy, women in force, police-population ratio by state.',
     schema: 'PoliceData',
-    source: 'BPRD Data on Police Organisations (as on 01.01.2023)',
-    sourceUrl: 'https://bprd.nic.in',
+    source: 'BPRD Data on Police Organisations (as on 01.01.2024)',
+    sourceUrl: 'https://bprd.mha.gov.in',
   },
   {
     domain: 'crime',
     file: 'justice.json',
     path: '/data/crime/2025-26/justice.json',
     description:
-      'Justice pipeline funnel (FIR to conviction), trial duration, judges per million, pendency.',
+      'Justice pipeline funnel (FIR to conviction), how long trials take, judges per million, pendency.',
     schema: 'JusticeData',
-    source: 'NCRB Crime in India 2023',
+    source: 'NCRB Crime in India 2024',
     sourceUrl: 'https://ncrb.gov.in',
   },
   {

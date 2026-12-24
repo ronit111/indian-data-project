@@ -43,5 +43,5 @@ def build_cybercrime(
         "i4cFinancialLossCrore": i4c_context["financialLossCrore"],
         "i4cNote": i4c_context["note"],
         "i4cSourceUrl": i4c_context["sourceUrl"],
-        "source": "NCRB Crime in India 2023; Ministry of Home Affairs reply to Lok Sabha question 251, 21 July 2026 (portal complaints)",
+        "source": "NCRB Crime in India 2024; Ministry of Home Affairs reply to Lok Sabha question 251, 21 July 2026 (portal complaints)",
     }

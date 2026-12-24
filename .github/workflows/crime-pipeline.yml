@@ -55,7 +55,7 @@ jobs:
           git add public/data/crime/
           git commit -m "data: update Crime & Safety data $(date +%Y-%m-%d)
 
-          Automated pipeline run. Sources: NCRB Crime in India 2022, MoRTH 2022, BPRD 2022, World Bank.
+          Automated pipeline run. Sources: NCRB, MoRTH, BPRD, World Bank.
           Triggered by: ${{ github.event_name }}"
           git push
 

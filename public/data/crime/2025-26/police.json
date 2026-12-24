@@ -1,188 +1,193 @@
 {
   "year": "2025-26",
-  "sanctionedStrength": 2722669,
-  "actualStrength": 2141305,
-  "vacancyPct": 21.35,
-  "sanctionedRatePerLakh": 196.88,
-  "actualRatePerLakh": 154.84,
-  "unRecommended": 222,
-  "womenPolicePct": 12.32,
-  "womenPoliceTotal": 263762,
+  "sanctionedStrength": 2755274,
+  "actualStrength": 2162436,
+  "vacancyPct": 21.52,
+  "sanctionedRatePerLakh": 197.44,
+  "actualRatePerLakh": 154.96,
+  "womenPolicePct": 12.6,
+  "womenPoliceTotal": 272535,
   "stateRatios": [
     {
       "id": "NL",
       "name": "Nagaland",
-      "sanctioned": 1201.48,
-      "actual": 1135.94
+      "sanctioned": 1191.26,
+      "actual": 1124.16
     },
     {
       "id": "MN",
       "name": "Manipur",
-      "sanctioned": 1093.8,
-      "actual": 941.63
+      "sanctioned": 1084.0,
+      "actual": 915.9
     },
     {
       "id": "SK",
       "name": "Sikkim",
-      "sanctioned": 999.56,
-      "actual": 834.4
+      "sanctioned": 990.9,
+      "actual": 830.92
     },
     {
       "id": "AR",
       "name": "Arunachal Pradesh",
-      "sanctioned": 983.79,
-      "actual": 766.75
+      "sanctioned": 959.27,
+      "actual": 706.88
     },
     {
       "id": "MZ",
       "name": "Mizoram",
-      "sanctioned": 916.63,
-      "actual": 595.21
-    },
-    {
-      "id": "TR",
-      "name": "Tripura",
-      "sanctioned": 719.04,
-      "actual": 555.57
+      "sanctioned": 902.41,
+      "actual": 576.21
     },
     {
       "id": "GA",
       "name": "Goa",
-      "sanctioned": 687.84,
-      "actual": 498.47
+      "sanctioned": 685.5,
+      "actual": 564.22
+    },
+    {
+      "id": "TR",
+      "name": "Tripura",
+      "sanctioned": 712.73,
+      "actual": 539.62
+    },
+    {
+      "id": "JK",
+      "name": "Jammu & Kashmir",
+      "sanctioned": 675.53,
+      "actual": 488.58
     },
     {
       "id": "ML",
       "name": "Meghalaya",
-      "sanctioned": 505.25,
-      "actual": 422.92
+      "sanctioned": 486.74,
+      "actual": 392.69
     },
     {
       "id": "DL",
       "name": "Delhi",
-      "sanctioned": 444.7,
-      "actual": 380.2
-    },
-    {
-      "id": "PB",
-      "name": "Punjab",
-      "sanctioned": 278.39,
-      "actual": 241.02
+      "sanctioned": 436.58,
+      "actual": 369.73
     },
     {
       "id": "HP",
       "name": "Himachal Pradesh",
-      "sanctioned": 257.71,
-      "actual": 240.4
+      "sanctioned": 260.85,
+      "actual": 234.06
+    },
+    {
+      "id": "PB",
+      "name": "Punjab",
+      "sanctioned": 276.62,
+      "actual": 232.63
     },
     {
       "id": "CG",
       "name": "Chhattisgarh",
-      "sanctioned": 266.79,
-      "actual": 214.74
-    },
-    {
-      "id": "AS",
-      "name": "Assam",
-      "sanctioned": 229.86,
-      "actual": 205.74
+      "sanctioned": 270.09,
+      "actual": 213.89
     },
     {
       "id": "HR",
       "name": "Haryana",
-      "sanctioned": 292.15,
-      "actual": 199.08
+      "sanctioned": 291.64,
+      "actual": 211.67
     },
     {
       "id": "UK",
       "name": "Uttarakhand",
-      "sanctioned": 193.45,
-      "actual": 183.96
+      "sanctioned": 198.03,
+      "actual": 174.24
+    },
+    {
+      "id": "AS",
+      "name": "Assam",
+      "sanctioned": 194.41,
+      "actual": 167.11
     },
     {
       "id": "AP",
       "name": "Andhra Pradesh",
-      "sanctioned": 200.4,
-      "actual": 165.89
-    },
-    {
-      "id": "TS",
-      "name": "Telangana",
-      "sanctioned": 226.47,
-      "actual": 162.66
-    },
-    {
-      "id": "TN",
-      "name": "Tamil Nadu",
-      "sanctioned": 172.56,
-      "actual": 159.54
-    },
-    {
-      "id": "JH",
-      "name": "Jharkhand",
-      "sanctioned": 211.04,
-      "actual": 157.71
-    },
-    {
-      "id": "KA",
-      "name": "Karnataka",
-      "sanctioned": 165.04,
-      "actual": 150.95
-    },
-    {
-      "id": "KL",
-      "name": "Kerala",
-      "sanctioned": 172.73,
-      "actual": 150.68
+      "sanctioned": 206.87,
+      "actual": 166.18
     },
     {
       "id": "MH",
       "name": "Maharashtra",
-      "sanctioned": 184.92,
-      "actual": 136.83
+      "sanctioned": 187.07,
+      "actual": 163.08
+    },
+    {
+      "id": "TS",
+      "name": "Telangana",
+      "sanctioned": 225.39,
+      "actual": 161.39
+    },
+    {
+      "id": "TN",
+      "name": "Tamil Nadu",
+      "sanctioned": 171.98,
+      "actual": 160.12
+    },
+    {
+      "id": "KL",
+      "name": "Kerala",
+      "sanctioned": 172.04,
+      "actual": 153.2
+    },
+    {
+      "id": "JH",
+      "name": "Jharkhand",
+      "sanctioned": 208.51,
+      "actual": 151.8
+    },
+    {
+      "id": "KA",
+      "name": "Karnataka",
+      "sanctioned": 166.11,
+      "actual": 140.6
     },
     {
       "id": "UP",
       "name": "Uttar Pradesh",
-      "sanctioned": 182.24,
-      "actual": 135.39
+      "sanctioned": 181.33,
+      "actual": 134.33
     },
     {
       "id": "GJ",
       "name": "Gujarat",
-      "sanctioned": 173.5,
-      "actual": 123.84
-    },
-    {
-      "id": "MP",
-      "name": "Madhya Pradesh",
-      "sanctioned": 145.54,
-      "actual": 121.13
+      "sanctioned": 172.42,
+      "actual": 131.72
     },
     {
       "id": "OD",
       "name": "Odisha",
-      "sanctioned": 150.99,
-      "actual": 120.58
+      "sanctioned": 150.24,
+      "actual": 126.5
+    },
+    {
+      "id": "MP",
+      "name": "Madhya Pradesh",
+      "sanctioned": 143.82,
+      "actual": 122.94
     },
     {
       "id": "RJ",
       "name": "Rajasthan",
-      "sanctioned": 140.61,
-      "actual": 118.18
+      "sanctioned": 143.27,
+      "actual": 118.52
     },
     {
       "id": "WB",
       "name": "West Bengal",
-      "sanctioned": 166.93,
-      "actual": 101.13
+      "sanctioned": 167.37,
+      "actual": 106.05
     },
     {
       "id": "BR",
       "name": "Bihar",
-      "sanctioned": 114.57,
-      "actual": 81.49
+      "sanctioned": 133.4,
+      "actual": 80.15
     }
   ],
-  "source": "BPRD Data on Police Organisations (as on 01.01.2023)"
+  "source": "BPRD Data on Police Organisations (as on 01.01.2024)"
 }

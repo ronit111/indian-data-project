@@ -206,7 +206,7 @@ export function ImmunizationEmbed({ data }: { data: DiseaseData }) {
 export function RoadAccidentsEmbed({ data }: { data: RoadAccidentData }) {
   return (
     <>
-      <Panel caption="Road accident deaths and injuries, 2014–2023">
+      <Panel caption={`Road accident deaths and injuries, ${data.nationalTrend[0].year}–${data.nationalTrend[data.nationalTrend.length - 1].year}`}>
         <AreaChart
           series={[
             { id: 'killed', name: 'Killed', color: 'var(--crimson)', data: data.nationalTrend.map((t) => ({ year: t.year, value: t.killed })) },

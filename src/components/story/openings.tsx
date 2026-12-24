@@ -8,7 +8,7 @@ import type {
   MonetaryPolicyData, RBISummary, StatesSummary,
 } from '../../lib/data/schema.ts';
 import { shareOut } from '../../lib/hemicycle.ts';
-import { formatIndianNumber, formatCount } from '../../lib/format.ts';
+import { daysInYear, formatIndianNumber, formatCount } from '../../lib/format.ts';
 import { SourceChain } from '../ui/SourceChain.tsx';
 import { StoryOpening } from './StoryOpening.tsx';
 import { AirSamples, Chamber, Classroom, Columns, Crowd, DotGrid, Steps } from './marks.tsx';
@@ -219,9 +219,9 @@ export function CrimeOpening({ summary, overview }: { summary: CrimeSummary; ove
     <StoryOpening
       domain="crime" title="Crime & Safety" year={summary.year}
       figure={formatCount(summary.totalCrimes)} figureKey="summary.totalCrimes"
-      caption="crimes recorded in 2023 — roughly one every 5 seconds"
-      lede={`For every 100 Indian Penal Code (IPC) cases registered in 2023, courts delivered ${summary.convictionsPer100IpcCases} convictions that same year. This is that story.`}
-      facts={[`Rate ${summary.crimeRate} per lakh people`, `Conviction ${summary.convictionRatePct}%`, `${Math.round(summary.roadDeaths / 365)} road deaths a day`]}
+      caption={`crimes recorded in ${summary.dataYear} — roughly one every 5 seconds`}
+      lede={`For every 100 IPC/BNS cases registered in ${summary.dataYear}, courts delivered ${summary.convictionsPer100IpcCases} convictions that same year. This is that story.`}
+      facts={[`Rate ${summary.crimeRate} per lakh people`, `Conviction ${summary.convictionRatePct}%`, `${Math.round(summary.roadDeaths / daysInYear(summary.dataYear))} road deaths a day`]}
     >
       <Columns
         items={t.map((p) => ({ id: p.year, label: p.year, value: p.rate }))}

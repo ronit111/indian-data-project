@@ -1,4 +1,4 @@
-import { formatCount } from '../../lib/format.ts';
+import { daysInYear, formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -42,10 +42,11 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
     })),
   [data]);
 
+  const cruelty = data.crimeTypes.find((c) => c.id === 'cruelty');
   const [first, second] = [...data.stateRates].sort((a, b) => b.rate - a.rate);
 
   const latest = data.nationalTrend[data.nationalTrend.length - 1];
-  const perDay = latest ? Math.round(latest.total / 365) : null;
+  const perDay = latest ? Math.round(latest.total / daysInYear(latest.year)) : null;
 
   return (
     <section ref={ref} id="women-safety" className="composition">
@@ -60,9 +61,9 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? formatCount(latest.total) : '—'} reported cases in 2023 — {perDay?.toLocaleString('en-IN') ?? '—'} every day.
-          Cruelty by husband or relatives accounts for nearly 1 in 3 cases.
-          The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
+          {latest ? formatCount(latest.total) : '—'} reported cases in {latest?.year} — {perDay?.toLocaleString('en-IN') ?? '—'} every day.
+          Cruelty by husband or relatives accounts for {cruelty ? Math.round(cruelty.pct) : '—'}% of cases.
+          The rate went from {data.nationalTrend[0]?.rate} per lakh women in {data.nationalTrend[0]?.year} to {latest?.rate}. Reported cases can rise because more women come forward, because there is more violence, or both.
         </p>
         </div>
         <div className="story-body">
@@ -70,7 +71,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {/* National trend */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Reported crimes per lakh women, 2014–2023
+            Reported crimes per lakh women, {data.nationalTrend[0]?.year}–{latest?.year}
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
             <AreaChart
@@ -85,7 +86,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {/* Crime types */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            By type — cruelty, kidnapping, and assault dominate
+            By type — cruelty and assault lead
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
             <HorizontalBarChart

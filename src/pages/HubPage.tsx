@@ -125,9 +125,9 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
     },
     {
       id: 'crime', title: 'Crime & Safety',
-      about: 'One crime recorded every 5 seconds. Courts deliver about 24 same-year convictions per 100 IPC cases registered.',
+      about: 'One crime recorded every 5 seconds. Courts deliver about 24 same-year convictions per 100 IPC/BNS cases registered.',
       figures: [
-        { value: v(crime, (d) => formatCount(d.totalCrimes)), label: `crimes recorded in ${crime?.dataYear ?? '2023'}` },
+        { value: v(crime, (d) => formatCount(d.totalCrimes)), label: `crimes recorded in ${crime?.dataYear ?? '2024'}` },
         { value: v(crime, (d) => `${d.convictionRatePct}%`), label: 'Conviction rate' },
         { value: v(crime, (d) => `${Math.round(d.roadDeaths / 365)}`), label: 'Road deaths a day' },
       ],

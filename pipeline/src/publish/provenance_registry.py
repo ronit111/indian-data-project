@@ -232,27 +232,27 @@ def rbi_figures(files: dict[str, dict]) -> dict[str, dict]:
 def crime_figures(files: dict[str, dict]) -> dict[str, dict]:
     s = files["summary.json"]
     published = s.get("lastUpdated")
-    ncrb = doc("NCRB — Crime in India 2023 (published October 2025)",
+    ncrb = doc("NCRB — Crime in India 2024",
                "National Crime Records Bureau, Ministry of Home Affairs",
                "https://www.ncrb.gov.in/")
-    cur = curation("Hand-curated from the printed tables; refreshed June 2026 "
+    cur = curation("Hand-curated from the printed tables; refreshed December 2026 "
                    "against the primary PDFs", published)
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.totalCrimes",
-            "Cognizable crimes registered (2023)", "cases", s["totalCrimes"],
+            "Cognizable crimes registered (2024)", "cases", s["totalCrimes"],
             [ncrb, cur],
             [Check("IPC + SLL equals the total for every year of the trend",
                    lambda f: all(p["ipc"] + p["sll"] == p["total"]
                                  for p in f["overview.json"]["nationalTrend"])),
-             Check("2023 trend point equals the summary total",
+             Check("2024 trend point equals the summary total",
                    lambda f: next(p["total"] for p in f["overview.json"]["nationalTrend"]
-                                  if p["year"] == "2023")
+                                  if p["year"] == "2024")
                    == f["summary.json"]["totalCrimes"])],
-            basis="NCRB Table 1.1: IPC 37,63,102 + SLL 24,78,467.")
+            basis="NCRB Table 1.1: IPC/BNS 35,44,608 + SLL 23,41,259.")
     _figure(figures, files, "summary.convictionRatePct",
-            "IPC conviction rate (of completed trials)", "%",
+            "IPC/BNS conviction rate (of completed trials)", "%",
             s["convictionRatePct"],
-            [doc("NCRB — Crime in India 2023, Part III (court disposal, Table 18A.1)",
+            [doc("NCRB — Crime in India 2024, Volume III (court disposal, Table 18A.1)",
                  "National Crime Records Bureau", "https://www.ncrb.gov.in/"), cur],
             [Check("Recomputes from the published justice funnel",
                    lambda f: round(f["justice.json"]["funnel"]["convicted"]
@@ -261,21 +261,25 @@ def crime_figures(files: dict[str, dict]) -> dict[str, dict]:
                    == f["summary.json"]["convictionRatePct"])],
             basis="Convicted ÷ trials completed — not convictions per crime reported.")
     _figure(figures, files, "summary.convictionsPer100IpcCases",
-            "IPC convictions per 100 IPC cases registered in the same year (2023)",
+            "IPC/BNS convictions per 100 IPC/BNS cases registered in the same year (2024)",
             "per 100", s["convictionsPer100IpcCases"],
             [ncrb, cur],
-            [Check("Recomputes from convictions and the 2023 IPC cases in the trend",
+            [Check("Recomputes from convictions and the 2024 IPC/BNS cases in the trend",
                    lambda f: round(f["justice.json"]["funnel"]["convicted"]
                                    / next(p["ipc"] for p in f["overview.json"]["nationalTrend"]
-                                          if p["year"] == "2023") * 100)
+                                          if p["year"] == "2024") * 100)
                    == f["summary.json"]["convictionsPer100IpcCases"])],
-            basis="9,07,028 IPC convictions ÷ 37,63,102 IPC cases registered. "
+            basis="8,45,098 convictions ÷ 35,44,608 IPC/BNS cases registered. "
                   "Most convictions close cases from earlier years.")
-    _figure(figures, files, "summary.roadDeaths", "Road accident deaths (2023)",
+    _figure(figures, files, "summary.roadDeaths", "Road accident deaths (2024)",
             "deaths", s["roadDeaths"],
-            [doc("MoRTH — Road Accidents in India 2023",
+            [doc("MoRTH — Road Accidents in India 2024",
                  "Ministry of Road Transport & Highways", "https://morth.gov.in/"),
-             cur], [])
+             cur],
+            [Check("Matches the 2024 point of the published road trend",
+                   lambda f: next(p["killed"] for p in f["road-accidents.json"]["nationalTrend"]
+                                  if p["year"] == "2024")
+                   == f["summary.json"]["roadDeaths"])])
     return figures
 
 
@@ -534,7 +538,8 @@ DOMAIN_REGISTRIES: dict[str, tuple[list[str], Callable]] = {
     "budget": (["summary.json", "sankey.json"], budget_figures),
     "economy": (["summary.json", "gdp-growth.json", "sectors.json", "inflation.json"], economy_figures),
     "rbi": (["summary.json", "monetary-policy.json", "forex.json"], rbi_figures),
-    "crime": (["summary.json", "overview.json", "justice.json"], crime_figures),
+    "crime": (["summary.json", "overview.json", "justice.json", "road-accidents.json"],
+              crime_figures),
     "elections": (["summary.json", "results.json", "turnout.json", "candidates.json"],
                   elections_figures),
     "census": (["summary.json", "population.json", "demographics.json"], census_figures),

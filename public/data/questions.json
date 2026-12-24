@@ -1027,7 +1027,7 @@
     "id": "crime-how-much",
     "domain": "crime",
     "question": "How much crime happens in India?",
-    "answer": "India recorded 62.4 lakh cognizable crimes in 2023 — one every 5 seconds.",
+    "answer": "India recorded 58.9 lakh cognizable crimes in 2024 — one every 5 seconds.",
     "sectionId": "crime-overview",
     "route": "/crime#crime-overview"
   },
@@ -1035,7 +1035,7 @@
     "id": "crime-women-safe",
     "domain": "crime",
     "question": "Are women safe in India?",
-    "answer": "4.48 lakh crimes against women were reported in 2023 — cruelty by husband and kidnapping lead.",
+    "answer": "4.42 lakh crimes against women were registered in 2024 — cruelty by husband is the largest category.",
     "sectionId": "women-safety",
     "route": "/crime#women-safety"
   },
@@ -1051,7 +1051,7 @@
     "id": "crime-road-deaths",
     "domain": "crime",
     "question": "What is India's road accident death toll?",
-    "answer": "1.73 lakh people died in road accidents in 2023 — 474 deaths every day.",
+    "answer": "1.77 lakh people died in road accidents in 2024 — 484 deaths every day.",
     "sectionId": "road-accidents",
     "route": "/crime#road-accidents"
   },
@@ -1059,7 +1059,7 @@
     "id": "crime-conviction-rate",
     "domain": "crime",
     "question": "What percentage of crimes lead to conviction?",
-    "answer": "54% of completed trials end in conviction — but courts deliver about 24 convictions per 100 IPC cases registered in the same year.",
+    "answer": "53% of completed trials ended in conviction in 2024 — but courts deliver about 24 convictions per 100 IPC/BNS cases registered in the same year.",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1067,7 +1067,7 @@
     "id": "crime-police-ratio",
     "domain": "crime",
     "question": "How many police per person does India have?",
-    "answer": "India has 155 police per lakh population — 30% below the UN recommended 222.",
+    "answer": "India has 155 police per lakh people, against 197 sanctioned by the states.",
     "sectionId": "police",
     "route": "/crime#police"
   },
@@ -1075,7 +1075,7 @@
     "id": "crime-cybercrime-growing",
     "domain": "crime",
     "question": "Is cybercrime growing in India?",
-    "answer": "Yes. Cybercrime FIRs nearly quadrupled from 2017 to 2023. Of the financial fraud complaints filed on the national portal from 2021 to 2025, about 3% became FIRs.",
+    "answer": "Yes. Cybercrime FIRs rose more than fourfold from 2017 to 2024. Of the financial fraud complaints filed on the national portal from 2021 to 2025, about 3% became FIRs.",
     "sectionId": "cybercrime",
     "route": "/crime#cybercrime"
   },
@@ -1083,7 +1083,7 @@
     "id": "crime-conviction-low",
     "domain": "crime",
     "question": "Why is the conviction rate so low?",
-    "answer": "Overburdened courts, evidence gaps, and only 21 judges per million contribute to low convictions.",
+    "answer": "About 53% of completed trials end in conviction, and it varies by crime: 24% for rape, 82% under the drugs law. India has about 22 judges per million people; the Law Commission recommended 50.",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1091,7 +1091,7 @@
     "id": "crime-common-types",
     "domain": "crime",
     "question": "Which types of crime are most common?",
-    "answer": "Theft, causing hurt, and cheating/fraud are the three most-registered IPC crime heads.",
+    "answer": "Theft, causing hurt, and rash driving are the three largest IPC/BNS crime heads in 2024.",
     "sectionId": "crime-overview",
     "route": "/crime#crime-overview"
   },
@@ -1099,7 +1099,7 @@
     "id": "crime-chargesheet",
     "domain": "crime",
     "question": "What is a chargesheet?",
-    "answer": "A chargesheet is the police's formal accusation filed in court after investigation — 72.7% of completed investigations end in one.",
+    "answer": "A chargesheet is the police's formal accusation filed in court after investigation — 72.1% of completed IPC/BNS investigations ended in one in 2024.",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1107,7 +1107,7 @@
     "id": "crime-trial-duration",
     "domain": "crime",
     "question": "How long do criminal trials take?",
-    "answer": "Average trial duration is 3.5 years. Nearly 1.6 crore criminal cases are pending trial (NCRB 2023).",
+    "answer": "Of the trials completed in 2024, 54% took more than a year and 24% more than three. About 1.66 crore IPC/BNS cases are pending (NCRB 2024).",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1115,7 +1115,7 @@
     "id": "crime-kerala-paradox",
     "domain": "crime",
     "question": "What is the Kerala paradox in crime data?",
-    "answer": "Kerala has high reported crime but high HDI — better policing means more registration, not more crime.",
+    "answer": "Kerala has the highest crime rate, but the rate counts registered cases. More registration can mean better policing, not more crime.",
     "sectionId": "crime-overview",
     "route": "/crime#crime-overview"
   },
@@ -1123,7 +1123,7 @@
     "id": "crime-women-reported",
     "domain": "crime",
     "question": "How many crimes against women are reported each year?",
-    "answer": "4.48 lakh in 2023 — a rate of 66.2 per lakh women. Cruelty by husband is the top category.",
+    "answer": "4.42 lakh in 2024 — a rate of 64.6 per lakh women. Cruelty by husband is the top category.",
     "sectionId": "women-safety",
     "route": "/crime#women-safety"
   },
@@ -1147,7 +1147,7 @@
     "id": "crime-state-variation",
     "domain": "crime",
     "question": "Why do some states have higher crime rates than others?",
-    "answer": "Higher crime rates often reflect better policing and reporting — Kerala has the highest rate but also the best police coverage.",
+    "answer": "Higher crime rates often reflect better policing and reporting — Kerala has the highest rate, and its police file chargesheets in 97.7% of the cases they finish.",
     "sectionId": "crime-overview",
     "route": "/crime#crime-overview"
   },
@@ -1163,7 +1163,7 @@
     "id": "crime-court-duration",
     "domain": "crime",
     "question": "How long does a court case take in India?",
-    "answer": "Average trial takes 3.5 years. 28.6% of cases have been pending for over 5 years.",
+    "answer": "Of criminal trials completed in 2024, 54% took more than a year. Of IPC/BNS cases still pending, 12% are over 5 years old.",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1259,7 +1259,7 @@
     "id": "crime-police-per-person",
     "domain": "crime",
     "question": "How many police officers does India have per person?",
-    "answer": "India has about 155 police per lakh population — 30% below the UN-recommended 222. That's roughly 1 officer for every 646 citizens.",
+    "answer": "India has about 155 police per lakh people, against 197 sanctioned. That's roughly 1 officer for every 645 people.",
     "sectionId": "police-infrastructure",
     "route": "/crime#police-infrastructure"
   },

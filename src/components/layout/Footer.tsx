@@ -85,11 +85,11 @@ const SOURCES: Record<DomainId, { edition: string; notWith: string; from: [name:
     ],
   },
   crime: {
-    edition: 'Crime & Safety 2023', notWith: 'GoI',
+    edition: 'Crime & Safety 2024', notWith: 'GoI',
     from: [
       ['NCRB', 'https://ncrb.gov.in/'],
-      ['MoRTH', 'https://morth.nic.in/'],
-      ['BPRD', 'https://bprd.nic.in/'],
+      ['MoRTH', 'https://morth.gov.in/'],
+      ['BPRD', 'https://bprd.mha.gov.in/'],
       ['World Bank', 'https://data.worldbank.org/'],
     ],
   },

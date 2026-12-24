@@ -1327,7 +1327,6 @@ export interface PoliceData {
   vacancyPct: number;
   sanctionedRatePerLakh: number;
   actualRatePerLakh: number;
-  unRecommended: number;
   womenPolicePct: number;
   womenPoliceTotal: number;
   stateRatios: StatePoliceRatio[];
@@ -1353,10 +1352,13 @@ export interface JusticeFunnel {
 }
 
 export interface TrialDuration {
-  avgYears: number;
-  casesOver5Years: number;
-  casesOver10Years: number;
+  completedOver1YearPct: number;
+  completedOver3YearsPct: number;
+  pendingOver3YearsPct: number;
+  pendingOver5YearsPct: number;
+  pendingOver10YearsPct: number;
   judgesPerMillion: number;
+  judgesPerMillionTarget: number;
 }
 
 export interface JusticeData {

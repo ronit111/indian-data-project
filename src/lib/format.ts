@@ -91,3 +91,9 @@ export function paisaPerRupee(percentOfTotal: number): string {
   const paisa = (percentOfTotal).toFixed(1);
   return `${paisa} paisa per rupee`;
 }
+
+/** Days in a calendar year, for "per day" figures. 2024 has 366. */
+export function daysInYear(year: string | number): number {
+  const y = Number(year);
+  return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
+}

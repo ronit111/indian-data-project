@@ -9,39 +9,39 @@
     },
     {
       "year": "2015",
-      "accidents": 501423,
-      "killed": 146133,
-      "injured": 500279
+      "accidents": 505770,
+      "killed": 146555,
+      "injured": 503608
     },
     {
       "year": "2016",
-      "accidents": 480652,
-      "killed": 150785,
-      "injured": 494624
+      "accidents": 484756,
+      "killed": 151192,
+      "injured": 497806
     },
     {
       "year": "2017",
-      "accidents": 464910,
-      "killed": 147913,
-      "injured": 470975
+      "accidents": 469242,
+      "killed": 150003,
+      "injured": 467389
     },
     {
       "year": "2018",
-      "accidents": 467044,
-      "killed": 151417,
-      "injured": 469418
+      "accidents": 470403,
+      "killed": 157593,
+      "injured": 464715
     },
     {
       "year": "2019",
-      "accidents": 449002,
-      "killed": 151113,
-      "injured": 451361
+      "accidents": 456959,
+      "killed": 158984,
+      "injured": 449360
     },
     {
       "year": "2020",
-      "accidents": 354796,
-      "killed": 131714,
-      "injured": 348279
+      "accidents": 372181,
+      "killed": 138383,
+      "injured": 346747
     },
     {
       "year": "2021",
@@ -60,215 +60,227 @@
       "accidents": 480583,
       "killed": 172890,
       "injured": 462825
+    },
+    {
+      "year": "2024",
+      "accidents": 487707,
+      "killed": 177175,
+      "injured": 471441
     }
   ],
   "causes": [
     {
       "id": "overspeeding",
       "name": "Over-speeding",
-      "pct": 68.4
+      "pct": 70.74
     },
     {
       "id": "wrong-side",
       "name": "Driving on Wrong Side / Lane Indiscipline",
-      "pct": 5.25
+      "pct": 4.62
     },
     {
       "id": "drunk-driving",
       "name": "Drunken Driving",
-      "pct": 1.9
+      "pct": 1.7
     },
     {
       "id": "mobile-use",
       "name": "Use of Mobile Phone",
-      "pct": 1.48
+      "pct": 1.01
     },
     {
       "id": "red-light",
       "name": "Jumping Red Light",
-      "pct": 0.51
+      "pct": 0.32
     },
     {
       "id": "other-causes",
       "name": "Other Causes",
-      "pct": 22.45
+      "pct": 21.61
     }
   ],
   "stateFatalities": [
     {
       "id": "TN",
       "name": "Tamil Nadu",
-      "rate": 23.8,
-      "killed": 18347
+      "rate": 23.9,
+      "killed": 18449
     },
     {
       "id": "CG",
       "name": "Chhattisgarh",
-      "rate": 20.4,
-      "killed": 6166
+      "rate": 22.7,
+      "killed": 6945
     },
     {
       "id": "TS",
       "name": "Telangana",
-      "rate": 20.1,
-      "killed": 7660
-    },
-    {
-      "id": "GA",
-      "name": "Goa",
-      "rate": 18.4,
-      "killed": 290
+      "rate": 20.7,
+      "killed": 7949
     },
     {
       "id": "KA",
       "name": "Karnataka",
       "rate": 18.2,
-      "killed": 12321
+      "killed": 12390
     },
     {
-      "id": "HR",
-      "name": "Haryana",
-      "rate": 16.4,
-      "killed": 4968
+      "id": "GA",
+      "name": "Goa",
+      "rate": 18.0,
+      "killed": 286
     },
     {
       "id": "MP",
       "name": "Madhya Pradesh",
-      "rate": 15.9,
-      "killed": 13798
-    },
-    {
-      "id": "PB",
-      "name": "Punjab",
-      "rate": 15.7,
-      "killed": 4829
+      "rate": 16.8,
+      "killed": 14791
     },
     {
       "id": "AP",
       "name": "Andhra Pradesh",
+      "rate": 15.6,
+      "killed": 8346
+    },
+    {
+      "id": "PB",
+      "name": "Punjab",
+      "rate": 15.4,
+      "killed": 4759
+    },
+    {
+      "id": "HR",
+      "name": "Haryana",
       "rate": 15.3,
-      "killed": 8137
+      "killed": 4689
     },
     {
       "id": "RJ",
       "name": "Rajasthan",
-      "rate": 14.5,
-      "killed": 11762
+      "rate": 14.3,
+      "killed": 11790
     },
     {
       "id": "OD",
       "name": "Odisha",
-      "rate": 12.4,
-      "killed": 5739
+      "rate": 13.2,
+      "killed": 6142
     },
     {
       "id": "MH",
       "name": "Maharashtra",
-      "rate": 12.1,
-      "killed": 15366
+      "rate": 12.3,
+      "killed": 15715
     },
     {
       "id": "HP",
       "name": "Himachal Pradesh",
-      "rate": 11.9,
-      "killed": 889
+      "rate": 11.6,
+      "killed": 869
     },
     {
       "id": "KL",
       "name": "Kerala",
-      "rate": 11.4,
-      "killed": 4080
-    },
-    {
-      "id": "GJ",
-      "name": "Gujarat",
-      "rate": 10.9,
-      "killed": 7854
-    },
-    {
-      "id": "JH",
-      "name": "Jharkhand",
-      "rate": 10.5,
-      "killed": 4173
-    },
-    {
-      "id": "UP",
-      "name": "Uttar Pradesh",
-      "rate": 10.0,
-      "killed": 23652
+      "rate": 10.8,
+      "killed": 3880
     },
     {
       "id": "AR",
       "name": "Arunachal Pradesh",
-      "rate": 9.2,
-      "killed": 145
+      "rate": 10.6,
+      "killed": 168
     },
     {
-      "id": "AS",
-      "name": "Assam",
-      "rate": 9.2,
-      "killed": 3296
+      "id": "GJ",
+      "name": "Gujarat",
+      "rate": 10.6,
+      "killed": 7717
     },
     {
-      "id": "UK",
-      "name": "Uttarakhand",
-      "rate": 9.0,
-      "killed": 1054
+      "id": "JH",
+      "name": "Jharkhand",
+      "rate": 10.3,
+      "killed": 4114
+    },
+    {
+      "id": "UP",
+      "name": "Uttar Pradesh",
+      "rate": 10.1,
+      "killed": 24118
     },
     {
       "id": "SK",
       "name": "Sikkim",
-      "rate": 8.3,
-      "killed": 57
+      "rate": 9.6,
+      "killed": 67
+    },
+    {
+      "id": "AS",
+      "name": "Assam",
+      "rate": 9.3,
+      "killed": 3351
+    },
+    {
+      "id": "UK",
+      "name": "Uttarakhand",
+      "rate": 9.2,
+      "killed": 1090
     },
     {
       "id": "MZ",
       "name": "Mizoram",
-      "rate": 7.7,
-      "killed": 96
+      "rate": 8.8,
+      "killed": 110
     },
     {
       "id": "BR",
       "name": "Bihar",
-      "rate": 7.0,
-      "killed": 8873
+      "rate": 7.2,
+      "killed": 9347
     },
     {
       "id": "DL",
       "name": "Delhi",
-      "rate": 6.8,
-      "killed": 1457
-    },
-    {
-      "id": "TR",
-      "name": "Tripura",
-      "rate": 6.3,
-      "killed": 261
+      "rate": 7.1,
+      "killed": 1551
     },
     {
       "id": "WB",
       "name": "West Bengal",
+      "rate": 6.7,
+      "killed": 6676
+    },
+    {
+      "id": "JK",
+      "name": "Jammu & Kashmir",
       "rate": 6.1,
-      "killed": 6027
+      "killed": 831
     },
     {
       "id": "ML",
       "name": "Meghalaya",
-      "rate": 5.0,
-      "killed": 168
+      "rate": 5.8,
+      "killed": 197
+    },
+    {
+      "id": "TR",
+      "name": "Tripura",
+      "rate": 5.4,
+      "killed": 226
     },
     {
       "id": "NL",
       "name": "Nagaland",
-      "rate": 3.8,
-      "killed": 86
+      "rate": 2.7,
+      "killed": 62
     },
     {
       "id": "MN",
       "name": "Manipur",
-      "rate": 2.3,
-      "killed": 73
+      "rate": 2.2,
+      "killed": 72
     }
   ],
-  "source": "MoRTH Road Accidents in India 2023"
+  "source": "MoRTH Road Accidents in India 2024"
 }
