@@ -37,7 +37,7 @@ export function InformalitySection({ data }: InformalitySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          56% of Indian workers are self-employed. "Self-employed" sounds like entrepreneurship. In India, it mostly means subsistence — a farmer tilling a 2-acre plot, a street vendor, an unpaid family worker. About 8 of every 10 workers overall are informal: no written contract, no provident fund, no ESI health cover, no paid leave. The unemployment rate of 3-4% looks low only because most Indians cannot afford to be unemployed. They work — but often for very little.
+          56% of Indian workers are self-employed (PLFS 2025). "Self-employed" sounds like entrepreneurship. In India, it mostly means subsistence — a farmer tilling a 2-acre plot, a street vendor, an unpaid family worker. About 8 of every 10 workers overall are informal: no written contract, no provident fund, no ESI health cover, no paid leave. The unemployment rate of 3-4% looks low only because most Indians cannot afford to be unemployed. They work — but often for very little.
         </p>
         </div>
         <div className="story-body">

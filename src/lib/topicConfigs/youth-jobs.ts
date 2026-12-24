@@ -33,7 +33,7 @@ export const youthJobs: TopicDef = {
     { value: (bag) => { const e = empSummary(bag); return e ? `${(e.workforceTotal).toFixed(0)} Cr` : '—'; }, label: 'Total workforce', sectionId: 'participation' },
   ],
 
-  narrativeBridge: 'India adds 12 million working-age people every year. The "demographic dividend" is only a dividend if these young people find productive employment. Otherwise it becomes a demographic burden — educated, ambitious, and frustrated.',
+  narrativeBridge: 'India\'s working-age population (15 to 64) grows by about 12 million a year (World Bank, 2025). The "demographic dividend" is only a dividend if these young people find productive employment. Otherwise it becomes a demographic burden — educated, ambitious, and frustrated.',
 
   sections: [
     {

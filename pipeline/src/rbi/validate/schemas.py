@@ -19,6 +19,7 @@ class SeriesWithMeta(BaseModel):
     series: list[TimeSeriesPoint]
     unit: str
     source: str
+    note: str | None = None
 
 
 # ─── RBI Summary ─────────────────────────────────────────────────────────
@@ -33,6 +34,7 @@ class RBISummary(BaseModel):
     cpiLatest: float | None = None
     forexReservesUSD: float | None = None
     broadMoneyGrowth: float | None = None
+    broadMoneyGrowthAsOf: str
     lastUpdated: str
     source: str
 
@@ -56,6 +58,9 @@ class MonetaryPolicyData(BaseModel):
     currentRate: float
     currentStance: str
     decisions: list[MPCDecision]
+    lastMeetingReviewed: str
+    meetingSchedule: list[str]
+    meetingScheduleSource: str
     crrHistory: list[CRRPoint]
     source: str
 

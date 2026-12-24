@@ -57,7 +57,7 @@ export default function EducationPage() {
       {summary && <KeyTakeaways
         pills={[
           { value: `${(summary.totalStudents / 10000000).toFixed(1)} Cr`, label: "Students — India solved the access problem", sectionId: 'enrollment' },
-          { value: '1 in 4', label: 'Class 3 students who can read a Class 2 textbook — the learning crisis', sectionId: 'quality' },
+          { value: '1 in 4', label: 'Rural Class 3 children who can read a Class 2 textbook (27%, ASER 2024)', sectionId: 'quality' },
           { value: `${summary.ptrNational}:1`, label: 'Students per teacher — a root cause', sectionId: 'teacher' },
           { value: `${summary.educationSpendGDP}% of GDP`, label: 'Spent on education — vs 6% target in NEP 2020', sectionId: 'spending' },
         ]}
@@ -78,7 +78,7 @@ export default function EducationPage() {
       {enrollment && <DropoutSection data={enrollment} />}
 
       <NarrativeBridge
-        text="The students who stay are not necessarily learning. ASER tested children across India with one simple question: can a third-grader read a second-grade textbook? The answer collapsed the access triumph."
+        text="The students who stay are not necessarily learning. ASER tested children across rural India with one simple question: can a third-grader read a second-grade textbook? The answer collapsed the access triumph."
       />
 
       {quality && <QualitySection data={quality} />}

@@ -107,7 +107,7 @@ export default function EconomyPage() {
 
       {/* 06 Outlook — the road ahead */}
       <NarrativeBridge
-        text="The macro is promising. The micro is the test. Growth is projected to stay fast by global standards — but whether it reaches the 64% of Indians in rural areas and the 1.2 crore young people entering the workforce each year is the real question."
+        text="The macro is promising. The micro is the test. Growth is fast by global standards — but whether it reaches the 64% of Indians in rural areas and a working-age population that grows by about 1.2 crore a year is the real question."
       />
 
       <OutlookSection summary={summary} />

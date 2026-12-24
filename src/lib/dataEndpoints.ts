@@ -434,7 +434,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     file: 'spending.json',
     path: '/data/education/2025-26/spending.json',
     description:
-      'Education expenditure trends versus GDP/government spend and out-of-school rates.',
+      'Education expenditure trends versus GDP and government spending.',
     schema: 'SpendingData',
     source: 'UDISE+ + World Bank',
     sourceUrl: 'https://udiseplus.gov.in',

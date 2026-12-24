@@ -104,11 +104,12 @@
       },
       {
         "year": "2025-26",
-        "value": 15.3
+        "value": 10.7
       }
     ],
     "unit": "%",
-    "source": "Reserve Bank of India, Handbook of Statistics on Indian Economy, Table 231"
+    "source": "Reserve Bank of India, Handbook of Statistics on Indian Economy, Table 231; 2025-26 from RBI Monetary Policy Report, April 2026",
+    "note": "The 2025-26 point is year-on-year growth as on 15 March 2026 (RBI Monetary Policy Report, April 2026). The RBI Handbook prints 15.3% for the year, but it compares the last day of March 2026 with the last reporting Friday of March 2025, so it is not comparable with earlier years."
   },
   "broadMoneyPctGDP": {
     "series": [

@@ -18,10 +18,10 @@ export function HealthSection({ data }: HealthSectionProps) {
   const imrSeries: LineSeries[] = useMemo(() => {
     const series: LineSeries[] = [];
     if (data.imrNational.length >= MIN_POINTS) {
-      series.push({ id: 'imr', name: 'Infant Mortality Rate', color: 'var(--violet)', data: data.imrNational });
+      series.push({ id: 'imr', name: 'Infant mortality (UN estimate)', color: 'var(--violet)', data: data.imrNational });
     }
     if (data.under5.length >= MIN_POINTS) {
-      series.push({ id: 'under5', name: 'Under-5 Mortality', color: 'var(--violet-light)', data: data.under5, dashed: true });
+      series.push({ id: 'under5', name: 'Under-5 mortality (UN estimate)', color: 'var(--violet-light)', data: data.under5, dashed: true });
     }
     return series;
   }, [data]);
@@ -46,7 +46,7 @@ export function HealthSection({ data }: HealthSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's infant mortality rate has dropped dramatically — from 66 per 1,000 live births in 2000 to under 25 today. That is real progress. But the gradient on the map below tells the deeper story: the states at developed-country levels (Kerala, Goa) and the states that lag by a full generation (MP, UP, Assam) coexist inside the same national border. The inequality is not natural. It is a policy choice.
+          India's infant mortality rate has dropped dramatically — from 66 per 1,000 live births in 2000 to about 23 in 2024 on the UN's estimate. India's own survey, the SRS, puts it at {data.imrSrsNational.value} for {data.imrSrsNational.year}. That is real progress. But the gradient on the map below tells the deeper story: the states at developed-country levels (Kerala, Goa) and the states that lag by a full generation (MP, UP, Assam) coexist inside the same national border. The inequality is not natural. It is a policy choice.
         </p>
         </div>
         <div className="story-body">
@@ -65,6 +65,9 @@ export function HealthSection({ data }: HealthSectionProps) {
                 unit="per 1000"
               />
             </ChartActionsWrapper>
+            <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
+              These lines are UN modelled estimates, published by the World Bank. The official Indian infant mortality rate is {data.imrSrsNational.value} (SRS {data.imrSrsNational.year}). The map below uses the SRS.
+            </p>
           </div>
         )}
 

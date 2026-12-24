@@ -53,7 +53,7 @@ export default function CrimePage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: '15 out of 100', label: 'convictions per 100 crimes reported the same year — the pipeline leaks at every stage', sectionId: 'justice-pipeline' },
+          { value: `${summary.convictionsPer100IpcCases} out of 100`, label: 'convictions per 100 IPC cases registered the same year — the pipeline leaks at every stage', sectionId: 'justice-pipeline' },
           { value: formatCount(summary.totalCrimes), label: `crimes reported in 2023 — one every 5 seconds`, sectionId: 'crime-overview' },
           { value: formatCount(summary.womenCrimes), label: `crimes against women — one case every ${Math.round(31536000 / summary.womenCrimes)} seconds`, sectionId: 'women-safety' },
           { value: `${Math.round(summary.roadDeaths / 365)}`, label: 'road deaths per day — about six times the number murdered', sectionId: 'road-accidents' },
@@ -91,7 +91,7 @@ export default function CrimePage() {
       {police && <PoliceSection data={police} />}
 
       <NarrativeBridge
-        text="Understaffed police feed an understaffed court system. For every 100 crimes reported in 2023, courts delivered 15 convictions that same year. The funnel narrows at every stage. 1.59 crore cases are waiting. 21 judges per million citizens. The system does not need efficiency tweaks — it needs fundamental expansion."
+        text={`Understaffed police feed an understaffed court system. For every 100 IPC cases registered in 2023, courts delivered ${summary?.convictionsPer100IpcCases ?? 24} convictions that same year. The funnel narrows at every stage. 1.59 crore cases are waiting. 21 judges per million citizens.`}
       />
 
       {justice && <JusticeSection data={justice} />}

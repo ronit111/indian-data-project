@@ -7,7 +7,8 @@
   "slr": 18.0,
   "cpiLatest": 2.1,
   "forexReservesUSD": 691.11,
-  "broadMoneyGrowth": 15.3,
+  "broadMoneyGrowth": 10.7,
+  "broadMoneyGrowthAsOf": "2026-03-15",
   "lastUpdated": "2026-12-24",
   "source": "Reserve Bank of India, World Bank"
 }

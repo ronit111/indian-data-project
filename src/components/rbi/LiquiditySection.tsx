@@ -49,6 +49,9 @@ export function LiquiditySection({ data }: LiquiditySectionProps) {
             height={260}
           />
           </ChartActionsWrapper>
+          {data.broadMoneyGrowth.note && (
+            <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>{data.broadMoneyGrowth.note}</p>
+          )}
         </div>
 
         {/* M3 as % of GDP — structural depth of money in the economy */}

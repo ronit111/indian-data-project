@@ -80,10 +80,9 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          GDP growth rates use real GDP at constant prices (base year 2011-12). MoSPI moved to a 2022-23 base
-          in February 2026; this site still shows the 2011-12 series. MOSPI NAS API provides
-          GDP/GVA at both current and constant prices, with World Bank as fallback. Calendar year data
-          (e.g. CY 2024) is mapped to India's fiscal year (April-March) as FY 2024-25.
+          GDP growth, GDP in rupees and the sector figures all come from MoSPI's National Accounts on the
+          2022-23 base, as revised on 31 August 2026. Growth is the change in GDP at constant 2022-23
+          prices from one financial year (April-March) to the next.
         </p>
         <div
           className="mt-4 rounded-lg px-5 py-4"
@@ -91,10 +90,10 @@ const SECTIONS = [
         >
           <p className="text-sm font-medium mb-1" style={{ color: 'var(--cyan)' }}>Note</p>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            The 2025-26 GDP growth figure (7.4%) and the sector growth rates are the First Advance
-            Estimates of January 2026. On the new 2022-23 base, MoSPI's June 2026 provisional estimate is
-            7.7%; it is not mixed in here because the earlier years use the older base. Five-year sector
-            averages cover 2021-22 to 2025-26.
+            The 2022-23 base starts in 2022-23, so its first growth rate is for 2023-24. MoSPI has not
+            published earlier years on it. Growth up to 2022-23 is shown as a separate line on the older
+            2011-12 base: the methods differ, so the two should not be read as one series. Sector averages
+            cover 2023-24 to 2025-26, and sector shares are of GDP at current prices; net taxes on products make up the rest.
           </p>
         </div>
       </>

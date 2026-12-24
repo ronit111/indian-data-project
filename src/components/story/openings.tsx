@@ -20,9 +20,9 @@ const WHO_PM25 = 5;
 const WHO_DOCTORS = 10;
 
 export function EconomyOpening({ summary, growth }: { summary: EconomySummary; growth: GDPGrowthData }) {
-  const s = growth.series;
+  const s = [...growth.earlierSeries.series, ...growth.series];
   // The headline is one of these years; name that year rather than the survey's
-  const own = s.filter((p) => p.value === summary.realGDPGrowth).pop();
+  const own = growth.series.filter((p) => p.value === summary.realGDPGrowth).pop();
   const low = s.reduce((a, b) => (b.value < a.value ? b : a));
   return (
     <StoryOpening
@@ -37,7 +37,7 @@ export function EconomyOpening({ summary, growth }: { summary: EconomySummary; g
         name={[low.year, own?.year ?? last(s).year]}
         format={(v) => `${v}%`}
         label={`Real GDP growth each year from ${s[0].year} to ${last(s).year}. Lowest ${low.value}% in ${low.year}, latest ${last(s).value}%.`}
-        note={`Real GDP growth each year, ${s[0].year} to ${last(s).year}`}
+        note={`Real GDP growth each year. To ${last(growth.earlierSeries.series).year} on the old ${growth.earlierSeries.baseYear} base, then on the ${growth.baseYear} base; the two are not directly comparable.`}
       />
     </StoryOpening>
   );
@@ -220,7 +220,7 @@ export function CrimeOpening({ summary, overview }: { summary: CrimeSummary; ove
       domain="crime" title="Crime & Safety" year={summary.year}
       figure={formatCount(summary.totalCrimes)} figureKey="summary.totalCrimes"
       caption="crimes recorded in 2023 — roughly one every 5 seconds"
-      lede="For every 100 crimes reported in 2023, courts delivered 15 convictions that same year. This is that story."
+      lede={`For every 100 Indian Penal Code (IPC) cases registered in 2023, courts delivered ${summary.convictionsPer100IpcCases} convictions that same year. This is that story.`}
       facts={[`Rate ${summary.crimeRate} per lakh people`, `Conviction ${summary.convictionRatePct}%`, `${Math.round(summary.roadDeaths / 365)} road deaths a day`]}
     >
       <Columns

@@ -10,15 +10,15 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'growth',
   title: 'Real GDP Growth',
-  source: 'World Bank, NSO',
+  source: 'MoSPI National Accounts',
   accentColor: ACCENT,
   dataFiles: [`${base}/gdp-growth.json`],
   chartType: 'line',
   toTabular: (data) => {
     const d = data as GDPGrowthData;
     return {
-      headers: ['Year', 'GDP Growth (%)'],
-      rows: d.series.map((p) => [p.year, p.value]),
+      headers: ['Year', 'GDP Growth (%)', 'Base year'],
+      rows: [d.earlierSeries, d].flatMap((g) => g.series.map((p) => [p.year, p.value, g.baseYear])),
     };
   },
   heroStat: (data) => {
@@ -98,15 +98,15 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'sectors',
   title: 'Sectoral Composition',
-  source: 'World Bank, NSO',
+  source: 'MoSPI National Accounts',
   accentColor: ACCENT,
   dataFiles: [`${base}/sectors.json`],
   chartType: 'area',
   toTabular: (data) => {
     const d = data as SectorsData;
     return {
-      headers: ['Sector', 'Current Growth (%)', '5-Year Avg (%)', 'GVA Share (%)'],
-      rows: d.sectors.map((s) => [s.name, s.currentGrowth, s.fiveYearAvg, s.gvaShare]),
+      headers: ['Sector', 'Current Growth (%)', `Average ${d.averageFrom} to ${d.averageTo} (%)`, 'Share of GDP (%)'],
+      rows: d.sectors.map((s) => [s.name, s.currentGrowth, s.averageGrowth, s.gvaShare]),
     };
   },
 });

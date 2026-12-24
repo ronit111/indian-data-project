@@ -10,6 +10,7 @@ Outputs:
 def build_justice(
     pipeline: dict,
     trial_duration: dict,
+    ipc_cases_registered: int,
     survey_year: str,
 ) -> dict:
     """Build the justice pipeline JSON output."""
@@ -25,6 +26,9 @@ def build_justice(
         "convicted": pipeline["convicted"],
         "acquitted": pipeline["acquitted"],
         "convictionRate": pipeline["convictionRate"],
+        "ipcCasesRegistered": ipc_cases_registered,
+        # Both sides are IPC cases in the same year. Most convictions close older cases.
+        "convictionsPer100IpcCases": round(pipeline["convicted"] / ipc_cases_registered * 100),
         "pendingInvestigation": pipeline["pendingInvestigation"],
         "pendingTrial": pipeline["pendingTrial"],
         "pendencyRate": pipeline["pendencyRate"],

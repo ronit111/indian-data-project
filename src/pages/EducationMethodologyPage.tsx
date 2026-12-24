@@ -23,7 +23,7 @@ const SECTIONS = [
               >
                 data.worldbank.org
               </a>{' '}
-              — 14 education indicators covering enrollment ratios (primary, secondary, tertiary), pupil-teacher ratios, government spending, completion rates, and out-of-school children. Auto-refreshed quarterly via GitHub Actions.
+              — 13 education indicators covering enrollment ratios (primary, secondary, tertiary), pupil-teacher ratios, government spending, and completion rates. Auto-refreshed quarterly via GitHub Actions.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -92,6 +92,12 @@ const SECTIONS = [
         <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
           <strong>GER vs NER:</strong> Gross Enrollment Ratio (GER) counts all enrolled students regardless of age, divided by the official age-group population. This means GER can exceed 100% when over-age or under-age students are enrolled. Net Enrollment Ratio (NER) counts only students of the official age group, and is always ≤ 100%.
         </p>
+        <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
+          <strong>Two primary GERs:</strong> The headline 90.9% is UDISE+ 2024-25. The chart line is UNESCO's, published by the World Bank, and reads 111% for 2025. Both use about 11.4 crore children of primary age. The gap is in the pupil count: UNESCO has 12.4 to 12.6 crore primary pupils for 2025 and 2026, UDISE+ has 10.2 crore in classes 1 to 5 for 2025-26. UDISE+ also says its figures from 2022-23 are not strictly comparable with earlier years.
+        </p>
+        <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
+          <strong>Out-of-school children:</strong> We no longer publish the World Bank count. It is population minus enrolment, so a change in the enrolment source moves it sharply: 84 lakh in 2019, 1 lakh in 2022, 5.5 lakh in 2023, 1.2 lakh in 2024. That is not a real change in children's lives.
+        </p>
       </>
     ),
   },
@@ -149,7 +155,6 @@ const SECTIONS = [
             <tbody style={{ color: 'var(--text-secondary)' }}>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2022</td><td className="py-2">% of GDP</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2022</td><td className="py-2">% of govt spending</td></tr>
-              <tr><td className="py-2 pr-4">Out-of-School Children (primary)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">number</td></tr>
             </tbody>
           </table>
         </div>

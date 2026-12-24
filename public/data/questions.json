@@ -107,7 +107,7 @@
     "id": "economy-growth-rate",
     "domain": "economy",
     "question": "How fast is India's economy growing?",
-    "answer": "India's GDP grew 6.5% in 2024-25. The January 2026 estimate for 2025-26 was 7.4%.",
+    "answer": "India's GDP grew 7.2% in 2024-25 and 7.8% in 2025-26, after adjusting for inflation.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -131,7 +131,7 @@
     "id": "economy-india-vs-china",
     "domain": "economy",
     "question": "Is India's economy doing better than China's?",
-    "answer": "India's 6.5% growth is among the fastest for large economies globally.",
+    "answer": "India's 7.2% growth in 2024-25 is among the fastest for large economies globally.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -171,7 +171,7 @@
     "id": "economy-agriculture-gdp",
     "domain": "economy",
     "question": "What percentage of GDP comes from agriculture?",
-    "answer": "Agriculture contributes about 15% of GVA but employs about 42% of workers.",
+    "answer": "Agriculture contributes about 17% of GDP but employs about 42% of workers.",
     "sectionId": "sectors",
     "route": "/economy#sectors"
   },
@@ -195,7 +195,7 @@
     "id": "economy-survey-future",
     "domain": "economy",
     "question": "What does the Economic Survey say about India's future?",
-    "answer": "The first official estimate for 2025-26 was 7.4% growth, led by services and investment.",
+    "answer": "In January 2026 it put 2025-26 growth at 7.4%. MoSPI now puts it at 7.8%, on a newer base year.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -499,7 +499,7 @@
     "id": "census-imr",
     "domain": "census",
     "question": "What is the infant mortality rate?",
-    "answer": "IMR has improved significantly but remains above global benchmarks.",
+    "answer": "24 deaths per 1,000 live births in 2024, by India's own survey (SRS). The UN's modelled estimate for the same year is 23.3.",
     "sectionId": "health",
     "route": "/census#health"
   },
@@ -531,7 +531,7 @@
     "id": "education-learning",
     "domain": "education",
     "question": "Are children actually learning in school?",
-    "answer": "ASER data shows many children can't read grade-level text — quality is a crisis.",
+    "answer": "In rural India, 27% of Class 3 children could read a Class 2 text in 2024 (ASER).",
     "sectionId": "quality",
     "route": "/education#quality"
   },
@@ -595,7 +595,7 @@
     "id": "education-private-govt",
     "domain": "education",
     "question": "Are private schools better than government schools?",
-    "answer": "ASER shows learning gaps exist in both — the quality challenge is systemic.",
+    "answer": "In rural India, 35.5% of private-school Class 3 children can read a Class 2 text, against 23.4% in government schools (ASER 2024). These are raw figures, not adjusted for family background.",
     "sectionId": "quality",
     "route": "/education#quality"
   },
@@ -1059,7 +1059,7 @@
     "id": "crime-conviction-rate",
     "domain": "crime",
     "question": "What percentage of crimes lead to conviction?",
-    "answer": "54% of completed trials end in conviction — but courts deliver only ~15 convictions per 100 crimes reported in the same year.",
+    "answer": "54% of completed trials end in conviction — but courts deliver about 24 convictions per 100 IPC cases registered in the same year.",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1219,7 +1219,7 @@
     "id": "employment-farming-share",
     "domain": "employment",
     "question": "What percentage of Indians work in farming?",
-    "answer": "About 42% of India's workforce is in agriculture, but farming contributes only ~15% of GVA — a lot of people sharing a small pie.",
+    "answer": "About 42% of India's workforce is in agriculture, but farming contributes only about 17% of GDP — a lot of people sharing a small pie.",
     "sectionId": "sectoral",
     "route": "/employment#sectoral"
   },

@@ -18,7 +18,7 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
       id: s.id,
       label: s.name,
       value: s.currentGrowth,
-      secondaryValue: s.fiveYearAvg,
+      secondaryValue: s.averageGrowth,
       color: 'var(--cyan)',
       secondaryColor: 'var(--text-muted)',
       annotation: s.id === 'construction' || s.id === 'manufacturing'
@@ -52,8 +52,8 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
           formatValue={(v) => v.toFixed(1)}
           unit="%"
           showSecondary
-          primaryLabel="Current Growth"
-          secondaryLabel="5-Year Average"
+          primaryLabel={`Growth in ${sectors.year}`}
+          secondaryLabel={`Average, ${sectors.averageFrom} to ${sectors.averageTo}`}
         />
         </ChartActionsWrapper>
 

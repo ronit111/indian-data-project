@@ -8,6 +8,27 @@
       "unit": "percent",
       "series": [
         {
+          "year": "2023-24",
+          "value": 7.3
+        },
+        {
+          "year": "2024-25",
+          "value": 7.2
+        },
+        {
+          "year": "2025-26",
+          "value": 7.8
+        }
+      ],
+      "source": "MoSPI, National Accounts Statistics 2026 (2022-23 base, revised 31 August 2026)"
+    },
+    {
+      "id": "gdp-growth-2011-12-base",
+      "name": "Real GDP Growth Rate, to 2022-23 (old 2011-12 base)",
+      "category": "growth",
+      "unit": "percent",
+      "series": [
+        {
           "year": "2012-13",
           "value": 5.5
         },
@@ -50,21 +71,9 @@
         {
           "year": "2022-23",
           "value": 7.6
-        },
-        {
-          "year": "2023-24",
-          "value": 9.2
-        },
-        {
-          "year": "2024-25",
-          "value": 6.5
-        },
-        {
-          "year": "2025-26",
-          "value": 7.4
         }
       ],
-      "source": "MOSPI NAS API (api.mospi.gov.in/api/nas/getNASData) + Economic Survey 2025-26"
+      "source": "MoSPI NAS API (api.mospi.gov.in/api/nas/getNASData), 2011-12 base"
     },
     {
       "id": "cpi-inflation",

@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 def build_health(
     wb_data: dict,
+    srs_national_imr: dict,
     srs_state_imr: list[dict],
     nfhs_state_health: list[dict],
     year: str,
@@ -18,6 +19,7 @@ def build_health(
 
     Args:
         wb_data: World Bank indicator data keyed by indicator name
+        srs_national_imr: SRS 2024 national IMR, {year, value}
         srs_state_imr: SRS 2024 state-level IMR entries
         nfhs_state_health: NFHS-6 state-level health entries
         year: Output year string (e.g. "2025-26")
@@ -52,11 +54,12 @@ def build_health(
     return {
         "year": year,
         "imrNational": imr_national,
+        "imrSrsNational": srs_national_imr,
         "mmr": mmr,
         "under5": under5,
         "lifeExpectancy": life_exp,
         "fertilityRate": fertility,
         "stateImr": state_imr,
         "stateHealth": state_health,
-        "source": "World Bank Development Indicators + SRS 2024 + NFHS-6 (2023-24)",
+        "source": "World Bank (UN Inter-agency Group estimates) + SRS 2024 + NFHS-6 (2023-24)",
     }

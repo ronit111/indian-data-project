@@ -38,6 +38,7 @@ class CrimeSummary(BaseModel):
     roadDeaths: int
     chargesheetRatePct: float
     convictionRatePct: float
+    convictionsPer100IpcCases: int
     womenCrimes: int
     cybercrimes: int
     policeRatioActual: float
@@ -204,6 +205,8 @@ class JusticeFunnel(BaseModel):
     convicted: int
     acquitted: int
     convictionRate: float
+    ipcCasesRegistered: int
+    convictionsPer100IpcCases: int
     pendingInvestigation: int
     pendingTrial: int
     pendencyRate: float

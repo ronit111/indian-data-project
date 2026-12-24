@@ -34,7 +34,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          15 out of 100. That is the number you should carry with you. For every 100 crimes reported in 2023, courts delivered 15 convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
+          {data.funnel.convictionsPer100IpcCases} out of 100. That is the number you should carry with you. For every 100 cases registered under the Indian Penal Code (IPC) in 2023, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
         </p>
         </div>
         <div className="story-body">
@@ -91,7 +91,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
           className="text-annotation mt-6 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          62 lakh crimes. 4.48 lakh against women. 1.73 lakh dead on roads. 22 lakh cybercrime complaints. 155 police per lakh people. 15 convictions for every 100 crimes reported in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
+          62 lakh crimes. 4.48 lakh against women. 1.73 lakh dead on roads. 22 lakh cybercrime complaints. 155 police per lakh people. {data.funnel.convictionsPer100IpcCases} convictions for every 100 IPC cases registered in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
         </p>
 
         <RelatedTopics sectionId="justice-pipeline" domain="crime" />

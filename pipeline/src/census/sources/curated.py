@@ -180,7 +180,7 @@ NFHS5_STATE_HEALTH = NFHS6_STATE_HEALTH
 # ── SRS 2024 State IMR ───────────────────────────────────────────────
 # Source: Sample Registration System Statistical Report 2024
 # Office of the Registrar General of India (released May 2026; latest with
-# state breakdown). Table 46: "Infant Mortality Rate by Sex and Residence,
+# state breakdown). Statement 46 (p. 143): "Infant Mortality Rate by Sex and Residence,
 # India and States/UTs, 2024" — Total (combined) column.
 # IMR = Infant Mortality Rate per 1000 live births.
 # Set = the 22 bigger States/UTs (national IMR 24). All are annual 2024
@@ -190,6 +190,10 @@ NFHS5_STATE_HEALTH = NFHS6_STATE_HEALTH
 # are intentionally excluded here for single-year comparability.
 # Refresh 2026-06: was mislabeled "SRS 2022" with older values; updated to the
 # verified SRS-2024 annual figures.
+
+# National combined rate from the same table. The World Bank series on the trend chart
+# is the UN Inter-agency Group's modelled estimate (SP.DYN.IMRT.IN), so it differs.
+SRS_NATIONAL_IMR = {"year": "2024", "value": 24}
 
 SRS_STATE_IMR = [
     {"id": "CG", "name": "Chhattisgarh", "value": 36},
