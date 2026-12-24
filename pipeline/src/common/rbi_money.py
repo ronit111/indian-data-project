@@ -4,7 +4,7 @@ Broad money (M3) growth by financial year, end-March over end-March.
 World Bank FM.LBL.BMNY.ZG stops at 2021-22, so it cannot be a current figure.
 
 Source: RBI Handbook of Statistics on Indian Economy, Table 231
-"Select Monetary Aggregates - Growth Rates", column 6, 2025-26 edition.
+"Select Monetary Aggregates - Growth Rates", Broad Money (M3), column 7, 2025-26 edition.
 https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+Economy
 
 Add one row a year when the new Handbook is published.

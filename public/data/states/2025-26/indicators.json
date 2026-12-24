@@ -8,64 +8,14 @@
       "unit": "Rs crore",
       "states": [
         {
-          "id": "AP",
-          "name": "Andhra Pradesh",
-          "value": 1309463.97
+          "id": "MH",
+          "name": "Maharashtra",
+          "value": 3641542.9
         },
         {
-          "id": "AR",
-          "name": "Arunachal Pradesh",
-          "value": 35711.5
-        },
-        {
-          "id": "AS",
-          "name": "Assam",
-          "value": 484984.93
-        },
-        {
-          "id": "BR",
-          "name": "Bihar",
-          "value": 763164.72
-        },
-        {
-          "id": "CG",
-          "name": "Chhattisgarh",
-          "value": 458891.32
-        },
-        {
-          "id": "DL",
-          "name": "Delhi",
-          "value": 999749.39
-        },
-        {
-          "id": "GA",
-          "name": "Goa",
-          "value": 93672.38
-        },
-        {
-          "id": "GJ",
-          "name": "Gujarat",
-          "value": 2203418.97
-        },
-        {
-          "id": "HP",
-          "name": "Himachal Pradesh",
-          "value": 192026.13
-        },
-        {
-          "id": "HR",
-          "name": "Haryana",
-          "value": 974732.33
-        },
-        {
-          "id": "JH",
-          "name": "Jharkhand",
-          "value": 414307.68
-        },
-        {
-          "id": "JK",
-          "name": "Jammu & Kashmir*",
-          "value": 209815.52
+          "id": "TN",
+          "name": "Tamil Nadu",
+          "value": 2372469.27
         },
         {
           "id": "KA",
@@ -73,24 +23,34 @@
           "value": 2319696.23
         },
         {
-          "id": "KL",
-          "name": "Kerala",
-          "value": 1038734.06
+          "id": "UP",
+          "name": "Uttar Pradesh",
+          "value": 2295763.18
         },
         {
-          "id": "MH",
-          "name": "Maharashtra",
-          "value": 3641542.9
+          "id": "GJ",
+          "name": "Gujarat",
+          "value": 2203418.97
         },
         {
-          "id": "ML",
-          "name": "Meghalaya",
-          "value": 46833.8
+          "id": "WB",
+          "name": "West Bengal",
+          "value": 1515564.5
         },
         {
-          "id": "MN",
-          "name": "Manipur",
-          "value": 38524.31
+          "id": "RJ",
+          "name": "Rajasthan",
+          "value": 1356479.87
+        },
+        {
+          "id": "TS",
+          "name": "Telangana",
+          "value": 1310720.67
+        },
+        {
+          "id": "AP",
+          "name": "Andhra Pradesh",
+          "value": 1309463.97
         },
         {
           "id": "MP",
@@ -98,14 +58,24 @@
           "value": 1221812.5
         },
         {
-          "id": "MZ",
-          "name": "Mizoram",
-          "value": 30184.18
+          "id": "KL",
+          "name": "Kerala",
+          "value": 1038734.06
         },
         {
-          "id": "NL",
-          "name": "Nagaland",
-          "value": 35628.63
+          "id": "DL",
+          "name": "Delhi",
+          "value": 999749.39
+        },
+        {
+          "id": "HR",
+          "name": "Haryana",
+          "value": 974732.33
+        },
+        {
+          "id": "BR",
+          "name": "Bihar",
+          "value": 763164.72
         },
         {
           "id": "OD",
@@ -118,34 +88,19 @@
           "value": 692519.25
         },
         {
-          "id": "PY",
-          "name": "Puducherry",
-          "value": 42315.29
+          "id": "AS",
+          "name": "Assam",
+          "value": 484984.93
         },
         {
-          "id": "RJ",
-          "name": "Rajasthan",
-          "value": 1356479.87
+          "id": "CG",
+          "name": "Chhattisgarh",
+          "value": 458891.32
         },
         {
-          "id": "SK",
-          "name": "Sikkim",
-          "value": 42677.45
-        },
-        {
-          "id": "TN",
-          "name": "Tamil Nadu",
-          "value": 2372469.27
-        },
-        {
-          "id": "TR",
-          "name": "Tripura",
-          "value": 70633.44
-        },
-        {
-          "id": "TS",
-          "name": "Telangana",
-          "value": 1310720.67
+          "id": "JH",
+          "name": "Jharkhand",
+          "value": 414307.68
         },
         {
           "id": "UK",
@@ -153,14 +108,59 @@
           "value": 292669.94
         },
         {
-          "id": "UP",
-          "name": "Uttar Pradesh",
-          "value": 2295763.18
+          "id": "JK",
+          "name": "Jammu & Kashmir*",
+          "value": 209815.52
         },
         {
-          "id": "WB",
-          "name": "West Bengal",
-          "value": 1515564.5
+          "id": "HP",
+          "name": "Himachal Pradesh",
+          "value": 192026.13
+        },
+        {
+          "id": "GA",
+          "name": "Goa",
+          "value": 93672.38
+        },
+        {
+          "id": "TR",
+          "name": "Tripura",
+          "value": 70633.44
+        },
+        {
+          "id": "ML",
+          "name": "Meghalaya",
+          "value": 46833.8
+        },
+        {
+          "id": "SK",
+          "name": "Sikkim",
+          "value": 42677.45
+        },
+        {
+          "id": "PY",
+          "name": "Puducherry",
+          "value": 42315.29
+        },
+        {
+          "id": "MN",
+          "name": "Manipur",
+          "value": 38524.31
+        },
+        {
+          "id": "AR",
+          "name": "Arunachal Pradesh",
+          "value": 35711.5
+        },
+        {
+          "id": "NL",
+          "name": "Nagaland",
+          "value": 35628.63
+        },
+        {
+          "id": "MZ",
+          "name": "Mizoram",
+          "value": 30184.18
         }
       ],
       "source": "RBI Handbook of Statistics on Indian States"
@@ -172,64 +172,14 @@
       "unit": "%",
       "states": [
         {
-          "id": "AP",
-          "name": "Andhra Pradesh",
-          "value": 15.71
+          "id": "MH",
+          "name": "Maharashtra",
+          "value": 15.83
         },
         {
-          "id": "AR",
-          "name": "Arunachal Pradesh",
-          "value": 9.19
-        },
-        {
-          "id": "AS",
-          "name": "Assam",
-          "value": 18.08
-        },
-        {
-          "id": "BR",
-          "name": "Bihar",
-          "value": 17.88
-        },
-        {
-          "id": "CG",
-          "name": "Chhattisgarh",
-          "value": 11.49
-        },
-        {
-          "id": "DL",
-          "name": "Delhi",
-          "value": 14.83
-        },
-        {
-          "id": "GA",
-          "name": "Goa",
-          "value": 15.32
-        },
-        {
-          "id": "GJ",
-          "name": "Gujarat",
-          "value": 14.71
-        },
-        {
-          "id": "HP",
-          "name": "Himachal Pradesh",
-          "value": 12.71
-        },
-        {
-          "id": "HR",
-          "name": "Haryana",
-          "value": 11.11
-        },
-        {
-          "id": "JH",
-          "name": "Jharkhand",
-          "value": 10.15
-        },
-        {
-          "id": "JK",
-          "name": "Jammu & Kashmir*",
-          "value": 11.27
+          "id": "TN",
+          "name": "Tamil Nadu",
+          "value": 14.47
         },
         {
           "id": "KA",
@@ -237,24 +187,34 @@
           "value": 16.45
         },
         {
-          "id": "KL",
-          "name": "Kerala",
-          "value": 12.36
+          "id": "UP",
+          "name": "Uttar Pradesh",
+          "value": 13.2
         },
         {
-          "id": "MH",
-          "name": "Maharashtra",
-          "value": 15.83
+          "id": "GJ",
+          "name": "Gujarat",
+          "value": 14.71
         },
         {
-          "id": "ML",
-          "name": "Meghalaya",
-          "value": 16.44
+          "id": "WB",
+          "name": "West Bengal",
+          "value": 13.1
         },
         {
-          "id": "MN",
-          "name": "Manipur",
-          "value": 9.98
+          "id": "RJ",
+          "name": "Rajasthan",
+          "value": 13.45
+        },
+        {
+          "id": "TS",
+          "name": "Telangana",
+          "value": 16.6
+        },
+        {
+          "id": "AP",
+          "name": "Andhra Pradesh",
+          "value": 15.71
         },
         {
           "id": "MP",
@@ -262,14 +222,24 @@
           "value": 10.96
         },
         {
-          "id": "MZ",
-          "name": "Mizoram",
-          "value": 13.07
+          "id": "KL",
+          "name": "Kerala",
+          "value": 12.36
         },
         {
-          "id": "NL",
-          "name": "Nagaland",
-          "value": 10.42
+          "id": "DL",
+          "name": "Delhi",
+          "value": 14.83
+        },
+        {
+          "id": "HR",
+          "name": "Haryana",
+          "value": 11.11
+        },
+        {
+          "id": "BR",
+          "name": "Bihar",
+          "value": 17.88
         },
         {
           "id": "OD",
@@ -282,34 +252,19 @@
           "value": 10.32
         },
         {
-          "id": "PY",
-          "name": "Puducherry",
-          "value": 3.45
+          "id": "AS",
+          "name": "Assam",
+          "value": 18.08
         },
         {
-          "id": "RJ",
-          "name": "Rajasthan",
-          "value": 13.45
+          "id": "CG",
+          "name": "Chhattisgarh",
+          "value": 11.49
         },
         {
-          "id": "SK",
-          "name": "Sikkim",
-          "value": 13.35
-        },
-        {
-          "id": "TN",
-          "name": "Tamil Nadu",
-          "value": 14.47
-        },
-        {
-          "id": "TR",
-          "name": "Tripura",
-          "value": 13.37
-        },
-        {
-          "id": "TS",
-          "name": "Telangana",
-          "value": 16.6
+          "id": "JH",
+          "name": "Jharkhand",
+          "value": 10.15
         },
         {
           "id": "UK",
@@ -317,14 +272,59 @@
           "value": 14.79
         },
         {
-          "id": "UP",
-          "name": "Uttar Pradesh",
-          "value": 13.2
+          "id": "JK",
+          "name": "Jammu & Kashmir*",
+          "value": 11.27
         },
         {
-          "id": "WB",
-          "name": "West Bengal",
-          "value": 13.1
+          "id": "HP",
+          "name": "Himachal Pradesh",
+          "value": 12.71
+        },
+        {
+          "id": "GA",
+          "name": "Goa",
+          "value": 15.32
+        },
+        {
+          "id": "TR",
+          "name": "Tripura",
+          "value": 13.37
+        },
+        {
+          "id": "ML",
+          "name": "Meghalaya",
+          "value": 16.44
+        },
+        {
+          "id": "SK",
+          "name": "Sikkim",
+          "value": 13.35
+        },
+        {
+          "id": "PY",
+          "name": "Puducherry",
+          "value": 3.45
+        },
+        {
+          "id": "MN",
+          "name": "Manipur",
+          "value": 9.98
+        },
+        {
+          "id": "AR",
+          "name": "Arunachal Pradesh",
+          "value": 9.19
+        },
+        {
+          "id": "NL",
+          "name": "Nagaland",
+          "value": 10.42
+        },
+        {
+          "id": "MZ",
+          "name": "Mizoram",
+          "value": 13.07
         }
       ],
       "source": "RBI Handbook of Statistics on Indian States"
@@ -336,64 +336,14 @@
       "unit": "Rs",
       "states": [
         {
-          "id": "AP",
-          "name": "Andhra Pradesh",
-          "value": 219917
+          "id": "MH",
+          "name": "Maharashtra",
+          "value": 252289
         },
         {
-          "id": "AR",
-          "name": "Arunachal Pradesh",
-          "value": 204469
-        },
-        {
-          "id": "AS",
-          "name": "Assam",
-          "value": 121573
-        },
-        {
-          "id": "BR",
-          "name": "Bihar",
-          "value": 54637
-        },
-        {
-          "id": "CG",
-          "name": "Chhattisgarh",
-          "value": 134996
-        },
-        {
-          "id": "DL",
-          "name": "Delhi",
-          "value": 417217
-        },
-        {
-          "id": "GA",
-          "name": "Goa",
-          "value": 532854
-        },
-        {
-          "id": "GJ",
-          "name": "Gujarat",
-          "value": 272451
-        },
-        {
-          "id": "HP",
-          "name": "Himachal Pradesh",
-          "value": 214952
-        },
-        {
-          "id": "HR",
-          "name": "Haryana",
-          "value": 289213
-        },
-        {
-          "id": "JH",
-          "name": "Jharkhand",
-          "value": 95839
-        },
-        {
-          "id": "JK",
-          "name": "Jammu & Kashmir*",
-          "value": 123614
+          "id": "TN",
+          "name": "Tamil Nadu",
+          "value": 275272
         },
         {
           "id": "KA",
@@ -401,24 +351,34 @@
           "value": 310325
         },
         {
-          "id": "KL",
-          "name": "Kerala",
-          "value": 257307
+          "id": "UP",
+          "name": "Uttar Pradesh",
+          "value": 84640
         },
         {
-          "id": "MH",
-          "name": "Maharashtra",
-          "value": 252289
+          "id": "GJ",
+          "name": "Gujarat",
+          "value": 272451
         },
         {
-          "id": "ML",
-          "name": "Meghalaya",
-          "value": 124673
+          "id": "WB",
+          "name": "West Bengal",
+          "value": 137909
         },
         {
-          "id": "MN",
-          "name": "Manipur",
-          "value": 107133
+          "id": "RJ",
+          "name": "Rajasthan",
+          "value": 150020
+        },
+        {
+          "id": "TS",
+          "name": "Telangana",
+          "value": 312046
+        },
+        {
+          "id": "AP",
+          "name": "Andhra Pradesh",
+          "value": 219917
         },
         {
           "id": "MP",
@@ -426,14 +386,24 @@
           "value": 127947
         },
         {
-          "id": "MZ",
-          "name": "Mizoram",
-          "value": 213665
+          "id": "KL",
+          "name": "Kerala",
+          "value": 257307
         },
         {
-          "id": "NL",
-          "name": "Nagaland",
-          "value": 138889
+          "id": "DL",
+          "name": "Delhi",
+          "value": 417217
+        },
+        {
+          "id": "HR",
+          "name": "Haryana",
+          "value": 289213
+        },
+        {
+          "id": "BR",
+          "name": "Bihar",
+          "value": 54637
         },
         {
           "id": "OD",
@@ -446,34 +416,19 @@
           "value": 185802
         },
         {
-          "id": "PY",
-          "name": "Puducherry",
-          "value": 231231
+          "id": "AS",
+          "name": "Assam",
+          "value": 121573
         },
         {
-          "id": "RJ",
-          "name": "Rajasthan",
-          "value": 150020
+          "id": "CG",
+          "name": "Chhattisgarh",
+          "value": 134996
         },
         {
-          "id": "SK",
-          "name": "Sikkim",
-          "value": 520466
-        },
-        {
-          "id": "TN",
-          "name": "Tamil Nadu",
-          "value": 275272
-        },
-        {
-          "id": "TR",
-          "name": "Tripura",
-          "value": 153584
-        },
-        {
-          "id": "TS",
-          "name": "Telangana",
-          "value": 312046
+          "id": "JH",
+          "name": "Jharkhand",
+          "value": 95839
         },
         {
           "id": "UK",
@@ -481,14 +436,59 @@
           "value": 219850
         },
         {
-          "id": "UP",
-          "name": "Uttar Pradesh",
-          "value": 84640
+          "id": "JK",
+          "name": "Jammu & Kashmir*",
+          "value": 123614
         },
         {
-          "id": "WB",
-          "name": "West Bengal",
-          "value": 137909
+          "id": "HP",
+          "name": "Himachal Pradesh",
+          "value": 214952
+        },
+        {
+          "id": "GA",
+          "name": "Goa",
+          "value": 532854
+        },
+        {
+          "id": "TR",
+          "name": "Tripura",
+          "value": 153584
+        },
+        {
+          "id": "ML",
+          "name": "Meghalaya",
+          "value": 124673
+        },
+        {
+          "id": "SK",
+          "name": "Sikkim",
+          "value": 520466
+        },
+        {
+          "id": "PY",
+          "name": "Puducherry",
+          "value": 231231
+        },
+        {
+          "id": "MN",
+          "name": "Manipur",
+          "value": 107133
+        },
+        {
+          "id": "AR",
+          "name": "Arunachal Pradesh",
+          "value": 204469
+        },
+        {
+          "id": "NL",
+          "name": "Nagaland",
+          "value": 138889
+        },
+        {
+          "id": "MZ",
+          "name": "Mizoram",
+          "value": 213665
         }
       ],
       "source": "RBI Handbook of Statistics on Indian States"

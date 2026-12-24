@@ -77,7 +77,6 @@ def run_rbi_pipeline():
     logger.info("  1b. World Bank API")
     wb_data = fetch_multiple(
         [
-            "broad_money_growth",
             "broad_money_pct_gdp",
             "domestic_credit_pct_gdp",
             "private_credit_pct_gdp",

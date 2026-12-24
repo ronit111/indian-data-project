@@ -57,7 +57,7 @@ def fetch_interest_rates() -> list[dict[str, Any]] | None:
     Returns None if the Handbook is unreachable.
     """
     tables = fetch_economy_tables([59])
-    if 62 not in tables:
+    if 59 not in tables:
         logger.warning("Table 59 unavailable — lending/deposit rates remain empty")
         return None
 

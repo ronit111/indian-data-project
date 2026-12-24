@@ -39,7 +39,7 @@ export function OutOfPocketSection({ data }: OutOfPocketSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          44 paise of every health rupee comes from patients' own pockets. Not the government. Not an insurer. You. This out-of-pocket rate is among the highest in the world, and it has real consequences: a WHO estimate for 2011-12 found about 5.5 crore Indians pushed into poverty by health costs in one year. Families skip treatment, sell assets, borrow money. The rate has improved from over 70 paise in 2000, but remains far above the global average. Ayushman Bharat covers hospitalization for 55 crore citizens — but the everyday doctor visit, the medicines, the outpatient care remain largely uncovered.
+          44 paise of every health rupee comes from patients' own pockets. Not the government. Not an insurer. You. This out-of-pocket rate is among the highest in the world, and it has real consequences: a 2018 study in BMJ Open estimated that health costs pushed about 5.5 crore Indians into poverty in 2011-12. Families skip treatment, sell assets, borrow money. The rate has improved from over 70 paise in 2000, but remains far above the global average. Ayushman Bharat covers hospitalization for 55 crore citizens — but the everyday doctor visit, the medicines, the outpatient care remain largely uncovered.
         </p>
         </div>
         <div className="story-body">

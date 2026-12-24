@@ -93,9 +93,9 @@
     {
       "id": "co2-emissions",
       "term": "CO2 Emissions",
-      "simple": "Carbon dioxide released by burning fossil fuels. India emits 1.9 tonnes per person — low globally, but total is 3rd highest.",
-      "detail": "India's per capita CO2: ~1.9 tonnes (2021). Compare: US 14.0, China 8.0, EU 6.0, World 4.7. India's TOTAL emissions are 3rd after China and US at ~2.7 billion tonnes. The moral argument: India has the right to develop, and per-capita emissions are well below global average. The practical problem: India is among the most climate-vulnerable nations (monsoon disruption, heat waves, sea level rise). India's NDC: 45% emissions intensity reduction (per unit GDP) by 2030 vs 2005.",
-      "inContext": "Per capita: 1.9t (US: 14, China: 8). Total: 3rd globally. Target: 45% intensity cut by 2030.",
+      "simple": "Carbon dioxide released by burning fossil fuels. India emits 2.2 tonnes per person — low globally, but total is 3rd highest.",
+      "detail": "India's per capita CO2: ~2.2 tonnes (World Bank, 2024). Compare: US 13.6, China 9.3, EU 5.5, World 4.7. India's TOTAL emissions are 3rd after China and US at ~3.2 billion tonnes. The moral argument: India has the right to develop, and per-capita emissions are well below global average. The practical problem: India is among the most climate-vulnerable nations (monsoon disruption, heat waves, sea level rise). India's NDC: 45% emissions intensity reduction (per unit GDP) by 2030 vs 2005.",
+      "inContext": "Per capita: 2.2t (US: 13.6, China: 9.3). Total: 3rd globally. Target: 45% intensity cut by 2030.",
       "relatedTerms": [
         "coal",
         "renewable-energy",
@@ -106,8 +106,8 @@
       "id": "ghg",
       "term": "GHG (Greenhouse Gas Emissions)",
       "simple": "All gases that trap heat in the atmosphere — CO2, methane, nitrous oxide, and others.",
-      "detail": "India's total GHG: ~3.3 billion tonnes CO2 equivalent (2021). CO2 is the largest component (~70%, from energy), followed by methane (~20%, from agriculture and waste) and nitrous oxide (~7%, from fertilizers). India's agriculture sector is a major methane source due to paddy cultivation (flooded rice fields) and livestock (350 million cattle). Unlike CO2, methane has 80x the warming potential over 20 years but a shorter atmospheric lifetime (~12 years).",
-      "inContext": "Total GHG: ~3.3 Gt CO2e. Agriculture: major methane source (paddy + 350M cattle).",
+      "detail": "India's total GHG: ~3.7 billion tonnes CO2 equivalent (2023). CO2 is the largest component (~70%, from energy), followed by methane (~20%, from agriculture and waste) and nitrous oxide (~7%, from fertilizers). India's agriculture sector is a major methane source due to paddy cultivation (flooded rice fields) and livestock (350 million cattle). Unlike CO2, methane has 80x the warming potential over 20 years but a shorter atmospheric lifetime (~12 years).",
+      "inContext": "Total GHG: ~3.7 Gt CO2e. Agriculture: major methane source (paddy + 350M cattle).",
       "relatedTerms": [
         "co2-emissions",
         "coal"

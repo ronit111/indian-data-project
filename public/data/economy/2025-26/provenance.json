@@ -24,7 +24,7 @@
           "kind": "curation",
           "name": "Curated from the official estimate",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",
@@ -35,7 +35,7 @@
       "basis": "NSO Provisional Estimate (May 2025), superseding the 6.4% First Advance Estimate."
     },
     "summary.perCapitaGDP": {
-      "value": 238103,
+      "value": 235929,
       "unit": "₹",
       "label": "Nominal GDP per person",
       "chain": [
@@ -44,14 +44,14 @@
           "name": "MOSPI eSankhyiki API (National Accounts)",
           "publisher": "Ministry of Statistics and Programme Implementation",
           "url": "https://api.mospi.gov.in/",
-          "retrieved": "2026-06-02"
+          "retrieved": "2026-12-24"
         },
         {
           "kind": "api",
           "name": "World Bank Development Indicators API",
           "publisher": "World Bank",
           "url": "https://api.worldbank.org/",
-          "retrieved": "2026-06-02"
+          "retrieved": "2026-12-24"
         },
         {
           "kind": "derivation",
@@ -80,7 +80,7 @@
           "kind": "curation",
           "name": "Curated from the official figure",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",

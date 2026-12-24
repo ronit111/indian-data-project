@@ -575,15 +575,19 @@
         },
         {
           "year": "2022-23",
-          "value": 16.5
+          "value": 18.1
         },
         {
           "year": "2023-24",
-          "value": 16.2
+          "value": 17.6
         },
         {
           "year": "2024-25",
-          "value": 16.3
+          "value": 17.5
+        },
+        {
+          "year": "2025-26",
+          "value": 16.5
         }
       ],
       "source": "https://api.worldbank.org/v2/country/ind/indicator (World Bank)"
@@ -684,15 +688,19 @@
         },
         {
           "year": "2022-23",
-          "value": 25.4
+          "value": 25.6
         },
         {
           "year": "2023-24",
-          "value": 25.3
+          "value": 25.5
         },
         {
           "year": "2024-25",
-          "value": 24.6
+          "value": 25.2
+        },
+        {
+          "year": "2025-26",
+          "value": 25.2
         }
       ],
       "source": "https://api.worldbank.org/v2/country/ind/indicator (World Bank)"
@@ -793,15 +801,19 @@
         },
         {
           "year": "2022-23",
-          "value": 49.7
+          "value": 47.3
         },
         {
           "year": "2023-24",
-          "value": 49.5
+          "value": 47.8
         },
         {
           "year": "2024-25",
-          "value": 49.9
+          "value": 48.0
+        },
+        {
+          "year": "2025-26",
+          "value": 49.1
         }
       ],
       "source": "https://api.worldbank.org/v2/country/ind/indicator (World Bank)"

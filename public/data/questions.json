@@ -523,7 +523,7 @@
     "id": "education-spending",
     "domain": "education",
     "question": "How much does India spend on education?",
-    "answer": "India spends about 4.1% of GDP on education — NEP 2020 targets 6%.",
+    "answer": "India spends about 4.2% of GDP on education — NEP 2020 targets 6%.",
     "sectionId": "spending",
     "route": "/education#spending"
   },
@@ -587,7 +587,7 @@
     "id": "education-global-compare",
     "domain": "education",
     "question": "How does India's education spending compare globally?",
-    "answer": "At 4.1% of GDP, India spends less than the global average and its own 6% target.",
+    "answer": "At 4.2% of GDP, India spends about the global average of 4%, and well short of its own 6% target.",
     "sectionId": "spending",
     "route": "/education#spending"
   },
@@ -883,7 +883,7 @@
     "id": "env-carbon-footprint",
     "domain": "environment",
     "question": "How much CO₂ does India emit per person?",
-    "answer": "India's CO₂ per capita is about 1.9 tonnes — well below the global average of 4.7 tonnes.",
+    "answer": "India's CO₂ per capita is about 2.2 tonnes — well below the global average of 4.7 tonnes.",
     "sectionId": "carbon-footprint",
     "route": "/environment#carbon-footprint"
   },
@@ -1243,7 +1243,7 @@
     "id": "education-spend-per-student",
     "domain": "education",
     "question": "How much does India spend on education per student?",
-    "answer": "India spends about 4.1% of GDP on education — below the 6% recommended by the NEP. Per-student spending varies hugely across states.",
+    "answer": "India spends about 4.2% of GDP on education — below the 6% recommended by the NEP. Per-student spending varies hugely across states.",
     "sectionId": "spending",
     "route": "/education#spending"
   },

@@ -58,7 +58,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="text-annotation mb-8 max-w-xl"
         >
-          India emits about 1.9 tonnes of CO₂ (carbon dioxide) per person per year — well below the US (14) and China (8), as of 2022. But with 1.4 billion people, the total ranks 3rd globally. India needs energy to develop, yet is among the most climate-vulnerable nations.
+          India emits about 2.2 tonnes of CO₂ (carbon dioxide) per person per year — well below the US (13.6) and China (9.3), as of 2024. But with 1.4 billion people, the total ranks 3rd globally. India needs energy to develop, yet is among the most climate-vulnerable nations.
         </motion.p>
         </div>
         <div className="story-body">
@@ -68,10 +68,10 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
           className="fact-row"
         >
           {[
-            { label: 'India', value: '1.9t' },
+            { label: 'India', value: '2.2t' },
             { label: 'World Avg', value: '4.7t' },
-            { label: 'China', value: '8.0t' },
-            { label: 'US', value: '14.0t' },
+            { label: 'China', value: '9.3t' },
+            { label: 'US', value: '13.6t' },
           ].map((peer) => (
             <p key={peer.label}><strong>{peer.value}</strong><span>{peer.label}</span></p>
           ))}
@@ -116,7 +116,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
             className="text-annotation"
             style={{ color: 'var(--text-muted)' }}
           >
-            CO₂ per capita time series data is currently unavailable from the World Bank API. The curated national figure (1.9 tonnes) is shown above.
+            CO₂ per capita time series data is currently unavailable from the World Bank API. The latest national figure is shown above.
           </motion.p>
         )}
 

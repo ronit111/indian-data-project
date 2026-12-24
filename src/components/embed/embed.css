@@ -9,3 +9,7 @@
 .embed-chart .source-attribution,
 .embed-chart .panel,
 .embed-chart .group > .absolute { display: none; }
+
+/* A map or scatter chart that is cut off is wrong, so it fits the frame people paste (450px high) */
+.embed-chart .state-map-svg,
+.embed-chart .chart-svg[aria-label] { max-height: max(18rem, calc(100vh - 8.5rem)); }

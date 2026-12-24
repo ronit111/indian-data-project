@@ -111,7 +111,7 @@
       "term": "Per Capita GDP",
       "simple": "GDP divided by population — how much economic output each person would get if it were split equally.",
       "detail": "Per capita GDP gives a sense of average living standards, though it hides inequality. India's per capita GDP is much lower than its total GDP ranking suggests because of its large population. Per capita GDP is useful for comparing living standards across countries or tracking progress over time.",
-      "inContext": "₹2,38,103 per person (2025-26, Economic Survey)",
+      "inContext": "₹2,35,929 per person (2025-26, MoSPI GDP over World Bank population)",
       "relatedTerms": ["gdp"]
     }
   ]

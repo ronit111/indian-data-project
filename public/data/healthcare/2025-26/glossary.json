@@ -40,8 +40,8 @@
       "id": "oop-expenditure",
       "term": "Out-of-Pocket Expenditure (OOP)",
       "simple": "Healthcare costs paid directly by patients from their own pockets, without insurance or government coverage.",
-      "detail": "India's OOP health spending is ~44% of total health expenditure (World Bank 2023) — among the highest globally (global average: ~18%). This means for every ₹100 spent on healthcare, ₹44 comes from patient pockets. A WHO estimate put the number of Indians pushed into poverty by health costs at about 5.5 crore in 2011-12. It's the primary driver of catastrophic health expenditure. The solution: expanding public health insurance (Ayushman Bharat) and reducing dependence on private providers.",
-      "inContext": "India OOP: ~44% (World Bank 2023, global avg: 18%). Pushed ~5.5 crore into poverty in 2011-12 (WHO estimate).",
+      "detail": "India's OOP health spending is ~44% of total health expenditure (World Bank 2023) — among the highest globally (global average: ~18%). This means for every ₹100 spent on healthcare, ₹44 comes from patient pockets. A 2018 study in BMJ Open estimated that health costs pushed about 5.5 crore Indians into poverty in 2011-12. It's the primary driver of catastrophic health expenditure. The solution: expanding public health insurance (Ayushman Bharat) and reducing dependence on private providers.",
+      "inContext": "India OOP: ~44% (World Bank 2023, global avg: 18%). Pushed ~5.5 crore into poverty in 2011-12 (BMJ Open, 2018).",
       "relatedTerms": [
         "health-expenditure",
         "ayushman-bharat"

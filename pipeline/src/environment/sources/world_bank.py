@@ -11,8 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 from src.common.world_bank import fetch_indicator as _fetch_indicator, fetch_multiple as _fetch_multiple
 
 INDICATORS = {
-    "co2_per_capita": "EN.ATM.CO2E.PC",
-    "co2_total": "EN.ATM.CO2E.KT",
+    "co2_per_capita": "EN.GHG.CO2.PC.CE.AR5",
+    "co2_total": "EN.GHG.CO2.MT.CE.AR5",
     "renewables_pct": "EG.FEC.RNEW.ZS",
     "forest_pct": "AG.LND.FRST.ZS",
     "forest_km2": "AG.LND.FRST.K2",
@@ -20,7 +20,7 @@ INDICATORS = {
     "renewable_elec": "EG.ELC.RNEW.ZS",
     "energy_use_pc": "EG.USE.PCAP.KG.OE",
     "coal_elec": "EG.ELC.COAL.ZS",
-    "ghg_total": "EN.ATM.GHGT.KT.CE",
+    "ghg_total": "EN.GHG.ALL.LU.MT.CE.AR5",
     "protected_areas": "ER.PTD.TOTL.ZS",
 }
 

@@ -79,7 +79,7 @@ export const healthOutcomes: TopicDef = {
       id: 'spending-gap',
       sectionNumber: 3,
       title: 'Who Pays?',
-      annotation: 'About 44% of all health spending in India comes out of patients\' pockets. Total health expenditure is ~3.3% of GDP, below the global average of ~6%. Ayushman Bharat has expanded coverage, but the financing gap persists.',
+      annotation: 'About 44% of all health spending in India comes out of patients\' pockets. Total health expenditure is ~3.3% of GDP, about a third of the 10% spent worldwide. Ayushman Bharat has expanded coverage, but the financing gap persists.',
       domains: ['healthcare', 'budget'],
       sources: ['NHP 2022', 'World Bank'],
       charts: [{

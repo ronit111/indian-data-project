@@ -146,7 +146,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>CO₂ per capita and GHG total time series may be empty from World Bank API. Curated national figures are used as fallback.</span>
+            <span>CO₂ per capita excludes land use and runs to 2024; total greenhouse gases include land use and run to 2023. Both are World Bank series.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />

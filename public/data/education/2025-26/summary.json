@@ -6,7 +6,7 @@
   "gerPrimary": 90.9,
   "gerSecondary": 78.7,
   "ptrNational": 24,
-  "educationSpendGDP": 4.1,
+  "educationSpendGDP": 4.2,
   "topEnrolledStates": [
     {
       "name": "Uttar Pradesh",
@@ -29,6 +29,6 @@
       "students": 16364187
     }
   ],
-  "lastUpdated": "2026-10-15",
+  "lastUpdated": "2026-12-24",
   "source": "UDISE+ 2024-25 + World Bank + ASER 2024"
 }

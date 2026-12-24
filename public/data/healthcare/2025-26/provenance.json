@@ -19,7 +19,7 @@
           "kind": "curation",
           "name": "World Bank SH.XPD.OOPC.CH.ZS, latest year (2023)",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-11-15"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",
@@ -43,7 +43,7 @@
           "kind": "curation",
           "name": "WHO-derived World Bank estimates (SH.TBS.INCD); headline pinned to the latest published series point (July 2026)",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-11-15"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",
@@ -67,7 +67,7 @@
           "kind": "curation",
           "name": "Curated from the World Bank series; latest published point is 2020",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-11-15"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",
@@ -92,7 +92,7 @@
           "kind": "curation",
           "name": "Corrected against the primary PDF (June 2026)",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-11-15"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",
