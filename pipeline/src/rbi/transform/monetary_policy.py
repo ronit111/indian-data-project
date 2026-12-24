@@ -84,6 +84,21 @@ REPO_RATE_DECISIONS = [
 ]
 
 
+# ── Meetings checked ─────────────────────────────────────────────────────
+# After every MPC meeting set this to its last day, even when the rate is held:
+# holds are not added to REPO_RATE_DECISIONS, so this is the only record that
+# someone looked. The freshness monitor fails while a scheduled meeting is later.
+LAST_MEETING_REVIEWED = "2026-12-04"
+
+# Last day of each scheduled meeting, 2026-27. Add the next year's dates when the
+# RBI publishes them (usually late March); the monitor asks for them.
+MPC_MEETING_SCHEDULE = [
+    "2026-04-08", "2026-06-05", "2026-08-05",
+    "2026-10-07", "2026-12-04", "2027-02-05",
+]
+MPC_SCHEDULE_SOURCE = "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422"
+
+
 # ── Current policy rates ─────────────────────────────────────────────────
 # Source: RBI Monetary Policy Report, April 2026 + RBI Current Rates page.
 # As of the April 8, 2026 MPC decision (repo held at 5.25%; neutral stance).
@@ -140,6 +155,9 @@ def build_monetary_policy(survey_year: str) -> dict:
         "currentRate": current["rate"],
         "currentStance": current["stance"],
         "decisions": decisions_sorted,
+        "lastMeetingReviewed": LAST_MEETING_REVIEWED,
+        "meetingSchedule": MPC_MEETING_SCHEDULE,
+        "meetingScheduleSource": MPC_SCHEDULE_SOURCE,
         "crrHistory": CRR_HISTORY,
         "source": "RBI Monetary Policy Statements — https://www.rbi.org.in",
     }

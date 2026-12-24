@@ -49,8 +49,10 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
-| `REPO_RATE_DECISIONS` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI MPC Statements (rbi.org.in) | 28 decisions, Jan 2014 to Dec 2025 | Bi-monthly: after each MPC meeting (~6x/year) |
-| `CURRENT_RATES` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Current Rates page | As of Feb 6, 2026 | After any MPC rate change |
+| `REPO_RATE_DECISIONS` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI MPC Statements (rbi.org.in) | Changes of rate or stance, Jan 2014 to Dec 2026 (holds omitted) | Bi-monthly: after each MPC meeting (~6x/year) |
+| `LAST_MEETING_REVIEWED`, `MPC_MEETING_SCHEDULE` | `pipeline/src/rbi/transform/monetary_policy.py` | [RBI meeting schedule 2026-27](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422) | Checked to Dec 4, 2026; dates to Feb 5, 2027 | After every MPC meeting, holds included. The freshness monitor fails until it is done |
+| `M3_GROWTH` | `pipeline/src/common/rbi_money.py` | RBI Handbook Table 231; 2025-26 from the [Monetary Policy Report, April 2026](https://rbi.org.in/scripts/PublicationsView.aspx?Id=23800) | To 15 March 2026 | Annual |
+| `CURRENT_RATES` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Current Rates page | As of Dec 4, 2026 | After any MPC rate change |
 | `CRR_HISTORY` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Handbook of Statistics, Table 45 | 12-year series (2014-2026) | After CRR changes (infrequent) |
 
 ### States Domain
@@ -128,7 +130,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 - **RBI Handbook XLSX scraper**: Auto-downloads Tables 19-24 (states GSDP), 62 (interest rates), 164 (fiscal deficit)
 - **Shared MOSPI client**: `pipeline/src/common/mospi_client.py` — paginated fetcher with retry logic for all 7 MOSPI endpoints
 
-The **freshness monitor** (`data-freshness-monitor.yml`) runs monthly and creates GitHub issues for upcoming data releases and stale data.
+The **freshness monitor** (`data-freshness-monitor.yml`) runs weekly. In the first week of a month it creates GitHub issues for upcoming releases and stale data. Every week it fails, and opens an issue, if a scheduled RBI meeting has passed and `LAST_MEETING_REVIEWED` has not been moved forward.
 
 ---
 
@@ -151,7 +153,11 @@ This checks: state sums ≈ national totals, PTR = students/teachers, percentage
 2. **PLFS methodology**: "Usual Status" (annual, ages 15+) ≠ "Current Weekly Status" (quarterly, urban). Always specify which methodology a number uses.
 3. **NFHS-5 vs SRS**: NFHS-5 IMR (survey-based, 2019-21) ≠ SRS IMR (civil registration, 2024). Both are legitimate but not comparable.
 4. **Forest cover**: ISFR reports "forest cover" (21.76%) and "forest + tree cover" (25.17%) separately. The 25.17% is often miscited as "forest cover."
-5. **World Bank lag**: World Bank data runs ~1-2 years behind national releases. When curating, check if a more recent government source exists.
+5. **Two sources for one idea**: infant mortality (SRS 24, UN estimate 23.3), self-employment (PLFS 56.2%, ILO modelled 74.9%) and primary GER (UDISE+ 90.9, UNESCO about 111) are separate measurements. Label both; never join them in one line.
+6. **World Bank out-of-school count (SE.PRM.UNER)**: population minus enrolment, so it jumps when the enrolment source changes. Not published.
+7. **M3 for 2025-26**: Handbook Table 231 prints 15.3%, but "March" moved from the last reporting Friday to the last day of the month (Table 232, note 1). Do not use it.
+8. **GDP base year**: growth is on the 2022-23 base from 2023-24. Older years are on the 2011-12 base and are kept as a separate line.
+9. **World Bank lag**: World Bank data runs ~1-2 years behind national releases. When curating, check if a more recent government source exists.
 
 ### Audit History
 

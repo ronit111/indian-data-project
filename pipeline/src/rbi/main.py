@@ -31,7 +31,7 @@ from src.rbi.transform.monetary_policy import (
 )
 from src.rbi.transform.liquidity import build_liquidity
 from src.rbi.transform.credit import build_credit
-from src.common.rbi_money import M3_SOURCE, m3_growth_series
+from src.common.rbi_money import M3_LATEST_AS_OF, M3_SOURCE, m3_growth_series
 from src.common.rbi_cpi import CPI_SOURCE, cpi_series
 from src.common.rbi_reserves import RESERVES_SOURCE, reserves_series
 from src.rbi.transform.forex import build_forex
@@ -215,6 +215,7 @@ def _build_summary(
         "cpiLatest": cpi_latest,
         "forexReservesUSD": reserves_latest,
         "broadMoneyGrowth": bm_latest,
+        "broadMoneyGrowthAsOf": M3_LATEST_AS_OF,
         "lastUpdated": date.today().isoformat(),
         "source": "Reserve Bank of India, World Bank",
     }

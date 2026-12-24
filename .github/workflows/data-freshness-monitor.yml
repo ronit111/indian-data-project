@@ -1,17 +1,19 @@
 name: Data Freshness Monitor
 
-# ── Runs monthly to detect stale data and create reminders ──────────
+# ── Runs weekly to detect stale data and create reminders ───────────
 # This is the safety net. Even if pipeline runs succeed, the *curated*
 # data (MPC decisions, Economic Survey figures) requires human updates.
 # This workflow:
 #   1. Checks if any domain's JSON files are stale beyond their threshold
 #   2. Creates reminder issues for upcoming government data releases
-#   3. Flags missing MPC decisions if meeting dates have passed
+#   3. Every week: fails, and opens an issue, if a scheduled RBI meeting has passed
+#      and its rate decision has not been entered
+# Checks 1 and 2 only run in the first week of the month.
 
 on:
   schedule:
-    # 1st of every month at 8 AM UTC (1:30 PM IST)
-    - cron: '0 8 1 * *'
+    # Every Monday at 8 AM UTC (1:30 PM IST)
+    - cron: '0 8 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -40,6 +42,9 @@ jobs:
             const currentYear = now.getFullYear();
 
             const issues = [];
+
+            // The run is weekly for the RBI check; the monthly checks keep their old pace
+            const monthlyRun = now.getUTCDate() <= 7 || context.eventName === 'workflow_dispatch';
 
             // ── Helper: read lastUpdated from JSON file ──
             function getLastUpdated(filePath) {
@@ -115,7 +120,7 @@ jobs:
               },
             ];
 
-            for (const domain of domains) {
+            for (const domain of monthlyRun ? domains : []) {
               const lastUpdated = getLastUpdated(domain.file);
               const age = daysSince(lastUpdated);
 
@@ -136,44 +141,60 @@ jobs:
               }
             }
 
-            // ── RBI MPC meeting reminders ──
-            // MPC typically meets first week of: Feb, Apr, Jun, Aug, Oct, Dec
-            const mpcMonths = [2, 4, 6, 8, 10, 12];
-
-            if (mpcMonths.includes(currentMonth)) {
-              // Check if the latest decision in our data matches the current cycle
-              try {
-                const mpData = JSON.parse(fs.readFileSync('public/data/rbi/2025-26/monetary-policy.json', 'utf-8'));
-                const latestDecision = mpData.decisions && mpData.decisions[0]; // newest-first
-                const latestDate = latestDecision ? new Date(latestDecision.date) : null;
-
-                // If latest decision is > 45 days old and an MPC month just started,
-                // the MPC likely met and we may be missing a decision
-                if (!latestDate || daysSince(latestDecision.date) > 45) {
-                  issues.push({
-                    title: `RBI MPC may have met — check for new repo rate decision`,
-                    body: `## MPC Meeting Reminder\n\n` +
-                          `It's ${now.toLocaleString('en-US', {month: 'long'})} — the RBI MPC typically meets this month.\n\n` +
-                          `**Latest decision in our data:** ${latestDecision ? `${latestDecision.rate}% on ${latestDecision.date} (${latestDecision.stance})` : 'none'}\n\n` +
-                          `### To update\n` +
-                          `1. Check [RBI Monetary Policy page](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx) for new MPC statement\n` +
-                          `2. If repo rate changed or stance changed, update:\n` +
-                          `   \`pipeline/src/rbi/transform/monetary_policy.py\`\n` +
-                          `   - Add new entry to \`REPO_RATE_DECISIONS\` list\n` +
-                          `   - Update \`CURRENT_RATES\` dict if CRR/SLR changed\n` +
-                          `3. Commit and push — the RBI pipeline will run on its next scheduled date,\n` +
-                          `   or trigger manually via Actions → RBI Data Pipeline → Run workflow\n\n` +
-                          `_Automated MPC reminder — ${today}_`,
-                    labels: ['data-freshness', 'rbi', 'automated'],
-                  });
-                }
-              } catch (e) {
-                console.log('Could not read monetary policy data:', e.message);
+            // ── RBI rate decisions (checked every week) ──
+            // Decisions are entered by hand. `lastMeetingReviewed` is moved forward after
+            // every meeting, holds included, so a scheduled meeting later than it was missed.
+            // A miss opens an issue AND fails this run, every week until it is entered.
+            const problems = [];
+            try {
+              const mp = JSON.parse(fs.readFileSync('public/data/rbi/2025-26/monetary-policy.json', 'utf-8'));
+              if (!mp.lastMeetingReviewed || !Array.isArray(mp.meetingSchedule) || mp.meetingSchedule.length === 0) {
+                throw new Error('lastMeetingReviewed or meetingSchedule is missing');
               }
+              const latest = mp.decisions[0]; // newest first
+
+              // The decision is announced on the last day, so count a meeting from the day after
+              for (const meeting of mp.meetingSchedule) {
+                if (meeting >= today || meeting <= mp.lastMeetingReviewed) continue;
+                problems.push(`RBI rate decision of ${meeting} has not been entered`);
+                issues.push({
+                  title: `RBI rate decision missing: meeting of ${meeting}`,
+                  body: `## The RBI met on ${meeting} and the site has not been updated\n\n` +
+                        `**The site still shows:** ${latest.rate}%, decided ${latest.date} (${latest.stance})\n` +
+                        `**Last meeting checked:** ${mp.lastMeetingReviewed}\n\n` +
+                        `### To update\n` +
+                        `1. Read the Governor's Statement in [RBI press releases](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx)\n` +
+                        `2. In \`pipeline/src/rbi/transform/monetary_policy.py\`:\n` +
+                        `   - rate or stance changed: add it to \`REPO_RATE_DECISIONS\` and update \`CURRENT_RATES\`\n` +
+                        `   - always, even if the rate was held: set \`LAST_MEETING_REVIEWED\` to \`${meeting}\`\n` +
+                        `3. Run the RBI pipeline (Actions → RBI Data Pipeline → Run workflow)\n\n` +
+                        `_Automated check, ${today}. This workflow fails every week until the meeting is entered._`,
+                  labels: ['data-freshness', 'rbi', 'automated'],
+                });
+              }
+
+              // Without future dates the check above can never fire. The RBI publishes them in
+              // late March, about 50 days after the February meeting.
+              const lastScheduled = mp.meetingSchedule[mp.meetingSchedule.length - 1];
+              if (daysSince(lastScheduled) > 50) {
+                problems.push(`RBI meeting dates after ${lastScheduled} have not been entered`);
+                issues.push({
+                  title: `RBI meeting dates needed after ${lastScheduled}`,
+                  body: `## No future RBI meeting dates are listed\n\n` +
+                        `The RBI publishes the next year's dates in a press release, usually in late March ` +
+                        `([last one](${mp.meetingScheduleSource})).\n\n` +
+                        `Add them to \`MPC_MEETING_SCHEDULE\` in \`pipeline/src/rbi/transform/monetary_policy.py\`. ` +
+                        `Until then a missed rate decision cannot be spotted.\n\n` +
+                        `_Automated check, ${today}_`,
+                  labels: ['data-freshness', 'rbi', 'automated'],
+                });
+              }
+            } catch (e) {
+              problems.push(`Could not check RBI rate decisions: ${e.message}`);
             }
 
             // ── Economic Survey reminder (January) ──
-            if (currentMonth === 1) {
+            if (monthlyRun && currentMonth === 1) {
               issues.push({
                 title: `Economic Survey release expected — prepare economy pipeline update`,
                 body: `## Annual Economic Survey Reminder\n\n` +
@@ -183,10 +204,8 @@ jobs:
                       `Update curated values in the economy pipeline:\n\n` +
                       `1. \`pipeline/src/economy/main.py\`:\n` +
                       `   - \`SURVEY_YEAR\` (if fiscal year changed)\n` +
-                      `   - \`realGDPGrowth\` in summary_data\n` +
-                      `   - \`cpiInflation\` in summary_data\n` +
-                      `   - \`nominalGDP\` (from budget statistical appendix)\n` +
-                      `   - \`projectedGrowthLow/High\` range\n\n` +
+                      `   - \`HEADLINE_GROWTH_YEAR\` (GDP figures come from the MoSPI API)\n` +
+                      `   - \`cpiInflation\` in summary_data\n\n` +
                       `2. \`pipeline/src/economy/transform/fiscal.py\`:\n` +
                       `   - Add new fiscal year row to \`series\` list\n` +
                       `   - Update previous year from BE to RE (Revised Estimate)\n\n` +
@@ -198,7 +217,7 @@ jobs:
             }
 
             // ── Budget reminder (January) ──
-            if (currentMonth === 1) {
+            if (monthlyRun && currentMonth === 1) {
               issues.push({
                 title: `Union Budget expected Feb 1 — verify budget pipeline readiness`,
                 body: `## Annual Budget Reminder\n\n` +
@@ -218,7 +237,8 @@ jobs:
 
             // ── Create issues (skip duplicates) ──
             if (issues.length === 0) {
-              console.log('All data is fresh. No issues to create.');
+              console.log('No issues to create.');
+              if (problems.length) core.setFailed(problems.join('; '));
               return;
             }
 
@@ -228,7 +248,7 @@ jobs:
               repo: context.repo.repo,
               state: 'open',
               labels: 'automated',
-              per_page: 50,
+              per_page: 100,
             });
             const existingTitles = new Set(existingIssues.data.map(i => i.title));
 
@@ -247,3 +267,5 @@ jobs:
               });
               console.log(`Created issue: "${issue.title}"`);
             }
+
+            if (problems.length) core.setFailed(problems.join('; '));
