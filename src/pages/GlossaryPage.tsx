@@ -370,7 +370,7 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
                     : domain === 'employment'
                       ? 'PLFS 2025, World Bank'
                       : domain === 'healthcare'
-                        ? 'NHP 2022, NFHS-6, World Bank'
+                        ? 'WHO, health ministry, NFHS-6, World Bank'
                         : 'RBI, World Bank'}
         </p>
       </div>

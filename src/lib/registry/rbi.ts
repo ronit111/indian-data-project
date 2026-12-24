@@ -1,4 +1,5 @@
 import { registerChart } from '../chartRegistry.ts';
+import { byYear } from './byYear.ts';
 import type { MonetaryPolicyData, LiquidityData, CreditData, ForexData } from '../data/schema.ts';
 
 const DOMAIN = 'rbi';
@@ -60,11 +61,7 @@ registerChart({
     const d = data as LiquidityData;
     return {
       headers: ['Year', 'Broad Money Growth (%)', 'Broad Money (% GDP)'],
-      rows: d.broadMoneyGrowth.series.map((p, i) => [
-        p.year,
-        p.value,
-        d.broadMoneyPctGDP.series[i]?.value ?? '',
-      ]),
+      rows: byYear(d.broadMoneyGrowth.series, d.broadMoneyPctGDP.series),
     };
   },
 });
@@ -81,11 +78,7 @@ registerChart({
     const d = data as CreditData;
     return {
       headers: ['Year', 'Private Credit (% GDP)', 'Lending Rate (%)'],
-      rows: d.privateCreditPctGDP.series.map((p, i) => [
-        p.year,
-        p.value,
-        d.lendingRate.series[i]?.value ?? '',
-      ]),
+      rows: byYear(d.privateCreditPctGDP.series, d.lendingRate.series),
     };
   },
 });

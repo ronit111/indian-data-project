@@ -1,5 +1,5 @@
 """
-Transform World Bank health expenditure data into spending.json.
+Transform WHO health expenditure data into spending.json.
 """
 
 import logging
@@ -16,5 +16,5 @@ def build_health_spending(wb_data: dict, year: str) -> dict:
         "healthExpPerCapitaTimeSeries": wb_data.get("health_exp_pc", []),
         "outOfPocketTimeSeries": wb_data.get("oop_health", []),
         "govtHealthExpTimeSeries": wb_data.get("govt_health_exp", []),
-        "source": "World Bank Development Indicators",
+        "source": "World Health Organization, Global Health Expenditure Database",
     }

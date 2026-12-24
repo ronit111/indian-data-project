@@ -46,8 +46,8 @@ export default function HealthcarePage() {
       exit={{ opacity: 0 }}
     >
       <SEOHead
-        title="Healthcare — 0.7 Doctors per 1,000 | Indian Data Project"
-        description="India's healthcare infrastructure, spending, immunization coverage, and disease burden — visualized from World Bank, NHP, and NFHS data across all states."
+        title="Healthcare — 10 Doctors per 10,000 People | Indian Data Project"
+        description="India's healthcare infrastructure, spending, immunization coverage, and disease burden — from WHO, health ministry and NFHS data across all states."
         path="/healthcare"
         image="/og-healthcare.png"
       />
@@ -58,13 +58,13 @@ export default function HealthcarePage() {
         pills={[
           ...(daily ? [{ value: `₹${daily}/day`, label: 'Per-capita health spending — about a cup of chai', sectionId: 'spending' }] : []),
           { value: `${Math.round(summary.outOfPocketPct)} paise`, label: 'Of every health rupee from your pocket — not the government', sectionId: 'oop' },
-          { value: `${summary.hospitalBedsPer1000} beds`, label: 'Government hospital beds per 1,000 (~1.6 incl. private; WHO recommends 3.5)', sectionId: 'infrastructure' },
-          { value: `${summary.healthExpGDP}% GDP`, label: 'India spends on health — about a third of the global average', sectionId: 'spending' },
+          { value: `${summary.hospitalBedsPer1000} beds`, label: 'Government beds for every 1,000 people', sectionId: 'infrastructure' },
+          { value: `${summary.healthExpGDP}% GDP`, label: 'India spends on health — the average country spends 6.7%', sectionId: 'spending' },
         ]}
       />}
 
       <NarrativeBridge
-        text={`7 doctors per 10,000 people. That's what stands between 146 crore Indians and illness. The WHO recommends 10. India is 30% short.${bihar ? ` In Bihar, it's ${bihar.doctorsPer10K}.` : ''}`}
+        text={`India has about 10 registered doctors for every 10,000 people. The world has 18. Beds are just as thin.${bihar ? ` In Bihar, government facilities have ${bihar.bedsPerLakh} beds for every lakh people.` : ''}`}
       />
 
       {infrastructure && <InfrastructureSection data={infrastructure} />}
@@ -78,7 +78,7 @@ export default function HealthcarePage() {
       {spending && <OutOfPocketSection data={spending} />}
 
       <NarrativeBridge
-        text="When the government doesn't pay, families do. One medical emergency can push a family into poverty. But the story is not all deficit. When India commits resources and political will, the results are extraordinary."
+        text="When the government doesn't pay, families do. One medical emergency can push a family into poverty. But the story is not all deficit. Vaccination shows what a public programme can reach."
       />
 
       {disease && <ImmunizationSection data={disease} />}
@@ -86,7 +86,7 @@ export default function HealthcarePage() {
       {disease && <DiseaseBurdenSection data={disease} />}
 
       <NarrativeBridge
-        text="Immunization proves the system can deliver. But the national averages hide the sharpest inequality of all. Many of the states with the fewest doctors also lose the most infants. Where a child is born still decides much of the care they get."
+        text="Immunization proves the system can deliver. But the national averages hide the sharpest inequality of all. Uttar Pradesh has the fewest government doctors per person of any state, and one of the highest infant death rates."
       />
 
       {infrastructure && <DoctorGapSection data={infrastructure} />}

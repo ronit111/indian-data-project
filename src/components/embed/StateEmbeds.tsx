@@ -167,17 +167,16 @@ export function UnemploymentEmbed({ data }: { data: UnemploymentData }) {
 export function InfrastructureEmbed({ data }: { data: InfrastructureData }) {
   return (
     <>
-      <Panel caption="Health workforce & infrastructure (per 1,000 people)">
+      <Panel caption="Registered doctors, and nurses and midwives, per 1,000 people">
         <LineChart
           series={[
-            { id: 'beds', name: 'Hospital Beds', color: 'var(--rose)', data: data.hospitalBedsTimeSeries },
-            { id: 'physicians', name: 'Physicians', color: 'var(--rose-light)', data: data.physiciansTimeSeries },
+            { id: 'physicians', name: 'Doctors', color: 'var(--rose)', data: data.physiciansTimeSeries },
             { id: 'nurses', name: 'Nurses', color: 'var(--saffron)', data: data.nursesTimeSeries },
           ]}
           isVisible formatValue={(v) => v.toFixed(2)} unit="per 1,000"
         />
       </Panel>
-      <Panel caption="Government hospital beds per lakh population, by state">
+      <Panel caption="Government beds per lakh people, by state">
         <StateBars states={data.stateInfrastructure} value={(s) => s.bedsPerLakh} color="var(--rose)" format={(v) => v.toFixed(0)} unit="per lakh" />
       </Panel>
     </>

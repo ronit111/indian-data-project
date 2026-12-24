@@ -54,6 +54,12 @@ def population_lakh(state_id: str, fiscal_year: str) -> float:
     return round(_THOUSANDS[state_id][int(fiscal_year[:4]) - FIRST_YEAR] / 100, 2)
 
 
+def population_on_1_april(state_id: str, year: int) -> float:
+    """Population in thousands, halfway between the two 1 October projections."""
+    row = _THOUSANDS[state_id]
+    return (row[year - 1 - FIRST_YEAR] + row[year - FIRST_YEAR]) / 2
+
+
 def weighted_per_capita(states: list[dict]) -> float:
     """Average income per person across states: total income over total people."""
     known = [s for s in states if s["perCapitaNsdp"] > 0 and s["population"] > 0]

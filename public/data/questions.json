@@ -363,7 +363,7 @@
     "id": "states-per-capita",
     "domain": "states",
     "question": "What is per capita income in my state?",
-    "answer": "Average per capita NSDP is ₹1.74 lakh, but varies widely across states.",
+    "answer": "Average per capita NSDP is ₹1.75 lakh, but varies widely across states.",
     "sectionId": "percapita",
     "route": "/states#percapita"
   },
@@ -723,7 +723,7 @@
     "id": "healthcare-beds",
     "domain": "healthcare",
     "question": "How many hospital beds does India have?",
-    "answer": "India has 0.5 hospital beds per 1,000 people in government hospitals (~1.6 including private, World Bank 2021) — WHO recommends 3.5 per 1,000.",
+    "answer": "10.65 lakh government beds that anyone can use, or 0.75 for every 1,000 people (31 March 2025). Private beds are not regularly counted.",
     "sectionId": "infrastructure",
     "route": "/healthcare#infrastructure"
   },
@@ -731,7 +731,7 @@
     "id": "healthcare-spending",
     "domain": "healthcare",
     "question": "How much does India spend on healthcare?",
-    "answer": "Government health spending is about 1.3% of GDP — among the lowest globally. The NHP 2017 target is 2.5%.",
+    "answer": "All sources together spend 2.9% of GDP. The government's part is 1.0% of GDP, against a 2017 policy target of 2.5% (WHO, 2024).",
     "sectionId": "spending",
     "route": "/healthcare#spending"
   },
@@ -739,7 +739,7 @@
     "id": "healthcare-bankrupt",
     "domain": "healthcare",
     "question": "Why do people go bankrupt from hospital bills?",
-    "answer": "About 44% of health spending is out-of-pocket — families bear a huge share of costs directly.",
+    "answer": "Patients pay about half of India's running health costs from their own pockets (WHO, 2024). One long hospital stay can cost more than a family has.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -755,7 +755,7 @@
     "id": "healthcare-diseases",
     "domain": "healthcare",
     "question": "What diseases kill the most Indians?",
-    "answer": "Non-communicable diseases (heart, diabetes, cancer) now cause the majority of deaths.",
+    "answer": "Heart disease, cancer, diabetes and lung disease now cause more deaths than infections do.",
     "sectionId": "disease",
     "route": "/healthcare#disease"
   },
@@ -763,7 +763,7 @@
     "id": "healthcare-doctors",
     "domain": "healthcare",
     "question": "Is there a doctor shortage in India?",
-    "answer": "India's doctor-to-population ratio is below WHO norms, especially in rural areas.",
+    "answer": "India has about 10 registered doctors for every 10,000 people. The world has 18 (WHO, 2024).",
     "sectionId": "doctor-gap",
     "route": "/healthcare#doctor-gap"
   },
@@ -771,7 +771,7 @@
     "id": "healthcare-crowded",
     "domain": "healthcare",
     "question": "Why are government hospitals so crowded?",
-    "answer": "With 0.5 government beds per 1,000 (~1.6 including private) and facilities concentrated in cities, demand far exceeds supply.",
+    "answer": "There are 0.75 government beds for every 1,000 people. In Bihar there are 31 for every lakh; in Tamil Nadu, 166.",
     "sectionId": "infrastructure",
     "route": "/healthcare#infrastructure"
   },
@@ -779,7 +779,7 @@
     "id": "healthcare-ayushman",
     "domain": "healthcare",
     "question": "Does Ayushman Bharat actually help?",
-    "answer": "Insurance coverage has expanded but out-of-pocket spending remains around 44%.",
+    "answer": "It had paid for 12.69 crore hospital stays by June 2026. Patients still pay about half of running health costs themselves, because doctor visits and most medicines are not covered.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -787,7 +787,7 @@
     "id": "healthcare-global-compare",
     "domain": "healthcare",
     "question": "How does India's healthcare compare to other countries?",
-    "answer": "India's total health spend is ~3.3% of GDP vs ~11% in the UK and ~17% in the US (World Bank, 2023).",
+    "answer": "India spends 2.9% of GDP on health. The average country spends 6.7%, the UK 11.1% and the US 17.2% (WHO, 2024).",
     "sectionId": "spending",
     "route": "/healthcare#spending"
   },
@@ -795,7 +795,7 @@
     "id": "healthcare-best-states",
     "domain": "healthcare",
     "question": "Which states have the best healthcare?",
-    "answer": "Kerala and Tamil Nadu lead in health outcomes; UP and Bihar lag significantly.",
+    "answer": "Kerala has the lowest infant death rate of the large states, 8 per 1,000 births. Chhattisgarh has the highest, 36 (SRS 2024).",
     "sectionId": "infrastructure",
     "route": "/healthcare#infrastructure"
   },
@@ -1139,7 +1139,7 @@
     "id": "healthcare-ayushman-eligibility",
     "domain": "healthcare",
     "question": "What is Ayushman Bharat and who qualifies?",
-    "answer": "Ayushman Bharat provides ₹5 lakh hospitalization cover to 55 crore citizens. But outpatient costs remain uncovered.",
+    "answer": "It pays up to ₹5 lakh a year for hospital care for about 12 crore families, and for everyone aged 70 or over. Ordinary doctor visits are not covered.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -1203,7 +1203,7 @@
     "id": "healthcare-spend-per-person",
     "domain": "healthcare",
     "question": "How much does India spend on healthcare per person?",
-    "answer": "Total health spending works out to about ₹19 per citizen per day (~₹7,000/year) — and the government's share is roughly ₹7 of it. 44% comes from families' own pockets.",
+    "answer": "All health spending together comes to about ₹18 per person per day, or ₹6,460 a year (WHO, 2024). The government pays about ₹6 of it and patients pay about ₹9 themselves.",
     "sectionId": "spending",
     "route": "/healthcare#spending"
   },
@@ -1211,7 +1211,7 @@
     "id": "healthcare-out-of-pocket",
     "domain": "healthcare",
     "question": "Why do Indians pay so much out of pocket for health?",
-    "answer": "About 44% of health spending comes from patients' own pockets — among the highest in the world. Low public spending forces families to pay directly.",
+    "answer": "Patients paid about half of running health costs in 2024. The average across 194 countries was 30% (WHO). The government spends 1.0% of GDP on health, so families cover the gap.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },

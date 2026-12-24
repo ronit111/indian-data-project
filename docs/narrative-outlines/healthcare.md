@@ -1,5 +1,7 @@
 # Healthcare -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several were wrong or have been replaced (beds, doctors, spending and the "WHO norms"). Take every number from `public/data/healthcare/` and the live page.
+
 ## Headline Thesis
 India spends less on each citizen's health per day than the price of a cup of chai -- and the gap between what the system delivers and what 1.4 billion people need is measured in lives.
 

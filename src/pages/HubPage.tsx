@@ -100,7 +100,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'healthcare', title: 'Healthcare',
       about: 'Infrastructure deficits, spending gaps, out-of-pocket burden, immunization, and disease.',
       figures: [
-        { value: v(healthcare, (d) => `${d.physiciansPer1000.toFixed(1)}`), label: 'doctors per 1,000 people' },
+        { value: v(healthcare, (d) => `${Math.round(d.physiciansPer1000 * 10)}`), label: 'doctors per 10,000 people' },
         { value: v(healthcare, (d) => `${d.healthExpGDP}% GDP`), label: 'Health spending' },
         { value: v(healthcare, (d) => `${d.outOfPocketPct}%`), label: 'Out-of-pocket' },
       ],

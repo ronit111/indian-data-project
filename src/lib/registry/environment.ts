@@ -1,4 +1,5 @@
 import { registerChart } from '../chartRegistry.ts';
+import { byYear } from './byYear.ts';
 import type { AirQualityData, ForestData, EnergyData, WaterData } from '../data/schema.ts';
 
 const DOMAIN = 'environment';
@@ -103,9 +104,7 @@ registerChart({
     const d = data as EnergyData;
     return {
       headers: ['Year', 'Coal Electricity (%)', 'CO₂ per Capita (tonnes)'],
-      rows: d.coalElecTimeSeries.map((p, i) => [
-        p.year, p.value, d.co2PerCapitaTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.coalElecTimeSeries, d.co2PerCapitaTimeSeries),
     };
   },
 });

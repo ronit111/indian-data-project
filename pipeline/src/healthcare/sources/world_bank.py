@@ -1,7 +1,7 @@
 """
 World Bank API client for fetching India healthcare indicators.
-Focuses on infrastructure, spending, and disease burden (NOT mortality/life expectancy,
-which are already in the Census domain).
+Immunization and disease only. Beds, staff and spending come from WHO (who.py);
+mortality and life expectancy are in the Census domain.
 """
 
 import sys
@@ -13,13 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 from src.common.world_bank import fetch_indicator as _fetch_indicator, fetch_multiple as _fetch_multiple
 
 INDICATORS = {
-    "hospital_beds": "SH.MED.BEDS.ZS",
-    "physicians": "SH.MED.PHYS.ZS",
-    "nurses": "SH.MED.NUMW.P3",
-    "health_exp_gdp": "SH.XPD.CHEX.GD.ZS",
-    "health_exp_pc": "SH.XPD.CHEX.PC.CD",
-    "oop_health": "SH.XPD.OOPC.CH.ZS",
-    "govt_health_exp": "SH.XPD.GHED.GD.ZS",
     "imm_dpt": "SH.IMM.IDPT",
     "imm_measles": "SH.IMM.MEAS",
     "tb_incidence": "SH.TBS.INCD",

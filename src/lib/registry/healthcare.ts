@@ -1,4 +1,5 @@
 import { registerChart } from '../chartRegistry.ts';
+import { byYear } from './byYear.ts';
 import type { InfrastructureData, HealthSpendingData, DiseaseData } from '../data/schema.ts';
 
 const DOMAIN = 'healthcare';
@@ -10,30 +11,25 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'infrastructure',
   title: 'Healthcare Infrastructure',
-  source: 'World Bank, NHP 2022',
+  source: 'WHO, Health Dynamics of India 2024-25',
   accentColor: ACCENT,
   dataFiles: [`${base}/infrastructure.json`],
   chartType: 'line',
   toTabular: (data) => {
     const d = data as InfrastructureData;
     return {
-      headers: ['Year', 'Hospital Beds (per 1000)', 'Physicians (per 1000)', 'Nurses (per 1000)'],
-      rows: d.hospitalBedsTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.physiciansTimeSeries[i]?.value ?? '',
-        d.nursesTimeSeries[i]?.value ?? '',
-      ]),
+      headers: ['Year', 'Doctors (per 1000)', 'Nurses and midwives (per 1000)'],
+      rows: byYear(d.physiciansTimeSeries, d.nursesTimeSeries),
     };
   },
   heroStat: (data) => {
     const d = data as InfrastructureData;
-    const latest = d.hospitalBedsTimeSeries[d.hospitalBedsTimeSeries.length - 1];
+    const latest = d.physiciansTimeSeries[d.physiciansTimeSeries.length - 1];
     if (!latest) return null;
     return {
-      label: 'Hospital Beds per 1,000',
-      value: `${latest.value.toFixed(1)}`,
-      context: `India's hospital bed density. WHO recommends 3.5 per 1,000.`,
+      label: 'Registered doctors per 10,000 people',
+      value: `${Math.round(latest.value * 10)}`,
+      context: `Doctors on the medical registers (WHO, ${latest.year}).`,
     };
   },
 });
@@ -42,7 +38,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'spending',
   title: 'Healthcare Spending',
-  source: 'World Bank',
+  source: 'World Health Organization',
   accentColor: ACCENT,
   dataFiles: [`${base}/spending.json`],
   chartType: 'line',
@@ -50,12 +46,7 @@ registerChart({
     const d = data as HealthSpendingData;
     return {
       headers: ['Year', 'Health Exp (% GDP)', 'Govt Health Exp (% GDP)', 'OOP (%)'],
-      rows: d.healthExpGDPTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.govtHealthExpTimeSeries[i]?.value ?? '',
-        d.outOfPocketTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.healthExpGDPTimeSeries, d.govtHealthExpTimeSeries, d.outOfPocketTimeSeries),
     };
   },
 });
@@ -64,7 +55,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'oop',
   title: 'Out-of-Pocket Health Expenditure',
-  source: 'World Bank',
+  source: 'World Health Organization',
   accentColor: ACCENT,
   dataFiles: [`${base}/spending.json`],
   chartType: 'line',
@@ -89,11 +80,7 @@ registerChart({
     const d = data as DiseaseData;
     return {
       headers: ['Year', 'DPT Immunization (%)', 'Measles Immunization (%)'],
-      rows: d.dptTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.measlesTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.dptTimeSeries, d.measlesTimeSeries),
     };
   },
 });
@@ -110,11 +97,7 @@ registerChart({
     const d = data as DiseaseData;
     return {
       headers: ['Year', 'TB Incidence (per 100k)', 'HIV Prevalence (%)'],
-      rows: d.tbIncidenceTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.hivTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.tbIncidenceTimeSeries, d.hivTimeSeries),
     };
   },
 });
@@ -123,15 +106,15 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'doctor-gap',
   title: 'Doctor Shortages by State',
-  source: 'NHP 2022, NFHS-6',
+  source: 'Health Dynamics of India 2024-25',
   accentColor: ACCENT,
   dataFiles: [`${base}/infrastructure.json`],
-  chartType: 'horizontal-bar',
+  chartType: 'choropleth',
   toTabular: (data) => {
     const d = data as InfrastructureData;
     return {
-      headers: ['State', 'Beds per Lakh', 'Doctors per 10,000', 'PHCs', 'CHCs'],
-      rows: d.stateInfrastructure.map((s) => [s.name, s.bedsPerLakh, s.doctorsPer10K, s.phcs, s.chcs]),
+      headers: ['State', 'Beds per Lakh', 'Government doctors per lakh', 'PHCs', 'CHCs'],
+      rows: d.stateInfrastructure.map((s) => [s.name, s.bedsPerLakh, s.govtDoctorsPerLakh ?? '', s.phcs, s.chcs]),
     };
   },
 });

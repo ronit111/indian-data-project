@@ -804,6 +804,7 @@ export interface HealthcareSummary {
   year: string;
   hospitalBedsPer1000: number;
   physiciansPer1000: number;
+  physiciansPer1000World: number;
   healthExpGDP: number;
   outOfPocketPct: number;
   dptImmunization: number;
@@ -814,10 +815,10 @@ export interface HealthcareSummary {
 
 export interface InfrastructureData {
   year: string;
-  hospitalBedsTimeSeries: TimeSeriesPoint[];
   physiciansTimeSeries: TimeSeriesPoint[];
   nursesTimeSeries: TimeSeriesPoint[];
   stateInfrastructure: StateHealthInfra[];
+  stateAsOn: string;
   source: string;
 }
 
@@ -829,7 +830,8 @@ export interface StateHealthInfra {
   chcs: number;
   subCentres: number;
   doctorsAtPHC: number;
-  doctorsPer10K: number;
+  /** Null where central hospitals hold most of the government doctors (Delhi, Chandigarh, Puducherry) */
+  govtDoctorsPerLakh: number | null;
 }
 
 export interface HealthSpendingData {

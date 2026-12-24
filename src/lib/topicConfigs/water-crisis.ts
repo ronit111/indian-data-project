@@ -29,7 +29,7 @@ export const waterCrisis: TopicDef = {
     { value: '4%', label: 'Share of global freshwater', sectionId: 'water-stress' },
     { value: (bag) => { const c = censusSummary(bag); return c ? formatCount(c.totalPopulation) : '—'; }, label: 'Population dependent on it', sectionId: 'water-stress' },
     { value: '~80%', label: 'Freshwater used by agriculture', sectionId: 'groundwater-depletion' },
-    { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000} per 1,000` : '—'; }, label: 'Govt hospital beds per 1,000', sectionId: 'health-link' },
+    { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000} per 1,000` : '—'; }, label: 'Govt beds per 1,000', sectionId: 'health-link' },
   ],
 
   narrativeBridge: 'India\'s water crisis is not just about scarcity — it\'s about distribution, contamination, and governance. Some states are mining groundwater faster than it recharges. Rivers are polluted. Agriculture consumes 80% of freshwater. And climate change is making rainfall more erratic.',
@@ -81,7 +81,7 @@ export const waterCrisis: TopicDef = {
       id: 'health-link',
       sectionNumber: 3,
       title: 'Water & Health',
-      annotation: 'Contaminated water causes waterborne diseases that kill an estimated 4 lakh Indians annually. Access to clean drinking water has improved under Jal Jeevan Mission, but sanitation and water quality in rural areas remain challenges.',
+      annotation: 'Dirty water spreads diarrhoea, typhoid and cholera. In 2023 the World Health Organization estimated that safe tap water in every rural home would prevent about 4 lakh deaths from diarrhoea in India.',
       domains: ['healthcare', 'census'],
       sources: ['WHO', 'NFHS-6 (2023-24)', 'Census 2011'],
       charts: [{

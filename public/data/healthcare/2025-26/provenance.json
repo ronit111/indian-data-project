@@ -1,35 +1,31 @@
 {
   "domain": "healthcare",
   "year": "2025-26",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "spec": 1,
   "figures": {
     "summary.outOfPocketPct": {
-      "value": 43.9,
+      "value": 50.1,
       "unit": "%",
       "label": "Health spending paid out of pocket",
       "chain": [
         {
           "kind": "api",
-          "name": "World Bank Development Indicators API",
-          "publisher": "World Bank",
-          "url": "https://api.worldbank.org/"
-        },
-        {
-          "kind": "curation",
-          "name": "World Bank SH.XPD.OOPC.CH.ZS, latest year (2023)",
-          "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "name": "WHO Global Health Observatory",
+          "publisher": "World Health Organization",
+          "url": "https://www.who.int/data/gho",
+          "retrieved": "2026-12-25"
         },
         {
           "kind": "check",
           "name": "Matches the latest point of the published out-of-pocket series",
           "status": "pass"
         }
-      ]
+      ],
+      "basis": "Share of running health costs. India's National Health Accounts divide by total spending, buildings and equipment included, and give 42.7% for 2023-24."
     },
     "summary.tbIncidence": {
-      "value": 187.0,
+      "value": 187,
       "unit": "per 100,000",
       "label": "Tuberculosis incidence",
       "chain": [
@@ -37,70 +33,60 @@
           "kind": "api",
           "name": "World Bank Development Indicators API",
           "publisher": "World Bank",
-          "url": "https://api.worldbank.org/"
-        },
-        {
-          "kind": "curation",
-          "name": "WHO-derived World Bank estimates (SH.TBS.INCD); headline pinned to the latest published series point (July 2026)",
-          "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "url": "https://api.worldbank.org/",
+          "retrieved": "2026-12-25"
         },
         {
           "kind": "check",
           "name": "Equals the latest point of the published TB incidence series",
           "status": "pass"
         }
-      ]
+      ],
+      "basis": "A WHO estimate, copied by the World Bank."
     },
     "summary.physiciansPer1000": {
-      "value": 0.7,
+      "value": 0.955,
       "unit": "per 1,000 people",
-      "label": "Physician density",
+      "label": "Doctors",
       "chain": [
         {
           "kind": "api",
-          "name": "World Bank Development Indicators API",
-          "publisher": "World Bank",
-          "url": "https://api.worldbank.org/"
-        },
-        {
-          "kind": "curation",
-          "name": "Curated from the World Bank series; latest published point is 2020",
-          "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "name": "WHO Global Health Observatory",
+          "publisher": "World Health Organization",
+          "url": "https://www.who.int/data/gho",
+          "retrieved": "2026-12-25"
         },
         {
           "kind": "check",
-          "name": "Rounds from the latest point of the published physicians series",
+          "name": "Equals the latest point of the published doctors series",
           "status": "pass"
         }
       ],
-      "basis": "Registered allopathic physicians; AYUSH practitioners not counted."
+      "basis": "Registered allopathic doctors. Some no longer practise in India."
     },
     "summary.hospitalBedsPer1000": {
-      "value": 0.5,
+      "value": 0.75,
       "unit": "per 1,000 people",
-      "label": "Government hospital beds",
+      "label": "Government beds",
       "chain": [
         {
           "kind": "document",
-          "name": "National Health Profile 2022",
-          "publisher": "Central Bureau of Health Intelligence, MoHFW",
-          "url": "https://cbhidghs.mohfw.gov.in/"
+          "name": "Health Dynamics of India 2024-25, Tables 6, 7 and 136",
+          "publisher": "Ministry of Health and Family Welfare",
+          "url": "https://www.mohfw-dohfw.gov.in/static/uploads/2026/10/ad371537b4765ba9d19b44c338e099d6.pdf"
         },
         {
-          "kind": "curation",
-          "name": "Corrected against the primary PDF (June 2026)",
-          "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "kind": "derivation",
+          "name": "beds on 31 March 2025 ÷ projected population on that date",
+          "publisher": "Computed at pipeline time, never hardcoded"
         },
         {
           "kind": "check",
-          "name": "Positive and below the all-beds World Bank series",
+          "name": "Equals the ministry's bed tables ÷ projected population, recomputed",
           "status": "pass"
         }
       ],
-      "basis": "Government hospitals only — the World Bank all-beds figure (~1.6/1000) counts private beds too."
+      "basis": "Beds anyone can use, in state and central government facilities. Railways, armed police, ESI and CGHS hospitals are not counted."
     }
   }
 }

@@ -61,7 +61,7 @@ const SOURCES: Record<DomainId, { edition: string; notWith: string; from: [name:
   healthcare: {
     edition: 'Healthcare 2025-26', notWith: 'GoI',
     from: [
-      ['NHP (CBHI)', 'https://cbhidghs.mohfw.gov.in/'],
+      ['Health Dynamics of India', 'https://www.mohfw-dohfw.gov.in/static/uploads/2026/10/ad371537b4765ba9d19b44c338e099d6.pdf'],
       ['NFHS-6', 'https://rchiips.org/nfhs/'],
       ['World Bank', 'https://data.worldbank.org/'],
     ],

@@ -24,8 +24,7 @@ const INDICATOR_COLORS: Record<string, string> = {
   phcs: 'var(--rose-light)',
   chcs: 'var(--rose)',
   sub_centres: 'var(--rose-light)',
-  doctors_per_10k: 'var(--rose)',
-  doctors_at_phc: 'var(--rose-light)',
+  govt_doctors_per_lakh: 'var(--rose)',
   full_immunization: 'var(--rose)',
   bcg: 'var(--rose-light)',
   measles: 'var(--rose)',
@@ -132,7 +131,7 @@ export default function HealthcareExplorePage() {
           style={{ color: 'var(--text-secondary)' }}
           variants={fadeUp}
         >
-          Select a category and indicator to compare states. Data from World Bank, NHP 2022, and NFHS-6.
+          Select a category and indicator to compare states. Data from Health Dynamics of India 2024-25 and NFHS-6.
         </motion.p>
 
         <motion.div variants={fadeUp}>

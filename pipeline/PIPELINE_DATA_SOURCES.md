@@ -105,9 +105,8 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
-| Infrastructure states | `pipeline/src/healthcare/sources/curated.py` | NHP 2022 + Rural Health Statistics 2021-22 | 2022 | NHP typically publishes annually (1-2 year lag) |
+| State beds, doctors, facilities | `pipeline/src/healthcare/sources/health_dynamics.py` | Health Dynamics of India 2024-25 (health ministry) | 31 March 2025 | Annual. Columns must add up to the printed totals (`tests/test_health_facilities.py`) |
 | `IMMUNIZATION_STATES` | `pipeline/src/healthcare/sources/curated.py` | NFHS-6 State Factsheets (2023-24) | 2023-24 | NFHS-7 |
-| `NATIONAL_TOTALS` | `pipeline/src/healthcare/sources/curated.py` | NHP 2022 + World Bank 2022 | 2022 | Annual |
 
 ---
 
@@ -131,7 +130,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | Census | ~40% | Census 2011, NFHS-6, SRS (infrequent) | `census-pipeline.yml` (quarterly) |
 | Education | ~40% | UDISE+, ASER (annual) | `education-pipeline.yml` (quarterly) |
 | Employment | ~90% | PLFS curated state/sectoral data (annual) | `employment-pipeline.yml` (quarterly) |
-| Healthcare | ~40% | NHP, NFHS-6 immunization (annual/5-year) | `healthcare-pipeline.yml` (quarterly) |
+| Healthcare | ~40% | Health Dynamics of India (annual), NFHS-6 immunization (annual/5-year) | `healthcare-pipeline.yml` (quarterly) |
 | Environment | ~55% | AQI (curated), forest cover, water (curated) | `environment-pipeline.yml` (quarterly) |
 | Elections | ~0% | All data (event-driven, no API) | `elections-pipeline.yml` (semi-annual) |
 | Crime | ~0% | All data (annual, NCRB publication) | `crime-pipeline.yml` (semi-annual) |

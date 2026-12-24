@@ -53,9 +53,9 @@ export function DiseaseBurdenSection({ data }: DiseaseBurdenSectionProps) {
           className="text-annotation mb-8 max-w-xl"
         >
           {hasTB && hasHIV
-            ? 'India has the world\'s highest TB (tuberculosis) burden — over 26 lakh cases per year (WHO, 2023). Meanwhile, lifestyle diseases — diabetes, heart disease, cancer — are rising as the population ages and urbanizes. These can\'t be caught from someone else, but they now cause more deaths than infections.'
+            ? 'India has the world\'s highest TB (tuberculosis) burden — about 27 lakh new cases in 2024, a quarter of the world\'s total (WHO). Meanwhile, lifestyle diseases — diabetes, heart disease, cancer — are rising as the population ages and urbanizes. These can\'t be caught from someone else, but they now cause more deaths than infections.'
             : hasTB
-              ? 'India has the world\'s highest TB (tuberculosis) burden — over 26 lakh cases per year (WHO, 2023). Tuberculosis remains the leading infectious disease killer despite decades of public health campaigns.'
+              ? 'India has the world\'s highest TB (tuberculosis) burden — about 27 lakh new cases in 2024, a quarter of the world\'s total (WHO). The rate has fallen by about four in ten since 2000.'
               : 'Lifestyle diseases — diabetes, heart disease, cancer — are rising as the population ages and urbanizes. Unlike infections, these can\'t be caught from someone else, but they now cause more deaths.'}
         </p>
         </div>

@@ -530,7 +530,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Healthcare snapshot including beds and doctors per 1,000, spending burden, and disease-prevention signals.',
     schema: 'HealthcareSummary',
-    source: 'NHP + World Bank',
+    source: 'WHO + health ministry + NFHS-6 + World Bank',
     sourceUrl: 'https://www.cbhidghs.nic.in',
   },
   {
@@ -540,7 +540,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Health-system capacity trends for hospital beds, physicians, nurses, and state infrastructure levels.',
     schema: 'InfrastructureData',
-    source: 'NHP + World Bank',
+    source: 'WHO + health ministry + NFHS-6 + World Bank',
     sourceUrl: 'https://www.cbhidghs.nic.in',
   },
   {
@@ -550,7 +550,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Healthcare financing trends for total and government spend, per-capita spend, and out-of-pocket share.',
     schema: 'HealthSpendingData',
-    source: 'NHP + World Bank',
+    source: 'WHO + health ministry + NFHS-6 + World Bank',
     sourceUrl: 'https://www.cbhidghs.nic.in',
   },
   {
@@ -560,7 +560,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Disease and prevention series covering immunization, TB incidence, HIV trends, and skilled birth attendance.',
     schema: 'DiseaseData',
-    source: 'NHP + World Bank',
+    source: 'WHO + health ministry + NFHS-6 + World Bank',
     sourceUrl: 'https://www.cbhidghs.nic.in',
   },
   {
@@ -570,7 +570,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Core healthcare indicators prepared for quick comparisons across key outcomes.',
     schema: 'HealthcareIndicatorsData',
-    source: 'NHP + World Bank',
+    source: 'WHO + health ministry + NFHS-6 + World Bank',
     sourceUrl: 'https://www.cbhidghs.nic.in',
   },
   {
@@ -580,7 +580,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Definitions of public-health and healthcare-financing terms used across visuals.',
     schema: 'GlossaryData',
-    source: 'NHP + World Bank',
+    source: 'WHO + health ministry + NFHS-6 + World Bank',
     sourceUrl: 'https://www.cbhidghs.nic.in',
   },
 

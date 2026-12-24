@@ -82,9 +82,9 @@ export const regionalInequality: TopicDef = {
       id: 'urban-rural-access',
       sectionNumber: 3,
       title: 'Within States: The City-Village Gap',
-      annotation: 'The state-level divide is only half the story. Within each state, urban areas have roughly 3x more hospital beds per capita than rural areas. A citizen in rural Bihar faces a double disadvantage — the poorest state, and the rural side of it. Urbanisation is not solving this gap; it is shifting its location.',
+      annotation: 'The gap between states is only half the story. A rural primary health centre is meant to serve 30,000 people. In rural Jharkhand one serves about 93,000, and in rural Bihar about 67,000. The national average is about 35,000.',
       domains: ['census', 'healthcare'],
-      sources: ['NHP 2022', 'Census 2011'],
+      sources: ['Health Dynamics of India 2024-25', 'Census 2011'],
       charts: [{
         chartType: 'stat-row', chartTitle: 'Urban vs Rural Snapshot',
         extractData: (bag) => {
@@ -94,7 +94,7 @@ export const regionalInequality: TopicDef = {
           return [
             { label: 'Urban Share', value: c ? `${c.urbanizationRate}%` : '—', accent: 'var(--indigo)' },
             { label: 'Rural Share', value: c ? `${(100 - c.urbanizationRate).toFixed(1)}%` : '—', accent: 'var(--violet)' },
-            { label: 'Govt Hospital Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: 'var(--rose)' },
+            { label: 'Govt Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: 'var(--rose)' },
             { label: 'Literacy Rate', value: c ? `${c.literacyRate}%` : '—', accent: 'var(--emerald)' },
           ];
         },

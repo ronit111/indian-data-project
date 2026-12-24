@@ -20,6 +20,7 @@ class HealthcareSummary(BaseModel):
     year: str
     hospitalBedsPer1000: float
     physiciansPer1000: float
+    physiciansPer1000World: float
     healthExpGDP: float
     outOfPocketPct: float
     dptImmunization: float
@@ -36,15 +37,15 @@ class StateHealthInfra(BaseModel):
     chcs: float
     subCentres: float
     doctorsAtPHC: float
-    doctorsPer10K: float
+    govtDoctorsPerLakh: float | None
 
 
 class InfrastructureData(BaseModel):
     year: str
-    hospitalBedsTimeSeries: list[TimeSeriesPoint]
     physiciansTimeSeries: list[TimeSeriesPoint]
     nursesTimeSeries: list[TimeSeriesPoint]
     stateInfrastructure: list[StateHealthInfra]
+    stateAsOn: str
     source: str
 
 

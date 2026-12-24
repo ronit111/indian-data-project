@@ -21,7 +21,7 @@ India publishes vast amounts of government data — budgets, economic surveys, R
 | Census & Demographics | `/census` | Census 2011, NFHS-6 (2023-24), SRS 2024, World Bank |
 | Education | `/education` | UDISE+ 2024-25, ASER 2024, World Bank |
 | Employment | `/employment` | PLFS 2025, World Bank |
-| Healthcare | `/healthcare` | NHP 2022, NFHS-6 (2023-24), World Bank |
+| Healthcare | `/healthcare` | WHO, Health Dynamics of India 2024-25, NFHS-6 (2023-24), World Bank |
 | Environment | `/environment` | CPCB, MOEFCC, CEA, CWC, World Bank |
 | Elections | `/elections` | ECI, TCPD Lok Dhaba, ADR/MyNeta |
 | Crime & Safety | `/crime` | NCRB, MoRTH, BPRD, World Bank |

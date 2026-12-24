@@ -149,7 +149,7 @@ const VARIANTS = [
   {
     filename: 'og-crime.png',
     title: 'Crime & Safety',
-    tagline: '58.9 lakh crimes, 24 convictions per 100 IPC/BNS cases, 484 road deaths daily',
+    tagline: '484 road deaths a day. 58.9 lakh crimes in 2024.',
     accentFrom: '#DC2626',
     accentTo: '#EF4444',
     cornerTL: 'rgba(220,38,38,0.25)',

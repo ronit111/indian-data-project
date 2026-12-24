@@ -95,9 +95,9 @@ This is an independent civic project built by one person, not affiliated with or
 - /employment/glossary — Plain-language definitions of employment terms: LFPR, unemployment rate, PLFS, informal sector, gig economy, structural transformation, and more.
 
 ### Healthcare Domain
-- /healthcare — Scrollytelling narrative: infrastructure deficit (0.5 govt hospital beds per 1,000, ~1.6 incl. private, vs WHO 3.5), health spending (3.3% GDP), out-of-pocket burden (44% of health spending), immunization coverage, disease burden (TB, NCDs), doctor gap across states
+- /healthcare — Scrollytelling narrative: infrastructure (0.75 government beds per 1,000), health spending (2.9% GDP), out-of-pocket burden (50% of running health costs), immunization coverage, disease burden (TB, NCDs), doctor gap across states
 - /healthcare/explore — Browseable indicator explorer with categories: infrastructure, spending, immunization, disease. Select any indicator to compare across states.
-- /healthcare/methodology — Data sources (NHP 2022, NFHS-6 2023-24, World Bank), indicator definitions, limitations
+- /healthcare/methodology — Data sources (WHO, Health Dynamics of India 2024-25, NFHS-6 2023-24, World Bank), indicator definitions, limitations
 - /healthcare/glossary — Plain-language definitions of healthcare terms: PHC, CHC, out-of-pocket spending, immunization, TB incidence, hospital beds per 1000, and more.
 
 ### Environment Domain
@@ -167,7 +167,7 @@ This is an independent civic project built by one person, not affiliated with or
 - National combined state GDP: Rs 272.2 lakh crore
 - Growth range: 2.8% to 18.1%
 - Data across 31 of 36 states/UTs (remaining UTs have incomplete accounts)
-- Average per capita NSDP: Rs 1,74,343
+- Average per capita NSDP: Rs 1,74,550
 - Data source: RBI Handbook of Statistics on Indian States
 
 ### Census & Demographics
@@ -198,13 +198,13 @@ This is an independent civic project built by one person, not affiliated with or
 - Data sources: PLFS Quarterly Bulletin, PLFS Annual Report 2025, World Bank
 
 ### Healthcare
-- Hospital beds: 0.5 per 1,000 in government hospitals, ~1.6 including private (World Bank 2021; WHO recommends 3.5)
-- Physicians: 0.7 per 1,000
-- Health expenditure: 3.3% of GDP (US: 17%, UK: 11%; World Bank 2023)
-- Out-of-pocket spending: 43.9% of total health expenditure (World Bank 2023, declining from 67% in 2014)
+- Government beds: 0.75 per 1,000 people (31 March 2025). Private beds are not regularly counted
+- Doctors: 9.55 registered per 10,000 people; world 18.3 (WHO, 2024)
+- Health expenditure: 2.9% of GDP (US: 17.2%, UK: 11.1%, average country: 6.7%; WHO, 2024). India's National Health Accounts, which add capital spending: 3.29% for 2023-24
+- Out-of-pocket spending: 50.1% of current health expenditure (WHO, 2024; 67.0% in 2014). India's National Health Accounts: 42.7% of total health expenditure in 2023-24
 - DPT immunization: 94% (2024), Measles: 97% (2024)
 - TB incidence: 187 per 100,000 (2024, WHO-derived World Bank series; highest global burden)
-- Data sources: NHP 2022 (CBHI), NFHS-6 (2023-24), World Bank Open Data
+- Data sources: WHO Global Health Observatory, Health Dynamics of India 2024-25 (health ministry), NFHS-6 (2023-24), World Bank Open Data
 
 ### Crime & Safety (NCRB 2024)
 - Total cognizable crimes 2024: 58,85,867
@@ -249,7 +249,8 @@ This is an independent civic project built by one person, not affiliated with or
 - ASER 2024 (asercentre.org) — learning outcomes and foundational skills assessment
 - PLFS Quarterly Bulletin (mospi.gov.in) — unemployment, LFPR, worker population ratio
 - PLFS Annual Report 2025 — state-wise employment indicators
-- National Health Profile 2022 (cbhidghs.mohfw.gov.in) — hospital infrastructure, PHCs, CHCs, doctors
+- Health Dynamics of India 2024-25 (health ministry) — government beds, PHCs, CHCs, doctors by state
+- WHO Global Health Observatory (who.int/data/gho) — national doctors, nurses, health spending
 - NFHS-6 (rchiips.org/nfhs) — immunization coverage, health indicators by state
 - MOSPI eSankhyiki CPI API (api.mospi.gov.in/api/cpi/getCPIIndex) — group-wise monthly CPI indices and YoY inflation rates, Base 2012=100. Primary source for CPI by COICOP division (FY 2019+)
 - IMF CPI dataset via DBnomics (db.nomics.world/IMF/CPI) — historical CPI by COICOP division (Food, Housing, Health, Transport, Education) for India, CY 2014-2018
@@ -371,7 +372,7 @@ Examples:
 - Census: "943 — Females per 1,000 males", "1 in 4 — Indians who can't read or write"
 - Education: "24.7 Cr — Students, more than Brazil's population", "24:1 — Students per teacher"
 - Employment: "9.9% — Youth unemployment, over 3× the national rate", "40% — Female LFPR, below the global average"
-- Healthcare: "~44% — You pay nearly half your medical bills from your pocket", "0.5 beds — Govt beds per 1,000, ~1.6 incl. private (WHO says 3.5)"
+- Healthcare: "50 paise — Of every health rupee from your pocket", "0.75 beds — Government beds per 1,000 people"
 
 ### Question-First Search
 The Cmd+K search overlay indexes 161 curated citizen questions across all 11 domains. Questions are phrased in natural language ("Why are prices rising?", "How much does the government spend on me per day?") and map to specific story page sections with one-sentence answers.

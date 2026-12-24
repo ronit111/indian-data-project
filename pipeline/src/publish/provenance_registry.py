@@ -13,6 +13,7 @@ Never declare a chain the code doesn't implement.
 from typing import Any, Callable
 
 from src.extract.curated import load_budget
+from src.healthcare.sources.health_dynamics import national_beds_per_1000
 
 # ── shared step factories ─────────────────────────────────────────────
 
@@ -460,44 +461,46 @@ def employment_figures(files: dict[str, dict]) -> dict[str, dict]:
 
 # ── healthcare ────────────────────────────────────────────────────────
 
+WHO_API = lambda when=None: api("WHO Global Health Observatory", "World Health Organization",
+                                "https://www.who.int/data/gho", when)
+
+
 def healthcare_figures(files: dict[str, dict]) -> dict[str, dict]:
     s = files["summary.json"]
     published = s.get("lastUpdated")
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.outOfPocketPct",
             "Health spending paid out of pocket", "%", s["outOfPocketPct"],
-            [WB_API(), curation("World Bank SH.XPD.OOPC.CH.ZS, latest year (2023)",
-                                published)],
+            [WHO_API(published)],
             [Check("Matches the latest point of the published out-of-pocket series",
                    lambda f: round(f["spending.json"]["outOfPocketTimeSeries"][-1]["value"], 1)
-                   == f["summary.json"]["outOfPocketPct"])])
+                   == f["summary.json"]["outOfPocketPct"])],
+            basis="Share of running health costs. India's National Health Accounts divide by "
+                  "total spending, buildings and equipment included, and give 42.7% for 2023-24.")
     _figure(figures, files, "summary.tbIncidence", "Tuberculosis incidence", "per 100,000",
             s["tbIncidence"],
-            [WB_API(), curation("WHO-derived World Bank estimates (SH.TBS.INCD); "
-                                "headline pinned to the latest published series point "
-                                "(July 2026)", published)],
+            [WB_API(published)],
             [Check("Equals the latest point of the published TB incidence series",
                    lambda f: f["disease.json"]["tbIncidenceTimeSeries"][-1]["value"]
-                   == f["summary.json"]["tbIncidence"])])
-    _figure(figures, files, "summary.physiciansPer1000", "Physician density",
+                   == f["summary.json"]["tbIncidence"])],
+            basis="A WHO estimate, copied by the World Bank.")
+    _figure(figures, files, "summary.physiciansPer1000", "Doctors",
             "per 1,000 people", s["physiciansPer1000"],
-            [WB_API(), curation("Curated from the World Bank series; latest "
-                                "published point is 2020", published)],
-            [Check("Rounds from the latest point of the published physicians series",
-                   lambda f: round(f["infrastructure.json"]
-                                   ["physiciansTimeSeries"][-1]["value"], 1)
+            [WHO_API(published)],
+            [Check("Equals the latest point of the published doctors series",
+                   lambda f: f["infrastructure.json"]["physiciansTimeSeries"][-1]["value"]
                    == f["summary.json"]["physiciansPer1000"])],
-            basis="Registered allopathic physicians; AYUSH practitioners not counted.")
-    _figure(figures, files, "summary.hospitalBedsPer1000", "Government hospital beds",
+            basis="Registered allopathic doctors. Some no longer practise in India.")
+    _figure(figures, files, "summary.hospitalBedsPer1000", "Government beds",
             "per 1,000 people", s["hospitalBedsPer1000"],
-            [doc("National Health Profile 2022",
-                 "Central Bureau of Health Intelligence, MoHFW",
-                 "https://cbhidghs.mohfw.gov.in/"),
-             curation("Corrected against the primary PDF (June 2026)", published)],
-            [Check("Positive and below the all-beds World Bank series",
-                   lambda f: 0 < f["summary.json"]["hospitalBedsPer1000"] < 3)],
-            basis="Government hospitals only — the World Bank all-beds figure "
-                  "(~1.6/1000) counts private beds too.")
+            [doc("Health Dynamics of India 2024-25, Tables 6, 7 and 136",
+                 "Ministry of Health and Family Welfare",
+                 "https://www.mohfw-dohfw.gov.in/static/uploads/2026/10/ad371537b4765ba9d19b44c338e099d6.pdf"),
+             derivation("beds on 31 March 2025 ÷ projected population on that date")],
+            [Check("Equals the ministry's bed tables ÷ projected population, recomputed",
+                   lambda f: f["summary.json"]["hospitalBedsPer1000"] == national_beds_per_1000())],
+            basis="Beds anyone can use, in state and central government facilities. "
+                  "Railways, armed police, ESI and CGHS hospitals are not counted.")
     return figures
 
 

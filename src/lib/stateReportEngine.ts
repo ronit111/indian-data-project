@@ -119,8 +119,8 @@ const METRIC_DEFS: MetricDef[] = [
   { key: 'unemploymentRate', label: 'Unemployment Rate', unit: '%', higherIsBetter: false, domain: 'employment' },
   { key: 'lfpr', label: 'LFPR', unit: '%', higherIsBetter: true, domain: 'employment' },
   // Healthcare (from infrastructure.json)
-  { key: 'bedsPerLakh', label: 'Hospital Beds', unit: 'per lakh', higherIsBetter: true, domain: 'healthcare' },
-  { key: 'doctorsPer10K', label: 'Doctors', unit: 'per 10,000', higherIsBetter: true, domain: 'healthcare' },
+  { key: 'bedsPerLakh', label: 'Government Beds', unit: 'per lakh', higherIsBetter: true, domain: 'healthcare' },
+  { key: 'govtDoctorsPerLakh', label: 'Government Doctors', unit: 'per lakh', higherIsBetter: true, domain: 'healthcare' },
   // Health - NFHS-6 (from health.json, disease.json)
   { key: 'imr', label: 'Infant Mortality (SRS)', unit: 'per 1000', higherIsBetter: false, domain: 'health' },
   { key: 'fullImmunization', label: 'Full Immunization', unit: '%', higherIsBetter: true, domain: 'health' },
@@ -262,10 +262,10 @@ const EXTRACTORS: Record<string, Extractor> = {
     const all = d.infrastructure?.stateInfrastructure.map((x) => x.bedsPerLakh) ?? [];
     return { value: s?.bedsPerLakh ?? null, all };
   },
-  doctorsPer10K: (sid, d) => {
+  govtDoctorsPerLakh: (sid, d) => {
     const s = findInArray(d.infrastructure?.stateInfrastructure, sid);
-    const all = d.infrastructure?.stateInfrastructure.map((x) => x.doctorsPer10K) ?? [];
-    return { value: s?.doctorsPer10K ?? null, all };
+    const all = d.infrastructure?.stateInfrastructure.flatMap((x) => x.govtDoctorsPerLakh ?? []) ?? [];
+    return { value: s?.govtDoctorsPerLakh ?? null, all };
   },
   imr: (sid, d) => {
     // Try SRS data first (stateImr), then NFHS-6 (stateHealth)

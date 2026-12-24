@@ -15,9 +15,8 @@ import { AirSamples, Chamber, Classroom, Columns, Crowd, DotGrid, Steps } from '
 
 const last = <T,>(a: T[]) => a[a.length - 1];
 
-/** WHO guideline for a year's average PM2.5 (2021), and its doctors-per-10,000 norm: both already cited in the stories */
+/** WHO guideline for a year's average PM2.5 (2021), already cited in the story */
 const WHO_PM25 = 5;
-const WHO_DOCTORS = 10;
 
 export function EconomyOpening({ summary, growth }: { summary: EconomySummary; growth: GDPGrowthData }) {
   const s = [...growth.earlierSeries.series, ...growth.series];
@@ -158,14 +157,15 @@ export function EmploymentOpening({ summary }: { summary: EmploymentSummary }) {
 
 export function HealthcareOpening({ summary }: { summary: HealthcareSummary }) {
   const doctors = Math.round(summary.physiciansPer1000 * 10);
+  const world = Math.round(summary.physiciansPer1000World * 10);
   return (
     <StoryOpening
       domain="healthcare" title="Healthcare" year={summary.year}
-      figure={String(doctors)} figureKey="summary.physiciansPer1000" caption="doctors per 10,000 people"
-      lede="The world's most populous nation, with one of the lowest doctor-to-population ratios."
-      facts={[`Govt beds ${summary.hospitalBedsPer1000.toFixed(1)} per 1,000 people`, `Health spending ${summary.healthExpGDP.toFixed(1)}% of GDP`, `${summary.outOfPocketPct.toFixed(0)}% paid out of pocket`]}
+      figure={String(doctors)} figureKey="summary.physiciansPer1000" caption="registered doctors per 10,000 people"
+      lede="The world as a whole has nearly twice as many doctors for each person."
+      facts={[`Govt beds ${summary.hospitalBedsPer1000} per 1,000 people`, `Health spending ${summary.healthExpGDP.toFixed(1)}% of GDP`, `${summary.outOfPocketPct.toFixed(0)}% paid out of pocket`]}
     >
-      <Crowd picked={doctors} wanted={Math.max(doctors, WHO_DOCTORS)} label={`Ten thousand people with ${doctors} doctors among them. The WHO norm is ${WHO_DOCTORS}.`} />
+      <Crowd picked={doctors} wanted={Math.max(doctors, world)} label={`Ten thousand people with ${doctors} doctors among them. The world figure is ${world}.`} />
     </StoryOpening>
   );
 }

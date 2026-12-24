@@ -1,5 +1,5 @@
 """
-Transform World Bank hospital beds/physicians data + NHP state data into infrastructure.json.
+Build infrastructure.json from WHO national series and the ministry's state tables.
 """
 
 import logging
@@ -7,28 +7,13 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def build_infrastructure(wb_data: dict, nhp_states: list[dict], year: str) -> dict:
-    state_infra = [
-        {
-            "id": s["id"],
-            "name": s["name"],
-            "bedsPerLakh": s["bedsPerLakh"],
-            "phcs": s["phcs"],
-            "chcs": s["chcs"],
-            "subCentres": s["subCentres"],
-            "doctorsAtPHC": s["doctorsAtPHC"],
-            "doctorsPer10K": s["doctorsPer10K"],
-        }
-        for s in nhp_states
-    ]
-
-    logger.info(f"  Infrastructure: {len(wb_data.get('hospital_beds', []))} beds points, {len(state_infra)} states")
-
+def build_infrastructure(series: dict, states: list[dict], year: str, as_on: str) -> dict:
+    logger.info(f"  Infrastructure: {len(series['physicians'])} doctor points, {len(states)} states")
     return {
         "year": year,
-        "hospitalBedsTimeSeries": wb_data.get("hospital_beds", []),
-        "physiciansTimeSeries": wb_data.get("physicians", []),
-        "nursesTimeSeries": wb_data.get("nurses", []),
-        "stateInfrastructure": state_infra,
-        "source": "World Bank + National Health Profile 2022",
+        "physiciansTimeSeries": series["physicians"],
+        "nursesTimeSeries": series["nurses"],
+        "stateInfrastructure": states,
+        "stateAsOn": as_on,
+        "source": "World Health Organization + Health Dynamics of India 2024-25 (health ministry)",
     }

@@ -26,7 +26,7 @@ interface GenericChoroplethProps {
   legendLabel?: string;
   isVisible: boolean;
   nationalAvg?: number;
-  /** What nationalAvg is, when it isn't the national average (e.g. a WHO norm) */
+  /** What nationalAvg is, when it isn't the national average (e.g. a target) */
   avgLabel?: string;
   /** Strongest colour on the lowest values */
   invertScale?: boolean;
@@ -110,7 +110,7 @@ export function GenericChoropleth({
     const groups = groupsOf(data, STEPS);
     return groups.map((g, i) => {
       const t = groups.length > 1 ? i / (groups.length - 1) : 1;
-      return { color: mix(accentColor, 22 + 78 * (invertScale ? 1 - t : t)), label: range(g), has: inside(g) };
+      return { color: mix(accentColor, 36 + 64 * (invertScale ? 1 - t : t)), label: range(g), has: inside(g) };
     });
   }, [data, colorScaleType, colorMap, accentColor, divergingLow, divergingHigh, invertScale, formatValue]);
 

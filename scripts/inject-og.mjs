@@ -242,8 +242,8 @@ const ROUTES = [
   // ── Healthcare ──────────────────────────────────────────────────
   {
     path: '/healthcare',
-    title: 'Healthcare — 0.7 Doctors per 1,000 | Indian Data Project',
-    description: "India's healthcare infrastructure, spending, immunization coverage, and disease burden — visualized from World Bank, NHP, and NFHS data across all states.",
+    title: 'Healthcare — 10 Doctors per 10,000 People | Indian Data Project',
+    description: "India's healthcare infrastructure, spending, immunization coverage, and disease burden — from WHO, health ministry and NFHS data across all states.",
     image: '/og-healthcare.png',
   },
   {
@@ -255,7 +255,7 @@ const ROUTES = [
   {
     path: '/healthcare/methodology',
     title: 'Methodology — Healthcare — Indian Data Project',
-    description: 'Data sources, indicator definitions, vintage transparency, and limitations for healthcare data. World Bank, NHP 2022, NFHS-6 (2023-24).',
+    description: 'Data sources, indicator definitions, vintage transparency, and limitations for healthcare data. WHO, health ministry, NFHS-6 (2023-24) and World Bank.',
     image: '/og-healthcare.png',
   },
   {

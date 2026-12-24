@@ -63,7 +63,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India spends 3.3% of GDP on health — far below peers (US 17%, UK 11%, China 6%). This is not a poverty-driven inevitability: Sri Lanka and Thailand, with smaller economies, spend a higher share. The choice to underspend translates directly into the infrastructure deficit in the previous section — fewer hospital beds, fewer doctors, larger caseloads. {perCapitaINR ? `The ₹${perCapitaINR.daily}/day figure below is the per-citizen consequence of that choice.` : ''}
+          India spent {data.healthExpGDPTimeSeries[data.healthExpGDPTimeSeries.length - 1]?.value.toFixed(1)}% of GDP on health in {data.healthExpGDPTimeSeries[data.healthExpGDPTimeSeries.length - 1]?.year}, counting government, insurers and families. The average country spent 6.7%. Sri Lanka spent 3.6%, Thailand 4.3% and China 5.4%. India's own accounts, which add buildings and equipment, give 3.3% for 2023-24.
         </p>
         </div>
         <div className="story-body">
