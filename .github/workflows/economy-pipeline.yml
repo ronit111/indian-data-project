@@ -21,11 +21,6 @@ on:
     # Dec 1 — post-First Revised Estimate (released ~late Nov)
     - cron: '0 6 1 12 *'
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-download and re-process all data'
-        type: boolean
-        default: false
 
 permissions:
   contents: write

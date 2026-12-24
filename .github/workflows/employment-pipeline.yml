@@ -17,11 +17,6 @@ on:
     - cron: '0 6 1 9 *'     # Sep 1 — catch Apr-Jun PLFS + annual report
     - cron: '0 6 1 12 *'    # Dec 1 — catch Jul-Sep PLFS bulletin
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-download and re-process all data'
-        type: boolean
-        default: false
 
 permissions:
   contents: write

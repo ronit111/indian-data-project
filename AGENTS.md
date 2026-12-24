@@ -71,6 +71,7 @@ Curated data (NFHS-5, Census 2011, MPC decisions, etc.) requires human updates w
 How it looks: [DESIGN.md](./DESIGN.md). How it writes: [BRAND.md](./BRAND.md).
 
 - Each story sets three colours in `src/styles/stories.css`. After changing one, run `python3 scripts/check-story-colours.py`.
+- After changing `src/lib/taxEngine.ts` or the tax slabs, run `node scripts/check-tax-engine.mjs`.
 - Anek Latin for headings and figures, Source Sans 3 for text.
 - No card wrappers, numbered labels or decorative chrome.
 
