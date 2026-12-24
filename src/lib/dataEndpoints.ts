@@ -434,7 +434,7 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     file: 'spending.json',
     path: '/data/education/2025-26/spending.json',
     description:
-      'Education expenditure trends versus GDP/government spend and out-of-school rates.',
+      'Education expenditure trends versus GDP and government spending.',
     schema: 'SpendingData',
     source: 'UDISE+ + World Bank',
     sourceUrl: 'https://udiseplus.gov.in',
@@ -774,9 +774,9 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     file: 'cybercrime.json',
     path: '/data/crime/2025-26/cybercrime.json',
     description:
-      'NCRB cybercrime FIR trend, I4C complaint volume, financial losses, and crime type breakdown.',
+      'NCRB cybercrime FIR trend and crime types, plus financial fraud complaints, FIRs and losses on the national portal for 2021-2025.',
     schema: 'CybercrimeData',
-    source: 'NCRB + I4C',
+    source: 'NCRB + Ministry of Home Affairs',
     sourceUrl: 'https://ncrb.gov.in',
   },
   {

@@ -31,8 +31,9 @@ from src.rbi.transform.monetary_policy import (
 )
 from src.rbi.transform.liquidity import build_liquidity
 from src.rbi.transform.credit import build_credit
-from src.common.rbi_money import M3_SOURCE, m3_growth_series
-from src.common.rbi_cpi import CPI_SOURCE, cpi_series
+from src.common.rbi_money import M3_LATEST_AS_OF, M3_SOURCE, m3_growth_series
+from src.common.rbi_cpi import CPI_LATEST_MONTH, CPI_SOURCE, cpi_series
+from src.common.rbi_exchange import EXCHANGE_SOURCE, exchange_series
 from src.common.rbi_reserves import RESERVES_SOURCE, reserves_series
 from src.rbi.transform.forex import build_forex
 from src.rbi.validate.schemas import (
@@ -116,7 +117,7 @@ def run_rbi_pipeline():
         handbook_rates=handbook_rates,
     )
 
-    # 2d. Forex (RBI end-March reserves + World Bank exchange rate)
+    # 2d. Forex (RBI end-March reserves + Handbook exchange rate)
     forex_data = build_forex(
         wb_data.get("exchange_rate", []),
         SURVEY_YEAR,
@@ -196,8 +197,8 @@ def _build_summary(
     Pulls the latest value from each data source. Falls back to None
     if World Bank data is unavailable for a given indicator.
     """
-    # Latest CPI from World Bank
-    cpi_latest = cpi_series(wb_data.get("inflation_cpi", []))[-1]["headline"]
+    # Latest full-year CPI average (RBI); the current month is published beside it
+    cpi_year = cpi_series(wb_data.get("inflation_cpi", []))[-1]
 
     # Latest end-March reserves, the same series the forex chart shows
     reserves_latest = forex_data["reservesUSD"]["series"][-1]["value"]
@@ -212,9 +213,12 @@ def _build_summary(
         "stance": monetary_data["currentStance"],
         "crr": CURRENT_RATES["crr"],
         "slr": CURRENT_RATES["slr"],
-        "cpiLatest": cpi_latest,
+        "cpiLatest": cpi_year["headline"],
+        "cpiLatestYear": cpi_year["year"],
+        "cpiMonth": CPI_LATEST_MONTH,
         "forexReservesUSD": reserves_latest,
         "broadMoneyGrowth": bm_latest,
+        "broadMoneyGrowthAsOf": M3_LATEST_AS_OF,
         "lastUpdated": date.today().isoformat(),
         "source": "Reserve Bank of India, World Bank",
     }
@@ -326,27 +330,14 @@ def _build_indicators(
         "series": reserves_series(),
         "source": RESERVES_SOURCE,
     })
-    wb_indicator_configs_external = [
-        ("exchange_rate", "Exchange Rate (INR/USD)", "external", "INR per USD", "PA.NUS.FCRF"),
-    ]
-    for wb_key, name, category, unit, wb_code in wb_indicator_configs_external:
-        raw = wb_data.get(wb_key, [])
-        if not raw:
-            continue
-
-        series = [
-            {"year": calendar_to_fiscal(p["year"]), "value": round(p["value"], 2)}
-            for p in raw
-        ]
-
-        indicators.append({
-            "id": wb_key,
-            "name": name,
-            "category": category,
-            "unit": unit,
-            "series": series,
-            "source": f"World Bank {wb_code}",
-        })
+    indicators.append({
+        "id": "exchange_rate",
+        "name": "Exchange Rate (INR/USD)",
+        "category": "external",
+        "unit": "INR per USD",
+        "series": exchange_series(),
+        "source": EXCHANGE_SOURCE,
+    })
 
     return indicators
 

@@ -98,8 +98,8 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'cybercrime',
-  title: 'Cybercrime — NCRB FIRs & I4C Complaints',
-  source: 'NCRB + I4C',
+  title: 'Cybercrime FIRs, NCRB',
+  source: 'NCRB, Crime in India',
   accentColor: ACCENT,
   dataFiles: [`${base}/cybercrime.json`],
   chartType: 'line',
@@ -117,7 +117,7 @@ registerChart({
     return {
       label: 'Cybercrime FIRs',
       value: `${(latest.cases / 1000).toFixed(1)}K`,
-      context: `I4C portal received ${(d.i4cComplaints / 100000).toFixed(1)}L complaints. Under 4% become FIRs.`,
+      context: `Registered in ${latest.year}. Of financial fraud complaints to the national portal in ${d.i4cPeriod}, ${((d.i4cFirs / d.i4cComplaints) * 100).toFixed(0)}% became FIRs.`,
     };
   },
 });
@@ -173,7 +173,7 @@ registerChart({
     return {
       label: 'Conviction Rate',
       value: `${d.funnel.convictionRate}%`,
-      context: `For every 100 crimes reported in 2023, courts delivered ~15 same-year convictions. Average trial: ${d.trialDuration.avgYears} years.`,
+      context: `For every 100 IPC cases registered in 2023, courts delivered ${d.funnel.convictionsPer100IpcCases} same-year convictions. Average trial: ${d.trialDuration.avgYears} years.`,
     };
   },
 });

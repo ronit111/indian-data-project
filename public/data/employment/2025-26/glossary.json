@@ -87,7 +87,7 @@
       "id": "self-employment",
       "term": "Self-Employment",
       "simple": "People who work for themselves rather than for a wage — including small shop owners, farmers, and unpaid family workers.",
-      "detail": "Over 56% of India's workforce is self-employed (PLFS 2025). Self-employment is highest in agriculture (nearly all farmers are self-employed) and retail trade. The category includes own-account workers (running their own micro-enterprise) and unpaid family helpers (often women working on family farms or shops). High self-employment is a marker of informal, subsistence economies — it falls as countries industrialize.",
+      "detail": "About 56% of India's workforce is self-employed (PLFS 2025, usual status). The ILO's modelled estimate, published by the World Bank, is higher at about 75%; the two are measured differently. Self-employment is highest in agriculture (nearly all farmers are self-employed) and retail trade. The category includes own-account workers (running their own micro-enterprise) and unpaid family helpers (often women working on family farms or shops). High self-employment is a marker of informal, subsistence economies — it falls as countries industrialize.",
       "inContext": "56.2% self-employed (PLFS 2025 usual status). Bihar: 65%, Delhi: 39%.",
       "relatedTerms": [
         "informal-sector",
@@ -98,8 +98,8 @@
       "id": "vulnerable-employment",
       "term": "Vulnerable Employment",
       "simple": "Workers most at risk of poverty — own-account workers and contributing family workers combined.",
-      "detail": "The ILO defines vulnerable employment as self-employed (excluding employers) + unpaid family workers. These workers typically lack formal contracts, social protection, and predictable income. India's vulnerable employment rate is ~72% (World Bank). It's falling slowly as regular wage employment grows, but the pace is glacial. For comparison: China's rate is ~33%, Brazil ~26%.",
-      "inContext": "India vulnerable employment: ~72%. China: ~33%. Brazil: ~26%.",
+      "detail": "The ILO defines vulnerable employment as self-employed (excluding employers) + unpaid family workers. These workers typically lack formal contracts, social protection, and predictable income. India's vulnerable employment rate is ~72% (ILO modelled estimate, World Bank), which is not comparable with the PLFS self-employed share of 56%. It's falling slowly as regular wage employment grows, but the pace is glacial. For comparison: China's rate is ~33%, Brazil ~26%.",
+      "inContext": "India vulnerable employment: ~72% (ILO modelled estimate). China: ~33%. Brazil: ~26%.",
       "relatedTerms": [
         "self-employment",
         "informal-sector"
@@ -109,8 +109,8 @@
       "id": "structural-transformation",
       "term": "Structural Transformation",
       "simple": "The long-term shift of workers from agriculture to manufacturing and services as an economy develops.",
-      "detail": "In 1991, agriculture employed 65% of Indians. Today it's ~42% — but it still produces only ~15% of GVA. This means agricultural productivity is far below manufacturing or services. The 'transformation' is workers moving to higher-productivity sectors. India's unique pattern: workers are moving directly from agriculture to services (skipping manufacturing). This 'premature de-industrialization' worries economists because manufacturing historically creates more stable, higher-paying jobs.",
-      "inContext": "Agriculture: 42% of workers but 15% of GVA. Services: ~33% of workers, 51% of GVA.",
+      "detail": "In 1991, agriculture employed 65% of Indians. On ILO estimates it is now ~42% (43% in PLFS 2025) — but it still produces only ~17% of GDP. This means agricultural productivity is far below manufacturing or services. The 'transformation' is workers moving to higher-productivity sectors. India's unique pattern: workers are moving directly from agriculture to services (skipping manufacturing). This 'premature de-industrialization' worries economists because manufacturing historically creates more stable, higher-paying jobs.",
+      "inContext": "Agriculture: 42% of workers (ILO, 2025) but 17% of GDP. Services: ~33% of workers, 49% of GDP.",
       "relatedTerms": [
         "informal-sector",
         "disguised-unemployment"

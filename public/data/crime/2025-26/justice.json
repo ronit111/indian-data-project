@@ -10,7 +10,10 @@
     "convicted": 907028,
     "acquitted": 706718,
     "convictionRate": 54.0,
+    "ipcCasesRegistered": 3763102,
+    "convictionsPer100IpcCases": 24,
     "pendingInvestigation": 1565450,
+    "pendingAtStart": 15237694,
     "pendingTrial": 15880050,
     "pendencyRate": 88.3
   },

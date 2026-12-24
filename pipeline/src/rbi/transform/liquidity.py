@@ -10,7 +10,7 @@ Source: World Bank Development Indicators for India
 
 import logging
 
-from src.common.rbi_money import M3_SOURCE, m3_growth_series
+from src.common.rbi_money import M3_NOTE, M3_SOURCE, m3_growth_series
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +46,7 @@ def build_liquidity(
             "series": growth_series,
             "unit": "%",
             "source": M3_SOURCE,
+            "note": M3_NOTE,
         },
         "broadMoneyPctGDP": {
             "series": pct_gdp_series,

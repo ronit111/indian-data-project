@@ -45,6 +45,19 @@ CPI_COMBINED = {
 }
 
 
+# The latest single month, for anything that says "now". The figures above are
+# year averages and must not be called current. Update after each MoSPI release
+# (about the 12th of the month); the month is always shown beside the number.
+CPI_LATEST_MONTH = {
+    "month": "November 2026",
+    "value": 6.17,       # all-India CPI (Combined), base 2024=100, year on year
+    "food": 9.04,        # Consumer Food Price Index
+    "provisional": True,
+    "source": "MoSPI press release, 14 December 2026",
+    "sourceUrl": "https://mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf",
+}
+
+
 def cpi_series(wb_cpi_data: list[dict]) -> list[dict]:
     """[{year, headline, food}]: World Bank before 2012-13, RBI from then on."""
     rows = []

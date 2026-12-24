@@ -86,7 +86,7 @@ export const educationEmployment: TopicDef = {
       id: 'investment',
       sectionNumber: 3,
       title: 'The Investment Question',
-      annotation: 'India spends ~4.1% of GDP on education. The NEP 2020 targets 6%. The gap isn\'t just about money — it\'s about whether spending improves learning outcomes and employability.',
+      annotation: 'India spends ~4.2% of GDP on education (World Bank, 2023). The NEP 2020 targets 6%. The gap isn\'t just about money — it\'s about whether spending improves learning outcomes and employability.',
       domains: ['education', 'budget'],
       sources: ['UDISE+', 'Union Budget'],
       charts: [{

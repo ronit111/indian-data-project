@@ -184,6 +184,16 @@
       "stance": "Tightening"
     }
   ],
+  "lastMeetingReviewed": "2026-12-04",
+  "meetingSchedule": [
+    "2026-04-08",
+    "2026-06-05",
+    "2026-08-05",
+    "2026-10-07",
+    "2026-12-04",
+    "2027-02-05"
+  ],
+  "meetingScheduleSource": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422",
   "crrHistory": [
     {
       "year": "2014-15",

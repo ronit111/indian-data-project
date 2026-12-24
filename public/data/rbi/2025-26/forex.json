@@ -114,106 +114,216 @@
     "series": [
       {
         "year": "2000-01",
-        "value": 44.94
+        "value": 45.68
       },
       {
         "year": "2001-02",
-        "value": 47.19
+        "value": 47.69
       },
       {
         "year": "2002-03",
-        "value": 48.61
+        "value": 48.4
       },
       {
         "year": "2003-04",
-        "value": 46.58
+        "value": 45.95
       },
       {
         "year": "2004-05",
-        "value": 45.32
+        "value": 44.93
       },
       {
         "year": "2005-06",
-        "value": 44.1
+        "value": 44.27
       },
       {
         "year": "2006-07",
-        "value": 45.31
+        "value": 45.25
       },
       {
         "year": "2007-08",
-        "value": 41.35
+        "value": 40.26
       },
       {
         "year": "2008-09",
-        "value": 43.51
+        "value": 45.99
       },
       {
         "year": "2009-10",
-        "value": 48.41
+        "value": 47.44
       },
       {
         "year": "2010-11",
-        "value": 45.73
+        "value": 45.56
       },
       {
         "year": "2011-12",
-        "value": 46.67
+        "value": 47.92
       },
       {
         "year": "2012-13",
-        "value": 53.44
+        "value": 54.41
       },
       {
         "year": "2013-14",
-        "value": 58.6
+        "value": 60.5
       },
       {
         "year": "2014-15",
-        "value": 61.03
+        "value": 61.14
       },
       {
         "year": "2015-16",
-        "value": 64.15
+        "value": 65.47
       },
       {
         "year": "2016-17",
-        "value": 67.2
+        "value": 67.07
       },
       {
         "year": "2017-18",
-        "value": 65.12
+        "value": 64.45
       },
       {
         "year": "2018-19",
-        "value": 68.39
+        "value": 69.92
       },
       {
         "year": "2019-20",
-        "value": 70.42
+        "value": 70.9
       },
       {
         "year": "2020-21",
-        "value": 74.1
+        "value": 74.22
       },
       {
         "year": "2021-22",
-        "value": 73.92
+        "value": 74.5
       },
       {
         "year": "2022-23",
-        "value": 78.6
+        "value": 80.36
       },
       {
         "year": "2023-24",
-        "value": 82.6
+        "value": 82.79
       },
       {
         "year": "2024-25",
-        "value": 83.67
+        "value": 84.58
       },
       {
         "year": "2025-26",
+        "value": 88.31
+      }
+    ],
+    "unit": "INR per USD",
+    "source": "RBI Handbook of Statistics on Indian Economy, Table 133 (financial-year average)"
+  },
+  "exchangeRateCalendar": {
+    "series": [
+      {
+        "year": "2000",
+        "value": 44.94
+      },
+      {
+        "year": "2001",
+        "value": 47.19
+      },
+      {
+        "year": "2002",
+        "value": 48.61
+      },
+      {
+        "year": "2003",
+        "value": 46.58
+      },
+      {
+        "year": "2004",
+        "value": 45.32
+      },
+      {
+        "year": "2005",
+        "value": 44.1
+      },
+      {
+        "year": "2006",
+        "value": 45.31
+      },
+      {
+        "year": "2007",
+        "value": 41.35
+      },
+      {
+        "year": "2008",
+        "value": 43.51
+      },
+      {
+        "year": "2009",
+        "value": 48.41
+      },
+      {
+        "year": "2010",
+        "value": 45.73
+      },
+      {
+        "year": "2011",
+        "value": 46.67
+      },
+      {
+        "year": "2012",
+        "value": 53.44
+      },
+      {
+        "year": "2013",
+        "value": 58.6
+      },
+      {
+        "year": "2014",
+        "value": 61.03
+      },
+      {
+        "year": "2015",
+        "value": 64.15
+      },
+      {
+        "year": "2016",
+        "value": 67.2
+      },
+      {
+        "year": "2017",
+        "value": 65.12
+      },
+      {
+        "year": "2018",
+        "value": 68.39
+      },
+      {
+        "year": "2019",
+        "value": 70.42
+      },
+      {
+        "year": "2020",
+        "value": 74.1
+      },
+      {
+        "year": "2021",
+        "value": 73.92
+      },
+      {
+        "year": "2022",
+        "value": 78.6
+      },
+      {
+        "year": "2023",
+        "value": 82.6
+      },
+      {
+        "year": "2024",
+        "value": 83.67
+      },
+      {
+        "year": "2025",
         "value": 87.16
       }
     ],

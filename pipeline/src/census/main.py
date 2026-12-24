@@ -27,6 +27,7 @@ from src.census.sources.curated import (
     CENSUS_2011_STATES,
     NPC_2026_PROJECTIONS,
     NFHS6_STATE_HEALTH,
+    SRS_NATIONAL_IMR,
     SRS_STATE_IMR,
 )
 from src.census.transform.population import build_population
@@ -76,7 +77,7 @@ def run_census_pipeline():
     population_data = build_population(wb_data, CENSUS_2011_STATES, NPC_2026_PROJECTIONS, SURVEY_YEAR)
     demographics_data = build_demographics(wb_data, CENSUS_2011_STATES, SURVEY_YEAR)
     literacy_data = build_literacy(wb_data, CENSUS_2011_STATES, SURVEY_YEAR)
-    health_data = build_health(wb_data, SRS_STATE_IMR, NFHS6_STATE_HEALTH, SURVEY_YEAR)
+    health_data = build_health(wb_data, SRS_NATIONAL_IMR, SRS_STATE_IMR, NFHS6_STATE_HEALTH, SURVEY_YEAR)
     summary_data = _build_summary(wb_data, NPC_2026_PROJECTIONS)
     indicators_data = _build_indicators(CENSUS_2011_STATES, NPC_2026_PROJECTIONS, NFHS6_STATE_HEALTH, SRS_STATE_IMR)
     glossary_data = _build_glossary()
@@ -350,7 +351,7 @@ def _build_glossary() -> dict:
                 "id": "infant-mortality-rate",
                 "term": "Infant Mortality Rate (IMR)",
                 "simple": "The number of babies (under age 1) who die per 1,000 live births in a year.",
-                "detail": "IMR is one of the most sensitive indicators of a country's healthcare quality and social development. India's IMR has dropped dramatically: from 66 per 1,000 in 2000 to 24 in 2024 (SRS). But the interstate gap tells the real story: Kerala's IMR is 8 while Chhattisgarh's is 36 \u2014 a baby born in Chhattisgarh is about four to five times more likely to die before age 1 than one born in Kerala.",
+                "detail": "IMR is one of the most sensitive indicators of a country's healthcare quality and social development. India's official figure is 24 per 1,000 in 2024, from the Registrar General's sample survey (SRS). The long trend on this site uses the UN's modelled estimate, published by the World Bank, which fell from 66 in 2000 to 23.3 in 2024. The two are worked out differently, so they do not match exactly. The interstate gap tells the real story: Kerala's IMR is 8 while Chhattisgarh's is 36 \u2014 a baby born in Chhattisgarh is about four to five times more likely to die before age 1 than one born in Kerala.",
                 "inContext": "National IMR: 24 per 1000 (SRS 2024). Kerala: 8. Chhattisgarh: 36.",
                 "relatedTerms": ["under-5-mortality", "maternal-mortality-ratio", "total-fertility-rate"],
             },
@@ -390,8 +391,8 @@ def _build_glossary() -> dict:
                 "id": "urbanization",
                 "term": "Urbanization Rate",
                 "simple": "The percentage of the population living in cities and towns.",
-                "detail": "India is about 35% urban (2024), far below China (65%) or Brazil (87%). But urban India is growing fast: cities added 91 million people between 2001 and 2011. By 2047 (India at 100), projections suggest 50%+ will be urban. Urbanization drives economic growth but also strains infrastructure \u2014 India's cities already face water, housing, and transport challenges.",
-                "inContext": "India: ~35% urban (2024). Goa: 62%. Himachal Pradesh: 10%.",
+                "detail": "India is about 36% urban (2025), far below China (66%) or Brazil (88%). But urban India is growing fast: cities added 91 million people between 2001 and 2011. By 2047 (India at 100), projections suggest 50%+ will be urban. Urbanization drives economic growth but also strains infrastructure \u2014 India's cities already face water, housing, and transport challenges.",
+                "inContext": "India: ~36% urban (World Bank, 2025). Goa: 62%. Himachal Pradesh: 10%.",
                 "relatedTerms": ["population-density", "demographic-dividend"],
             },
             {

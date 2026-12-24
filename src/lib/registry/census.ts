@@ -93,7 +93,7 @@ registerChart({
   toTabular: (data) => {
     const d = data as HealthData;
     return {
-      headers: ['Year', 'IMR (per 1000)', 'Under-5 Mortality', 'Life Expectancy'],
+      headers: ['Year', 'IMR, UN estimate (per 1000)', 'Under-5 Mortality, UN estimate', 'Life Expectancy'],
       rows: d.imrNational.map((p, i) => [
         p.year,
         p.value,

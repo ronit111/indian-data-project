@@ -107,7 +107,7 @@
     "id": "economy-growth-rate",
     "domain": "economy",
     "question": "How fast is India's economy growing?",
-    "answer": "India's GDP grew 6.5% in 2024-25. The January 2026 estimate for 2025-26 was 7.4%.",
+    "answer": "India's GDP grew 7.2% in 2024-25 and 7.8% in 2025-26, after adjusting for inflation.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -115,7 +115,7 @@
     "id": "economy-prices-rising",
     "domain": "economy",
     "question": "Why are prices going up?",
-    "answer": "CPI inflation averaged 2.1% in 2025-26. Food prices drive most of the swings.",
+    "answer": "Food. Food prices were 9.04% higher in November 2026 than a year earlier, against 6.17% for all consumer prices (MoSPI, provisional).",
     "sectionId": "inflation",
     "route": "/economy#inflation"
   },
@@ -131,7 +131,7 @@
     "id": "economy-india-vs-china",
     "domain": "economy",
     "question": "Is India's economy doing better than China's?",
-    "answer": "India's 6.5% growth is among the fastest for large economies globally.",
+    "answer": "India's 7.2% growth in 2024-25 is among the fastest for large economies globally.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -155,7 +155,7 @@
     "id": "economy-inflation-control",
     "domain": "economy",
     "question": "Is inflation under control right now?",
-    "answer": "CPI inflation averaged 2.1% in 2025-26, just inside RBI's target band of 2-6%.",
+    "answer": "No. CPI inflation was 6.17% in November 2026 (MoSPI, provisional), above the top of RBI's 2-6% target range. It averaged 2.1% in 2025-26.",
     "sectionId": "inflation",
     "route": "/economy#inflation"
   },
@@ -171,7 +171,7 @@
     "id": "economy-agriculture-gdp",
     "domain": "economy",
     "question": "What percentage of GDP comes from agriculture?",
-    "answer": "Agriculture contributes about 15% of GVA but employs about 42% of workers.",
+    "answer": "Agriculture contributes about 17% of GDP but employs about 42% of workers (ILO estimate, 2025).",
     "sectionId": "sectors",
     "route": "/economy#sectors"
   },
@@ -195,7 +195,7 @@
     "id": "economy-survey-future",
     "domain": "economy",
     "question": "What does the Economic Survey say about India's future?",
-    "answer": "The first official estimate for 2025-26 was 7.4% growth, led by services and investment.",
+    "answer": "In January 2026 it put 2025-26 growth at 7.4%. MoSPI now puts it at 7.8%, on a newer base year.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -499,7 +499,7 @@
     "id": "census-imr",
     "domain": "census",
     "question": "What is the infant mortality rate?",
-    "answer": "IMR has improved significantly but remains above global benchmarks.",
+    "answer": "24 deaths per 1,000 live births in 2024, by India's own survey (SRS). The UN's modelled estimate for the same year is 23.3.",
     "sectionId": "health",
     "route": "/census#health"
   },
@@ -531,7 +531,7 @@
     "id": "education-learning",
     "domain": "education",
     "question": "Are children actually learning in school?",
-    "answer": "ASER data shows many children can't read grade-level text — quality is a crisis.",
+    "answer": "In rural India, 27% of Class 3 children could read a Class 2 text in 2024 (ASER).",
     "sectionId": "quality",
     "route": "/education#quality"
   },
@@ -595,7 +595,7 @@
     "id": "education-private-govt",
     "domain": "education",
     "question": "Are private schools better than government schools?",
-    "answer": "ASER shows learning gaps exist in both — the quality challenge is systemic.",
+    "answer": "In rural India, 35.5% of private-school Class 3 children can read a Class 2 text, against 23.4% in government schools (ASER 2024). These are raw figures, not adjusted for family background.",
     "sectionId": "quality",
     "route": "/education#quality"
   },
@@ -787,7 +787,7 @@
     "id": "healthcare-global-compare",
     "domain": "healthcare",
     "question": "How does India's healthcare compare to other countries?",
-    "answer": "India's total health spend is ~3.3% of GDP vs ~12% in the UK and ~18% in the US.",
+    "answer": "India's total health spend is ~3.3% of GDP vs ~11% in the UK and ~17% in the US (World Bank, 2023).",
     "sectionId": "spending",
     "route": "/healthcare#spending"
   },
@@ -819,7 +819,7 @@
     "id": "env-air-quality",
     "domain": "environment",
     "question": "How bad is India's air pollution?",
-    "answer": "India's PM2.5 annual mean is 53 μg/m³ — more than 10× the WHO guideline of 5 μg/m³.",
+    "answer": "India's PM2.5 annual mean is 54.1 μg/m³ (World Bank, 2023) — more than 10× the WHO guideline of 5 μg/m³.",
     "sectionId": "air-quality",
     "route": "/environment#air-quality"
   },
@@ -843,7 +843,7 @@
     "id": "env-forest-cover",
     "domain": "environment",
     "question": "How much of India is covered by forests?",
-    "answer": "India's forest cover is 21.76% of its land area (ISFR 2023). Counting tree cover outside forests too, the green total is 25.17% — and not all of it is natural forest.",
+    "answer": "India's forest cover is 21.76% of its geographical area (ISFR 2023). Counting tree cover outside forests too, the green total is 25.17% — and not all of it is natural forest.",
     "sectionId": "forest-cover",
     "route": "/environment#forest-cover"
   },
@@ -1059,7 +1059,7 @@
     "id": "crime-conviction-rate",
     "domain": "crime",
     "question": "What percentage of crimes lead to conviction?",
-    "answer": "54% of completed trials end in conviction — but courts deliver only ~15 convictions per 100 crimes reported in the same year.",
+    "answer": "54% of completed trials end in conviction — but courts deliver about 24 convictions per 100 IPC cases registered in the same year.",
     "sectionId": "justice-pipeline",
     "route": "/crime#justice-pipeline"
   },
@@ -1075,7 +1075,7 @@
     "id": "crime-cybercrime-growing",
     "domain": "crime",
     "question": "Is cybercrime growing in India?",
-    "answer": "Cybercrime FIRs nearly quadrupled from 2017 to 2023. Under 4% of complaints become FIRs.",
+    "answer": "Yes. Cybercrime FIRs nearly quadrupled from 2017 to 2023. Of the financial fraud complaints filed on the national portal from 2021 to 2025, about 3% became FIRs.",
     "sectionId": "cybercrime",
     "route": "/crime#cybercrime"
   },
@@ -1219,7 +1219,7 @@
     "id": "employment-farming-share",
     "domain": "employment",
     "question": "What percentage of Indians work in farming?",
-    "answer": "About 42% of India's workforce is in agriculture, but farming contributes only ~15% of GVA — a lot of people sharing a small pie.",
+    "answer": "About 42% of India's workforce is in agriculture (ILO estimate, 2025), but farming contributes only about 17% of GDP — a lot of people sharing a small pie.",
     "sectionId": "sectoral",
     "route": "/employment#sectoral"
   },

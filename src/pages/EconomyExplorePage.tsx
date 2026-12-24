@@ -21,6 +21,7 @@ type CategoryValue = (typeof CATEGORIES)[number]['value'];
 
 const INDICATOR_COLORS: Record<string, string> = {
   'gdp-growth': 'var(--cyan)',
+  'gdp-growth-2011-12-base': 'var(--text-muted)',
   'cpi-inflation': 'var(--saffron)',
   'fiscal-deficit': 'var(--gold)',
   'revenue-deficit': 'var(--saffron-light)',

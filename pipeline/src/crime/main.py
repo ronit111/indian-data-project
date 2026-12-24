@@ -117,9 +117,9 @@ def run_crime_pipeline():
         POLICE_NATIONAL, STATE_POLICE_RATIO, SURVEY_YEAR,
     )
     justice_data = build_justice(
-        JUSTICE_PIPELINE, TRIAL_DURATION, SURVEY_YEAR,
+        JUSTICE_PIPELINE, TRIAL_DURATION, NATIONAL_CRIME_TREND[-1]["ipc"], SURVEY_YEAR,
     )
-    summary_data = _build_summary()
+    summary_data = _build_summary(justice_data)
     indicators_data = _build_indicators()
     glossary_data = _build_glossary()
 
@@ -179,7 +179,7 @@ def run_crime_pipeline():
     logger.info("=" * 60)
 
 
-def _build_summary() -> dict:
+def _build_summary(justice: dict) -> dict:
     return {
         "year": SURVEY_YEAR,
         "totalCrimes": NATIONAL_TOTALS["totalCrimes"],
@@ -187,6 +187,7 @@ def _build_summary() -> dict:
         "roadDeaths": NATIONAL_TOTALS["roadDeaths"],
         "chargesheetRatePct": NATIONAL_TOTALS["chargesheetRatePct"],
         "convictionRatePct": NATIONAL_TOTALS["convictionRatePct"],
+        "convictionsPer100IpcCases": justice["funnel"]["convictionsPer100IpcCases"],
         "womenCrimes": NATIONAL_TOTALS["womenCrimes"],
         "cybercrimes": NATIONAL_TOTALS["cybercrimes"],
         "policeRatioActual": NATIONAL_TOTALS["policeRatioActual"],
@@ -382,8 +383,8 @@ def _build_glossary() -> dict:
                 "id": "i4c",
                 "term": "I4C (Indian Cyber Crime Coordination Centre)",
                 "simple": "A government portal (cybercrime.gov.in) where citizens can report cybercrimes online — separate from filing an FIR.",
-                "detail": "I4C was set up by MHA in 2020 to coordinate cybercrime response across states. The portal (cybercrime.gov.in) allows online complaint filing for financial fraud, women/child-related cybercrimes, and other cybercrimes. The 22.68 lakh complaints filed on the portal in 2022 vastly exceed the 86,420 cybercrime FIRs registered by NCRB in 2023 — the gap reflects how few complaints convert to formal police cases. I4C also operates a toll-free helpline (1930) for financial fraud, which has recovered hundreds of crores through quick intervention.",
-                "inContext": "22.68 lakh complaints vs 86,420 FIRs (26x gap). Helpline: 1930.",
+                "detail": "I4C was set up by MHA in 2020 to coordinate cybercrime response across states. The portal (cybercrime.gov.in) allows online complaint filing for financial fraud, women/child-related cybercrimes, and other cybercrimes. From 2021 to 2025 it received more than 65.89 lakh financial fraud complaints, reporting losses of over ₹55,050 crore. Police registered about 1.96 lakh FIRs from them, or 3 in every 100 (Ministry of Home Affairs, Lok Sabha reply, July 2026). I4C also operates a toll-free helpline (1930) for financial fraud, which has recovered hundreds of crores through quick intervention.",
+                "inContext": "65.89 lakh fraud complaints, 1.96 lakh FIRs (2021–2025). Helpline: 1930.",
                 "relatedTerms": ["ncrb", "fir"],
             },
             {

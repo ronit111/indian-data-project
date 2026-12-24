@@ -37,8 +37,11 @@ def build_cybercrime(
         "year": survey_year,
         "ncrbTrend": national_trend,
         "crimeTypes": types,
-        "i4cComplaints": i4c_context["complaints2022"],
+        "i4cPeriod": i4c_context["period"],
+        "i4cComplaints": i4c_context["complaints"],
+        "i4cFirs": i4c_context["firs"],
         "i4cFinancialLossCrore": i4c_context["financialLossCrore"],
         "i4cNote": i4c_context["note"],
-        "source": "NCRB Crime in India 2023 + I4C / cybercrime.gov.in",
+        "i4cSourceUrl": i4c_context["sourceUrl"],
+        "source": "NCRB Crime in India 2023; Ministry of Home Affairs reply to Lok Sabha question 251, 21 July 2026 (portal complaints)",
     }

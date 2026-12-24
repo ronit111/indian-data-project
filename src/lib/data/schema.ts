@@ -253,7 +253,10 @@ export interface GDPGrowthData {
   year: string;
   indicator: string;
   unit: string;
+  baseYear: string;
   series: TimeSeriesPoint[];
+  /** Years before `series`, on the old base. Never join the two. */
+  earlierSeries: { baseYear: string; series: TimeSeriesPoint[]; source: string };
   source: string;
 }
 
@@ -316,12 +319,15 @@ export interface SectorGrowth {
   id: string;
   name: string;
   currentGrowth: number;
-  fiveYearAvg: number;
+  averageGrowth: number;
   gvaShare: number;
 }
 
 export interface SectorsData {
   year: string;
+  /** The years averageGrowth covers */
+  averageFrom: string;
+  averageTo: string;
   sectors: SectorGrowth[];
   source: string;
 }
@@ -350,9 +356,14 @@ export interface RBISummary {
   stance: string;
   crr: number;
   slr: number;
+  /** Average for the financial year in cpiLatestYear, not the current rate */
   cpiLatest: number | null;
+  cpiLatestYear: string;
+  /** The latest single month */
+  cpiMonth: { month: string; value: number; food: number; provisional: boolean; source: string; sourceUrl: string };
   forexReservesUSD: number | null;
   broadMoneyGrowth: number | null;
+  broadMoneyGrowthAsOf: string;
   lastUpdated: string;
   source: string;
 }
@@ -369,12 +380,16 @@ export interface MonetaryPolicyData {
   currentRate: number;
   currentStance: string;
   decisions: PolicyDecision[];
+  lastMeetingReviewed: string;
+  meetingSchedule: string[];
+  meetingScheduleSource: string;
   crrHistory: TimeSeriesPoint[];
   source: string;
 }
 
 export interface RBITimeSeries {
   series: TimeSeriesPoint[];
+  note?: string | null;
   unit: string;
   source: string;
 }
@@ -396,7 +411,10 @@ export interface CreditData {
 export interface ForexData {
   year: string;
   reservesUSD: RBITimeSeries;
+  /** Financial-year averages (RBI) */
   exchangeRate: RBITimeSeries;
+  /** Calendar-year averages (World Bank), to convert calendar-year dollar figures */
+  exchangeRateCalendar: RBITimeSeries;
 }
 
 export interface RBIIndicator {
@@ -441,6 +459,7 @@ export interface GSDPData {
   baseYear: string;
   states: StateGSDPEntry[];
   gsdpHistory?: StateGSDPHistory[];
+  populationNote: string;
   source: string;
 }
 
@@ -605,7 +624,8 @@ export interface StateNfhsEntry {
 
 export interface HealthData {
   year: string;
-  imrNational: TimeSeriesPoint[];
+  imrNational: TimeSeriesPoint[];     // UN modelled estimate, via World Bank
+  imrSrsNational: TimeSeriesPoint;    // SRS, the official Indian figure
   mmr: TimeSeriesPoint[];
   under5: TimeSeriesPoint[];
   lifeExpectancy: TimeSeriesPoint[];
@@ -696,7 +716,6 @@ export interface SpendingData {
   year: string;
   spendGDPTimeSeries: TimeSeriesPoint[];
   spendGovtTimeSeries: TimeSeriesPoint[];
-  outOfSchoolTimeSeries: TimeSeriesPoint[];
   source: string;
 }
 
@@ -1167,6 +1186,7 @@ export interface CrimeSummary {
   roadDeaths: number;
   chargesheetRatePct: number;
   convictionRatePct: number;
+  convictionsPer100IpcCases: number;
   womenCrimes: number;
   cybercrimes: number;
   policeRatioActual: number;
@@ -1284,8 +1304,11 @@ export interface CybercrimeData {
   year: string;
   ncrbTrend: CybercrimeTrend[];
   crimeTypes: CybercrimeType[];
+  i4cPeriod: string;
   i4cComplaints: number;
+  i4cFirs: number;
   i4cFinancialLossCrore: number;
+  i4cSourceUrl: string;
   i4cNote: string;
   source: string;
 }
@@ -1321,7 +1344,10 @@ export interface JusticeFunnel {
   convicted: number;
   acquitted: number;
   convictionRate: number;
+  ipcCasesRegistered: number;
+  convictionsPer100IpcCases: number;
   pendingInvestigation: number;
+  pendingAtStart: number;
   pendingTrial: number;
   pendencyRate: number;
 }

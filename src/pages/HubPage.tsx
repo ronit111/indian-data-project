@@ -46,8 +46,8 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'economy', title: 'Economic Survey 2025-26',
       about: 'GDP growth, inflation, fiscal health, trade balance, and sectoral analysis from primary sources.',
       figures: [
-        { value: v(economy, (d) => `${d.realGDPGrowth}%`), label: 'GDP growth' },
-        { value: v(economy, (d) => `${d.cpiInflation}%`), label: 'CPI inflation' },
+        { value: v(economy, (d) => `${d.realGDPGrowth}%`), label: 'GDP growth, 2024-25' },
+        { value: v(economy, (d) => `${d.cpiInflation}%`), label: 'CPI inflation, 2025-26' },
         { value: v(economy, (d) => `₹${formatIndianNumber(d.perCapitaGDP)}`), label: 'GDP per person' },
       ],
     },
@@ -125,7 +125,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
     },
     {
       id: 'crime', title: 'Crime & Safety',
-      about: 'One crime recorded every 5 seconds. Courts deliver only ~15 same-year convictions per 100 crimes reported.',
+      about: 'One crime recorded every 5 seconds. Courts deliver about 24 same-year convictions per 100 IPC cases registered.',
       figures: [
         { value: v(crime, (d) => `${(d.totalCrimes / 100000).toFixed(1)}L`), label: `crimes recorded in ${crime?.dataYear ?? '2023'}` },
         { value: v(crime, (d) => `${d.convictionRatePct}%`), label: 'Conviction rate' },

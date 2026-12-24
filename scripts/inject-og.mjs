@@ -217,7 +217,7 @@ const ROUTES = [
   {
     path: '/employment',
     title: 'Employment — 57 Crore Workers | Indian Data Project',
-    description: "Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 57-crore workforce — visualized from PLFS and World Bank data.",
+    description: "Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 62-crore workforce — visualized from PLFS and World Bank data.",
     image: '/og-employment.png',
   },
   {
@@ -407,7 +407,7 @@ const ROUTES = [
   {
     path: '/topics/agriculture-food',
     title: 'Agriculture & Food Security — Indian Data Project',
-    description: "About 42% of India's workforce is in agriculture, but it produces only ~15% of GVA. Can India feed itself sustainably?",
+    description: "About 42% of India's workforce is in agriculture, but it produces only about 17% of GDP. Can India feed itself sustainably?",
     image: '/og-topics.png',
   },
   {

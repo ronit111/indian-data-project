@@ -18,7 +18,7 @@ const SECTIONS = [
               <a href="https://eci.gov.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
                 eci.gov.in
               </a>{' '}
-              — Official results for all 18 Lok Sabha elections (1951-2024), state-wise voter turnout, electorate size, and constituency-level data.
+              — Official results for 17 Lok Sabha elections (1957-2024), state-wise voter turnout, electorate size, and constituency-level data.
             </span>
           </li>
           <li className="flex gap-3 items-start">

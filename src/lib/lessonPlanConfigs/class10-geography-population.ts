@@ -33,7 +33,7 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
     },
     {
       registryKey: 'census/urbanization',
-      teachingNote: 'Show urbanization trends. Only 35% of India is urban (compared to 55% globally). But urban share is rising fast. Connect to Chapter 6\'s discussion of rural-urban migration patterns.',
+      teachingNote: 'Show urbanization trends. Only 36% of India is urban, compared to 58% globally (World Bank, 2025). But urban share is rising fast. Connect to Chapter 6\'s discussion of rural-urban migration patterns.',
       discussionQuestions: [
         'Why are people moving from villages to cities?',
         'What problems does rapid urbanization create?',

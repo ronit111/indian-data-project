@@ -233,9 +233,9 @@ def _build_glossary() -> dict:
             {
                 "id": "phc",
                 "term": "Primary Health Centre (PHC)",
-                "simple": "A government clinic serving 20,000-30,000 people in rural areas, staffed by one or more doctors.",
-                "detail": "PHCs are the first contact point between the village community and the medical officer. India has ~30,000 PHCs. Each should have 6 beds, a laboratory, and a pharmacy. In practice, many PHCs lack doctors (10% have zero doctors), essential drugs, or even electricity. IPHS (Indian Public Health Standards) set norms: 1 PHC per 30,000 rural population, with 24x7 services.",
-                "inContext": "India has ~30,000 PHCs. ~10% function without a single doctor.",
+                "simple": "A government clinic meant to serve 30,000 people, or 20,000 in hilly and tribal areas.",
+                "detail": "PHCs are the first contact point between the village community and the medical officer. India had 32,411 PHCs on 31 March 2025: 25,886 rural and 6,525 urban. A PHC has 4 to 6 beds. Source: Health Dynamics of India 2024-25, Ministry of Health and Family Welfare.",
+                "inContext": "India has 32,411 PHCs (31 March 2025, Health Dynamics of India 2024-25).",
                 "relatedTerms": ["chc", "sub-centre", "ayushman-bharat"],
             },
             {

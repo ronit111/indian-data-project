@@ -52,10 +52,14 @@ def _fetch_month(year: int, month: int) -> dict[tuple[str, str], dict[str, Any]]
             if key in TARGET_GROUPS and r.get("state") == "All India":
                 idx = r.get("index")
                 inf = r.get("inflation")
-                if idx is not None and idx != "None":
+                # Housing has a rate but no index for April to September 2019, so a
+                # month counts if either is published.
+                has_idx = idx is not None and idx != "None"
+                has_inf = inf is not None and inf != "None"
+                if has_idx or has_inf:
                     results[key] = {
-                        "index": float(idx),
-                        "inflation": float(inf) if inf and inf != "None" else None,
+                        "index": float(idx) if has_idx else None,
+                        "inflation": float(inf) if has_inf else None,
                     }
         time.sleep(0.3)
     return results
@@ -64,14 +68,23 @@ def _fetch_month(year: int, month: int) -> dict[tuple[str, str], dict[str, Any]]
 def _compute_fy_averages(
     monthly_data: dict[str, dict[tuple[str, str], dict[str, Any]]],
 ) -> dict[tuple[str, str], float]:
-    """Compute fiscal year average inflation from monthly YoY inflation rates."""
+    """Average the monthly year-on-year rates for a finished financial year.
+
+    January to March must be present. The 2012-base index stopped in December
+    2025, so 2025-26 has only nine months on it; averaging those and calling it
+    2025-26 showed food at -0.8%. A few missing months are allowed because
+    prices were not collected for some groups in the April-May 2020 lockdown.
+    """
     averages: dict[tuple[str, str], float] = {}
     for key in TARGET_GROUPS:
-        values = []
-        for _month_key, data in monthly_data.items():
-            if key in data and data[key].get("inflation") is not None:
-                values.append(data[key]["inflation"])
-        if len(values) >= 6:  # Need at least 6 months for a reliable average
+        by_month = {
+            month_key: data[key]["inflation"]
+            for month_key, data in monthly_data.items()
+            if key in data and data[key].get("inflation") is not None
+        }
+        has_last_quarter = {m[-2:] for m in by_month} >= {"01", "02", "03"}
+        values = list(by_month.values())
+        if has_last_quarter and len(values) >= 9:
             averages[key] = round(sum(values) / len(values), 1)
     return averages
 

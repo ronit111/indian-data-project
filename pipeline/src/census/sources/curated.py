@@ -83,8 +83,8 @@ CENSUS_2011_STATES = [
 #
 # Projected total population as of 1 July 2026.
 # J&K + Ladakh combined (13,927,000 + 306,000) to match undivided J&K in Census 2011.
-# DNH and DD split from merged NPC figure (1,593,000) by Census 2011 population share:
-#   DNH: 343,709/586,956 = 58.6% → 933,000; DD: 243,247/586,956 = 41.4% → 660,000
+# DNH and DD: Table 11, p. 91, projects each separately as on 1 July 2026
+#   (859,000 and 734,000; they sum to the merged 1,593,000).
 
 NPC_2026_PROJECTIONS = [
     {"id": "UP", "name": "Uttar Pradesh", "population": 243466000},
@@ -116,11 +116,11 @@ NPC_2026_PROJECTIONS = [
     {"id": "AR", "name": "Arunachal Pradesh", "population": 1608000},
     {"id": "PY", "name": "Puducherry", "population": 1771000},
     {"id": "GA", "name": "Goa", "population": 1601000},
-    {"id": "DN", "name": "Dadra & Nagar Haveli", "population": 933000},
+    {"id": "DN", "name": "Dadra & Nagar Haveli", "population": 859000},
     {"id": "MZ", "name": "Mizoram", "population": 1275000},
     {"id": "CH", "name": "Chandigarh", "population": 1270000},
     {"id": "SK", "name": "Sikkim", "population": 709000},
-    {"id": "DD", "name": "Daman & Diu", "population": 660000},
+    {"id": "DD", "name": "Daman & Diu", "population": 734000},
     {"id": "AN", "name": "Andaman & Nicobar", "population": 406000},
     {"id": "LD", "name": "Lakshadweep", "population": 70000},
 ]
@@ -180,7 +180,7 @@ NFHS5_STATE_HEALTH = NFHS6_STATE_HEALTH
 # ── SRS 2024 State IMR ───────────────────────────────────────────────
 # Source: Sample Registration System Statistical Report 2024
 # Office of the Registrar General of India (released May 2026; latest with
-# state breakdown). Table 46: "Infant Mortality Rate by Sex and Residence,
+# state breakdown). Statement 46 (p. 143): "Infant Mortality Rate by Sex and Residence,
 # India and States/UTs, 2024" — Total (combined) column.
 # IMR = Infant Mortality Rate per 1000 live births.
 # Set = the 22 bigger States/UTs (national IMR 24). All are annual 2024
@@ -190,6 +190,10 @@ NFHS5_STATE_HEALTH = NFHS6_STATE_HEALTH
 # are intentionally excluded here for single-year comparability.
 # Refresh 2026-06: was mislabeled "SRS 2022" with older values; updated to the
 # verified SRS-2024 annual figures.
+
+# National combined rate from the same table. The World Bank series on the trend chart
+# is the UN Inter-agency Group's modelled estimate (SP.DYN.IMRT.IN), so it differs.
+SRS_NATIONAL_IMR = {"year": "2024", "value": 24}
 
 SRS_STATE_IMR = [
     {"id": "CG", "name": "Chhattisgarh", "value": 36},

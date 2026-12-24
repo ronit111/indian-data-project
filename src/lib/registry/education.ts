@@ -10,14 +10,14 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'enrollment',
   title: 'Gross Enrollment Ratios',
-  source: 'World Bank, UDISE+ 2024-25',
+  source: 'World Bank (UNESCO)',
   accentColor: ACCENT,
   dataFiles: [`${base}/enrollment.json`],
   chartType: 'line',
   toTabular: (data) => {
     const d = data as EnrollmentData;
     return {
-      headers: ['Year', 'Primary GER (%)', 'Secondary GER (%)', 'Tertiary GER (%)'],
+      headers: ['Year', 'Primary GER, UNESCO (%)', 'Secondary GER, UNESCO (%)', 'Tertiary GER, UNESCO (%)'],
       rows: d.primaryTimeSeries.map((p, i) => [
         p.year,
         p.value,
@@ -115,12 +115,11 @@ registerChart({
   toTabular: (data) => {
     const d = data as SpendingData;
     return {
-      headers: ['Year', 'Spending (% GDP)', 'Spending (% Govt)', 'Out-of-School Children'],
+      headers: ['Year', 'Spending (% GDP)', 'Spending (% Govt)'],
       rows: d.spendGDPTimeSeries.map((p, i) => [
         p.year,
         p.value,
         d.spendGovtTimeSeries[i]?.value ?? '',
-        d.outOfSchoolTimeSeries[i]?.value ?? '',
       ]),
     };
   },

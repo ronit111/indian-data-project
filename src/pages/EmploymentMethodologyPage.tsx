@@ -164,13 +164,13 @@ const SECTIONS = [
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Agriculture employment</td><td className="py-2 pr-4 text-xs">World Bank (ILO)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Industry employment</td><td className="py-2 pr-4 text-xs">World Bank (ILO)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Services employment</td><td className="py-2 pr-4 text-xs">World Bank (ILO)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Self-employed</td><td className="py-2 pr-4 text-xs">World Bank (ILO)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
-              <tr><td className="py-2 pr-4">Vulnerable employment</td><td className="py-2 pr-4 text-xs">World Bank (ILO)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Self-employed</td><td className="py-2 pr-4 text-xs">World Bank (ILO modelled)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
+              <tr><td className="py-2 pr-4">Vulnerable employment</td><td className="py-2 pr-4 text-xs">World Bank (ILO modelled)</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2">% of total</td></tr>
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
-          "Self-employed" includes own-account workers and contributing family workers. "Vulnerable employment" (self-employed + contributing family workers) is a proxy for informality — workers without formal contracts, social protection, or workplace benefits.
+          "Self-employed" includes own-account workers and contributing family workers. "Vulnerable employment" (own-account + contributing family workers) is a proxy for informality. The site quotes 56.2% self-employed, from India's own survey (PLFS 2025, usual status). The ILO's modelled estimate for 2025, in the downloadable series, is 74.9%. They are separate measurements and should not be put on one line.
         </p>
       </>
     ),

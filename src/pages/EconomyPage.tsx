@@ -83,8 +83,8 @@ export default function EconomyPage() {
       <KeyTakeaways
         pills={[
           { value: `₹${formatIndianNumber(summary.perCapitaGDP)}`, label: 'Average income per Indian, per year', sectionId: 'sectors' },
-          { value: `${summary.realGDPGrowth}%`, label: 'How fast the economy grew', sectionId: 'growth' },
-          { value: `${summary.cpiInflation}%`, label: 'How much prices rose (inflation)', sectionId: 'inflation' },
+          { value: `${summary.realGDPGrowth}%`, label: 'How fast the economy grew in 2024-25', sectionId: 'growth' },
+          { value: `${summary.cpiInflation}%`, label: 'How much prices rose in 2025-26 (inflation)', sectionId: 'inflation' },
           { value: `${summary.currentAccountDeficitPercentGDP}% of GDP`, label: 'We import more than we export', sectionId: 'external' },
         ]}
       />
@@ -126,7 +126,7 @@ export default function EconomyPage() {
 
       {/* 06 Outlook — the road ahead */}
       <NarrativeBridge
-        text="The macro is promising. The micro is the test. Growth is projected to stay fast by global standards — but whether it reaches the 64% of Indians in rural areas and the 1.2 crore young people entering the workforce each year is the real question."
+        text="The macro is promising. The micro is the test. Growth is fast by global standards — but whether it reaches the 64% of Indians in rural areas and a working-age population that grows by about 1.2 crore a year is the real question."
       />
 
       <OutlookSection summary={summary} />

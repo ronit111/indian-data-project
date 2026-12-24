@@ -109,7 +109,7 @@ registerChart({
   toTabular: (data) => {
     const d = data as SectoralData;
     return {
-      headers: ['Year', 'Self-Employed (%)', 'Vulnerable Employment (%)'],
+      headers: ['Year', 'Self-Employed, ILO modelled estimate (%)', 'Vulnerable Employment, ILO modelled estimate (%)'],
       rows: d.selfEmployedTimeSeries.map((p, i) => [
         p.year,
         p.value,

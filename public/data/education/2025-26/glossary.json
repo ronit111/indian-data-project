@@ -6,8 +6,8 @@
       "id": "ger",
       "term": "Gross Enrollment Ratio (GER)",
       "simple": "The total number of students enrolled at a level, as a percentage of the age-appropriate population.",
-      "detail": "GER can exceed 100% because it includes over-age and under-age students (repeaters, late starters). India's primary GER is ~91% (UDISE+ 2024-25, post-SDMIS methodology change; was ~103% before 2022-23). Secondary GER at ~79% reveals the drop-off. GER doesn't measure whether enrolled students actually attend or learn — that's where ASER and attendance data matter.",
-      "inContext": "India's primary GER: ~91% (UDISE+ 2024-25, post-SDMIS). Secondary: ~79%. Higher secondary: ~58%.",
+      "detail": "GER can exceed 100% because it includes over-age and under-age students (repeaters, late starters). India's primary GER is ~91% (UDISE+ 2024-25). UDISE+ says figures from 2022-23 are not strictly comparable with earlier years. UNESCO's figure, used for the long trend line, is about 111% because it counts more primary pupils. Secondary GER at ~79% reveals the drop-off. GER doesn't measure whether enrolled students actually attend or learn — that's where ASER and attendance data matter.",
+      "inContext": "India's primary GER: ~91% (UDISE+ 2024-25). Secondary: ~79%. Higher secondary: ~58%.",
       "relatedTerms": [
         "ner",
         "dropout-rate",
@@ -53,8 +53,8 @@
       "id": "aser",
       "term": "ASER (Annual Status of Education Report)",
       "simple": "The largest citizen-led survey of children's learning levels in rural India.",
-      "detail": "Conducted by Pratham since 2005, ASER tests children (ages 3-16) at their homes, not schools, giving an unbiased snapshot of actual learning. It tests basic reading (Can a Std III child read a Std II text?) and arithmetic (Can they do subtraction?). The consistent finding: enrollment has risen dramatically, but learning levels have stagnated or declined. ASER 2024 shows slow recovery from COVID-era learning loss.",
-      "inContext": "ASER 2024: Only ~23% of Std III children in rural India can read at Std II level",
+      "detail": "Conducted by Pratham since 2005, ASER tests children (ages 3-16) at their homes, not schools, giving an unbiased snapshot of actual learning. It tests basic reading (Can a Std III child read a Std II text?) and arithmetic (Can they do subtraction?). In 2024, 27.1% of rural Class 3 children could read a Class 2 text: 23.4% in government schools and 35.5% in private schools. The government-school figure is the highest since the survey began, so levels are recovering after COVID but remain low.",
+      "inContext": "ASER 2024: 27.1% of Std III children in rural India can read at Std II level (government schools: 23.4%)",
       "relatedTerms": [
         "learning-outcomes",
         "ptr",
@@ -65,7 +65,7 @@
       "id": "learning-outcomes",
       "term": "Learning Outcomes",
       "simple": "What children actually know and can do, as opposed to just being enrolled in school.",
-      "detail": "India's education story has two chapters: access (largely solved — 97%+ enrollment) and quality (the crisis). ASER data shows that roughly half of Class V students can't read a Class II text. NAS (National Achievement Survey) by NCERT and ASER by Pratham are the two main assessment systems. NEP 2020 shifts focus from input metrics (schools built, teachers hired) to outcome metrics (foundational literacy and numeracy by Class 3).",
+      "detail": "India's education story has two chapters: access (largely solved: 98.1% of rural children aged 6-14 are enrolled, ASER 2024) and quality (the crisis). ASER 2024 shows that 51% of rural Class V students can't read a Class II text. NAS (National Achievement Survey) by NCERT and ASER by Pratham are the two main assessment systems. NEP 2020 shifts focus from input metrics (schools built, teachers hired) to outcome metrics (foundational literacy and numeracy by Class 3).",
       "inContext": "India has near-universal enrollment but a severe learning crisis",
       "relatedTerms": [
         "aser",
@@ -89,7 +89,7 @@
       "id": "nep",
       "term": "National Education Policy (NEP) 2020",
       "simple": "India's new education policy replacing the 34-year-old policy, restructuring schooling into a 5+3+3+4 model.",
-      "detail": "NEP 2020 replaces the 10+2 structure with 5+3+3+4 (Foundational: ages 3-8, Preparatory: 8-11, Middle: 11-14, Secondary: 14-18). Key goals: foundational literacy/numeracy by Class 3, mother tongue instruction until Class 5, coding from Class 6, flexible board exams, 6% of GDP target for education spending (currently ~4.1%). Implementation is phased and varies by state.",
+      "detail": "NEP 2020 replaces the 10+2 structure with 5+3+3+4 (Foundational: ages 3-8, Preparatory: 8-11, Middle: 11-14, Secondary: 14-18). Key goals: foundational literacy/numeracy by Class 3, mother tongue instruction until Class 5, coding from Class 6, flexible board exams, 6% of GDP target for education spending (about 4.2% in 2023). Implementation is phased and varies by state.",
       "inContext": "NEP 2020 targets: 100% GER by 2030, 6% GDP education spending, mother tongue instruction",
       "relatedTerms": [
         "rte",
@@ -113,7 +113,7 @@
       "id": "foundational-literacy",
       "term": "Foundational Literacy and Numeracy (FLN)",
       "simple": "The ability to read with understanding and perform basic math by the end of Class 3.",
-      "detail": "NEP 2020 identifies FLN as the most urgent education priority. The NIPUN Bharat mission (2021) targets universal FLN by 2026-27. Without foundational skills, later schooling is ineffective — a child who can't read in Class 3 is unlikely to catch up. ASER data consistently shows that 50%+ of Class V students lack Class II-level reading ability.",
+      "detail": "NEP 2020 identifies FLN as the most urgent education priority. The NIPUN Bharat mission (2021) targets universal FLN by 2026-27. Without foundational skills, later schooling is ineffective — a child who can't read in Class 3 is unlikely to catch up. In ASER 2024, 51% of rural Class V students could not read a Class II text.",
       "inContext": "NIPUN Bharat target: Every child achieves FLN by end of Class 3 by 2026-27",
       "relatedTerms": [
         "aser",
@@ -125,8 +125,8 @@
       "id": "out-of-school",
       "term": "Out-of-School Children",
       "simple": "Children of school age who are not enrolled in any educational institution.",
-      "detail": "India had ~3.2 crore out-of-school children (ages 6-17) in 2020. The number has declined dramatically since RTE (from ~13.5 crore in 2000), but the remaining children are the hardest to reach: children with disabilities, child laborers, girls in conservative areas, migrant families, tribal communities. COVID pushed millions temporarily out of school; full recovery is ongoing.",
-      "inContext": "India: ~3.2 crore out-of-school (2020), down from ~13.5 crore in 2000",
+      "detail": "In rural India, 1.9% of children aged 6-14 were not enrolled in 2024, rising to 7.9% at ages 15-16 (ASER 2024). Counts that subtract enrolment from population swing widely when the enrolment source changes, so this site does not publish one.",
+      "inContext": "Rural India, 2024: 1.9% of ages 6-14 and 7.9% of ages 15-16 not enrolled (ASER 2024)",
       "relatedTerms": [
         "rte",
         "dropout-rate",
@@ -160,8 +160,8 @@
       "id": "private-schools",
       "term": "Private School Enrollment",
       "simple": "The share of students attending privately-managed schools rather than government schools.",
-      "detail": "About 50% of Indian school students now attend private schools (up from ~28% in 2005). Private school growth is driven by perceived quality advantages, English medium instruction, and middle-class aspirations. ASER data shows private school students score 10-15 percentage points higher than government school students in reading and math, though this partly reflects socioeconomic selection rather than school quality alone.",
-      "inContext": "~50% of students attend private schools. ASER shows 10-15 point learning gap vs. government schools.",
+      "detail": "40% of Indian school students attend private unaided recognised schools: 9.89 crore of 24.72 crore (UDISE+ 2025-26). In rural India, 35.5% of private-school Class 3 children can read a Class 2 text against 23.4% in government schools; in Class 5 it is 59.3% against 44.8% (ASER 2024). These are raw figures, not adjusted for family background.",
+      "inContext": "40% of students attend private unaided schools (UDISE+ 2025-26). Rural reading gap with government schools: 12 points in Class 3, 14.5 in Class 5 (ASER 2024).",
       "relatedTerms": [
         "rte",
         "learning-outcomes",

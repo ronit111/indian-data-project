@@ -131,7 +131,7 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          Health data blends three sources: World Bank for national trends, SRS 2024 for the most current state-level infant mortality, and NFHS-6 for health survey indicators:
+          Health data blends three sources: World Bank for national trends, SRS 2024 for the official infant mortality rate (national and by state), and NFHS-6 for health survey indicators. The World Bank infant mortality series is a UN modelled estimate (23.3 for 2024), so it differs slightly from the SRS figure (24 for 2024):
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
@@ -144,8 +144,8 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">IMR (national trend)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">per 1000 births</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">IMR (state-level)</td><td className="py-2 pr-4 text-xs">SRS 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">per 1000 births</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">IMR (national trend)</td><td className="py-2 pr-4 text-xs">World Bank (UN modelled estimate)</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">per 1000 births</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">IMR (national headline and states)</td><td className="py-2 pr-4 text-xs">SRS 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">per 1000 births</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">MMR (national trend)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">per 100K births</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Under-5 Mortality</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">per 1000 births</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">TFR (state-level)</td><td className="py-2 pr-4 text-xs">NFHS-6</td><td className="py-2 pr-4 text-xs">2023-24</td><td className="py-2">children/woman</td></tr>
@@ -174,7 +174,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.68pp (2011), down from 21.59pp (2001).
+              <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.68pp (2011), down from 21.59pp (2001). These are Census figures for ages 7 and over. The literacy story also uses World Bank figures for ages 15 and over, where the 2001 gap was 26 points.
             </span>
           </li>
           <li className="flex gap-3 items-start">

@@ -135,6 +135,7 @@ class StateNfhsEntry(BaseModel):
 class HealthData(BaseModel):
     year: str
     imrNational: list[TimeSeriesPoint]
+    imrSrsNational: TimeSeriesPoint
     mmr: list[TimeSeriesPoint]
     under5: list[TimeSeriesPoint]
     lifeExpectancy: list[TimeSeriesPoint]

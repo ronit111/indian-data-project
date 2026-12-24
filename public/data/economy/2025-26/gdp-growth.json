@@ -2,63 +2,70 @@
   "year": "2025-26",
   "indicator": "Real GDP Growth Rate",
   "unit": "percent",
+  "baseYear": "2022-23",
   "series": [
     {
-      "year": "2012-13",
-      "value": 5.5
-    },
-    {
-      "year": "2013-14",
-      "value": 6.5
-    },
-    {
-      "year": "2014-15",
-      "value": 7.2
-    },
-    {
-      "year": "2015-16",
-      "value": 8.0
-    },
-    {
-      "year": "2016-17",
-      "value": 8.3
-    },
-    {
-      "year": "2017-18",
-      "value": 6.8
-    },
-    {
-      "year": "2018-19",
-      "value": 6.5
-    },
-    {
-      "year": "2019-20",
-      "value": 3.9
-    },
-    {
-      "year": "2020-21",
-      "value": -5.8
-    },
-    {
-      "year": "2021-22",
-      "value": 9.7
-    },
-    {
-      "year": "2022-23",
-      "value": 7.6
-    },
-    {
       "year": "2023-24",
-      "value": 9.2
+      "value": 7.3
     },
     {
       "year": "2024-25",
-      "value": 6.5
+      "value": 7.2
     },
     {
       "year": "2025-26",
-      "value": 7.4
+      "value": 7.8
     }
   ],
-  "source": "MOSPI NAS API (api.mospi.gov.in/api/nas/getNASData) + Economic Survey 2025-26"
+  "earlierSeries": {
+    "baseYear": "2011-12",
+    "series": [
+      {
+        "year": "2012-13",
+        "value": 5.5
+      },
+      {
+        "year": "2013-14",
+        "value": 6.5
+      },
+      {
+        "year": "2014-15",
+        "value": 7.2
+      },
+      {
+        "year": "2015-16",
+        "value": 8.0
+      },
+      {
+        "year": "2016-17",
+        "value": 8.3
+      },
+      {
+        "year": "2017-18",
+        "value": 6.8
+      },
+      {
+        "year": "2018-19",
+        "value": 6.5
+      },
+      {
+        "year": "2019-20",
+        "value": 3.9
+      },
+      {
+        "year": "2020-21",
+        "value": -5.8
+      },
+      {
+        "year": "2021-22",
+        "value": 9.7
+      },
+      {
+        "year": "2022-23",
+        "value": 7.6
+      }
+    ],
+    "source": "MoSPI NAS API (api.mospi.gov.in/api/nas/getNASData), 2011-12 base"
+  },
+  "source": "MoSPI, National Accounts Statistics 2026 (2022-23 base, revised 31 August 2026)"
 }
