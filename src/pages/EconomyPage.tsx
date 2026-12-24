@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEconomyStore } from '../store/economyStore.ts';
 import { useEconomyData } from '../hooks/useEconomyData.ts';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { EconomyOpening } from '../components/story/openings.tsx';
 import { GrowthSection } from '../components/economy/GrowthSection.tsx';
@@ -38,27 +39,7 @@ export default function EconomyPage() {
 
   if (error || !summary || !gdpGrowth || !inflation || !fiscal || !external || !sectors) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center max-w-md">
-          <p className="text-composition mb-4" style={{ color: 'var(--text-primary)' }}>
-            Failed to load economy data
-          </p>
-          <p className="text-annotation mb-6">
-            {error || 'Try refreshing the page.'}
-          </p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 rounded-lg text-sm font-medium cursor-pointer"
-            style={{
-              background: 'var(--cyan)',
-              color: 'var(--bg-void)',
-              border: 'none',
-            }}
-          >
-            Refresh
-          </button>
-        </div>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 

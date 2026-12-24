@@ -1,3 +1,4 @@
+import { repoByYear } from '../../lib/topicConfigs/repoByYear.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -36,34 +37,11 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
     ];
 
     if (monetaryPolicy) {
-      // Convert calendar dates to fiscal years to match CPI series
-      const toFiscalYear = (date: string) => {
-        const y = parseInt(date.slice(0, 4), 10);
-        const m = parseInt(date.slice(5, 7), 10);
-        // Apr-Mar fiscal year: month >= 4 means current FY, else previous
-        const fy = m >= 4 ? y : y - 1;
-        const next = (fy + 1) % 100;
-        return `${fy}-${next.toString().padStart(2, '0')}`;
-      };
-
-      const seen = new Set<string>();
-      const repoData = monetaryPolicy.decisions
-          .filter((d) => {
-            const fy = toFiscalYear(d.date);
-            if (seen.has(fy)) return false;
-            seen.add(fy);
-            return true;
-          })
-          .map((d) => ({
-            year: toFiscalYear(d.date),
-            value: d.rate,
-          }))
-          .sort((a, b) => a.year.localeCompare(b.year));
       result.push({
         id: 'repo',
         name: 'Repo Rate',
         color: 'var(--gold)',
-        data: repoData,
+        data: repoByYear(monetaryPolicy.decisions).map((d) => ({ year: d.label, value: d.value })),
         dashed: true,
       });
     }

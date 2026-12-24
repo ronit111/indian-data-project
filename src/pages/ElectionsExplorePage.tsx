@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useElectionsStore } from '../store/electionsStore.ts';
 import { useUrlState } from '../hooks/useUrlState.ts';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { HorizontalBarChart, type BarItem } from '../components/viz/HorizontalBarChart.tsx';
 import { SkeletonChart, SkeletonText } from '../components/ui/Skeleton.tsx';
@@ -131,24 +132,7 @@ export default function ElectionsExplorePage() {
           </div>
         )}
 
-        {error && (
-          <div
-            className="py-12 px-8 text-center rounded-xl max-w-md mx-auto"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-base font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
-              Failed to load data
-            </p>
-            <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>{error}</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--indigo)', color: 'var(--bg-void)', border: 'none' }}
-            >
-              Retry
-            </button>
-          </div>
-        )}
+        {error && <LoadError />}
 
         {indicators && (
           <div className="flex flex-col md:flex-row gap-6">

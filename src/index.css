@@ -171,6 +171,12 @@
   .chart-reading { display: flex; flex-wrap: wrap; gap: 0 0.75rem; margin: 0 0 0.25rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); }
   .chart-reading strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
   .chart-note { margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--text-muted); }
+  .load-error { padding-block: 4rem; text-align: center; }
+  .load-error p { margin: 0 0 0.75rem; }
+  .load-error button { min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 4px; border: 0; background: var(--ink); color: var(--ground); font-weight: 600; cursor: pointer; }
+  .state-list { list-style: none; padding-bottom: 5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0 1.5rem; }
+  .state-list button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0; text-align: left; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); color: var(--text-primary); font-weight: 600; cursor: pointer; }
+  .state-list button:hover { border-color: var(--ink); }
   .chart-box {
     position: absolute; z-index: 2; pointer-events: none; max-width: 280px; padding: 0.5rem 0.75rem; border-radius: 4px;
     background: var(--ground); border: 1px solid var(--rule);

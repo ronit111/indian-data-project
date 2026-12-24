@@ -42,6 +42,11 @@ export function LiteracySection({ data }: LiteracySectionProps) {
   const male = data.maleTimeSeries[data.maleTimeSeries.length - 1];
   const female = data.femaleTimeSeries[data.femaleTimeSeries.length - 1];
 
+  // A year that stands well above both its neighbours is more likely the survey than the country
+  const total = data.totalTimeSeries;
+  const at = total.findIndex((p, i) => i > 0 && i < total.length - 1 && p.value - total[i - 1].value > 3 && p.value - total[i + 1].value > 3);
+  const spike = at > 0 ? { ...total[at], after: total[at + 1].value } : null;
+
   return (
     <section ref={ref} id="literacy" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -74,6 +79,11 @@ export function LiteracySection({ data }: LiteracySectionProps) {
                 unit=""
               />
             </ChartActionsWrapper>
+            {spike && (
+              <p className="chart-note">
+                The World Bank's series jumps to {spike.value.toFixed(1)}% in {spike.year}, then drops to {spike.after.toFixed(1)}%. Treat that one year with care.
+              </p>
+            )}
           </div>
         )}
 
