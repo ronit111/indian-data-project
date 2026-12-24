@@ -31,11 +31,19 @@ class TimeSeriesPoint(BaseModel):
 
 
 # ─── GDP Growth ──────────────────────────────────────────────────
+class EarlierGrowth(BaseModel):
+    baseYear: str
+    series: list[TimeSeriesPoint]
+    source: str
+
+
 class GDPGrowthData(BaseModel):
     year: str
     indicator: str
     unit: str
+    baseYear: str
     series: list[TimeSeriesPoint]
+    earlierSeries: EarlierGrowth
     source: str
 
 
@@ -115,12 +123,14 @@ class SectorGrowth(BaseModel):
     id: str
     name: str
     currentGrowth: float
-    fiveYearAvg: float
+    averageGrowth: float
     gvaShare: float
 
 
 class SectorsData(BaseModel):
     year: str
+    averageFrom: str
+    averageTo: str
     sectors: list[SectorGrowth]
     source: str
 

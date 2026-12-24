@@ -8,8 +8,8 @@ Stages:
   4. PUBLISH — Write JSON to public/data/economy/
 
 Data source priority:
-  - GDP growth: MOSPI NAS (primary) → World Bank (fallback)
-  - Sectoral GVA: MOSPI NAS (primary) → World Bank (fallback)
+  - GDP and sectoral GVA: MoSPI NAS API, 2022-23 base → the same release's published
+    figures if the API is down. Never the World Bank, whose series is on another base.
   - CPI inflation: World Bank (headline) + MOSPI CPI (by category)
   - WPI inflation: MOSPI WPI API (new indicator)
   - Fiscal: Curated from Budget/Survey documents
@@ -25,7 +25,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.economy.sources.mospi import fetch_cpi_by_category
-from src.economy.sources.mospi_nas import fetch_gdp_growth as fetch_nas_gdp_growth, fetch_gdp_levels
+from src.economy.sources.mospi_nas import (
+    NAS_SOURCE,
+    fetch_gdp_levels,
+    fetch_old_base_growth,
+    fetch_sectoral_gva,
+    gdp_growth,
+)
 from src.economy.sources.mospi_wpi import fetch_wpi_annual
 from src.economy.sources.world_bank import fetch_multiple
 from src.economy.transform.gdp import build_gdp_growth
@@ -54,6 +60,9 @@ logger = logging.getLogger("economy-pipeline")
 
 SURVEY_YEAR = "2025-26"
 SOURCE_URL = "https://www.indiabudget.gov.in/economicsurvey/"
+# The page headline is the year before the survey year. See the note in OutlookSection
+# for the survey year itself.
+HEADLINE_GROWTH_YEAR = "2024-25"
 POPULATION = 1_460_000_000  # 2025 estimate (UN WPP 2024 revision: ~146 crore)
 
 
@@ -67,12 +76,9 @@ def run_economy_pipeline():
 
     # 1a. MOSPI NAS — GDP growth + levels + sectoral GVA (primary)
     logger.info("  Fetching MOSPI NAS (GDP, GVA)...")
-    nas_gdp_growth = fetch_nas_gdp_growth(start_year="2000-01")
-    nas_gdp_levels = fetch_gdp_levels()
-    if nas_gdp_growth:
-        logger.info(f"  NAS GDP growth: {len(nas_gdp_growth)} years (MOSPI primary)")
-    else:
-        logger.info("  NAS GDP growth: unavailable, will fall back to World Bank")
+    gdp_levels = fetch_gdp_levels(SURVEY_YEAR)
+    old_base_growth = fetch_old_base_growth()
+    gva_real, gva_nominal = fetch_sectoral_gva(SURVEY_YEAR)
 
     # 1b. MOSPI WPI — wholesale price inflation (new indicator)
     logger.info("  Fetching MOSPI WPI...")
@@ -82,11 +88,10 @@ def run_economy_pipeline():
     else:
         logger.info("  WPI: unavailable")
 
-    # 1c. World Bank — fallback for GDP + primary for exports/imports/population
+    # 1c. World Bank — primary for exports/imports/population
     logger.info("  Fetching World Bank indicators...")
     wb_data = fetch_multiple(
         [
-            "gdp_growth",
             "inflation_cpi",
             "exports_pct_gdp",
             "imports_pct_gdp",
@@ -107,13 +112,12 @@ def run_economy_pipeline():
     # ── Stage 2: TRANSFORM ──────────────────────────────────────
     logger.info("Stage 2: TRANSFORM")
 
-    # 2a. GDP Growth — MOSPI NAS primary, World Bank fallback
-    if nas_gdp_growth:
-        gdp_growth_data = build_gdp_growth(nas_gdp_growth, SURVEY_YEAR, source="MOSPI NAS")
-        logger.info(f"  gdp-growth.json: {len(gdp_growth_data['series'])} data points (MOSPI NAS)")
-    else:
-        gdp_growth_data = build_gdp_growth(wb_data.get("gdp_growth", []), SURVEY_YEAR)
-        logger.info(f"  gdp-growth.json: {len(gdp_growth_data['series'])} data points (World Bank fallback)")
+    # 2a. GDP Growth
+    gdp_growth_data = build_gdp_growth(
+        gdp_growth(gdp_levels), old_base_growth, SURVEY_YEAR, NAS_SOURCE
+    )
+    growth_by_year = {p["year"]: p["value"] for p in gdp_growth_data["series"]}
+    logger.info(f"  gdp-growth.json: {growth_by_year}")
 
     # 2b. Inflation (+ MOSPI group-wise CPI for cost-of-living calculator)
     logger.info("  Fetching MOSPI eSankhyiki CPI by category...")
@@ -140,7 +144,10 @@ def run_economy_pipeline():
     logger.info(f"  external.json: {len(external_data['series'])} data points")
 
     # 2e. Sectors
-    sectors_data = build_sectors(SURVEY_YEAR)
+    nominal_gdp_rs_crore = round(gdp_levels[SURVEY_YEAR]["current_price"])
+    sectors_data = build_sectors(
+        gva_real, gva_nominal, nominal_gdp_rs_crore, SURVEY_YEAR, NAS_SOURCE
+    )
     logger.info(f"  sectors.json: {len(sectors_data['sectors'])} sectors")
 
     # 2f. Summary (hub page card)
@@ -151,22 +158,13 @@ def run_economy_pipeline():
     gdp_usd = wb_data.get("gdp_current_usd", [])
     nominal_gdp_usd = gdp_usd[-1]["value"] if gdp_usd else 3_900_000_000_000  # ~$3.9T
 
-    # Rs crore: GDP at current prices — NAS primary, curated fallback
-    # Source: MOSPI NAS API (base 2022-23) or Economic Survey 2025-26 statistical appendix
-    if nas_gdp_levels:
-        latest_nas_year = max(nas_gdp_levels.keys())
-        nominal_gdp_rs_crore = round(nas_gdp_levels[latest_nas_year]["current_price"])
-        logger.info(f"  Nominal GDP: ₹{nominal_gdp_rs_crore:,} crore from NAS ({latest_nas_year})")
-    else:
-        nominal_gdp_rs_crore = 35_698_000  # Rs 356.98 lakh crore (curated fallback)
-
     summary_data = {
         "year": SURVEY_YEAR,
         "surveyDate": "2026-01-29",
-        "realGDPGrowth": 6.5,  # Provisional Estimate for FY2024-25 (May 2025, supersedes 6.4% FAE)
+        "realGDPGrowth": growth_by_year[HEADLINE_GROWTH_YEAR],
         "nominalGDP": nominal_gdp_rs_crore,
-        "projectedGrowthLow": 7.4,
-        "projectedGrowthHigh": 7.4,  # NSO First Advance Estimate for FY2025-26 (Jan 2026), corroborated by RBI Feb 2026
+        "projectedGrowthLow": growth_by_year[SURVEY_YEAR],
+        "projectedGrowthHigh": growth_by_year[SURVEY_YEAR],
         "cpiInflation": inflation_data["series"][-1]["cpiHeadline"],
         "fiscalDeficitPercentGDP": 4.4,
         "currentAccountDeficitPercentGDP": external_data["series"][-1]["cadPctGDP"],
@@ -246,7 +244,7 @@ def _build_indicators(
     """Build the comprehensive indicators collection for the Explorer page."""
     indicators = []
 
-    # GDP Growth (from our own transform, which includes the latest Survey estimate)
+    # GDP growth: one entry per base year, so the two are never drawn as one series
     indicators.append({
         "id": "gdp-growth",
         "name": "Real GDP Growth Rate",
@@ -254,6 +252,15 @@ def _build_indicators(
         "unit": "percent",
         "series": gdp_growth["series"],
         "source": gdp_growth["source"],
+    })
+    earlier = gdp_growth["earlierSeries"]
+    indicators.append({
+        "id": "gdp-growth-2011-12-base",
+        "name": "Real GDP Growth Rate, to 2022-23 (old 2011-12 base)",
+        "category": "growth",
+        "unit": "percent",
+        "series": earlier["series"],
+        "source": earlier["source"],
     })
 
     # CPI Inflation
@@ -299,7 +306,7 @@ def _build_indicators(
         raw = wb_data.get(wb_key, [])
         if not raw:
             continue
-        from src.economy.transform.gdp import calendar_to_fiscal
+        from src.economy.transform.external import calendar_to_fiscal
         series = [
             {"year": calendar_to_fiscal(p["year"]), "value": round(p["value"], 1)}
             for p in raw

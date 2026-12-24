@@ -253,7 +253,10 @@ export interface GDPGrowthData {
   year: string;
   indicator: string;
   unit: string;
+  baseYear: string;
   series: TimeSeriesPoint[];
+  /** Years before `series`, on the old base. Never join the two. */
+  earlierSeries: { baseYear: string; series: TimeSeriesPoint[]; source: string };
   source: string;
 }
 
@@ -316,12 +319,15 @@ export interface SectorGrowth {
   id: string;
   name: string;
   currentGrowth: number;
-  fiveYearAvg: number;
+  averageGrowth: number;
   gvaShare: number;
 }
 
 export interface SectorsData {
   year: string;
+  /** The years averageGrowth covers */
+  averageFrom: string;
+  averageTo: string;
   sectors: SectorGrowth[];
   source: string;
 }
@@ -353,6 +359,7 @@ export interface RBISummary {
   cpiLatest: number | null;
   forexReservesUSD: number | null;
   broadMoneyGrowth: number | null;
+  broadMoneyGrowthAsOf: string;
   lastUpdated: string;
   source: string;
 }
@@ -369,12 +376,16 @@ export interface MonetaryPolicyData {
   currentRate: number;
   currentStance: string;
   decisions: PolicyDecision[];
+  lastMeetingReviewed: string;
+  meetingSchedule: string[];
+  meetingScheduleSource: string;
   crrHistory: TimeSeriesPoint[];
   source: string;
 }
 
 export interface RBITimeSeries {
   series: TimeSeriesPoint[];
+  note?: string | null;
   unit: string;
   source: string;
 }
@@ -605,7 +616,8 @@ export interface StateNfhsEntry {
 
 export interface HealthData {
   year: string;
-  imrNational: TimeSeriesPoint[];
+  imrNational: TimeSeriesPoint[];     // UN modelled estimate, via World Bank
+  imrSrsNational: TimeSeriesPoint;    // SRS, the official Indian figure
   mmr: TimeSeriesPoint[];
   under5: TimeSeriesPoint[];
   lifeExpectancy: TimeSeriesPoint[];
@@ -696,7 +708,6 @@ export interface SpendingData {
   year: string;
   spendGDPTimeSeries: TimeSeriesPoint[];
   spendGovtTimeSeries: TimeSeriesPoint[];
-  outOfSchoolTimeSeries: TimeSeriesPoint[];
   source: string;
 }
 
@@ -1167,6 +1178,7 @@ export interface CrimeSummary {
   roadDeaths: number;
   chargesheetRatePct: number;
   convictionRatePct: number;
+  convictionsPer100IpcCases: number;
   womenCrimes: number;
   cybercrimes: number;
   policeRatioActual: number;
@@ -1321,6 +1333,8 @@ export interface JusticeFunnel {
   convicted: number;
   acquitted: number;
   convictionRate: number;
+  ipcCasesRegistered: number;
+  convictionsPer100IpcCases: number;
   pendingInvestigation: number;
   pendingTrial: number;
   pendencyRate: number;

@@ -14,7 +14,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
       value: summary.projectedGrowthLow === summary.projectedGrowthHigh
         ? `${summary.projectedGrowthLow}%`
         : `${summary.projectedGrowthLow}–${summary.projectedGrowthHigh}%`,
-      note: 'January 2026 estimate; the June 2026 estimate, on a new base year, is 7.7%',
+      note: 'MoSPI, revised August 2026',
     },
     {
       label: 'CPI Inflation',
@@ -46,7 +46,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         <p
           className="text-annotation mb-10 max-w-xl"
         >
-          Growth is projected to stay fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 64% of Indians in rural areas, the ~42% of workers still in agriculture, and the young people entering the workforce at 1.2 crore a year. These are the four numbers that set the challenge.
+          Growth is fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 64% of Indians in rural areas, the ~42% of workers still in agriculture, and a working-age population that grows by about 1.2 crore a year (ages 15 to 64, World Bank, 2025). These are the four numbers that set the challenge.
         </p>
         </div>
         <div className="story-body">

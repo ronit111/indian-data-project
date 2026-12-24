@@ -7,22 +7,22 @@
       "term": "GDP (Gross Domestic Product)",
       "simple": "The total value of all goods and services produced in India in a year.",
       "detail": "GDP measures the size of the economy. It includes everything from factory output and farm produce to software exports and haircuts. India's GDP is calculated by the National Statistical Office (NSO) and revised several times as more data comes in — from advance estimates to provisional to final figures.",
-      "inContext": "₹3,45,47,157 Cr (nominal GDP, 2025-26 estimate)",
+      "inContext": "₹3,45,36,796 Cr (nominal GDP, 2025-26 estimate)",
       "relatedTerms": ["gdp-growth", "nominal-vs-real-gdp", "per-capita-gdp"]
     },
     {
       "id": "gdp-growth",
       "term": "GDP Growth Rate",
       "simple": "How much faster the economy is growing compared to last year, adjusted for inflation.",
-      "detail": "When you hear 'India grew at 6.5%', it means the real (inflation-adjusted) value of goods and services produced this year is 6.5% more than last year. The growth rate is the single most watched economic number — it signals whether the economy is accelerating, cruising, or slowing down.",
-      "inContext": "6.5% real GDP growth in FY 2024-25 (Provisional Estimate)",
+      "detail": "When you hear 'India grew at 7.2%', it means the real (inflation-adjusted) value of goods and services produced this year is 7.2% more than last year. The growth rate is the single most watched economic number — it signals whether the economy is accelerating, cruising, or slowing down.",
+      "inContext": "7.2% real GDP growth in 2024-25 (2022-23 base, revised August 2026)",
       "relatedTerms": ["gdp", "nominal-vs-real-gdp", "base-year"]
     },
     {
       "id": "nominal-vs-real-gdp",
       "term": "Nominal vs Real GDP",
       "simple": "Nominal GDP includes price inflation. Real GDP strips inflation out to show actual growth.",
-      "detail": "If prices rise 5% and output rises 5%, nominal GDP grows 10% but real GDP grows only 5%. Real GDP (at constant prices) gives a truer picture of whether the economy is actually producing more. MoSPI moved to a 2022-23 base year in February 2026; the real GDP figures on this site still use the 2011-12 series.",
+      "detail": "If prices rise 5% and output rises 5%, nominal GDP grows 10% but real GDP grows only 5%. Real GDP (at constant prices) gives a truer picture of whether the economy is actually producing more. MoSPI moved to a 2022-23 base year in February 2026, and the real GDP figures on this site use it.",
       "relatedTerms": ["gdp", "gdp-growth", "base-year"]
     },
     {
@@ -81,14 +81,14 @@
       "id": "sectoral-composition",
       "term": "Sectoral Composition",
       "simple": "What share of the economy comes from farming, factories, and services.",
-      "detail": "India's GDP is split into three broad sectors: agriculture (farming, forestry, fishing), industry (manufacturing, mining, construction, electricity), and services (IT, banking, trade, transport, government). Services now contribute about 51% of GVA, agriculture around 15%, industry around 24%, and construction around 8%.",
+      "detail": "India's GDP is split into three broad sectors: agriculture (farming, forestry, fishing), industry (manufacturing, mining, construction, electricity), and services (IT, banking, trade, transport, government). In 2025-26 services were about 49% of GDP, industry 25% (including construction at 8%) and agriculture 17%. Net taxes on products make up the rest.",
       "relatedTerms": ["gdp"]
     },
     {
       "id": "base-year",
       "term": "Base Year",
       "simple": "The reference year used to calculate 'real' (inflation-adjusted) economic numbers.",
-      "detail": "When we say India's GDP grew 6.5% in 'real' terms, we're comparing to prices in the base year. The figures on this site use 2011-12; MoSPI moved to 2022-23 in February 2026. The base year is periodically updated to reflect structural changes in the economy (new industries, changing consumption patterns). A base year revision can change historical growth rates.",
+      "detail": "When we say India's GDP grew 7.2% in 'real' terms, we're comparing to prices in the base year. The figures on this site use 2022-23, which MoSPI adopted in February 2026. Growth before 2023-24 is available only on the older 2011-12 base, so it is shown separately. The base year is periodically updated to reflect structural changes in the economy (new industries, changing consumption patterns). A base year revision can change historical growth rates.",
       "relatedTerms": ["nominal-vs-real-gdp", "gdp-growth"]
     },
     {
@@ -103,7 +103,7 @@
       "term": "Advance Estimate",
       "simple": "The earliest GDP estimate, released before the financial year even ends.",
       "detail": "The NSO releases the First Advance Estimate (FAE) in early January, based on 7-8 months of actual data and projections for the remaining months. It gives the first official signal of how the economy performed. The Second Advance Estimate, released around February with the Economic Survey, incorporates another month of data.",
-      "inContext": "NSO released FAE for 2025-26 projecting 7.4% growth (January 2026)",
+      "inContext": "The January 2026 advance estimate for 2025-26 was 7.4%, on the old base. The figure is now 7.8%, on the 2022-23 base",
       "relatedTerms": ["provisional-estimate", "gdp-growth"]
     },
     {

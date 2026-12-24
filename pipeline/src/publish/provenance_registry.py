@@ -143,20 +143,27 @@ def budget_figures(files: dict[str, dict]) -> dict[str, dict]:
 def economy_figures(files: dict[str, dict]) -> dict[str, dict]:
     s = files["summary.json"]
     published = s.get("lastUpdated")
-    es = doc("Economic Survey 2025-26", "Ministry of Finance, Government of India",
-             "https://www.indiabudget.gov.in/economicsurvey/")
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.realGDPGrowth", "Real GDP growth (FY2024-25)",
             "%", s["realGDPGrowth"],
-            [doc("NSO Provisional Estimates of National Income, May 2025",
-                 "National Statistical Office, MoSPI"), es,
-             curation("Curated from the official estimate", published)],
+            [MOSPI_API("National Accounts", published),
+             doc("National Accounts Statistics 2026 (press note of 31 August 2026)",
+                 "National Statistical Office, MoSPI",
+                 "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/"
+                 "doc_9759_20260901_14422101.pdf"),
+             derivation("GDP at constant 2022-23 prices ÷ the year before − 1")],
             [Check("Matches the FY2024-25 point in the GDP-growth series",
                    lambda f: any(p["year"] == "2024-25"
                                  and p["value"] == f["summary.json"]["realGDPGrowth"]
-                                 for p in f["gdp-growth.json"]["series"])) ],
-            basis="NSO Provisional Estimate (May 2025), superseding the 6.4% First "
-                  "Advance Estimate.")
+                                 for p in f["gdp-growth.json"]["series"])),
+             Check("Old-base history stops before the 2022-23 base series starts",
+                   lambda f: max(p["year"] for p in f["gdp-growth.json"]["earlierSeries"]["series"])
+                   < min(p["year"] for p in f["gdp-growth.json"]["series"])),
+             Check("Agriculture, industry and services are 85–95% of GDP (the rest is net taxes)",
+                   lambda f: 85 < sum(x["gvaShare"] for x in f["sectors.json"]["sectors"]
+                                      if x["id"] in ("agriculture", "industry", "services")) < 95)],
+            basis="2022-23 base, first revised estimate of 31 August 2026. The May 2025 "
+                  "estimate on the 2011-12 base was 6.5%.")
     _figure(figures, files, "summary.perCapitaGDP", "Nominal GDP per person", "₹",
             s["perCapitaGDP"],
             [MOSPI_API("National Accounts", published), WB_API(published),
@@ -253,6 +260,17 @@ def crime_figures(files: dict[str, dict]) -> dict[str, dict]:
                                    * 100, 1)
                    == f["summary.json"]["convictionRatePct"])],
             basis="Convicted ÷ trials completed — not convictions per crime reported.")
+    _figure(figures, files, "summary.convictionsPer100IpcCases",
+            "IPC convictions per 100 IPC cases registered in the same year (2023)",
+            "per 100", s["convictionsPer100IpcCases"],
+            [ncrb, cur],
+            [Check("Recomputes from convictions and the 2023 IPC cases in the trend",
+                   lambda f: round(f["justice.json"]["funnel"]["convicted"]
+                                   / next(p["ipc"] for p in f["overview.json"]["nationalTrend"]
+                                          if p["year"] == "2023") * 100)
+                   == f["summary.json"]["convictionsPer100IpcCases"])],
+            basis="9,07,028 IPC convictions ÷ 37,63,102 IPC cases registered. "
+                  "Most convictions close cases from earlier years.")
     _figure(figures, files, "summary.roadDeaths", "Road accident deaths (2023)",
             "deaths", s["roadDeaths"],
             [doc("MoRTH — Road Accidents in India 2023",
@@ -514,7 +532,7 @@ def environment_figures(files: dict[str, dict]) -> dict[str, dict]:
 
 DOMAIN_REGISTRIES: dict[str, tuple[list[str], Callable]] = {
     "budget": (["summary.json", "sankey.json"], budget_figures),
-    "economy": (["summary.json", "gdp-growth.json", "inflation.json"], economy_figures),
+    "economy": (["summary.json", "gdp-growth.json", "sectors.json", "inflation.json"], economy_figures),
     "rbi": (["summary.json", "monetary-policy.json", "forex.json"], rbi_figures),
     "crime": (["summary.json", "overview.json", "justice.json"], crime_figures),
     "elections": (["summary.json", "results.json", "turnout.json", "candidates.json"],

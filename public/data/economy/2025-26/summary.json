@@ -1,10 +1,10 @@
 {
   "year": "2025-26",
   "surveyDate": "2026-01-29",
-  "realGDPGrowth": 6.5,
+  "realGDPGrowth": 7.2,
   "nominalGDP": 34536796,
-  "projectedGrowthLow": 7.4,
-  "projectedGrowthHigh": 7.4,
+  "projectedGrowthLow": 7.8,
+  "projectedGrowthHigh": 7.8,
   "cpiInflation": 2.1,
   "fiscalDeficitPercentGDP": 4.4,
   "currentAccountDeficitPercentGDP": -0.6,

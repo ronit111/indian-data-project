@@ -111,7 +111,7 @@ export const fiscalHealth: TopicDef = {
       annotation:
         'India\'s GDP growth has averaged 6-7% over the past decade, making it the fastest-growing major economy. But growth is volatile — pandemic, recovery, normalization — and the fiscal math depends on this engine keeping pace.',
       domains: ['economy'],
-      sources: ['NSO', 'World Bank'],
+      sources: ['MoSPI'],
       charts: [
         {
           chartType: 'area',
@@ -120,15 +120,17 @@ export const fiscalHealth: TopicDef = {
           accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = gdpGrowth(bag);
-            if (!d?.series?.length || d.series.length < 3) return null;
+            if (!d?.series?.length) return null;
             return [
               {
-                name: 'GDP Growth',
+                name: `Old base (${d.earlierSeries.baseYear} prices)`,
+                color: 'var(--text-muted)',
+                data: d.earlierSeries.series.map((p) => ({ label: p.year, value: p.value })),
+              },
+              {
+                name: `Current base (${d.baseYear} prices)`,
                 color: 'var(--cyan)',
-                data: d.series.map((p) => ({
-                  label: p.year,
-                  value: p.value,
-                })),
+                data: d.series.map((p) => ({ label: p.year, value: p.value })),
               },
             ];
           },
