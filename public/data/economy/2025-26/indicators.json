@@ -77,7 +77,7 @@
     },
     {
       "id": "cpi-inflation",
-      "name": "CPI Inflation (Annual Average)",
+      "name": "CPI Inflation (Industrial Workers to 2011-12, all India after)",
       "category": "prices",
       "unit": "percent",
       "series": [

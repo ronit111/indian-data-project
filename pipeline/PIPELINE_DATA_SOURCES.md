@@ -43,7 +43,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | `_GDP_PUBLISHED`, `_GVA_PUBLISHED` | `pipeline/src/economy/sources/mospi_nas.py` | MoSPI National Accounts Statistics 2026, 31 August 2026 (used only when the NAS API is down) | 2022-23 to 2025-26 | Each MoSPI annual GDP release |
 | `_OLD_BASE_GROWTH` | `pipeline/src/economy/sources/mospi_nas.py` | MoSPI NAS API, 2011-12 base (used only when the API is down) | To 2022-23 | Replace when MoSPI publishes a back series on the 2022-23 base |
 | Summary hardcodes | `pipeline/src/economy/main.py` | Economic Survey + NSO estimates | FY 2025-26 | Annual: Economic Survey (late Jan) |
-| `_MOSPI_HISTORY` | `pipeline/src/economy/transform/inflation.py` | MoSPI CPI API (api.mospi.gov.in), 12-month average of yearly rates | FY 2014-15 to 2018-19 | Static (historical, won't change) |
+| `_MOSPI_HISTORY` | `pipeline/src/economy/transform/inflation.py` | MoSPI CPI API (api.mospi.gov.in), rise in the year's average index | FY 2014-15 to 2018-19 | Static (historical, won't change) |
 | `_CURATED_MOSPI_FALLBACK` | `pipeline/src/economy/transform/inflation.py` | MOSPI eSankhyiki API (verified 2026-03-01) | FY 2019-20 to 2024-25 | Only if MOSPI API goes down; replaced by live API data when available |
 | Fiscal deficit series | `pipeline/src/economy/transform/fiscal.py` | Union Budget + CGA reports | 7-year series | Annual: Union Budget (Feb 1) |
 

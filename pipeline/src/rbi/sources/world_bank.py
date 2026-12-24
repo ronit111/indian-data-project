@@ -22,7 +22,6 @@ INDICATORS = {
     "domestic_credit_pct_gdp": "FS.AST.DOMS.GD.ZS",  # Domestic credit by financial sector (% of GDP)
     "private_credit_pct_gdp": "FD.AST.PRVT.GD.ZS",   # Credit to private sector (% of GDP)
     "exchange_rate": "PA.NUS.FCRF",                 # Official exchange rate (INR per US$)
-    "inflation_cpi": "FP.CPI.TOTL.ZG",             # CPI inflation (annual %)
     "lending_rate": "FR.INR.LEND",                  # Lending interest rate (%)
     "deposit_rate": "FR.INR.DPST",                  # Deposit interest rate (%)
     "bank_branches": "FB.CBK.BRCH.P5",             # Bank branches per 100K adults

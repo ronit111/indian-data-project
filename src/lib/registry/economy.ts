@@ -37,7 +37,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'inflation',
   title: 'CPI Inflation',
-  source: 'World Bank, RBI',
+  source: 'RBI',
   accentColor: ACCENT,
   dataFiles: [`${base}/inflation.json`],
   chartType: 'line',

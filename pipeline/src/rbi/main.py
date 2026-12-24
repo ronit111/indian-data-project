@@ -276,7 +276,7 @@ def _build_indicators(
     # ── CPI Inflation (monetary relevance) ──
     indicators.append({
         "id": "inflation_cpi",
-        "name": "CPI Inflation (Annual)",
+        "name": "CPI Inflation (Industrial Workers to 2011-12, all India after)",
         "category": "monetary",
         "unit": "%",
         "series": [

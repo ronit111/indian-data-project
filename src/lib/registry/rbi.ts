@@ -36,7 +36,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'inflation-target',
   title: 'Inflation Targeting',
-  source: 'RBI, World Bank',
+  source: 'RBI',
   accentColor: ACCENT,
   dataFiles: [`${base}/monetary-policy.json`],
   chartType: 'line',

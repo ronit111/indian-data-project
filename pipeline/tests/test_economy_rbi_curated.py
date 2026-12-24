@@ -27,19 +27,26 @@ def test_economy_and_rbi_pages_publish_the_same_inflation():
     assert {r["period"]: r["cpiHeadline"] for r in economy} == {r["year"]: r["value"] for r in rbi_cpi}
 
 
-def test_missing_monthly_rate_is_worked_out_from_the_index():
+def test_yearly_category_inflation_is_the_rise_in_the_average_index():
     key = next(iter(TARGET_GROUPS))
-    months = [f"2020-{m:02d}" for m in range(4, 13)] + [f"2021-{m:02d}" for m in range(1, 4)]
-    data = {m: {key: {"index": 100.0, "inflation": 4.0}} for m in months}
-    data["2020-04"][key] = {"index": 110.0, "inflation": None}
-    before = {"2019-04": {key: {"index": 100.0, "inflation": 1.0}}}
-    assert _compute_fy_averages(data, before)[key] == round((11 * 4 + 10) / 12, 1)
-    assert _compute_fy_averages(data)[key] == 4.0  # no year-ago index: month left out
+    def year(first, index, rate):
+        months = [f"{first}-{m:02d}" for m in range(4, 13)] + [f"{first + 1}-{m:02d}" for m in range(1, 4)]
+        return {m: {key: {"index": index, "inflation": rate}} for m in months}
+    assert _compute_fy_averages(year(2020, 107.0, 9.0), year(2019, 100.0, 1.0))[key] == 7.0
+    assert _compute_fy_averages(year(2020, None, 9.0), year(2019, 100.0, 1.0))[key] == 9.0
+
+
+def test_food_category_equals_rbi_food_inflation():
+    data = json.loads((DATA / "economy/2025-26/inflation.json").read_text())
+    rbi = {r["period"]: r["cpiFood"] for r in data["series"]}
+    food = next(c for c in data["cpiByCategory"] if c["division"] == "01")["series"]
+    assert len(food) >= 11
+    assert all(p["value"] == rbi[p["period"]] for p in food)
 
 
 def test_policy_history():
     stance = {d["date"]: d["stance"] for d in REPO_RATE_DECISIONS}
-    assert stance["2022-05-04"] == "Accommodative"  # withdrawal came in June 2022
+    assert stance["2022-05-04"].startswith("Accommodative")  # withdrawal came in June 2022
     assert stance["2025-04-09"] == "Accommodative" and stance["2025-06-06"] == "Neutral"
     assert {c["year"]: c["value"] for c in CRR_HISTORY}["2019-20"] == 3.0  # cut on 28 March 2020
     assert CAD_PCT_GDP["2019-20"] == -0.8

@@ -75,18 +75,18 @@ def build_inflation(
 
 # ── MoSPI history (2014-15 to 2018-19) ────────────────────────────────
 # Source: the same MoSPI CPI API and the same method as sources/mospi.py: the
-# average of the 12 monthly year-on-year rates, base 2012, All India, Combined.
-# Kept here because these years no longer change (read 24 December 2026).
+# rise in the year's average index, base 2012, All India, Combined.
+# Kept here because these years no longer change (read 25 December 2026).
 _MOSPI_HISTORY: dict[str, list[dict]] = {
     "01": [
-        {"period": "2014-15", "value": 6.6},
+        {"period": "2014-15", "value": 6.5},
         {"period": "2015-16", "value": 5.1},
-        {"period": "2016-17", "value": 4.5},
+        {"period": "2016-17", "value": 4.4},
         {"period": "2017-18", "value": 2.2},
         {"period": "2018-19", "value": 0.7},
     ],
     "04": [
-        {"period": "2014-15", "value": 7.0},
+        {"period": "2014-15", "value": 6.9},
         {"period": "2015-16", "value": 4.9},
         {"period": "2016-17", "value": 5.2},
         {"period": "2017-18", "value": 6.5},
@@ -102,7 +102,7 @@ _MOSPI_HISTORY: dict[str, list[dict]] = {
     "07": [
         {"period": "2014-15", "value": 2.5},
         {"period": "2015-16", "value": 0.4},
-        {"period": "2016-17", "value": 3.1},
+        {"period": "2016-17", "value": 3.0},
         {"period": "2017-18", "value": 2.7},
         {"period": "2018-19", "value": 5.2},
     ],
@@ -129,8 +129,8 @@ _DIVISION_NAMES: dict[str, str] = {
 _CURATED_MOSPI_FALLBACK: dict[str, list[dict]] = {
     "01": [
         {"period": "2019-20", "value": 6.0},
-        {"period": "2020-21", "value": 7.4},
-        {"period": "2021-22", "value": 4.3},
+        {"period": "2020-21", "value": 7.3},
+        {"period": "2021-22", "value": 4.2},
         {"period": "2022-23", "value": 6.7},
         {"period": "2023-24", "value": 7.0},
         {"period": "2024-25", "value": 6.7},
@@ -144,7 +144,7 @@ _CURATED_MOSPI_FALLBACK: dict[str, list[dict]] = {
         {"period": "2024-25", "value": 2.8},
     ],
     "06": [
-        {"period": "2019-20", "value": 6.3},
+        {"period": "2019-20", "value": 6.2},
         {"period": "2020-21", "value": 5.1},
         {"period": "2021-22", "value": 7.5},
         {"period": "2022-23", "value": 6.0},
@@ -153,7 +153,7 @@ _CURATED_MOSPI_FALLBACK: dict[str, list[dict]] = {
     ],
     "07": [
         {"period": "2019-20", "value": 2.4},
-        {"period": "2020-21", "value": 9.8},
+        {"period": "2020-21", "value": 9.9},
         {"period": "2021-22", "value": 10.1},
         {"period": "2022-23", "value": 5.9},
         {"period": "2023-24", "value": 1.9},

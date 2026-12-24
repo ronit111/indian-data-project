@@ -30,6 +30,6 @@ export const INFLATION_STORY: StoryKitDef = {
     "India's inflation targeting framework turns 10: has it worked? A data-driven assessment.",
     "The ₹100 basket: how the same grocery list costs different amounts across Indian cities.",
   ],
-  dataSources: ['MOSPI (CPI)', 'RBI Monetary Policy statements', 'World Bank'],
-  lastUpdated: '2025-07',
+  dataSources: ['MOSPI (CPI)', 'RBI Handbook of Statistics', 'RBI Monetary Policy statements'],
+  lastUpdated: '2026-12',
 };

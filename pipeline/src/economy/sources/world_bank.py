@@ -18,7 +18,6 @@ INDICATORS = {
     "gdp_growth": "NY.GDP.MKTP.KD.ZG",       # GDP growth (annual %)
     "gdp_current_usd": "NY.GDP.MKTP.CD",      # GDP (current US$)
     "gdp_per_capita": "NY.GDP.PCAP.CD",        # GDP per capita (current US$)
-    "inflation_cpi": "FP.CPI.TOTL.ZG",        # Inflation, consumer prices (annual %)
     "exports_pct_gdp": "NE.EXP.GNFS.ZS",      # Exports of goods and services (% of GDP)
     "imports_pct_gdp": "NE.IMP.GNFS.ZS",      # Imports of goods and services (% of GDP)
     "trade_pct_gdp": "NE.TRD.GNFS.ZS",        # Trade (% of GDP)

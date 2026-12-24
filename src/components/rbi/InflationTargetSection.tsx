@@ -89,7 +89,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         <CrossDomainLink domain="rbi" sectionId="inflation-target" />
 
         <p className="source-attribution">
-          Source: RBI Handbook of Statistics on Indian Economy, RBI Monetary Policy Statements
+          Source: RBI Handbook of Statistics on Indian Economy (all-India CPI from 2012-13, CPI for Industrial Workers before that), RBI Monetary Policy Statements
         </p>
         </div>
       </div>

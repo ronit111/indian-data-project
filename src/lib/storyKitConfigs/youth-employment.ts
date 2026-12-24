@@ -36,5 +36,5 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
     "Which states are creating the most — and fewest — formal sector jobs?",
   ],
   dataSources: ['PLFS (MoSPI)', 'World Bank', 'UDISE+'],
-  lastUpdated: '2025-07',
+  lastUpdated: '2026-12',
 };

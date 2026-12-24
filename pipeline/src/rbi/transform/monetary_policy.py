@@ -28,13 +28,14 @@ def calendar_to_fiscal(cal_year: int) -> str:
 
 REPO_RATE_DECISIONS = [
     # Pre-MPC era (RBI Governor decisions)
-    # Source: RBI press releases 2014-2016. "Not stated": no one-word stance was
-    # confirmed from the statement itself.
+    # Source: RBI press releases 2014-2016. "Not stated": the statement
+    # of that day was read and names no stance (prid 30495, 33012, 33372; June 2015
+    # in the RBI Bulletin, Id 15612). September 2015: prid 35087.
     {"date": "2014-01-28", "rate": 8.00, "change": 0.25,  "stance": "Not stated"},
     {"date": "2015-01-15", "rate": 7.75, "change": -0.25, "stance": "Not stated"},
     {"date": "2015-03-04", "rate": 7.50, "change": -0.25, "stance": "Not stated"},
     {"date": "2015-06-02", "rate": 7.25, "change": -0.25, "stance": "Not stated"},
-    {"date": "2015-09-29", "rate": 6.75, "change": -0.50, "stance": "Not stated"},
+    {"date": "2015-09-29", "rate": 6.75, "change": -0.50, "stance": "Accommodative"},
     {"date": "2016-04-05", "rate": 6.50, "change": -0.25, "stance": "Accommodative"},
 
     # MPC era (Oct 2016 onwards)
@@ -56,7 +57,7 @@ REPO_RATE_DECISIONS = [
 
     # Post-COVID tightening cycle
     # Source: RBI MPC statements 2022-2023
-    {"date": "2022-05-04", "rate": 4.40, "change": 0.40, "stance": "Accommodative"},
+    {"date": "2022-05-04", "rate": 4.40, "change": 0.40, "stance": "Accommodative, focused on withdrawal"},
     {"date": "2022-06-08", "rate": 4.90, "change": 0.50, "stance": "Withdrawal of Accommodation"},
     {"date": "2022-08-05", "rate": 5.40, "change": 0.50, "stance": "Withdrawal of Accommodation"},
     {"date": "2022-09-30", "rate": 5.90, "change": 0.50, "stance": "Withdrawal of Accommodation"},
