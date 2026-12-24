@@ -206,7 +206,7 @@ export const womenInIndia: TopicDef = {
       charts: [
         {
           chartType: 'line',
-          chartTitle: 'Literacy Rate: Male vs Female',
+          chartTitle: 'Literacy, men and women (World Bank). Treat the 2023 jump with care.',
           unit: '%',
           accent: 'var(--blue)',
           extractData: (bag) => {

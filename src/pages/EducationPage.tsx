@@ -64,7 +64,7 @@ export default function EducationPage() {
       />}
 
       <NarrativeBridge
-        text="India runs the largest school system on Earth. 247 million students. Primary enrollment near-universal. By any access metric, it's a success story."
+        text="India runs the largest school system on Earth. 24.7 crore students. Primary enrollment near-universal. By any access metric, it's a success story."
       />
 
       {enrollment && <EnrollmentSection data={enrollment} />}

@@ -113,7 +113,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                   colorScaleType="diverging"
                   divergingLow="var(--negative)"
                   divergingHigh="var(--positive)"
-                  formatValue={(v) => (v > 0 ? `+${v.toFixed(0)} km²` : `${v.toFixed(0)} km²`)}
+                  formatValue={(v) => (Math.round(v) === 0 ? '0 km²' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(0)} km²`)}
                   legendLabel="Change km²"
                   isVisible={isVisible}
                 />

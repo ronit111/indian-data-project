@@ -27,6 +27,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
       {
         id: 'target',
         name: 'Reserved by the 2023 law',
+        absent: 'before the law',
         color: 'var(--indigo-light)',
         data: [
           { year: data.trend[data.trend.length - 1].year, value: 33 },

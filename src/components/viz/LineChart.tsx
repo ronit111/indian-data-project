@@ -7,6 +7,8 @@ export interface LineSeries {
   color: string;
   data: TimeSeriesPoint[];
   dashed?: boolean;
+  /** What the key says for a year this series does not cover */
+  absent?: string;
 }
 
 interface LineChartProps {

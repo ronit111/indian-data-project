@@ -71,7 +71,7 @@ export default function EnvironmentPage() {
       {forest && <ForestCoverSection data={forest} />}
 
       <NarrativeBridge
-        text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity 22× in a decade. But coal has not shrunk. India is adding clean on top of dirty."
+        text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity grew 22 times in nine years. But coal has not shrunk. India is adding clean on top of dirty."
       />
 
       {energy && <EnergyTransitionSection data={energy} />}

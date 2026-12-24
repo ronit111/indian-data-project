@@ -70,7 +70,7 @@ export default function CensusPage() {
       {population && <PopulationSection data={population} />}
 
       <NarrativeBridge
-        text={`The growth is slowing. But who are these ${summary ? `${(summary.totalPopulation / 1e9).toFixed(2)} billion ` : ''}people? That's where the story gets interesting — and urgent.`}
+        text={`The growth is slowing. But who are these ${summary ? `${Math.round(summary.totalPopulation / 1e7)} crore ` : ''}people? That's where the story gets interesting — and urgent.`}
       />
 
       {demographics && <AgeDemographicsSection data={demographics} />}

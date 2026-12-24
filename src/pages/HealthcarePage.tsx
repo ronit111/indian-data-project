@@ -64,13 +64,13 @@ export default function HealthcarePage() {
       />}
 
       <NarrativeBridge
-        text={`7 doctors per 10,000 people. That's what stands between 1.4 billion Indians and illness. The WHO recommends 10. India is 30% short.${bihar ? ` In Bihar, it's ${bihar.doctorsPer10K}.` : ''}`}
+        text={`7 doctors per 10,000 people. That's what stands between 146 crore Indians and illness. The WHO recommends 10. India is 30% short.${bihar ? ` In Bihar, it's ${bihar.doctorsPer10K}.` : ''}`}
       />
 
       {infrastructure && <InfrastructureSection data={infrastructure} />}
 
       <NarrativeBridge
-        text={`Why is the infrastructure so thin? Follow the money. ${daily ? `India spends roughly ₹${daily} per citizen per day on health. About the price of a cup of chai. ` : ''}This is not an inevitability; it is a choice.`}
+        text={`Why is the infrastructure so thin? Follow the money. ${daily ? `India spends roughly ₹${daily} per citizen per day on health. ` : ''}This is not an inevitability; it is a choice.`}
       />
 
       {spending && <SpendingSection data={spending} forex={forex} />}

@@ -22,7 +22,7 @@ export const waterCrisis: TopicDef = {
   heroStat: {
     value: '4%',
     label: 'Share of Global Freshwater',
-    context: 'India has 18% of the world\'s population but only 4% of its freshwater resources',
+    context: 'About one in six people on Earth live here',
   },
 
   takeaways: [
@@ -81,7 +81,7 @@ export const waterCrisis: TopicDef = {
       id: 'health-link',
       sectionNumber: 3,
       title: 'Water & Health',
-      annotation: 'Contaminated water causes waterborne diseases that kill an estimated 400,000 Indians annually. Access to clean drinking water has improved under Jal Jeevan Mission, but sanitation and water quality in rural areas remain challenges.',
+      annotation: 'Contaminated water causes waterborne diseases that kill an estimated 4 lakh Indians annually. Access to clean drinking water has improved under Jal Jeevan Mission, but sanitation and water quality in rural areas remain challenges.',
       domains: ['healthcare', 'census'],
       sources: ['WHO', 'NFHS-6 (2023-24)', 'Census 2011'],
       charts: [{

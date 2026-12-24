@@ -54,6 +54,10 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
         </div>
         <div className="story-body">
 
+        <ul className="chart-key">
+          <li><span className="chart-key-dot" style={{ background: 'var(--saffron)' }} />Borrowed that year</li>
+          <li><span className="chart-key-dot" style={{ background: 'var(--cyan)' }} />Took in more than it spent</li>
+        </ul>
         <ChartActionsWrapper registryKey="states/fiscal-health" data={data}>
           <ScatterChart
             data={scatterData}

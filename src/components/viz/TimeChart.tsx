@@ -20,6 +20,8 @@ export interface TimeSeries {
   /** Read against its own scale on the right */
   rightAxis?: boolean;
   unit?: string;
+  /** What the key says for a year this series does not cover */
+  absent?: string;
 }
 
 export interface TimeBand {
@@ -194,7 +196,7 @@ export function TimeChart({
             <li key={s.id}>
               <span className="chart-key-line" style={{ borderTopColor: s.color, borderTopStyle: s.dashed ? 'dashed' : 'solid' }} />
               {s.name}
-              {narrow ? <strong>{read.get(s.id) ?? 'no figure'}</strong> : !endLabels && <strong>{value}</strong>}
+              {narrow ? <strong>{read.get(s.id) ?? s.absent ?? 'no figure'}</strong> : !endLabels && <strong>{value}</strong>}
             </li>
           ))}
         </ul>
