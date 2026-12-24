@@ -40,6 +40,8 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
+| `_GDP_PUBLISHED`, `_GVA_PUBLISHED` | `pipeline/src/economy/sources/mospi_nas.py` | MoSPI National Accounts Statistics 2026, 31 August 2026 (used only when the NAS API is down) | 2022-23 to 2025-26 | Each MoSPI annual GDP release |
+| `_OLD_BASE_GROWTH` | `pipeline/src/economy/sources/mospi_nas.py` | MoSPI NAS API, 2011-12 base (used only when the API is down) | To 2022-23 | Replace when MoSPI publishes a back series on the 2022-23 base |
 | Summary hardcodes | `pipeline/src/economy/main.py` | Economic Survey + NSO estimates | FY 2025-26 | Annual: Economic Survey (late Jan) |
 | `_IMF_BASELINE` | `pipeline/src/economy/transform/inflation.py` | IMF CPI via DBnomics (db.nomics.world/IMF/CPI) | FY 2014-15 to 2018-19 | Static (historical, won't change) |
 | `_CURATED_MOSPI_FALLBACK` | `pipeline/src/economy/transform/inflation.py` | MOSPI eSankhyiki API (verified 2026-03-01) | FY 2019-20 to 2024-25 | Only if MOSPI API goes down; replaced by live API data when available |
@@ -72,6 +74,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | `NPC_2026_PROJECTIONS` | `pipeline/src/census/sources/curated.py` | National Population Commission projections 2011-2036 | NPC 2020 report | Static (projection model won't change) |
 | `NFHS6_STATE_HEALTH` | `pipeline/src/census/sources/curated.py` | NFHS-6 State/UT Factsheets (2023-24; IMR/U5MR retained from NFHS-5) | 2023-24 | NFHS-7 |
 | `SRS_STATE_IMR` | `pipeline/src/census/sources/curated.py` | Sample Registration System Statistical Report 2024 | 2024 | Annual: SRS report (typically 1-2 year lag) |
+| `SRS_NATIONAL_IMR` | `pipeline/src/census/sources/curated.py` | SRS Statistical Report 2024, Statement 46 (p. 143): https://censusindia.gov.in/nada/index.php/catalog/47152 | 2024 | Same report as `SRS_STATE_IMR`; update both together |
 
 ### Education Domain
 

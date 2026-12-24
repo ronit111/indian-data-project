@@ -180,7 +180,7 @@ NFHS5_STATE_HEALTH = NFHS6_STATE_HEALTH
 # ── SRS 2024 State IMR ───────────────────────────────────────────────
 # Source: Sample Registration System Statistical Report 2024
 # Office of the Registrar General of India (released May 2026; latest with
-# state breakdown). Table 46: "Infant Mortality Rate by Sex and Residence,
+# state breakdown). Statement 46 (p. 143): "Infant Mortality Rate by Sex and Residence,
 # India and States/UTs, 2024" — Total (combined) column.
 # IMR = Infant Mortality Rate per 1000 live births.
 # Set = the 22 bigger States/UTs (national IMR 24). All are annual 2024
