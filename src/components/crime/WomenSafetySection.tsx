@@ -60,7 +60,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? formatCount(latest.total) : '—'} reported cases in 2023 — {perDay ?? '—'} every day.
+          {latest ? formatCount(latest.total) : '—'} reported cases in 2023 — {perDay?.toLocaleString('en-IN') ?? '—'} every day.
           Cruelty by husband or relatives accounts for nearly 1 in 3 cases.
           The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
         </p>

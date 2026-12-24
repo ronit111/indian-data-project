@@ -66,7 +66,7 @@ export default function EconomyPage() {
           { value: `₹${formatIndianNumber(summary.perCapitaGDP)}`, label: 'Average income per Indian, per year', sectionId: 'sectors' },
           { value: `${summary.realGDPGrowth}%`, label: 'How fast the economy grew in 2024-25', sectionId: 'growth' },
           { value: `${summary.cpiInflation}%`, label: 'How much prices rose in 2025-26 (inflation)', sectionId: 'inflation' },
-          { value: `${summary.currentAccountDeficitPercentGDP}% of GDP`, label: 'We import more than we export', sectionId: 'external' },
+          { value: `${summary.currentAccountDeficitPercentGDP}% of GDP`, label: 'Current account: a little more money leaves India than comes in', sectionId: 'external' },
         ]}
       />
 

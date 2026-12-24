@@ -65,7 +65,7 @@ export default function ElectionsPage() {
       {turnout && <TurnoutSection data={turnout} />}
 
       <NarrativeBridge
-        text="Those 64 crore people chose. India's political map has been redrawn three times in 67 years — Congress dominance, coalition fragmentation, then BJP's ascent. 2024 was the first turn: BJP fell below majority for the first time in a decade."
+        text="Those 64 crore people chose. India's political map has been redrawn three times in 67 years — Congress dominance, coalition fragmentation, then BJP's ascent."
       />
 
       {results && <PartyLandscapeSection data={results} />}

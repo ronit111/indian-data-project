@@ -78,7 +78,7 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
               <LineChart
                 series={pm25Series}
                 isVisible={isVisible}
-                formatValue={(v) => v.toFixed(1)}
+                formatValue={(v) => (Math.round(v * 10) / 10).toFixed(1)}
                 unit="μg/m³"
               />
             </ChartActionsWrapper>

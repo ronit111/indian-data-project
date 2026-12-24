@@ -75,7 +75,7 @@ export function StatesOpening({ summary, gsdp }: { summary: StatesSummary; gsdp:
   return (
     <StoryOpening
       domain="states" title="India's Federal Mosaic" year={summary.year}
-      figure={summary.nationalGsdpTotal ? `₹${summary.nationalGsdpTotal} lakh crore` : '—'} figureKey="summary.nationalGsdpTotal"
+      figure={summary.nationalGsdpTotal ? `₹${summary.nationalGsdpTotal} lakh\u00a0crore` : '—'} figureKey="summary.nationalGsdpTotal"
       caption="combined state GDP" lede="One Constitution. 36 wildly unequal economies."
       facts={[`${summary.topGsdpState} leads`, `Growth ${summary.growthRange}`]}
     >
@@ -99,7 +99,7 @@ export function CensusOpening({ summary, demographics }: { summary: CensusSummar
       figure={formatCount(summary.totalPopulation)} figureKey="summary.totalPopulation"
       caption="people call India home"
       lede="The world's most populous nation. And the demographic window for converting that scale into prosperity is open — but not for long."
-      facts={[`Growth ${summary.populationGrowthRate.toFixed(1)}%`, `Literacy ${summary.literacyRate.toFixed(0)}%`, `Sex ratio ${summary.sexRatio} per 1,000 males`]}
+      facts={[`Growth ${summary.populationGrowthRate.toFixed(1)}%`, `Literacy ${summary.literacyRate.toFixed(0)}% (Census 2011)`, `Sex ratio ${summary.sexRatio} per 1,000 males`]}
     >
       <p className="opening-ask">If India were 100 people</p>
       <DotGrid

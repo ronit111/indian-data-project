@@ -78,7 +78,7 @@ export default function HealthcarePage() {
       {spending && <OutOfPocketSection data={spending} />}
 
       <NarrativeBridge
-        text="When the government doesn't pay, families do. 44 paise of every health rupee comes from patients' own pockets. One medical emergency can push a family into poverty. But the story is not all deficit. When India commits resources and political will, the results are extraordinary."
+        text="When the government doesn't pay, families do. One medical emergency can push a family into poverty. But the story is not all deficit. When India commits resources and political will, the results are extraordinary."
       />
 
       {disease && <ImmunizationSection data={disease} />}

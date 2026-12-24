@@ -74,7 +74,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       about: 'Population structure, literacy, health outcomes, urbanization, and vital statistics across 36 states and UTs.',
       figures: [
         { value: v(census, (d) => formatCount(d.totalPopulation)), label: 'people' },
-        { value: v(census, (d) => `${d.literacyRate}%`), label: 'Literacy rate' },
+        { value: v(census, (d) => `${d.literacyRate}%`), label: 'Literacy rate, 2011' },
         { value: v(census, (d) => `${d.sexRatio}`), label: 'Sex ratio' },
       ],
     },

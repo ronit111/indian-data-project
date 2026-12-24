@@ -85,7 +85,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         {data.states.length > 0 && (
           <div className="mb-10">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Women’s and men’s literacy by state, 15 widest gaps, Census 2011
+              Women’s and men’s literacy by state, 15 widest gaps, Census 2011. Gaps are worked out before rounding.
             </p>
             <ChartActionsWrapper registryKey="census/literacy" data={data}>
               <PairedDots

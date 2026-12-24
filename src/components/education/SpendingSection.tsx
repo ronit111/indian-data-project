@@ -48,7 +48,7 @@ export function SpendingSection({ data }: SpendingSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          Spending vs. the world
+          Spending against the 6% target
         </h2>
 
         <p

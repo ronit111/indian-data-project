@@ -95,7 +95,7 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
         {stateBarItems.length > 0 && (
           <div className="mt-10">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Hospital beds per lakh population (top 15 states)
+              Government hospital beds per lakh people, 15 highest states (National Health Profile 2022). 100 per lakh is 1 per 1,000.
             </p>
             <ChartActionsWrapper registryKey="healthcare/infrastructure" data={data}>
               <HorizontalBarChart

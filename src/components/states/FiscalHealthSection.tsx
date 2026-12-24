@@ -28,8 +28,9 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
         label: s.name,
         x: s.fiscalDeficitPctGsdp,
         y: s.debtToGsdp,
+        nameFirst: s.id === 'PB',
         color: s.fiscalDeficitPctGsdp < 0 ? 'var(--cyan)' : 'var(--saffron)',
-        annotation: topStressed.has(s.id) || s.fiscalDeficitPctGsdp < 0
+        annotation: topStressed.has(s.id) || s.id === 'PB' || s.fiscalDeficitPctGsdp < 0
           ? s.name
           : undefined,
       }));

@@ -39,7 +39,7 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
   const stateBarItems: BarItem[] = useMemo(() => {
     return [...data.stateImmunization]
       .filter((s) => s.fullImmunization > 0)
-      .sort((a, b) => b.fullImmunization - a.fullImmunization)
+      .sort((a, b) => a.fullImmunization - b.fullImmunization)
       .slice(0, 15)
       .map((s) => ({
         id: s.id,
@@ -62,7 +62,7 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          DPT (Diphtheria, Pertussis, Tetanus) and measles vaccination coverage now exceed 90% nationally. But state-level variation remains wide — some states lag by 20 percentage points.
+          DPT (Diphtheria, Pertussis, Tetanus) and measles vaccination coverage now exceed 90% nationally. But state-level variation remains wide — {stateBarItems[0] ? `in ${stateBarItems[0].label}, ${stateBarItems[0].value.toFixed(0)}% of young children are fully immunized` : 'some states lag far behind'}.
         </p>
         </div>
         <div className="story-body">
@@ -86,7 +86,7 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
         {stateBarItems.length > 0 && (
           <div className="mt-10">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Full immunization by state (% of children 12-23 months)
+              Full immunization, the 15 lowest states (% of children aged 12–23 months)
             </p>
             <ChartActionsWrapper registryKey="healthcare/immunization" data={data}>
               <HorizontalBarChart

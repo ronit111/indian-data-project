@@ -58,7 +58,7 @@ export default function CensusPage() {
         pills={[
           { value: '68 of 100', label: 'Indians are working-age — the dividend window peaks around 2035', sectionId: 'age' },
           { value: String(summary.sexRatio), label: `Females per 1,000 males — ${1000 - summary.sexRatio} are "missing"`, sectionId: 'health' },
-          { value: '1 in 4', label: "Indians who can't read or write", sectionId: 'literacy' },
+          { value: '1 in 4', label: "Indians aged 7 and over couldn't read or write at the 2011 Census", sectionId: 'literacy' },
           { value: `${summary.populationGrowthRate}%`, label: 'Population growth — less than half the 2000 rate', sectionId: 'population' },
         ]}
       />}

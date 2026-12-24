@@ -55,21 +55,39 @@ export function DotStrip({
   // Name the highlighted places and the ends, on up to three lines so the names don't touch
   const named = useMemo(() => {
     const order = [...highlightIds.slice(0, 3).map((id) => dots.find((p) => p.d.id === id)), dots[dots.length - 1], dots[0], ...(width < NARROW ? [] : highlightIds.slice(3)).map((id) => dots.find((p) => p.d.id === id))].filter((p) => p !== undefined);
-    const taken: [number, number][][] = [[], [], []];
-    const out: { x: number; from: number; dy: number; text: string; row: number }[] = [];
-    for (const p of order) {
-      const text = p.d.label;
-      const w = textWidth(text, TICK, 600);
-      const tx = Math.min(Math.max(p.cx, w / 2), width - w / 2);
-      const span: [number, number] = [tx - w / 2 - 8, tx + w / 2 + 8];
-      if (out.some((o) => o.text === text)) continue;
-      const row = taken.findIndex((spans) => spans.every(([a, b]) => span[0] >= b || span[1] <= a));
-      if (row < 0) continue;
-      taken[row].push(span);
-      out.push({ x: tx, from: p.cx, dy: p.dy, text, row });
+    const places = order.filter((p, i) => order.findIndex((o) => o.d.id === p.d.id) === i);
+    // A name sits over its dot, or to one side of its line. It may not touch another name, another
+    // name's line on the way down, or the reference line. Try every arrangement, and leave out a name only when it fits in none.
+    const refX = referenceLine ? x(referenceLine.value) : null;
+    const spots = places.map((p) => {
+      const w = textWidth(p.d.label, TICK, 600);
+      const starts = [p.cx - w / 2, p.cx - w, p.cx - 1, ...(refX === null ? [] : [refX + 5, refX - 5 - w])];
+      return [0, 1, 2].flatMap((row) => starts
+        .map((at) => Math.min(Math.max(at, 0), width - w))
+        .filter((a) => a <= p.cx + 14 && a + w >= p.cx - 14 && (refX === null || refX < a - 4 || refX > a + w + 4))
+        .map((a) => ({ x: a + w / 2, a, b: a + w, from: p.cx, dy: p.dy, text: p.d.label, row })));
+    });
+    type Spot = (typeof spots)[number][number];
+    const clash = (m: Spot, n: Spot) => m.row === n.row
+      ? m.a < n.b + 10 && n.a < m.b + 10
+      : m.row > n.row ? m.from > n.a - 2 && m.from < n.b + 2 : n.from > m.a - 2 && n.from < m.b + 2;
+    const fit = (list: Spot[][], done: Spot[]): Spot[] | null => {
+      if (done.length === list.length) return done;
+      for (const s of list[done.length]) {
+        if (done.some((d) => clash(d, s))) continue;
+        const all = fit(list, [...done, s]);
+        if (all) return all;
+      }
+      return null;
+    };
+    let kept: Spot[][] = [];
+    let out: Spot[] = [];
+    for (const s of spots) {
+      const all = fit([...kept, s], []);
+      if (all) { kept = [...kept, s]; out = all; }
     }
     return out;
-  }, [dots, highlightIds, width]);
+  }, [dots, highlightIds, width, referenceLine, x]);
 
   const lines = 1 + Math.max(0, ...named.map((n) => n.row));
   const top = (referenceLine ? 24 : 4) + 6 + 18 * lines;

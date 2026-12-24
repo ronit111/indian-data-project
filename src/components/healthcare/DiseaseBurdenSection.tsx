@@ -20,7 +20,7 @@ export function DiseaseBurdenSection({ data }: DiseaseBurdenSectionProps) {
     if (data.tbIncidenceTimeSeries.length >= MIN_POINTS) {
       series.push({
         id: 'tb',
-        name: 'TB Incidence (per lakh)',
+        name: 'TB cases per lakh',
         color: 'var(--rose)',
         data: data.tbIncidenceTimeSeries,
       });
@@ -53,9 +53,9 @@ export function DiseaseBurdenSection({ data }: DiseaseBurdenSectionProps) {
           className="text-annotation mb-8 max-w-xl"
         >
           {hasTB && hasHIV
-            ? 'India has the world\'s highest TB (tuberculosis) burden — over 2.6 million cases per year (WHO, 2023). Meanwhile, lifestyle diseases — diabetes, heart disease, cancer — are rising as the population ages and urbanizes. These can\'t be caught from someone else, but they now cause more deaths than infections.'
+            ? 'India has the world\'s highest TB (tuberculosis) burden — over 26 lakh cases per year (WHO, 2023). Meanwhile, lifestyle diseases — diabetes, heart disease, cancer — are rising as the population ages and urbanizes. These can\'t be caught from someone else, but they now cause more deaths than infections.'
             : hasTB
-              ? 'India has the world\'s highest TB (tuberculosis) burden — over 2.6 million cases per year (WHO, 2023). Tuberculosis remains the leading infectious disease killer despite decades of public health campaigns.'
+              ? 'India has the world\'s highest TB (tuberculosis) burden — over 26 lakh cases per year (WHO, 2023). Tuberculosis remains the leading infectious disease killer despite decades of public health campaigns.'
               : 'Lifestyle diseases — diabetes, heart disease, cancer — are rising as the population ages and urbanizes. Unlike infections, these can\'t be caught from someone else, but they now cause more deaths.'}
         </p>
         </div>
@@ -64,13 +64,13 @@ export function DiseaseBurdenSection({ data }: DiseaseBurdenSectionProps) {
         {diseaseSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Disease burden trends
+              New TB cases each year, per lakh people
             </p>
             <ChartActionsWrapper registryKey="healthcare/disease" data={data}>
               <LineChart
               series={diseaseSeries}
               isVisible={isVisible}
-              formatValue={(v) => v.toFixed(1)}
+              formatValue={(v) => v.toFixed(0)}
               unit=""
             />
             </ChartActionsWrapper>

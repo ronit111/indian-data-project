@@ -89,7 +89,7 @@ export default function RBIPage() {
 
       {/* 05 The war chest — forex reserves as insurance */}
       <NarrativeBridge
-        text="Domestic credit runs on domestic policy. But India trades with the world and the world can turn hostile. In 1991, India ran out of foreign currency and had to pledge its gold to the Bank of England. That humiliation built the institutional reflex that now stockpiles over $600 billion in reserves as a shield."
+        text="Domestic credit runs on domestic policy. But India trades with the world, and the world can turn hostile. Over $600 billion in reserves now stands as a shield."
       />
 
       {forex && <ForexSection data={forex} />}

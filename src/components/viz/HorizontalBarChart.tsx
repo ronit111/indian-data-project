@@ -23,6 +23,8 @@ interface HorizontalBarChartProps {
   target?: { value: number; label: string; color: string };
   /** Values are shares of 100: draw each bar inside its full track, so 54% looks like 54% */
   whole?: boolean;
+  /** Longest value on the scale, when two charts side by side must share one */
+  scaleMax?: number;
   isVisible: boolean;
   formatValue?: (v: number) => string;
   unit?: string;
@@ -45,7 +47,7 @@ const LINE_H = 17;
  * bar gets the full width. Labels wrap to a second line and are never cut to fit.
  */
 export function HorizontalBarChart({
-  items, target, whole = false, isVisible, formatValue = (v) => `${v}`, unit = '%',
+  items, target, whole = false, scaleMax = 0, isVisible, formatValue = (v) => `${v}`, unit = '%',
   showSecondary = false, secondaryLabel, primaryLabel, ariaLabel, onSelect, canSelect = () => true,
 }: HorizontalBarChartProps) {
   const [ref, width] = useChartWidth();
@@ -55,7 +57,7 @@ export function HorizontalBarChart({
 
   const values = items.flatMap((i) => (showSecondary && i.secondaryValue !== undefined ? [i.value, i.secondaryValue] : [i.value]));
   const min = Math.min(0, ...values);
-  const max = whole ? 100 : Math.max(0, ...values, target?.value ?? 0);
+  const max = whole ? 100 : Math.max(0, scaleMax, ...values, target?.value ?? 0);
   const diverging = min < 0;
 
   const valueW = Math.ceil(Math.max(0, ...values.map((v) => textWidth(show(v), LABEL, 700)))) + 10;

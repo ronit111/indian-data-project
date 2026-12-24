@@ -38,7 +38,7 @@ export const waterCrisis: TopicDef = {
     {
       id: 'water-stress',
       sectionNumber: 1,
-      title: 'Water Stress Map',
+      title: 'Water stress by state',
       annotation: 'India is classified as "water-stressed" — per capita availability has dropped from 5,177 cubic meters in 1951 to below 1,500 today. By 2030, demand is projected to outstrip supply in many basins.',
       domains: ['environment', 'census'],
       sources: ['CWC', 'CGWB'],
@@ -65,14 +65,13 @@ export const waterCrisis: TopicDef = {
         extractData: (bag) => {
           const d = water(bag);
           if (!d?.groundwaterStage?.length) return null;
-          const critical = d.groundwaterStage.filter(s => s.stagePct > 100).length;
-          const overExploited = d.groundwaterStage.filter(s => s.stagePct > 70).length;
-          const safe = d.groundwaterStage.filter(s => s.stagePct < 40).length;
+          // The Central Ground Water Board's own classes, so every state is in exactly one
+          const count = (from: number, to: number) => d.groundwaterStage.filter((s) => s.stagePct > from && s.stagePct <= to).length;
           return [
-            { label: 'Over-Exploited', value: `${critical} states`, accent: 'var(--crimson-light)' },
-            { label: 'Stressed (>70%)', value: `${overExploited} states`, accent: 'var(--saffron)' },
-            { label: 'Safe (<40%)', value: `${safe} states`, accent: 'var(--emerald)' },
-            { label: 'Total Tracked', value: `${d.groundwaterStage.length}`, accent: 'var(--cyan)' },
+            { label: 'Over-exploited: more than 100% of the yearly recharge pumped out', value: `${count(100, Infinity)} states` },
+            { label: 'Critical: 90–100%', value: `${count(90, 100)} states` },
+            { label: 'Semi-critical: 70–90%', value: `${count(70, 90)} states` },
+            { label: 'Safe: up to 70%', value: `${count(-1, 70)} states` },
           ];
         },
       }],

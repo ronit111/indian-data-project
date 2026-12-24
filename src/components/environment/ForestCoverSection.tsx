@@ -60,6 +60,9 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
       }));
   }, [data]);
 
+  // One scale for both lists, so a bar's length means the same in each
+  const largest = Math.max(0, ...topGainers.map((s) => s.value), ...topLosers.map((s) => s.value));
+
   return (
     <section ref={ref} id="forest-cover" className="composition">
       <div className="story-section">
@@ -90,11 +93,11 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                 formatValue={(v) => `${v.toFixed(1)}%`}
                 unit=""
               />
+              <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
+                This line reads higher than the Forest Survey&rsquo;s 21.76% mainly because it divides by land area alone.
+                The survey divides by India&rsquo;s whole area, rivers and lakes included.
+              </p>
             </ChartActionsWrapper>
-            <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
-              This line reads higher than the Forest Survey&rsquo;s 21.76% mainly because it divides by land area alone.
-              The survey divides by India&rsquo;s whole area, rivers and lakes included.
-            </p>
           </div>
         )}
 
@@ -122,8 +125,9 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                       </p>
                       <HorizontalBarChart
                         items={topGainers}
+                        scaleMax={largest}
                         isVisible={isVisible}
-                        formatValue={(v) => `+${v} km²`}
+                        formatValue={(v) => `+${v.toFixed(0)} km²`}
                         unit=""
                       />
                     </div>
@@ -135,8 +139,9 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                       </p>
                       <HorizontalBarChart
                         items={topLosers}
+                        scaleMax={largest}
                         isVisible={isVisible}
-                        formatValue={(v) => `−${v} km²`}
+                        formatValue={(v) => `−${v.toFixed(0)} km²`}
                         unit=""
                       />
                     </div>

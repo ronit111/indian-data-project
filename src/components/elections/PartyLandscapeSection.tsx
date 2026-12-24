@@ -88,7 +88,7 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
         <div className="fact-row">
           <p><strong>Congress Era</strong><span>1957–1984. Single-party dominance. INC averaged 325 seats across 7 elections.</span></p>
           <p><strong>Coalition Era</strong><span>1989–2009. No single party crossed 240 seats. Regional parties held the balance.</span></p>
-          <p><strong>BJP Era</strong><span>2014–2024. BJP won 282 (2014), 303 (2019), and 240 (2024). First time below majority in a decade.</span></p>
+          <p><strong>BJP Era</strong><span>2014–2024. BJP won 282 (2014), 303 (2019), and 240 (2024).</span></p>
         </div>
 
         <p className="source-attribution">

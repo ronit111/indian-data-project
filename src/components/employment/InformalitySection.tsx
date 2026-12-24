@@ -45,11 +45,12 @@ export function InformalitySection({ data }: InformalitySectionProps) {
         {barItems.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Employment by Sector (% share)
+              Where people work, share of all workers (PLFS). The chart above uses the ILO’s estimates, so its farm share differs slightly.
             </p>
             <ChartActionsWrapper registryKey="employment/informality" data={data}>
               <HorizontalBarChart
               items={barItems}
+              whole
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""

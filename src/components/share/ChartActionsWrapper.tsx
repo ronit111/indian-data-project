@@ -18,6 +18,8 @@ interface ChartActionsWrapperProps {
   data: unknown;
   /** Set false when the page already renders this chart's data table itself */
   srTable?: boolean;
+  /** False where the chart fills a fixed stage and a line under it would land on the drawing */
+  phoneShare?: boolean;
   children: ReactNode;
 }
 
@@ -42,7 +44,7 @@ function scheduleSrTableElection(registryKey: string) {
   });
 }
 
-export function ChartActionsWrapper({ registryKey, data, srTable = true, children }: ChartActionsWrapperProps) {
+export function ChartActionsWrapper({ registryKey, data, srTable = true, phoneShare = true, children }: ChartActionsWrapperProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [hovered, setHovered] = useState(false);
@@ -185,7 +187,7 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
       </div>
 
       {/* Phones: a quiet line of its own under the chart, so it never covers a mark, a source or a link */}
-      <div className="md:hidden flex justify-end -mr-3">
+      {phoneShare && <div className="md:hidden flex justify-end -mr-3">
         <button
           onClick={handleMobileShare}
           className="flex items-center gap-2 p-3 text-xs cursor-pointer"
@@ -199,7 +201,7 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
           </svg>
           Share
         </button>
-      </div>
+      </div>}
 
       {/* Mobile bottom sheet */}
       {sheetOpen && (

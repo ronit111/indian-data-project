@@ -85,7 +85,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <p
           className="text-annotation mt-8 max-w-xl"
         >
-          Conviction rates in the UK and Japan exceed 70%. India is expanding fast-track courts, e-FIRs, and virtual hearings — but with just {data.trialDuration.judgesPerMillion} judges per million citizens (global average: ~50), the system needs fundamental expansion, not efficiency tweaks.
+          Conviction rates in the UK and Japan exceed 70%. India is expanding fast-track courts, e-FIRs, and virtual hearings.
         </p>
 
         <p

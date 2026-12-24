@@ -98,7 +98,7 @@ export function LiteracyEmbed({ data }: { data: LiteracyData }) {
         />
         {literacySpikeNote(data) && <p className="chart-note">{literacySpikeNote(data)}</p>}
       </Panel>
-      <Panel caption="Women’s and men’s literacy by state, Census 2011, widest gap first">
+      <Panel caption="Women’s and men’s literacy by state, Census 2011, widest gap first. Gaps are worked out before rounding.">
         <PairedDots
           items={[...states].sort((a, b) => b.genderGap - a.genderGap).map((s) => ({ id: s.id, label: s.name, from: s.femaleRate, to: s.maleRate }))}
           fromLabel="Women" toLabel="Men" fromColor="var(--violet)" toColor="var(--blue)"

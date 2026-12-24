@@ -57,6 +57,9 @@ function toBarItems(raw: Array<{ name?: string; label?: string; value: number }>
   });
 }
 
+/** At most one decimal, or two for small numbers, with Indian commas */
+const number = (v: number) => v.toLocaleString('en-IN', { maximumFractionDigits: Math.abs(v) < 5 ? 2 : 1 });
+
 // ─── Main Renderer ──────────────────────────────────────────────────
 
 export function TopicChartRenderer({ chart, bag }: TopicChartRendererProps) {
@@ -92,6 +95,7 @@ export function TopicChartRenderer({ chart, bag }: TopicChartRendererProps) {
           <LineChart
             series={toLineSeries(data as RawSeriesItem[])}
             isVisible={isVisible}
+            formatValue={number}
             unit={chart.unit}
           />
         </div>
@@ -106,6 +110,7 @@ export function TopicChartRenderer({ chart, bag }: TopicChartRendererProps) {
               data: s.data.map((p) => ({ year: p.year, value: p.value })),
             }))}
             isVisible={isVisible}
+            formatValue={number}
             unit={chart.unit}
           />
         </div>
@@ -117,6 +122,8 @@ export function TopicChartRenderer({ chart, bag }: TopicChartRendererProps) {
           <HorizontalBarChart
             items={toBarItems(data as Array<{ name: string; value: number }>)}
             isVisible={isVisible}
+            formatValue={number}
+            whole={chart.whole}
             unit={chart.unit ?? ''}
           />
         </div>
