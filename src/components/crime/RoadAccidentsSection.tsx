@@ -96,6 +96,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
             <HorizontalBarChart
               items={causesBars.map((b) => ({ ...b, color: 'var(--crimson)' }))}
+              whole
               isVisible={isVisible}
               formatValue={(v) => `${v}%`}
               unit=""

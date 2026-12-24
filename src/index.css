@@ -6,6 +6,8 @@
 /* ─── Design Tokens (IIB-Inspired) ─────────────────────────────── */
 /* :root is fine outside layers — it only sets custom properties */
 :root {
+  /* Where a tapped value sits on a phone: just above the tab bar. Embeds have no bar. */
+  --tap-value-bottom: calc(69px + env(safe-area-inset-bottom));
   /* Typography */
   --font-display: 'Anek Story', 'Source Sans 3 Variable', system-ui, sans-serif;
   --font-body: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, -apple-system, sans-serif;

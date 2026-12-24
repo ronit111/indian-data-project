@@ -3,6 +3,7 @@
  * draw the same charts with every state that has data. Everything else reuses the page's section.
  */
 import { formatCount, formatLakhCroreShort as lakhCrore } from '../../lib/format.ts';
+import { literacySpikeNote } from '../../lib/literacyNote.ts';
 import type { ReactNode } from 'react';
 import { PairedDots } from '../viz/PairedDots.tsx';
 import { LineChart } from '../viz/LineChart.tsx';
@@ -12,7 +13,7 @@ import { GenericChoropleth } from '../viz/GenericChoropleth.tsx';
 import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
 import type {
   CrimeIndicatorsData, DiseaseData, EnrollmentData, GSDPData, InfrastructureData, LiteracyData,
-  ParticipationData, QualityData, RevenueData, RoadAccidentData, UnemploymentData,
+  QualityData, RevenueData, RoadAccidentData, UnemploymentData,
 } from '../../lib/data/schema.ts';
 
 function Panel({ caption, children }: { caption: string; children: ReactNode }) {
@@ -95,12 +96,13 @@ export function LiteracyEmbed({ data }: { data: LiteracyData }) {
           ]}
           isVisible formatValue={percent} unit=""
         />
+        {literacySpikeNote(data) && <p className="chart-note">{literacySpikeNote(data)}</p>}
       </Panel>
       <Panel caption="Women’s and men’s literacy by state, Census 2011, widest gap first">
         <PairedDots
           items={[...states].sort((a, b) => b.genderGap - a.genderGap).map((s) => ({ id: s.id, label: s.name, from: s.femaleRate, to: s.maleRate }))}
           fromLabel="Women" toLabel="Men" fromColor="var(--violet)" toColor="var(--blue)"
-          formatValue={(v) => `${v.toFixed(0)}%`} gapText={(g) => `${g.toFixed(0)} pts`} isVisible
+          formatValue={percent} gapText={(g) => `${g.toFixed(1)} pts`} isVisible
           ariaLabel="Women’s and men’s literacy by state, widest gap first"
         />
       </Panel>
@@ -149,25 +151,6 @@ export function TeacherEmbed({ data }: { data: QualityData }) {
       </Panel>
       <Panel caption="Pupil-Teacher Ratio by State">
         <StateBars states={data.stateInfrastructure} value={(s) => s.ptr} color="var(--blue)" format={(v) => v.toFixed(0)} />
-      </Panel>
-    </>
-  );
-}
-
-export function LfprEmbed({ data }: { data: ParticipationData }) {
-  return (
-    <>
-      <Panel caption="Men and women in the labour force (% of those aged 15 and over, ILO estimate)">
-        <LineChart
-          series={[
-            { id: 'men', name: 'Men', color: 'var(--blue)', data: data.lfprMaleTimeSeries },
-            { id: 'women', name: 'Women', color: 'var(--rose)', data: data.lfprFemaleTimeSeries },
-          ]}
-          isVisible formatValue={percent} unit=""
-        />
-      </Panel>
-      <Panel caption="Everyone in the labour force, by state (%, PLFS), lowest first">
-        <StateBars states={data.stateLfpr} value={(s) => s.value} color="var(--amber)" format={percent} lowestFirst />
       </Panel>
     </>
   );
@@ -235,7 +218,7 @@ export function RoadAccidentsEmbed({ data }: { data: RoadAccidentData }) {
       <Panel caption="What causes fatal accidents">
         <HorizontalBarChart
           items={[...data.causes].sort((a, b) => b.pct - a.pct).map((c) => ({ id: c.id, label: c.name, value: c.pct, color: 'var(--crimson)' }))}
-          isVisible formatValue={(v) => `${v}%`} unit=""
+          whole isVisible formatValue={(v) => `${v}%`} unit=""
         />
       </Panel>
       <Panel caption="State fatality rates per lakh population">

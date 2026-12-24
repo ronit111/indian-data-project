@@ -13,7 +13,12 @@ export function DomainPanel({ panel, defaultOpen = true, isUnionTerritory = fals
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   const validMetrics = panel.metrics.filter((m) => m.value != null);
-  const topQuartileCount = validMetrics.filter((m) => m.quartile === 1).length;
+  const inQuartile = (q: number) => validMetrics.filter((m) => m.quartile === q).length;
+  const summary = [
+    `${validMetrics.length} ${validMetrics.length === 1 ? 'metric' : 'metrics'}`,
+    inQuartile(1) > 0 && `${inQuartile(1)} in the top 25%`,
+    inQuartile(4) > 0 && `${inQuartile(4)} in the bottom 25%`,
+  ].filter(Boolean).join(' · ');
 
   return (
     <div
@@ -37,8 +42,7 @@ export function DomainPanel({ panel, defaultOpen = true, isUnionTerritory = fals
               className="text-xs font-mono px-1.5 py-0.5 rounded"
               style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}
             >
-              {validMetrics.length} metrics
-              {topQuartileCount > 0 && ` · ${topQuartileCount} top 25%`}
+              {summary}
             </span>
           )}
         </div>

@@ -1,6 +1,6 @@
 /* An embed shows a story section's charts without the story around them. */
 /* The hidden tables for screen readers are wider than a phone */
-.embed-chart { overflow-x: clip; }
+.embed-chart { overflow-x: clip; --tap-value-bottom: 12px; }
 .embed-chart .composition { padding: 0; min-height: 0; background: none !important; }
 .embed-chart .story-section { display: block; max-width: none; padding: 0; }
 .embed-chart .story-head,
@@ -14,3 +14,5 @@
    Bars, dots and lines keep their size and scroll: shrunk, nobody could read them. */
 .embed-chart .state-map-svg,
 .embed-chart .chart-svg.fits-frame { max-height: max(18rem, calc(100vh - 8.5rem)); }
+.embed-chart .state-map-frame { aspect-ratio: auto; min-height: 18rem; }
+.embed-chart .state-map-svg { height: auto; }

@@ -17,6 +17,12 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
 
   const trendSeries: LineSeries[] = useMemo(() => [
     {
+      id: 'total',
+      name: 'All crimes',
+      color: 'var(--text-primary)',
+      data: data.nationalTrend.map((t) => ({ year: t.year, value: t.total })),
+    },
+    {
       id: 'ipc',
       name: 'IPC Crimes',
       color: 'var(--crimson)',
@@ -79,7 +85,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         {/* Trend chart */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Total cognizable crimes, 2014–2023 (IPC vs SLL)
+            Cognizable crimes, 2014–2023: all, and the two kinds that make them up
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
             <LineChart

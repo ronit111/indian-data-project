@@ -16,7 +16,7 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
     return [...data.stateUnemployment]
       .filter((s) => s.value > 0)
       .sort((a, b) => b.value - a.value)
-      .slice(0, 15)
+      .filter((_, i, all) => i < 14 || i === all.length - 1)
       .map((s) => ({
         id: s.id,
         label: s.name,
@@ -50,7 +50,7 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         {barItems.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              State Unemployment Rate (%, highest 15)
+              State Unemployment Rate (%): the 14 highest, and the lowest
             </p>
             <ChartActionsWrapper registryKey="employment/rural-urban" data={data}>
               <HorizontalBarChart

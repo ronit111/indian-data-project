@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
-import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
+import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -16,12 +16,12 @@ interface WomenSafetySectionProps {
 export function WomenSafetySection({ data }: WomenSafetySectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
-  const trendSeries: LineSeries[] = useMemo(() => [
+  const trendSeries: AreaSeries[] = useMemo(() => [
     {
       id: 'total',
-      name: 'Total Cases',
+      name: 'Cases per lakh women',
       color: 'var(--crimson)',
-      data: data.nationalTrend.map((t) => ({ year: t.year, value: t.total })),
+      data: data.nationalTrend.map((t) => ({ year: t.year, value: t.rate })),
     },
   ], [data]);
 
@@ -70,13 +70,13 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {/* National trend */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Crimes against women (total cases), 2014–2023
+            Reported crimes per lakh women, 2014–2023
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
-            <LineChart
+            <AreaChart
               series={trendSeries}
               isVisible={isVisible}
-              formatValue={formatCount}
+              formatValue={(v) => v.toFixed(1)}
               unit=""
             />
           </ChartActionsWrapper>

@@ -42,14 +42,15 @@ export function useTooltip<T = unknown>() {
         scrollingRef.current = false;
       }, 150);
     };
-    // Runs before the tapped mark's own handler, so a tap on another mark still shows that one
+    // A touch fires pointerover first, and the window hears it before the tapped mark does. On pointerdown
+    // this ran after the mark had shown its value, and wiped it.
     const tapElsewhere = (e: PointerEvent) => {
       if (tapped.current && e.pointerType === 'touch') setData(null);
     };
     window.addEventListener('scroll', dismiss, { passive: true, capture: true });
-    window.addEventListener('pointerdown', tapElsewhere, { capture: true });
+    window.addEventListener('pointerover', tapElsewhere, { capture: true });
     return () => {
-      window.removeEventListener('pointerdown', tapElsewhere, { capture: true });
+      window.removeEventListener('pointerover', tapElsewhere, { capture: true });
       window.removeEventListener('scroll', dismiss, { capture: true });
       clearTimeout(scrollTimer.current);
     };

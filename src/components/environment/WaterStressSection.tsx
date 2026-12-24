@@ -37,7 +37,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
       id: r.region,
       label: r.region,
       value: r.storagePct,
-      color: r.storagePct > 50 ? 'var(--teal)' : r.storagePct > 35 ? 'var(--amber)' : 'var(--negative)',
+      color: 'var(--teal)',
     }));
   }, [data]);
 

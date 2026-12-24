@@ -200,11 +200,11 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
         <ChartActions entry={entry} data={data} svgRef={svgRef} />
       </div>
 
-      {/* Mobile: share button (appears on touch, auto-hides after 3s) */}
+      {/* Mobile: share button (appears under the chart on touch, so it covers no data, and hides after 3s) */}
       {showMobileActions && (
         <button
           onClick={handleMobileShare}
-          className="absolute top-2 right-2 z-10 md:hidden p-3 rounded-lg cursor-pointer"
+          className="absolute top-full right-0 z-10 md:hidden p-3 rounded-lg cursor-pointer"
           style={{
             background: 'color-mix(in srgb, var(--bg-void) 85%, transparent)',
             backdropFilter: 'blur(8px)',

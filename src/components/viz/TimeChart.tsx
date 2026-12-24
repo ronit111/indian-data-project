@@ -22,9 +22,20 @@ export interface TimeSeries {
   unit?: string;
 }
 
+export interface TimeBand {
+  lower: number;
+  upper: number;
+  color: string;
+  label: string;
+  /** First period the band applied to. Earlier years stay clear, so nobody is judged by a rule not yet made. */
+  from?: string;
+  /** The aim inside the band, drawn as a thin line */
+  aim?: number;
+}
+
 interface TimeChartProps {
   series: TimeSeries[];
-  band?: { lower: number; upper: number; color: string; label: string };
+  band?: TimeBand;
   referenceLine?: number;
   /** Height on a wide screen. Phones get a height that suits their width. */
   height?: number;
@@ -125,6 +136,24 @@ export function TimeChart({
   const x = (year: string) => xOf.get(year) ?? 0;
   const labels = years.map(period);
   const xTicks = pickTicks(labels, xs);
+  const bandAt = band?.from ? years.findIndex((y) => y >= band.from!) : 0;
+  const bandX = bandAt > 0 ? xs[bandAt] : 0;
+  // The band's name takes the first spot no line runs through: under the band, over it, inside its foot, or the top corner
+  const bandText = band && (() => {
+    const w = textWidth(band.label, TICK);
+    const spots = [yScale(band.lower) + 17, yScale(band.upper) - 6, yScale(band.lower) - 6]
+      .filter((y) => y > TICK && y < innerH)
+      .flatMap((y) => [bandX + 6, innerW - w - 6].filter((at) => at >= 0 && at + w <= innerW).map((at) => ({ x: at, y })));
+    spots.push({ x: Math.max(0, innerW - w - 6), y: TICK + 2 });
+    const crossed = (spot: { x: number; y: number }) => left.some((s) => s.data.slice(1).some((d, i) => {
+      const [x1, y1, x2, y2] = [x(s.data[i].year), yScale(s.data[i].value), x(d.year), yScale(d.value)];
+      return Array.from({ length: 9 }, (_, k) => k / 8).some((t) => {
+        const [px, py] = [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
+        return px > spot.x - 4 && px < spot.x + w + 4 && py > spot.y - TICK - 2 && py < spot.y + 5;
+      });
+    }));
+    return spots.find((spot) => !crossed(spot)) ?? spots[0];
+  })();
   const scaleFor = (s: TimeSeries) => (s.rightAxis && y2Scale ? y2Scale : yScale);
   const placed = endLabels
     ? spreadLabels(blocks.map((b) => scaleFor(b.s)(b.last.value)), blocks.map((b) => b.h), -10, innerH + 8)
@@ -144,7 +173,9 @@ export function TimeChart({
   const reading = useReading(xs, (i) => `${labels[i]}: ${readingAt(years[i]).map((r) => (series.length > 1 ? `${r.s.name} ${r.value}` : r.value)).join(', ')}`);
   const activeYear = reading.active === null ? null : years[reading.active];
   // On a phone the values sit in fixed lines above the chart, where a finger can't cover them
-  const readYear = activeYear ?? years[years.length - 1];
+  // It opens on the latest year with the most lines measured
+  const counts = years.map((y) => readingAt(y).length);
+  const readYear = activeYear ?? years[counts.lastIndexOf(Math.max(...counts))];
   const read = new Map(readYear === undefined ? [] : readingAt(readYear).map((r) => [r.s.id, r.value]));
   const fade = (delay = 0) => ({ opacity: isVisible ? 1 : 0, transition: `opacity 500ms ease ${delay}ms` });
 
@@ -174,7 +205,8 @@ export function TimeChart({
         <g transform={`translate(${marginL}, ${top})`}>
           {band && (
             <g style={fade(200)}>
-              <rect x={0} width={innerW} y={yScale(band.upper)} height={yScale(band.lower) - yScale(band.upper)} fill={band.color} fillOpacity={0.14} />
+              <rect x={bandX} width={innerW - bandX} y={yScale(band.upper)} height={yScale(band.lower) - yScale(band.upper)} fill={band.color} fillOpacity={0.14} />
+              {band.aim !== undefined && <line x1={bandX} x2={innerW} y1={yScale(band.aim)} y2={yScale(band.aim)} stroke={band.color} />}
             </g>
           )}
           {yTicks.map((t) => (
@@ -227,8 +259,8 @@ export function TimeChart({
             );
           })}
 
-          {band && (
-            <text x={6} y={yScale(band.upper) - 6} fontSize={TICK} fontFamily={CHART_FONT} fill={band.color} stroke="var(--ground)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" style={fade(200)}>{band.label}</text>
+          {band && bandText && (
+            <text x={bandText.x} y={bandText.y} fontSize={TICK} fontFamily={CHART_FONT} fill={band.color} stroke="var(--ground)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" style={fade(200)}>{band.label}</text>
           )}
 
           {endLabels && blocks.map((b, i) => {

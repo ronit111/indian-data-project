@@ -134,7 +134,7 @@ export function SearchOverlay() {
       { type: 'page', id: 'topic-water', name: 'Water Crisis', subtitle: 'Groundwater stress, quality deficit, urban challenge', route: '/topics/water-crisis' },
       { type: 'page', id: 'home', name: 'Home', subtitle: 'Data domain portal and stories', route: '/' },
       { type: 'page', id: 'budget', name: 'Budget Story', subtitle: `Union Budget ${BUDGET_YEAR} visual narrative`, route: '/budget' },
-      { type: 'page', id: 'budget-explore', name: 'Budget Explorer', subtitle: 'Sortable table of all ministries', route: '/budget/explore' },
+      { type: 'page', id: 'budget-explore', name: 'Budget Explorer', subtitle: 'Sortable table of the main heads of spending', route: '/budget/explore' },
       { type: 'page', id: 'calculator', name: 'Tax Calculator', subtitle: 'Find where your taxes go', route: '/budget/calculator' },
       { type: 'page', id: 'budget-methodology', name: 'Budget Methodology', subtitle: 'Budget data sources and notes', route: '/budget/methodology' },
       { type: 'page', id: 'budget-glossary', name: 'Budget Glossary', subtitle: 'Budget terms in plain language', route: '/budget/glossary' },

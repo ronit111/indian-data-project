@@ -63,15 +63,14 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         {/* Conviction rate bullet */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Conviction rate — India vs reasonable benchmark
+            Of 100 trials completed in 2023, how many ended in a conviction
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
             <HorizontalBarChart
               items={[{ id: 'conviction', label: 'Conviction rate', value: data.funnel.convictionRate, color: 'var(--crimson)' }]}
-              target={{ value: 50, label: 'Benchmark 50%', color: 'var(--text-primary)' }}
               whole
               isVisible={isVisible}
-              ariaLabel={`Conviction rate ${data.funnel.convictionRate}% against a benchmark of 50%`}
+              ariaLabel={`Conviction rate ${data.funnel.convictionRate}%`}
             />
           </ChartActionsWrapper>
         </div>

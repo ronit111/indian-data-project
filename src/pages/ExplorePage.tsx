@@ -40,7 +40,7 @@ export default function ExplorePage() {
     >
       <SEOHead
         title="Budget Data Explorer — Ministry-wise Spending | Indian Data Project"
-        description={`Explore India's Union Budget ${BUDGET_YEAR} ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV.`}
+        description={`Explore India's Union Budget ${BUDGET_YEAR} ministry by ministry. Sortable data table with scheme-level detail for the main heads of spending. Export to CSV.`}
         path="/budget/explore"
         image="/og-budget.png"
         jsonLd={{
@@ -79,7 +79,7 @@ export default function ExplorePage() {
           style={{ color: 'var(--text-secondary)' }}
           variants={fadeUp}
         >
-          Every ministry and its major schemes. Open a row to see the schemes, or download the whole table.
+          The main heads of spending, and what everything else adds up to. Open a row to see its major schemes, or download the table.
         </motion.p>
       </motion.div>
 
@@ -88,7 +88,7 @@ export default function ExplorePage() {
         {expenditure && (
           <div className="fact-row">
             <p><strong>{formatLakhCrore(expenditure.total)}</strong><span>Total</span></p>
-            <p><strong>{expenditure.ministries.length}</strong><span>Expenditure heads</span></p>
+            <p><strong>{expenditure.ministries.length}</strong><span>Main heads listed</span></p>
             <p><strong>{expenditure.year}</strong><span>Year</span></p>
           </div>
         )}

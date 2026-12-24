@@ -54,7 +54,7 @@ export function DotStrip({
 
   // Name the highlighted places and the ends, on up to three lines so the names don't touch
   const named = useMemo(() => {
-    const order = [...highlightIds.slice(0, 3).map((id) => dots.find((p) => p.d.id === id)), dots[dots.length - 1], dots[0], ...highlightIds.slice(3).map((id) => dots.find((p) => p.d.id === id))].filter((p) => p !== undefined);
+    const order = [...highlightIds.slice(0, 3).map((id) => dots.find((p) => p.d.id === id)), dots[dots.length - 1], dots[0], ...(width < NARROW ? [] : highlightIds.slice(3)).map((id) => dots.find((p) => p.d.id === id))].filter((p) => p !== undefined);
     const taken: [number, number][][] = [[], [], []];
     const out: { x: number; from: number; dy: number; text: string; row: number }[] = [];
     for (const p of order) {
@@ -96,7 +96,7 @@ export function DotStrip({
         {named.map((n) => (
           <g key={n.text} style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 500ms ease 500ms' }}>
             <line x1={n.from} x2={n.from} y1={top - 4 - n.row * 18} y2={mid + n.dy - r} stroke="var(--text-muted)" />
-            <text x={n.x} y={top - 9 - n.row * 18} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--bg-void)" strokeWidth={4} paintOrder="stroke">{n.text}</text>
+            <text x={n.x} y={top - 9 - n.row * 18} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--ground)" strokeWidth={6} strokeLinejoin="round" paintOrder="stroke">{n.text}</text>
           </g>
         ))}
         {dots.map(({ cx, dy, d }) => (

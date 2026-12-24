@@ -62,7 +62,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast. Stay outside the band for three quarters and the RBI has failed its mandate. The dashed line shows how the repo rate tracks — and responds to — actual inflation. Inside the band is calm. Outside it is crisis.
+          The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast. Stay outside the band for three quarters and the RBI has failed its mandate. The target took effect in 2016, so the shaded band starts there. The dashed line is the repo rate, the RBI's main tool for getting back inside it.
         </p>
         </div>
         <div className="story-body">
@@ -75,9 +75,10 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
               lower: 2,
               upper: 6,
               color: 'var(--gold)',
-              label: 'RBI target band (2-6%)',
+              label: 'Target 4%, band 2–6%, since 2016',
+              from: '2016-17',
+              aim: 4,
             }}
-            referenceLine={4}
             isVisible={isVisible}
             formatValue={(v) => v.toFixed(1)}
             unit="%"

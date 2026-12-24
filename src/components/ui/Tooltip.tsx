@@ -11,7 +11,7 @@ interface TooltipProps {
 /**
  * Cursor-following tooltip shared by all visualizations.
  * Renders at fixed viewport position with backdrop blur.
- * On phones it sits along the bottom of the screen instead, clear of the finger and the chart.
+ * On phones it sits along the bottom of the screen instead, above the tab bar, clear of the finger and the chart.
  * Uses heuristic offsets based on known maxWidth (280px) to avoid
  * viewport overflow without DOM measurement.
  */
@@ -35,7 +35,7 @@ export function Tooltip({ content, visible, x, y }: TooltipProps) {
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.12, ease: [0.25, 1, 0.5, 1] }}
           className="pointer-events-none fixed z-50"
-          style={docked ? { left: 12, right: 12, bottom: 'max(12px, env(safe-area-inset-bottom))' } : { left: x + offsetX, top: y + offsetY }}
+          style={docked ? { left: 12, right: 12, bottom: 'var(--tap-value-bottom)' } : { left: x + offsetX, top: y + offsetY }}
         >
           <div
             className="rounded-lg px-3 py-2 shadow-2xl"

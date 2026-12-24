@@ -5,6 +5,7 @@ import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { PairedDots } from '../viz/PairedDots.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
+import { literacySpikeNote } from '../../lib/literacyNote.ts';
 import type { LiteracyData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
@@ -42,10 +43,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
   const male = data.maleTimeSeries[data.maleTimeSeries.length - 1];
   const female = data.femaleTimeSeries[data.femaleTimeSeries.length - 1];
 
-  // A year that stands well above both its neighbours is more likely the survey than the country
-  const total = data.totalTimeSeries;
-  const at = total.findIndex((p, i) => i > 0 && i < total.length - 1 && p.value - total[i - 1].value > 3 && p.value - total[i + 1].value > 3);
-  const spike = at > 0 ? { ...total[at], after: total[at + 1].value } : null;
+  const spike = literacySpikeNote(data);
 
   return (
     <section ref={ref} id="literacy" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -79,11 +77,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
                 unit=""
               />
             </ChartActionsWrapper>
-            {spike && (
-              <p className="chart-note">
-                The World Bank's series jumps to {spike.value.toFixed(1)}% in {spike.year}, then drops to {spike.after.toFixed(1)}%. Treat that one year with care.
-              </p>
-            )}
+            {spike && <p className="chart-note">{spike}</p>}
           </div>
         )}
 
@@ -97,7 +91,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
               <PairedDots
                 items={[...data.states].sort((a, b) => b.genderGap - a.genderGap).slice(0, 15).map((s) => ({ id: s.id, label: s.name, from: s.femaleRate, to: s.maleRate }))}
                 fromLabel="Women" toLabel="Men" fromColor="var(--violet)" toColor="var(--blue)"
-                formatValue={(v) => `${v.toFixed(0)}%`} gapText={(g) => `${g.toFixed(0)} pts`} isVisible={isVisible}
+                formatValue={(v) => `${v.toFixed(1)}%`} gapText={(g) => `${g.toFixed(1)} pts`} isVisible={isVisible}
                 ariaLabel="Women’s and men’s literacy in the 15 states with the widest gaps"
               />
             </ChartActionsWrapper>

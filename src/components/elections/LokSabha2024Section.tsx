@@ -78,8 +78,7 @@ export function LokSabha2024Section({ data }: LokSabha2024SectionProps) {
   // Top parties for bar chart
   const partyBarItems: BarItem[] = useMemo(() => {
     return data.parties2024
-      .filter((p) => p.seats >= 3)
-      .slice(0, 15)
+      .filter((p) => p.seats >= 3 && p.party !== 'OTH')
       .map((p) => ({
         id: p.party,
         label: p.party,
@@ -119,12 +118,6 @@ export function LokSabha2024Section({ data }: LokSabha2024SectionProps) {
           <ChartActionsWrapper registryKey="elections/lok-sabha-2024" data={data}>
             <ParliamentHemicycle parties={data.parties2024} majority={majorityMark} />
           </ChartActionsWrapper>
-        </div>
-
-        <div className="fact-row">
-          <p><strong>{NDA}</strong><span>NDA (BJP + allies)</span></p>
-          <p><strong>{indiaAlliance}</strong><span>INDIA (INC + allies)</span></p>
-          <p><strong>{majorityMark}</strong><span>Majority mark</span></p>
         </div>
 
         {/* Party-wise bar chart */}

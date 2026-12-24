@@ -70,7 +70,8 @@ export function InflationSection({ inflation }: InflationSectionProps) {
               lower: inflation.targetBand.lower,
               upper: inflation.targetBand.upper,
               color: 'var(--cyan)',
-              label: 'RBI target (2-6%)',
+              label: 'RBI target 2–6%, since 2016',
+              from: '2016-17',
             }}
             isVisible={isVisible}
             formatValue={(v) => v.toFixed(1)}

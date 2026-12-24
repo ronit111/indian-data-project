@@ -59,6 +59,13 @@ export function GrowthSection({ data }: GrowthSectionProps) {
         </div>
         <div className="story-body">
 
+        <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
+          Growth in state output, 2022-23 (%)
+        </p>
+        <ul className="chart-key">
+          <li><span className="chart-key-dot" style={{ background: 'var(--blue)' }} />Bihar, Uttar Pradesh and Jharkhand: large, low-income states</li>
+          <li><span className="chart-key-dot" style={{ background: 'var(--emerald)' }} />Every other state</li>
+        </ul>
         <ChartActionsWrapper registryKey="states/growth" data={data}>
           <DotStrip
             data={dots}
