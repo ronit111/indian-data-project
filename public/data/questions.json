@@ -107,7 +107,7 @@
     "id": "economy-growth-rate",
     "domain": "economy",
     "question": "How fast is India's economy growing?",
-    "answer": "India's GDP grew at 6.5% in the latest year, with 7.4% projected next year.",
+    "answer": "India's GDP grew 6.5% in 2024-25. The January 2026 estimate for 2025-26 was 7.4%.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -115,7 +115,7 @@
     "id": "economy-prices-rising",
     "domain": "economy",
     "question": "Why are prices going up?",
-    "answer": "CPI inflation is at 4.0% — food prices and supply shocks are key drivers.",
+    "answer": "CPI inflation averaged 2.1% in 2025-26. Food prices drive most of the swings.",
     "sectionId": "inflation",
     "route": "/economy#inflation"
   },
@@ -139,7 +139,7 @@
     "id": "economy-cad",
     "domain": "economy",
     "question": "What is current account deficit?",
-    "answer": "India imports more than it exports — the gap (CAD) is -0.8% of GDP currently.",
+    "answer": "India imports more than it exports — the gap (CAD) is -0.6% of GDP currently.",
     "sectionId": "external",
     "route": "/economy#external"
   },
@@ -155,7 +155,7 @@
     "id": "economy-inflation-control",
     "domain": "economy",
     "question": "Is inflation under control right now?",
-    "answer": "CPI inflation is at 4.0%, within RBI's target band of 2-6%.",
+    "answer": "CPI inflation averaged 2.1% in 2025-26, just inside RBI's target band of 2-6%.",
     "sectionId": "inflation",
     "route": "/economy#inflation"
   },
@@ -163,7 +163,7 @@
     "id": "economy-trade",
     "domain": "economy",
     "question": "How much does India import and export?",
-    "answer": "India runs a trade deficit — imports exceed exports, contributing to -0.8% CAD.",
+    "answer": "India runs a trade deficit — imports exceed exports, contributing to a current account deficit of 0.6% of GDP in 2025-26.",
     "sectionId": "external",
     "route": "/economy#external"
   },
@@ -171,7 +171,7 @@
     "id": "economy-agriculture-gdp",
     "domain": "economy",
     "question": "What percentage of GDP comes from agriculture?",
-    "answer": "Agriculture contributes about 17% of GVA but employs over 43% of workers.",
+    "answer": "Agriculture contributes about 15% of GVA but employs about 42% of workers.",
     "sectionId": "sectors",
     "route": "/economy#sectors"
   },
@@ -187,7 +187,7 @@
     "id": "economy-tomatoes",
     "domain": "economy",
     "question": "Why are tomatoes and onions so expensive?",
-    "answer": "Food inflation spikes are driven by supply shocks — overall CPI is 4.0%.",
+    "answer": "Food inflation spikes come from supply shocks. Food prices rose 6.7% in 2024-25, against 4.6% overall.",
     "sectionId": "inflation",
     "route": "/economy#inflation"
   },
@@ -195,7 +195,7 @@
     "id": "economy-survey-future",
     "domain": "economy",
     "question": "What does the Economic Survey say about India's future?",
-    "answer": "The 2025-26 Survey projects 7.4% growth driven by services and investment.",
+    "answer": "The first official estimate for 2025-26 was 7.4% growth, led by services and investment.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -211,7 +211,7 @@
     "id": "rbi-repo-rate",
     "domain": "rbi",
     "question": "What is the current repo rate?",
-    "answer": "The RBI repo rate is 5.25% with a neutral monetary policy stance.",
+    "answer": "The RBI repo rate is 6.00%, raised from 5.50% on 4 December 2026.",
     "sectionId": "monetary-policy",
     "route": "/rbi#monetary-policy"
   },
@@ -243,7 +243,7 @@
     "id": "rbi-forex",
     "domain": "rbi",
     "question": "How much foreign reserves does India have?",
-    "answer": "India holds $643 billion in forex reserves, covering months of imports.",
+    "answer": "India held $691 billion in forex reserves at the end of March 2026, against $668 billion a year earlier.",
     "sectionId": "forex",
     "route": "/rbi#forex"
   },
@@ -419,7 +419,7 @@
     "id": "census-population",
     "domain": "census",
     "question": "What is India's current population?",
-    "answer": "India's population is approximately 1.45 billion, the world's most populous country.",
+    "answer": "India's population is approximately 1.46 billion, the world's most populous country.",
     "sectionId": "population",
     "route": "/census#population"
   },
@@ -451,7 +451,7 @@
     "id": "census-urban-rural",
     "domain": "census",
     "question": "How many people live in cities vs villages?",
-    "answer": "35.4% of India is urban — urbanization is accelerating every decade.",
+    "answer": "35.7% of India is urban — urbanization is accelerating every decade.",
     "sectionId": "urbanization",
     "route": "/census#urbanization"
   },
@@ -467,7 +467,7 @@
     "id": "census-top-literacy",
     "domain": "census",
     "question": "Which state has the highest literacy rate?",
-    "answer": "Kerala leads with over 94% literacy; states like Bihar lag below 65%.",
+    "answer": "Kerala leads with about 94% literacy; states like Bihar lag below 65%.",
     "sectionId": "literacy",
     "route": "/census#literacy"
   },
@@ -515,7 +515,7 @@
     "id": "census-urbanizing-fast",
     "domain": "census",
     "question": "Is India urbanizing too fast?",
-    "answer": "At 35.4% urban, India is less urbanized than most peers — but cities are straining.",
+    "answer": "At 35.7% urban, India is less urbanized than most peers — but cities are straining.",
     "sectionId": "urbanization",
     "route": "/census#urbanization"
   },
@@ -739,7 +739,7 @@
     "id": "healthcare-bankrupt",
     "domain": "healthcare",
     "question": "Why do people go bankrupt from hospital bills?",
-    "answer": "About 45% of health spending is out-of-pocket — families bear a huge share of costs directly.",
+    "answer": "About 44% of health spending is out-of-pocket — families bear a huge share of costs directly.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -779,7 +779,7 @@
     "id": "healthcare-ayushman",
     "domain": "healthcare",
     "question": "Does Ayushman Bharat actually help?",
-    "answer": "Insurance coverage has expanded but out-of-pocket spending remains around 45%.",
+    "answer": "Insurance coverage has expanded but out-of-pocket spending remains around 44%.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -1019,7 +1019,7 @@
     "id": "elections-mp-education",
     "domain": "elections",
     "question": "What is the education level of Indian MPs?",
-    "answer": "About 30% of MPs are post-graduates, 44% graduates, and 26% have below-graduate education.",
+    "answer": "About 37% of MPs are post-graduates, 39% graduates, and 24% have below-graduate education.",
     "sectionId": "money-muscle",
     "route": "/elections#money-muscle"
   },
@@ -1139,7 +1139,7 @@
     "id": "healthcare-ayushman-eligibility",
     "domain": "healthcare",
     "question": "What is Ayushman Bharat and who qualifies?",
-    "answer": "Ayushman Bharat provides Rs 5 lakh hospitalization cover to 55 crore citizens. But outpatient costs remain uncovered.",
+    "answer": "Ayushman Bharat provides ₹5 lakh hospitalization cover to 55 crore citizens. But outpatient costs remain uncovered.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -1195,7 +1195,7 @@
     "id": "budget-gst-explained",
     "domain": "budget",
     "question": "What is GST and how does it work?",
-    "answer": "GST is an indirect tax on goods and services, replacing 17 older taxes. It applies at 5%, 12%, 18%, or 28% depending on the item.",
+    "answer": "GST is an indirect tax on goods and services, replacing 17 older taxes. Since 22 September 2025, most items are taxed at 5% or 18%, with 40% on luxury and sin goods. Many essentials are exempt.",
     "sectionId": "revenue",
     "route": "/budget#revenue"
   },
@@ -1203,7 +1203,7 @@
     "id": "healthcare-spend-per-person",
     "domain": "healthcare",
     "question": "How much does India spend on healthcare per person?",
-    "answer": "Total health spending works out to about ₹21 per citizen per day (~₹7,900/year) — and the government's share is roughly ₹8 of it. 45% comes from families' own pockets.",
+    "answer": "Total health spending works out to about ₹19 per citizen per day (~₹7,000/year) — and the government's share is roughly ₹7 of it. 44% comes from families' own pockets.",
     "sectionId": "spending",
     "route": "/healthcare#spending"
   },
@@ -1211,7 +1211,7 @@
     "id": "healthcare-out-of-pocket",
     "domain": "healthcare",
     "question": "Why do Indians pay so much out of pocket for health?",
-    "answer": "About 45% of health spending comes from patients' own pockets — among the highest in the world. Low public spending forces families to pay directly.",
+    "answer": "About 44% of health spending comes from patients' own pockets — among the highest in the world. Low public spending forces families to pay directly.",
     "sectionId": "oop",
     "route": "/healthcare#oop"
   },
@@ -1219,7 +1219,7 @@
     "id": "employment-farming-share",
     "domain": "employment",
     "question": "What percentage of Indians work in farming?",
-    "answer": "About 43% of India's workforce is in agriculture, but farming contributes only ~17% of GVA — a lot of people sharing a small pie.",
+    "answer": "About 42% of India's workforce is in agriculture, but farming contributes only ~15% of GVA — a lot of people sharing a small pie.",
     "sectionId": "sectoral",
     "route": "/employment#sectoral"
   },

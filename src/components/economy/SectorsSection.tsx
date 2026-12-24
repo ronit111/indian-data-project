@@ -40,7 +40,7 @@ export function SectorsSection({ sectors }: SectorsSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Services dominate at roughly half of GDP — strength in IT and financial services, but a vulnerability too: services employ fewer people per unit of GDP than manufacturing. Construction leads growth this year; manufacturing is gaining. The structural shift to a factory economy — the kind that created mass employment in China and Korea — hasn't happened yet.
+          Services dominate at roughly half of GDP — strength in IT and financial services, but a vulnerability too: services employ fewer people per unit of GDP than manufacturing. Services lead growth this year; manufacturing is gaining. The structural shift to a factory economy — the kind that created mass employment in China and Korea — hasn't happened yet.
         </p>
         </div>
         <div className="story-body">

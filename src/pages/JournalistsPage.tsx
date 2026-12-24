@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { getAllCharts } from '../lib/chartRegistry.ts';
+import { ALL_TOPICS } from '../lib/topicConfigs/index.ts';
+import { DATA_ENDPOINTS } from '../lib/dataEndpoints.ts';
 
 const FEATURE_CARDS = [
   {
@@ -28,7 +30,7 @@ export default function JournalistsPage() {
     <>
       <SEOHead
         title="For Journalists — Indian Data Project"
-        description="Data tools for journalists: chart gallery, story kits, embed builder, and citation generator. Free, open data from 10 government sources."
+        description="Data tools for journalists: chart gallery, story kits, embed builder, and citation generator. Free, open data from official sources."
         path="/for-journalists"
         image="/og-journalists.png"
       />
@@ -75,12 +77,12 @@ export default function JournalistsPage() {
               <QuickLink
                 to="/open-data"
                 label="Open Data API"
-                desc="Direct JSON access to all 80 endpoints"
+                desc={`Direct JSON access to all ${DATA_ENDPOINTS.length} endpoints`}
               />
               <QuickLink
                 to="/topics"
                 label="Cross-Domain Topics"
-                desc="12 thematic narratives weaving multiple datasets"
+                desc={`${ALL_TOPICS.length} thematic narratives weaving multiple datasets`}
               />
               <QuickLink
                 to="/budget"
@@ -90,7 +92,7 @@ export default function JournalistsPage() {
               <QuickLink
                 to="/elections"
                 label="Elections Data"
-                desc="Lok Sabha 1962-2024: turnout, parties, representation"
+                desc="Lok Sabha 1957-2024: turnout, parties, representation"
               />
             </div>
           </div>

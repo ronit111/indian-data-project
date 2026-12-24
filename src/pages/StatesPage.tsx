@@ -18,6 +18,9 @@ export default function StatesPage() {
   const year = useStatesStore((s) => s.selectedYear);
   const { summary, gsdp, revenue, fiscalHealth, loading, error } = useStatesData(year);
 
+  const income = (id: string) => gsdp?.states.find((s) => s.id === id)?.perCapitaNsdp ?? 0;
+  const gap = income('BR') ? Math.round(income('GA') / income('BR')) : null;
+
   if (loading) {
     return (
       <div className="page-x py-24 space-y-12">
@@ -60,7 +63,7 @@ export default function StatesPage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: `₹${formatIndianNumber(summary.averagePerCapita)}`, label: 'Average income per person — but the gap between states is 8-9x', sectionId: 'percapita' },
+          { value: `₹${formatIndianNumber(summary.averagePerCapita)}`, label: `Average income per person${gap ? ` — but Goa’s is about ${gap}x Bihar’s` : ''}`, sectionId: 'percapita' },
           { value: summary.growthRange, label: 'Growth gap: slowest to fastest state', sectionId: 'growth' },
           { value: `₹${summary.topGsdpValue}L Cr`, label: 'Maharashtra alone — more than most nations', sectionId: 'gsdp' },
           { value: `${summary.totalStatesAndUTs}`, label: 'Economies sharing one Constitution', sectionId: 'fiscal-health' },
@@ -74,7 +77,7 @@ export default function StatesPage() {
       {gsdp && <GSDPSection data={gsdp} />}
 
       <NarrativeBridge
-        text="Maybe large economies just need large populations. If poorer states were growing faster, they'd close the gap. They aren't. The mosaic is hardening, not blurring. Bihar and UP — home to 40 crore people — grow at middling rates."
+        text="Maybe large economies just need large populations. If poorer states were growing faster, they'd close the gap. The latest year is mixed: Bihar was among the fastest, UP sat at the median, and Jharkhand trailed. One good year does not close a gap this wide."
       />
 
       {gsdp && <GrowthSection data={gsdp} />}
@@ -92,7 +95,7 @@ export default function StatesPage() {
       {fiscalHealth && <FiscalHealthSection data={fiscalHealth} />}
 
       <NarrativeBridge
-        text="Output, growth, revenue, debt — all matter to economists. For a citizen, only one number matters: how much reaches me? Per capita income strips away every abstraction. A worker in Goa produces in one month what a worker in Bihar produces in eight."
+        text={`Output, growth, revenue, debt — all matter to economists. For a citizen, only one number matters: how much reaches me? Per capita income strips away every abstraction.${gap ? ` What a person in Goa produces in one month takes a person in Bihar about ${gap} months.` : ''}`}
       />
 
       {gsdp && <PerCapitaSection data={gsdp} />}

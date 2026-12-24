@@ -43,6 +43,10 @@ export default function EducationPage() {
     );
   }
 
+  const byPtr = [...(quality?.stateInfrastructure ?? [])].filter((s) => s.ptr > 0).sort((a, b) => a.ptr - b.ptr);
+  const ptrLow = byPtr[0];
+  const ptrHigh = byPtr[byPtr.length - 1];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -61,7 +65,7 @@ export default function EducationPage() {
       {summary && <KeyTakeaways
         pills={[
           { value: `${(summary.totalStudents / 10000000).toFixed(1)} Cr`, label: "Students — India solved the access problem", sectionId: 'enrollment' },
-          { value: '1 in 5', label: 'Class 3 students who can read a Class 2 textbook — the learning crisis', sectionId: 'quality' },
+          { value: '1 in 4', label: 'Class 3 students who can read a Class 2 textbook — the learning crisis', sectionId: 'quality' },
           { value: `${summary.ptrNational}:1`, label: 'Students per teacher — a root cause', sectionId: 'teacher' },
           { value: `${summary.educationSpendGDP}% of GDP`, label: 'Spent on education — vs 6% target in NEP 2020', sectionId: 'spending' },
         ]}
@@ -74,7 +78,7 @@ export default function EducationPage() {
       {enrollment && <EnrollmentSection data={enrollment} />}
 
       <NarrativeBridge
-        text="Girls now nearly match boys in secondary enrollment — a quiet revolution. But the funnel narrows sharply after primary school. Getting in is not the same as staying in."
+        text="Girls have now overtaken boys in secondary enrollment — a quiet revolution. But the funnel narrows sharply after primary school. Getting in is not the same as staying in."
       />
 
       {enrollment && <GenderSection data={enrollment} />}
@@ -88,13 +92,13 @@ export default function EducationPage() {
       {quality && <QualitySection data={quality} />}
 
       <NarrativeBridge
-        text="The teacher at the front of the classroom matters more than any policy document. The national average pupil-teacher ratio masks extremes: 8 students per teacher in Sikkim, 35 in Jharkhand."
+        text={`The teacher at the front of the classroom matters more than any policy document.${ptrLow && ptrHigh ? ` The national average pupil-teacher ratio masks extremes: ${ptrLow.ptr} students per teacher in ${ptrLow.name}, ${ptrHigh.ptr} in ${ptrHigh.name}.` : ''}`}
       />
 
-      {quality && <TeacherSection data={quality} />}
+      {quality && <TeacherSection data={quality} ptrNational={summary?.ptrNational} />}
 
       <NarrativeBridge
-        text="Teachers need support. Schools need infrastructure. Both need money. India spends 4% of GDP on education. The NEP 2020 target is 6%. That gap funds everything upstream: larger classes, fewer trained teachers, crumbling buildings."
+        text={`Teachers need support. Schools need infrastructure. Both need money.${summary ? ` India spends ${summary.educationSpendGDP}% of GDP on education.` : ''} The NEP 2020 target is 6%. That gap funds everything upstream: larger classes, fewer trained teachers, crumbling buildings.`}
       />
 
       {spending && <SpendingSection data={spending} />}

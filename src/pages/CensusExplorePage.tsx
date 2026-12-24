@@ -52,6 +52,8 @@ function formatIndicatorValue(value: number, unit: string): string {
   if (unit === 'females per 1000 males') return `${Math.round(value)}`;
   if (unit === 'children per woman') return `${value.toFixed(1)}`;
   if (unit === 'pp') return `${value.toFixed(1)}pp`;
+  // Unitless: population counts and fertility rates (1.6), so keep the decimals.
+  if (unit === '') return value.toLocaleString('en-IN');
   return Math.round(value).toLocaleString('en-IN');
 }
 

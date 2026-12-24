@@ -84,7 +84,7 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          Kerala consistently records India's highest crime rate (~1,631 per lakh in 2023, 3x the national average), yet ranks among the safest states in citizen surveys. This "paradox" is well-documented:
+          Kerala consistently records India's highest crime rate (~1,631 per lakh in 2023, 3.6x the national average), yet ranks among the safest states in citizen surveys. This "paradox" is well-documented:
         </p>
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
@@ -97,7 +97,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Compare with caution</strong> — States with low rates (Bihar at 295, UP at 452) may have higher underreporting due to fewer police stations, social barriers, and lower awareness. Crime rate alone is a poor proxy for safety.</span>
+            <span><strong>Compare with caution</strong> — States with low rates (Bihar at 277, UP at 335) may have higher underreporting due to fewer police stations, social barriers, and lower awareness. Crime rate alone is a poor proxy for safety.</span>
           </li>
         </ul>
       </>

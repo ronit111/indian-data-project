@@ -124,6 +124,9 @@ export function LiteracySection({ data }: LiteracySectionProps) {
 
   const hasTimeSeries = literacySeries.length > 0;
 
+  const male = data.maleTimeSeries[data.maleTimeSeries.length - 1];
+  const female = data.femaleTimeSeries[data.femaleTimeSeries.length - 1];
+
   return (
     <section ref={ref} id="literacy" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -137,7 +140,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Kerala's literacy rate approaches 94%, rivaling developed nations. Bihar sits near 62%. The gender gap is narrowing — from 26 percentage points in 2001 to about 14 now — but it remains the defining divide.
+          Kerala's literacy rate approaches 94%, rivaling developed nations. Bihar sits near 62%. The gender gap is narrowing — from 26 percentage points in 2001 to about {male && female ? Math.round(male.value - female.value) : ''} now — but it remains the defining divide.
         </p>
         </div>
         <div className="story-body">

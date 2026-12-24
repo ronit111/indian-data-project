@@ -24,8 +24,8 @@ export function DropoutSection({ data }: DropoutSectionProps) {
       statesWithData.reduce((sum, s) => sum + s.dropoutSecondary, 0) / statesWithData.length;
 
     return [
-      { id: 'primary-avg', label: 'Primary (avg)', value: avgPrimary, color: 'var(--blue-light)' },
-      { id: 'secondary-avg', label: 'Secondary (avg)', value: avgSecondary, color: 'var(--blue)' },
+      { id: 'primary-avg', label: 'Primary (avg of states)', value: avgPrimary, color: 'var(--blue-light)' },
+      { id: 'secondary-avg', label: 'Secondary (avg of states)', value: avgSecondary, color: 'var(--blue)' },
     ];
   }, [data]);
 

@@ -8,7 +8,7 @@ const budgetSummary = (bag: TopicDataBag) => bag['budget/summary'] as BudgetSumm
 export const democraticHealth: TopicDef = {
   id: 'democratic-health',
   title: "India's Democratic Health",
-  subtitle: 'Turnout has risen for 70 years. But nearly half of elected MPs face criminal charges, and parliament routinely underspends health and education budgets.',
+  subtitle: 'Turnout has risen since 1957. But nearly half of elected MPs face criminal charges, and parliament routinely underspends health and education budgets.',
   accent: 'var(--indigo-light)',
   contributingDomains: ['elections', 'census', 'education', 'crime', 'budget'],
   requiredData: [
@@ -41,7 +41,7 @@ export const democraticHealth: TopicDef = {
       id: 'participation-arc',
       sectionNumber: 1,
       title: 'The Participation Arc',
-      annotation: 'Voter turnout has steadily increased over 7 decades, from 48% in 1957 to a peak of 67.4% in 2019. The 2024 election saw 65.8% turnout across 96.88 crore electors.',
+      annotation: 'Voter turnout has climbed, unevenly, from 48% in 1957 to a peak of 67.4% in 2019. The 2024 election saw 65.8% turnout across 96.88 crore electors.',
       domains: ['elections'],
       sources: ['Election Commission of India'],
       charts: [{

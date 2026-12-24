@@ -62,7 +62,7 @@ export default function EmploymentPage() {
         pills={[
           { value: `${summary.selfEmployedPct}%`, label: 'Self-employed — most are subsistence, not enterprise', sectionId: 'informality' },
           { value: `${summary.youthUnemployment}%`, label: 'Youth unemployment — over 3× the national rate', sectionId: 'youth' },
-          { value: `${summary.femaleLfpr}%`, label: 'Female LFPR — lower than Bangladesh and Sri Lanka', sectionId: 'gender-gap' },
+          { value: `${summary.femaleLfpr}%`, label: 'Female LFPR — still below the global average', sectionId: 'gender-gap' },
           { value: `${summary.workforceTotal} Cr`, label: 'Workers — but most survive rather than thrive', sectionId: 'participation' },
         ]}
       />}
@@ -74,7 +74,7 @@ export default function EmploymentPage() {
       {participation && <ParticipationSection data={participation} />}
 
       <NarrativeBridge
-        text="The economy is transforming underneath people's feet. Agriculture is shrinking. Services are booming. But one line stays stubbornly flat: industry. India is skipping the manufacturing phase that powered China, South Korea, and Japan."
+        text="The economy is transforming underneath people's feet. Agriculture is shrinking. Services and industry are growing. But factories lag. India is skipping the manufacturing phase that powered China, South Korea, and Japan."
       />
 
       {sectoral && <StructuralShiftSection data={sectoral} />}

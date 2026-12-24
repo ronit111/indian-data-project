@@ -97,7 +97,7 @@ NPC_2026_PROJECTIONS = [
     {"id": "GJ", "name": "Gujarat", "population": 74343000},
     {"id": "KA", "name": "Karnataka", "population": 69074000},
     {"id": "AP", "name": "Andhra Pradesh", "population": 53740000},
-    {"id": "OD", "name": "Odisha", "population": 47221000},
+    {"id": "OD", "name": "Odisha", "population": 44699000},
     {"id": "JH", "name": "Jharkhand", "population": 41108000},
     {"id": "TS", "name": "Telangana", "population": 38665000},
     {"id": "AS", "name": "Assam", "population": 36815000},

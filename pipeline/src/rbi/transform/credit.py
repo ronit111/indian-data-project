@@ -40,7 +40,7 @@ def build_credit(
     """
     Build credit.json from World Bank credit and interest rate data.
 
-    If Handbook Table 62 data is available, it fills the lending/deposit rate
+    If Handbook Table 59 data is available, it fills the lending/deposit rate
     series that World Bank often returns empty for India.
 
     Each indicator is a nested object with series, unit, and source.
@@ -50,7 +50,7 @@ def build_credit(
     lending_series = _build_series(wb_lending_rate)
     deposit_series = _build_series(wb_deposit_rate)
 
-    # Fill lending/deposit from Handbook Table 62 if WB series are empty
+    # Fill lending/deposit from Handbook Table 59 if WB series are empty
     lending_source = "World Bank FR.INR.LEND"
     deposit_source = "World Bank FR.INR.DPST"
 
@@ -61,7 +61,7 @@ def build_credit(
                 for r in handbook_rates
                 if r.get("lendingRate") is not None
             ]
-            lending_source = "RBI Handbook Table 62 (BPLR/Base Rate/MCLR)"
+            lending_source = "RBI Handbook Table 59 (BPLR/Base Rate/MCLR)"
             logger.info(f"  lendingRate: filled from Handbook ({len(lending_series)} points)")
 
         if not deposit_series:
@@ -70,7 +70,7 @@ def build_credit(
                 for r in handbook_rates
                 if r.get("depositRate1to3") is not None
             ]
-            deposit_source = "RBI Handbook Table 62 (1-3yr Term Deposits, midpoint)"
+            deposit_source = "RBI Handbook Table 59 (1-3yr Term Deposits, midpoint)"
             logger.info(f"  depositRate: filled from Handbook ({len(deposit_series)} points)")
 
     logger.info(f"  domesticCreditPctGDP: {len(domestic_series)} data points")

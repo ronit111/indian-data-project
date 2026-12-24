@@ -1,8 +1,8 @@
 """
 Transform inflation data into the InflationData schema.
 
-For the initial build, we use annual CPI data from World Bank
-plus key data points from the Economic Survey 2025-26.
+Headline and food inflation come from src/common/rbi_cpi.py (RBI, by financial
+year). Core inflation is left empty: no full-year official series is wired in.
 
 CPI-by-category (COICOP division) data is sourced from:
 - MOSPI eSankhyiki API (api.mospi.gov.in/api/cpi/getCPIIndex) — primary,
@@ -12,10 +12,11 @@ CPI-by-category (COICOP division) data is sourced from:
   baseline before MOSPI monthly series begins.
 - Curated fallback (hardcoded) if MOSPI API is unreachable.
 
-Source: Economic Survey 2025-26 Chapter 5
 """
 
 import logging
+
+from src.common.rbi_cpi import CPI_SOURCE, cpi_series
 
 logger = logging.getLogger(__name__)
 
@@ -32,10 +33,7 @@ def build_inflation(
     wpi_data: list[dict] | None = None,
 ) -> dict:
     """
-    Build inflation.json from World Bank annual CPI data + Survey data points.
-
-    CPI data from World Bank is annual (calendar year).
-    We supplement with fiscal-year averages from the Survey where available.
+    Build inflation.json: RBI financial-year CPI, World Bank before 2012-13.
 
     Args:
         wb_cpi_data: World Bank annual CPI inflation data points.
@@ -44,55 +42,10 @@ def build_inflation(
             the MOSPI eSankhyiki API. If None, falls back to curated data.
         wpi_data: Optional WPI fiscal year data from MOSPI WPI API.
     """
-    series = []
-    for point in wb_cpi_data:
-        fiscal_year = calendar_to_fiscal(point["year"])
-        series.append({
-            "period": fiscal_year,
-            "cpiHeadline": round(point["value"], 1),
-            "cpiFood": None,
-            "cpiCore": None,
-        })
-
-    # Add Economic Survey data points that World Bank may not have yet
-    fiscal_years_present = {s["period"] for s in series}
-
-    # FY2024-25 estimate from Economic Survey: ~4.9% headline
-    # Source: Economic Survey 2025-26, Chapter 5
-    if "2024-25" not in fiscal_years_present:
-        series.append({
-            "period": "2024-25",
-            "cpiHeadline": 4.9,
-            "cpiFood": 7.5,
-            "cpiCore": 3.5,
-        })
-        logger.info("  Added FY2024-25 inflation estimate from Economic Survey")
-
-    # FY2025-26 from Economic Survey 2025-26 revised projection
-    if "2025-26" not in fiscal_years_present:
-        series.append({
-            "period": "2025-26",
-            "cpiHeadline": 4.0,
-            "cpiFood": 5.8,
-            "cpiCore": 3.2,
-        })
-        logger.info("  Added FY2025-26 inflation data from Economic Survey")
-
-    series.sort(key=lambda x: x["period"])
-
-    # Apply food/core CPI from Economic Survey where WB headline is present
-    # but food/core breakdown isn't.
-    survey_food_core = {
-        "2024-25": {"cpiFood": 7.5, "cpiCore": 3.5},
-        "2025-26": {"cpiFood": 5.8, "cpiCore": 3.2},
-    }
-    for s in series:
-        if s["period"] in survey_food_core:
-            data = survey_food_core[s["period"]]
-            if s["cpiFood"] is None:
-                s["cpiFood"] = data["cpiFood"]
-            if s["cpiCore"] is None:
-                s["cpiCore"] = data["cpiCore"]
+    series = [
+        {"period": r["year"], "cpiHeadline": r["headline"], "cpiFood": r["food"], "cpiCore": None}
+        for r in cpi_series(wb_cpi_data)
+    ]
 
     # Build CPI-by-COICOP-division data for the cost-of-living calculator.
     # Strategy: IMF data for 2014-2018, MOSPI API for 2019+, curated fallback.
@@ -100,8 +53,7 @@ def build_inflation(
     logger.info(f"  CPI by category: {len(cpi_by_category)} divisions")
 
     source_parts = [
-        "World Bank CPI (api.worldbank.org)",
-        "Economic Survey 2025-26 Ch.5",
+        CPI_SOURCE,
         "IMF CPI (db.nomics.world)",
     ]
     if mospi_cpi_by_category:

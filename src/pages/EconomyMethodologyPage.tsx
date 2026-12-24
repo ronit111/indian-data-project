@@ -80,7 +80,8 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          GDP growth rates use real GDP at constant prices (base year 2011-12). MOSPI NAS API provides
+          GDP growth rates use real GDP at constant prices (base year 2011-12). MoSPI moved to a 2022-23 base
+          in February 2026; this site still shows the 2011-12 series. MOSPI NAS API provides
           GDP/GVA at both current and constant prices, with World Bank as fallback. Calendar year data
           (e.g. CY 2024) is mapped to India's fiscal year (April-March) as FY 2024-25.
         </p>
@@ -90,9 +91,10 @@ const SECTIONS = [
         >
           <p className="text-sm font-medium mb-1" style={{ color: 'var(--cyan)' }}>Note</p>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            The 2025-26 GDP growth figure (7.4%) is an advance estimate from the Economic Survey.
-            This will be revised when actual data becomes available. Previous year figures may also be
-            revised by NSO.
+            The 2025-26 GDP growth figure (7.4%) and the sector growth rates are the First Advance
+            Estimates of January 2026. On the new 2022-23 base, MoSPI's June 2026 provisional estimate is
+            7.7%; it is not mixed in here because the earlier years use the older base. Five-year sector
+            averages cover 2021-22 to 2025-26.
           </p>
         </div>
       </>
@@ -103,8 +105,9 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          CPI inflation uses the Consumer Price Index (Combined) with base year 2012=100, published
-          by NSO. Three series are shown:
+          CPI inflation is the financial-year average of the all-India Consumer Price Index (Combined), from
+          the RBI, starting in 2012-13. Earlier years are World Bank calendar-year averages. From January
+          2026 the index uses a new 2024 base. Two series are shown:
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
@@ -114,10 +117,6 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Food CPI</strong> — food and beverages component, the most volatile</span>
-          </li>
-          <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Core CPI</strong> — excludes food and fuel, indicates underlying price pressures</span>
           </li>
         </ul>
         <p className="mt-4">
@@ -202,9 +201,8 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            Food CPI and Core CPI breakdowns are only available for FY2024-25 and FY2025-26
-            (from the Economic Survey). Earlier years show headline CPI only, sourced from
-            the World Bank. Full historical food/core series requires RBI DBIE integration.
+            Food inflation is shown from 2012-13 to 2024-25. There is no single full-year food figure for
+            2025-26, because the index changed base in January 2026.
           </span>
         </li>
         <li className="flex gap-3 items-start">

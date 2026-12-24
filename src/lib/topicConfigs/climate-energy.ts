@@ -33,7 +33,7 @@ export const climateEnergy: TopicDef = {
     { value: (bag) => { const e = envSummary(bag); return e ? `${e.coalPct}%` : '—'; }, label: 'Coal dependence', sectionId: 'energy-mix' },
   ],
 
-  narrativeBridge: 'India committed to net-zero by 2070 and 500 GW non-fossil capacity by 2030. Solar capacity has grown over 22x in a decade, but coal still generates over 70% of electricity. The transition is real but the timeline is tight.',
+  narrativeBridge: 'India committed to net-zero by 2070 and 500 GW non-fossil capacity by 2030. Solar capacity has grown nearly 22x in nine years, but coal still generates over 70% of electricity. The transition is real but the timeline is tight.',
 
   sections: [
     {
@@ -79,7 +79,7 @@ export const climateEnergy: TopicDef = {
       id: 'green-cover',
       sectionNumber: 3,
       title: 'Forest & Green Cover',
-      annotation: 'India\'s forest cover is ~25% of geographic area — the target is 33%. Northeast states lead with 70%+ cover, while western and central India lag below 15%.',
+      annotation: 'India\'s forest cover is 21.76% of geographic area (25.17% counting tree cover outside forests) — the target is 33%. Several Northeast states have over 70% cover, while Haryana, Punjab and Rajasthan are below 5%.',
       domains: ['environment'],
       sources: ['ISFR 2023 (FSI)'],
       charts: [{

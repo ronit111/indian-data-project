@@ -125,7 +125,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 **Additional automated sources**:
 - **MOSPI eSankhyiki APIs** (no auth): NAS GDP/GVA, PLFS employment, WPI inflation, Energy balance
-- **RBI Handbook XLSX scraper**: Auto-downloads Tables 19-24 (states GSDP), 62 (interest rates), 147 (forex reserves), 164 (fiscal deficit)
+- **RBI Handbook XLSX scraper**: Auto-downloads Tables 19-24 (states GSDP), 62 (interest rates), 164 (fiscal deficit)
 - **Shared MOSPI client**: `pipeline/src/common/mospi_client.py` — paginated fetcher with retry logic for all 7 MOSPI endpoints
 
 The **freshness monitor** (`data-freshness-monitor.yml`) runs monthly and creates GitHub issues for upcoming data releases and stale data.

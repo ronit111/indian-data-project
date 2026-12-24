@@ -7,13 +7,13 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          Education data draws from three tiers of authoritative sources, combining automated World Bank feeds with curated government survey data:
+          Education data draws from three authoritative sources in two tiers, combining automated World Bank feeds with curated government survey data:
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--blue)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000–2024, automated).{' '}
+              <strong style={{ color: 'var(--blue)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000–2025, automated).{' '}
               <a
                 href="https://data.worldbank.org/country/india"
                 target="_blank"
@@ -55,7 +55,7 @@ const SECTIONS = [
               >
                 asercentre.org
               </a>{' '}
-              — The Annual Status of Education Report is India's largest citizen-led household survey of children's learning levels. Tests foundational reading and arithmetic skills in rural India. Provides state-level data on reading ability, arithmetic ability, and English reading.
+              — The Annual Status of Education Report is India's largest citizen-led household survey of children's learning levels. Tests foundational reading and arithmetic skills in rural India. Provides state-level data on reading ability and arithmetic ability.
             </span>
           </li>
         </ul>
@@ -80,12 +80,12 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Tertiary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GER Tertiary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">%</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">State GER (Primary/Secondary)</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Dropout Rate (Primary/Secondary)</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
-              <tr><td className="py-2 pr-4">Primary Completion Rate</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">%</td></tr>
+              <tr><td className="py-2 pr-4">Primary Completion Rate</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
         </div>
@@ -113,8 +113,8 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">students/teacher</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">students/teacher</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2017</td><td className="py-2">students/teacher</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2018</td><td className="py-2">students/teacher</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">State PTR</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">students/teacher</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Read Std II Text (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Do Subtraction (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
@@ -147,14 +147,14 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of GDP</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of govt spending</td></tr>
-              <tr><td className="py-2 pr-4">Out-of-School Children (primary)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">number</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2022</td><td className="py-2">% of GDP</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2022</td><td className="py-2">% of govt spending</td></tr>
+              <tr><td className="py-2 pr-4">Out-of-School Children (primary)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">number</td></tr>
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
-          The NEP 2020 (National Education Policy) sets a target of 6% of GDP for education spending. India currently spends approximately 4.1%, placing it close to the global average of 4.3% but still below OECD averages of 5-6%. The spending series includes both central and state government expenditure on education.
+          The NEP 2020 (National Education Policy) sets a target of 6% of GDP for education spending. India currently spends approximately 4.1%, placing it close to the global average of about 4% but still below OECD averages of 5-6%. The spending series includes both central and state government expenditure on education.
         </p>
       </>
     ),
@@ -177,7 +177,7 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Quarterly (automated)</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Quarterly (automated)</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">UDISE+ 2024-25</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Annual (manual)</td></tr>
               <tr><td className="py-2 pr-4">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Annual (manual)</td></tr>
             </tbody>
@@ -299,7 +299,7 @@ export default function EducationMethodologyPage() {
           className="text-base max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          How we source, validate, and present education data across three tiers of government and independent survey sources. Every number traces to an authoritative publication.
+          How we source, validate, and present education data across two tiers of government and independent survey sources. Every number traces to an authoritative publication.
         </p>
       </motion.div>
 

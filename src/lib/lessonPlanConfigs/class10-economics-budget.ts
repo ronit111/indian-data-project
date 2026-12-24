@@ -33,7 +33,7 @@ export const CLASS10_ECONOMICS_BUDGET: LessonPlanDef = {
     },
     {
       registryKey: 'budget/deficit',
-      teachingNote: 'Explain fiscal deficit as the gap between income and spending. Use the analogy: if your family earns Rs 50,000 but spends Rs 65,000, the deficit is Rs 15,000. The FRBM Act says deficit should be below 3% of GDP.',
+      teachingNote: 'Explain fiscal deficit as the gap between income and spending. Use the analogy: if your family earns ₹50,000 but spends ₹65,000, the deficit is ₹15,000. The FRBM Act says deficit should be below 3% of GDP.',
       discussionQuestions: [
         'Is it always bad for a government to run a deficit? When might it be necessary?',
         'How does the fiscal deficit affect future generations?',
@@ -41,7 +41,7 @@ export const CLASS10_ECONOMICS_BUDGET: LessonPlanDef = {
     },
   ],
   wrapUpQuestions: [
-    'If the government had Rs 10 extra to spend, which area should get it and why?',
+    'If the government had ₹10 extra to spend, which area should get it and why?',
     'Why is the Budget presented every year on February 1st?',
     'How does the government budget affect your daily life?',
   ],

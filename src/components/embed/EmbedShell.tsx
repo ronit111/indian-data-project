@@ -7,12 +7,12 @@ import type { ReactNode } from 'react';
 interface EmbedShellProps {
   title: string;
   source: string;
-  domainPath: string;
-  sectionId: string;
+  /** Path of the story section this chart comes from */
+  path: string;
   children: ReactNode;
 }
 
-export function EmbedShell({ title, source, domainPath, sectionId, children }: EmbedShellProps) {
+export function EmbedShell({ title, source, path, children }: EmbedShellProps) {
   return (
     <div
       style={{
@@ -25,7 +25,7 @@ export function EmbedShell({ title, source, domainPath, sectionId, children }: E
       }}
     >
       {/* Title */}
-      <div style={{ padding: '16px 24px 8px' }}>
+      <div style={{ padding: '16px 20px 12px' }}>
         <h1
           style={{
             fontSize: '1.125rem',
@@ -39,16 +39,18 @@ export function EmbedShell({ title, source, domainPath, sectionId, children }: E
       </div>
 
       {/* Chart */}
-      <div style={{ flex: 1, padding: '0 24px 16px', overflow: 'hidden' }}>
+      <div style={{ flex: 1, padding: '0 20px 20px', minWidth: 0 }}>
         {children}
       </div>
 
       {/* Footer */}
       <div
         style={{
-          padding: '12px 24px',
+          padding: '12px 20px',
           borderTop: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
           display: 'flex',
+          flexWrap: 'wrap',
+          gap: '4px 16px',
           justifyContent: 'space-between',
           alignItems: 'center',
           fontSize: 'var(--text-caption)',
@@ -57,7 +59,7 @@ export function EmbedShell({ title, source, domainPath, sectionId, children }: E
       >
         <span>Source: {source}</span>
         <a
-          href={`https://indiandataproject.org${domainPath}#${sectionId}`}
+          href={`https://indiandataproject.org${path}`}
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: 'var(--ink)' }}

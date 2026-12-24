@@ -18,7 +18,7 @@ export function QualitySection({ data }: QualitySectionProps) {
       .map((s) => ({ id: s.id, name: s.name, value: s.canReadStd2 }));
   }, [data]);
 
-  const nationalAvg = useMemo(() => {
+  const stateAvg = useMemo(() => {
     const valid = data.learningOutcomes.filter((s) => s.canReadStd2 > 0);
     return valid.reduce((sum, s) => sum + s.canReadStd2, 0) / valid.length;
   }, [data]);
@@ -36,7 +36,7 @@ export function QualitySection({ data }: QualitySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          1 in 5 children in Class 3 can read a Class 2 textbook. That is the finding of ASER 2024, India's largest rural education survey. The enrollment numbers are real — nearly every child is in school. But being in school and learning to read are not the same thing. The system has solved the access problem and stumbled on the outcome. The map below makes the state variation visceral: some states are below 15%, others above 40%. These are children in the same grade, in the same country.
+          About 1 in 4 children in Class 3 can read a Class 2 textbook. That is the finding of ASER 2024, India's largest rural education survey. The enrollment numbers are real — nearly every child is in school. But being in school and learning to read are not the same thing. The system has solved the access problem and stumbled on the outcome. The map below makes the state variation visceral: some states are below 15%, others above 40%. These are children in the same grade, in the same country.
         </p>
         </div>
         <div className="story-body">
@@ -54,7 +54,8 @@ export function QualitySection({ data }: QualitySectionProps) {
                 formatValue={(v) => `${v.toFixed(1)}%`}
                 legendLabel="Can read at level"
                 isVisible={isVisible}
-                nationalAvg={nationalAvg}
+                nationalAvg={stateAvg}
+                avgLabel="Average of states"
               />
             </ChartActionsWrapper>
           </div>

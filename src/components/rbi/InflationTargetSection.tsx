@@ -84,7 +84,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast and RBI has failed its mandate. The dashed line shows how the repo rate tracks — and responds to — actual inflation. Inside the band is calm. Outside it is crisis.
+          The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast. Stay outside the band for three quarters and the RBI has failed its mandate. The dashed line shows how the repo rate tracks — and responds to — actual inflation. Inside the band is calm. Outside it is crisis.
         </p>
         </div>
         <div className="story-body">

@@ -56,7 +56,7 @@ export function ParticipationSection({ data }: ParticipationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's Labour Force Participation Rate (LFPR) is around 56% (ILO — International Labour Organization — estimate, 2024) — one of the lowest among major economies. For every 10 working-age Indians, only 5-6 are in the labour force.
+          India's Labour Force Participation Rate (LFPR) is around 56% (ILO — International Labour Organization — estimate, 2025) — one of the lowest among major economies. For every 10 working-age Indians, only 5-6 are in the labour force.
         </p>
         </div>
         <div className="story-body">

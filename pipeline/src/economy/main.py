@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.economy.sources.mospi import fetch_cpi_by_category
-from src.economy.sources.mospi_nas import fetch_gdp_growth as fetch_nas_gdp_growth, fetch_gdp_levels, fetch_sectoral_gva
+from src.economy.sources.mospi_nas import fetch_gdp_growth as fetch_nas_gdp_growth, fetch_gdp_levels
 from src.economy.sources.mospi_wpi import fetch_wpi_annual
 from src.economy.sources.world_bank import fetch_multiple
 from src.economy.transform.gdp import build_gdp_growth
@@ -69,7 +69,6 @@ def run_economy_pipeline():
     logger.info("  Fetching MOSPI NAS (GDP, GVA)...")
     nas_gdp_growth = fetch_nas_gdp_growth(start_year="2000-01")
     nas_gdp_levels = fetch_gdp_levels()
-    nas_sectoral_gva = fetch_sectoral_gva()
     if nas_gdp_growth:
         logger.info(f"  NAS GDP growth: {len(nas_gdp_growth)} years (MOSPI primary)")
     else:
@@ -140,14 +139,8 @@ def run_economy_pipeline():
     )
     logger.info(f"  external.json: {len(external_data['series'])} data points")
 
-    # 2e. Sectors — MOSPI NAS GVA primary, World Bank fallback
-    sectors_data = build_sectors(
-        wb_data.get("agri_va_pct_gdp", []),
-        wb_data.get("industry_va_pct_gdp", []),
-        wb_data.get("services_va_pct_gdp", []),
-        SURVEY_YEAR,
-        nas_gva=nas_sectoral_gva,
-    )
+    # 2e. Sectors
+    sectors_data = build_sectors(SURVEY_YEAR)
     logger.info(f"  sectors.json: {len(sectors_data['sectors'])} sectors")
 
     # 2f. Summary (hub page card)
@@ -174,9 +167,9 @@ def run_economy_pipeline():
         "nominalGDP": nominal_gdp_rs_crore,
         "projectedGrowthLow": 7.4,
         "projectedGrowthHigh": 7.4,  # NSO First Advance Estimate for FY2025-26 (Jan 2026), corroborated by RBI Feb 2026
-        "cpiInflation": 4.0,  # Economic Survey 2025-26 revised projection (down from 4.2%)
+        "cpiInflation": inflation_data["series"][-1]["cpiHeadline"],
         "fiscalDeficitPercentGDP": 4.4,
-        "currentAccountDeficitPercentGDP": -0.8,  # H1 FY2025-26 (Apr-Sep); full year est. ~1.1%
+        "currentAccountDeficitPercentGDP": external_data["series"][-1]["cadPctGDP"],
         "population": population,
         "perCapitaGDP": round(nominal_gdp_rs_crore * 1e7 / population),  # Rs per person
         "lastUpdated": date.today().isoformat(),

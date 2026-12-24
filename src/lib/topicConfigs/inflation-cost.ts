@@ -1,3 +1,4 @@
+import { repoByYear } from './repoByYear.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type {
   EconomySummary,
@@ -97,7 +98,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 1,
       title: 'The Price Trajectory',
       annotation:
-        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then gradually eased below 5%. Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season. Core inflation (excluding food and fuel) has been more stable around 3-5%.',
+        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
       domains: ['economy'],
       sources: ['MOSPI (CPI)', 'World Bank'],
       charts: [
@@ -145,7 +146,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 2,
       title: 'The RBI Response',
       annotation:
-        'When inflation crossed 6%, the RBI hiked the repo rate by 250 basis points in just 10 months. Now, with inflation cooling, rate cuts have begun. Each 25 bps cut changes EMIs for millions of borrowers.',
+        'When inflation crossed 6%, the RBI hiked the repo rate by 250 basis points in just 10 months. It cut rates through 2025 as prices cooled, then raised them twice in late 2026, to 6%. Each change moves EMIs for millions of borrowers.',
       domains: ['rbi'],
       sources: ['RBI MPC Statements'],
       charts: [
@@ -159,6 +160,7 @@ export const inflationCost: TopicDef = {
             const inf = inflation(bag);
             if (!d?.decisions?.length || d.decisions.length < 3) return null;
 
+            const repo = repoByYear(d.decisions);
             const series: Array<{
               name: string;
               color: string;
@@ -167,10 +169,7 @@ export const inflationCost: TopicDef = {
               {
                 name: 'Repo Rate',
                 color: 'var(--cyan)',
-                data: d.decisions.map((p) => ({
-                  label: p.date,
-                  value: p.rate,
-                })),
+                data: repo,
               },
             ];
 
@@ -179,7 +178,7 @@ export const inflationCost: TopicDef = {
               series.push({
                 name: 'CPI Inflation',
                 color: 'var(--gold)',
-                data: inf.series.map((p) => ({
+                data: inf.series.filter((p) => p.period >= repo[0].label).map((p) => ({
                   label: p.period,
                   value: p.cpiHeadline,
                 })),

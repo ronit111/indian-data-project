@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { rankByWords, searchWords } from '../../lib/searchRank.ts';
+import { METRIC_DEFS } from '../../lib/stateReportEngine.ts';
 import { useUIStore } from '../../store/uiStore.ts';
 import { useBudgetStore } from '../../store/budgetStore.ts';
 import { useBudgetData } from '../../hooks/useBudgetData.ts';
@@ -173,7 +174,7 @@ export function SearchOverlay() {
       { type: 'page', id: 'crime-glossary', name: 'Crime Glossary', subtitle: 'Crime and justice terms in plain language', route: '/crime/glossary' },
       { type: 'page', id: 'emi-calculator', name: 'EMI Calculator', subtitle: 'How repo rate changes affect your loan EMI', route: '/rbi/calculator' },
       { type: 'page', id: 'cost-of-living', name: 'Cost of Living Calculator', subtitle: 'How inflation changed your spending power', route: '/economy/calculator' },
-      { type: 'page', id: 'state-report-card', name: 'State Report Card', subtitle: 'Your state ranked across 6 domains', route: '/states/your-state' },
+      { type: 'page', id: 'state-report-card', name: 'State Report Card', subtitle: `Your state ranked on ${METRIC_DEFS.length} metrics`, route: '/states/your-state' },
       { type: 'page', id: 'open-data', name: 'Open Data API', subtitle: '80 JSON endpoints, no API key, CORS enabled', route: '/open-data' },
       { type: 'page', id: 'journalists', name: 'For Journalists', subtitle: 'Chart gallery, story kits, embed builder', route: '/for-journalists' },
       { type: 'page', id: 'chart-gallery', name: 'Chart Gallery', subtitle: 'Browse and filter all charts with CSV and embed', route: '/for-journalists/gallery' },

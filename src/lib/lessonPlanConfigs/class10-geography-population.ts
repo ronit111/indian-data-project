@@ -17,7 +17,7 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
   charts: [
     {
       registryKey: 'census/population',
-      teachingNote: 'Start with the headline: 1.4 billion people. Show the growth curve — it\'s flattening. India\'s fertility rate is below replacement (2.0). The "population bomb" narrative is outdated. This is a key insight students should take away.',
+      teachingNote: 'Start with the headline: 1.4 billion people. Show the growth curve — it\'s flattening. India\'s fertility rate is just below replacement (1.96, against a replacement rate of 2.1). The "population bomb" narrative is outdated. This is a key insight students should take away.',
       discussionQuestions: [
         'India\'s population growth rate is declining. Is this good or bad?',
         'Which states have the fastest-growing populations? Can you guess why?',

@@ -68,7 +68,7 @@ export const womenInIndia: TopicDef = {
       return e ? `${e.womenMPsPct2024}%` : '—';
     },
     label: 'Women in Lok Sabha 2024',
-    context: 'The highest-ever share of women MPs, yet far from the 33% reservation target',
+    context: 'Down from the 2019 peak of 14.4%, and far from the 33% reservation target',
   },
 
   takeaways: [
@@ -154,7 +154,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 2,
       title: 'Economic Participation',
       annotation:
-        'India\'s female LFPR hovered around 20-25% for years — one of the lowest globally. Recent data shows a recovery, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), up from 33.9% three years earlier, while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
+        'India\'s female LFPR hovered around 20-25% for years — one of the lowest globally. Recent data shows a recovery, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [
@@ -200,7 +200,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 3,
       title: 'Education & Health',
       annotation:
-        'The literacy gender gap has shrunk from 25 percentage points in 1991 to about 13.5 percentage points today, and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
+        'The literacy gender gap has shrunk from 25 percentage points in 1991 to about 15 percentage points today, and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
       domains: ['education', 'census', 'healthcare'],
       sources: ['Census of India', 'UDISE+', 'NFHS-6', 'World Bank'],
       charts: [
@@ -341,7 +341,7 @@ export const womenInIndia: TopicDef = {
       label: 'Elections',
       route: '/elections',
       domain: 'elections',
-      description: 'Women\'s representation trend from 1952 to 2024',
+      description: 'Women\'s representation trend from 1957 to 2024',
     },
     {
       label: 'Employment',

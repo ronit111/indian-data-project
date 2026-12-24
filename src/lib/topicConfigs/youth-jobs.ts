@@ -40,7 +40,7 @@ export const youthJobs: TopicDef = {
       id: 'youth-challenge',
       sectionNumber: 1,
       title: 'The Youth Challenge',
-      annotation: 'Youth (15-24, WB/ILO) unemployment is consistently 2-3x the national average. The more educated you are, the higher your unemployment rate — a painful paradox reflecting the skills-jobs mismatch.',
+      annotation: 'Youth (15-24, WB/ILO) unemployment is now nearly 4x the national average. The more educated you are, the higher your unemployment rate — a painful paradox reflecting the skills-jobs mismatch.',
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [{

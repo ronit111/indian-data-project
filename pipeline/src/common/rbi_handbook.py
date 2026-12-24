@@ -330,7 +330,7 @@ def parse_rate_table(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
 
 def parse_interest_rate_table(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
     """
-    Parse Table 62 (structure of interest rates).
+    Parse Table 59 (structure of interest rates).
 
     Returns list of {year, callMoneyRate, depositRate1to3, lendingRate, walrOutstanding, mclr1Year}
     """
@@ -339,8 +339,8 @@ def parse_interest_rate_table(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
 
     for row in ws.iter_rows(min_row=9, max_row=ws.max_row, values_only=False):
         year_cell = row[1].value if len(row) > 1 else None
-        if not isinstance(year_cell, str) or not re.match(r"\d{4}-\d{2}", year_cell):
-            continue
+        if not isinstance(year_cell, str) or not re.fullmatch(r"\d{4}-\d{2}", year_cell.strip()):
+            continue  # "2026-27 @" is a part-year reading
 
         def _get_numeric(col_idx: int) -> float | None:
             if col_idx >= len(row):
@@ -372,40 +372,6 @@ def parse_interest_rate_table(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
             "walrOutstanding": _get_numeric(9),       # Col J
             "walrFresh": _get_numeric(10),            # Col K
             "wadtdr": _get_numeric(12),               # Col M
-        })
-
-    return results
-
-
-def parse_forex_table(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
-    """
-    Parse Table 147 (foreign exchange reserves).
-
-    Returns list of {year, totalCrore, totalUsdMillion}
-    """
-    ws = wb.active
-    results: list[dict[str, Any]] = []
-
-    for row in ws.iter_rows(min_row=6, max_row=ws.max_row, values_only=False):
-        year_cell = row[1].value if len(row) > 1 else None
-        if not isinstance(year_cell, str) or not re.match(r"\d{4}-\d{2}", year_cell):
-            continue
-
-        def _get_val(col_idx: int) -> float | None:
-            if col_idx >= len(row):
-                return None
-            v = row[col_idx].value
-            if v is None or v == "-" or v == "--":
-                return None
-            try:
-                return float(v)
-            except (ValueError, TypeError):
-                return None
-
-        results.append({
-            "year": year_cell,
-            "totalCrore": _get_val(10),       # Col K (Total ₹ Crore)
-            "totalUsdMillion": _get_val(11),   # Col L (Total US$ Million)
         })
 
     return results

@@ -67,7 +67,7 @@ export function MonetaryPolicySection({ data }: MonetaryPolicySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The repo rate is the wholesale price of money: when RBI lends to banks at 6%, banks lend to you at 9–10%. When RBI cuts to 5%, your loan gets cheaper — but your savings earn less. The CRR (Cash Reserve Ratio — how much of your deposit stays locked with RBI instead of being lent out) is the secondary lever. Annotated below: the 2019–20 easing cycle, the COVID emergency cut to 4%, the 2022–23 tightening to fight inflation, and the recent cuts.
+          The repo rate is the wholesale price of money: when RBI lends to banks at 6%, banks lend to you at 9–10%. When RBI cuts to 5%, your loan gets cheaper — but your savings earn less. The CRR (Cash Reserve Ratio — how much of your deposit stays locked with RBI instead of being lent out) is the secondary lever. Annotated below: the 2019–20 easing cycle, the COVID emergency cut to 4%, the 2022–23 tightening to fight inflation, the 2025 cuts, and the 2026 rises.
         </p>
         </div>
         <div className="story-body">

@@ -15,6 +15,7 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
     : null;
   const latestRate = latestEntry ? latestEntry.value.toFixed(2) : '—';
   const latestYear = latestEntry?.year ?? '';
+  const firstRate = data.exchangeRate.series[0]?.value;
 
   return (
     <section ref={ref} id="exchange-rate" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -29,7 +30,7 @@ export function ExchangeRateSection({ data }: ExchangeRateSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India runs a "dirty float" — the rupee is not fixed, but RBI intervenes to prevent sharp swings. A weaker rupee (rising line) makes imports more expensive but exports more competitive. A stronger rupee does the opposite. The long-term weakening from ₹45 to ₹85 per dollar reflects India's higher inflation relative to the US — a mathematical reality, not mismanagement. The RBI's job is to prevent panic, not to target a specific level.
+          India runs a "dirty float" — the rupee is not fixed, but RBI intervenes to prevent sharp swings. A weaker rupee (rising line) makes imports more expensive but exports more competitive. A stronger rupee does the opposite. The long-term weakening from ₹{Math.round(firstRate ?? 0)} to ₹{Math.round(latestEntry?.value ?? 0)} per dollar reflects India's higher inflation relative to the US — a mathematical reality, not mismanagement. The RBI's job is to prevent panic, not to target a specific level.
         </p>
         </div>
         <div className="story-body">

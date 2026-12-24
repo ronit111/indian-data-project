@@ -41,6 +41,8 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
     })),
   [data]);
 
+  const [first, second] = [...data.stateRates].sort((a, b) => b.rate - a.rate);
+
   const latest = data.nationalTrend[data.nationalTrend.length - 1];
   const perDay = latest ? Math.round(latest.total / 365) : null;
 
@@ -58,7 +60,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
           className="text-annotation mb-8 max-w-xl"
         >
           {latest ? `${(latest.total / 1000).toFixed(0)}K` : '—'} reported cases in 2023 — {perDay ?? '—'} every day.
-          Cruelty by husband or relatives accounts for 1 in 3 cases.
+          Cruelty by husband or relatives accounts for nearly 1 in 3 cases.
           The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
         </p>
         </div>
@@ -98,7 +100,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {choroData.length > 0 && (
           <div className="mt-10">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              State rates per lakh women — Rajasthan and Delhi lead
+              State rates per lakh women — {first?.name} and {second?.name} lead
             </p>
             <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
               <GenericChoropleth

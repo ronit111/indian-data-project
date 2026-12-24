@@ -32,6 +32,8 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
       .map((s) => ({ id: s.id, name: s.name, value: s.urbanizationRate }));
   }, [data]);
 
+  const urbanNow = data.urbanization[data.urbanization.length - 1]?.value;
+
   return (
     <section ref={ref} id="urbanization" className="composition">
       <div className="story-section">
@@ -45,7 +47,7 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          About 35% of Indians live in cities — lower than the global average of 56%. Rural India remains the majority. But urbanization is accelerating: by 2036, projections suggest 39% urban, with mega-cities like Delhi and Mumbai growing faster than many countries.
+          About {urbanNow?.toFixed(0)}% of Indians live in cities — lower than the global average of about 58%. Rural India remains the majority. But urbanization is accelerating: by 2036, projections suggest 39% urban, with mega-cities like Delhi and Mumbai growing faster than many countries.
         </p>
         </div>
         <div className="story-body">

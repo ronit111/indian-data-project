@@ -83,7 +83,7 @@ const SECTIONS = [
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>PM2.5 (μg/m³)</strong> — Fine particulate matter annual mean. World Bank series (2000-2020). WHO guideline: 5 μg/m³. India NAAQS: 40 μg/m³.</span>
+            <span><strong>PM2.5 (μg/m³)</strong> — Fine particulate matter annual mean. World Bank series (2000-2023). WHO guideline: 5 μg/m³. India NAAQS: 40 μg/m³.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -142,7 +142,7 @@ const SECTIONS = [
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>World Bank data has ~1-2 year lag. PM2.5 latest: 2020. Forest cover latest: 2023 (ISFR). Capacity mix latest: 2024 (CEA); World Bank energy series lag 1-2 years.</span>
+            <span>World Bank data has ~1-2 year lag. PM2.5 latest: 2023. Forest cover latest: 2023 (ISFR). Capacity mix latest: 2024 (CEA); World Bank energy series lag 1-2 years.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />

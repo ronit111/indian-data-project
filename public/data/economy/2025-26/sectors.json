@@ -4,38 +4,38 @@
     {
       "id": "agriculture",
       "name": "Agriculture & Allied",
-      "currentGrowth": 3.8,
-      "fiveYearAvg": 4.5,
-      "gvaShare": 17.0
+      "currentGrowth": 3.1,
+      "fiveYearAvg": 4.3,
+      "gvaShare": 15.2
     },
     {
       "id": "industry",
       "name": "Industry",
       "currentGrowth": 6.2,
-      "fiveYearAvg": 5.4,
-      "gvaShare": 26.0
+      "fiveYearAvg": 7.5,
+      "gvaShare": 24.3
     },
     {
       "id": "services",
       "name": "Services",
-      "currentGrowth": 7.2,
-      "fiveYearAvg": 7.8,
-      "gvaShare": 50.0
+      "currentGrowth": 9.1,
+      "fiveYearAvg": 9.0,
+      "gvaShare": 51.1
     },
     {
       "id": "construction",
       "name": "Construction",
-      "currentGrowth": 8.6,
-      "fiveYearAvg": 8.1,
-      "gvaShare": 8.0
+      "currentGrowth": 7.0,
+      "fiveYearAvg": 11.2,
+      "gvaShare": 7.8
     },
     {
       "id": "manufacturing",
       "name": "Manufacturing",
-      "currentGrowth": 5.8,
-      "fiveYearAvg": 4.2,
-      "gvaShare": 15.2
+      "currentGrowth": 7.0,
+      "fiveYearAvg": 6.4,
+      "gvaShare": 12.8
     }
   ],
-  "source": "https://www.indiabudget.gov.in/economicsurvey/ (Ch.1, Table 1.1) + MOSPI NAS API"
+  "source": "MoSPI First Advance Estimates, January 2026 (2011-12 prices) + RBI Handbook of Statistics, Table 3 + Economic Survey 2025-26, Table I.2b"
 }

@@ -55,7 +55,7 @@ registerChart({
     return {
       label: 'Forest Cover',
       value: `${latest.value.toFixed(1)}%`,
-      context: `Percentage of India's land area under forest cover (ISFR 2023).`,
+      context: `Share of India's land area, World Bank, ${latest.year}. India's own survey (ISFR 2023) counts 21.76% of geographical area.`,
     };
   },
 });

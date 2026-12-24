@@ -29,7 +29,7 @@
       "id": "gsdp-growth-rate",
       "term": "GSDP Growth Rate",
       "simple": "How fast a state's economy is growing compared to the previous year, measured in percentage.",
-      "detail": "Growth rate is calculated using GSDP at constant prices (inflation-adjusted) to capture real economic expansion. High growth rates in smaller states may indicate catch-up growth — they're starting from a low base. Mature economies like Maharashtra grow slower in percentage terms but add more in absolute rupees.",
+      "detail": "The growth rates on this site compare GSDP at current prices with the year before, so they include inflation. High growth rates in smaller states may indicate catch-up growth — they're starting from a low base. Large economies like Maharashtra add far more in absolute rupees than a small state growing at the same rate.",
       "relatedTerms": [
         "gsdp",
         "constant-prices"
@@ -50,7 +50,7 @@
       "term": "Own Tax Revenue",
       "simple": "Taxes a state collects on its own — like GST (state share), stamp duty, motor vehicle tax, and excise on alcohol.",
       "detail": "Own tax revenue is the money a state government earns from taxes it administers directly. The biggest components are the state's share of GST, state excise duties (mainly on alcohol), stamp duty and registration fees (on property), and vehicle taxes. States with large urban economies and property markets tend to have higher own tax revenue.",
-      "inContext": "Maharashtra and Tamil Nadu collect the most own tax revenue, reflecting their industrial and urban base",
+      "inContext": "Maharashtra and Uttar Pradesh collect the most own tax revenue, reflecting the size of their economies",
       "relatedTerms": [
         "central-transfers",
         "self-sufficiency-ratio",
@@ -73,7 +73,7 @@
       "term": "Self-Sufficiency Ratio",
       "simple": "What percentage of a state's total revenue comes from its own sources — a measure of fiscal independence.",
       "detail": "Calculated as (own tax revenue ÷ total revenue) × 100. A high ratio (like Maharashtra at ~70%) means the state funds most of its spending from its own taxes. A low ratio (like Bihar at ~25%) means heavy dependence on Central transfers. Neither is inherently good or bad — poorer states genuinely need more Central support — but it shapes a state's policy autonomy.",
-      "inContext": "Ranges from ~70% (Maharashtra, Tamil Nadu) to ~15% (northeastern states)",
+      "inContext": "Ranges from about 76% (Delhi) to about 9% (Arunachal Pradesh)",
       "relatedTerms": [
         "own-tax-revenue",
         "central-transfers"
@@ -94,8 +94,8 @@
       "id": "debt-to-gsdp",
       "term": "Debt-to-GSDP Ratio",
       "simple": "A state's total outstanding debt as a share of its economy — the accumulated result of years of borrowing.",
-      "detail": "While fiscal deficit measures the annual flow of new borrowing, debt-to-GSDP measures the total stock of accumulated debt. A state with 30% debt-to-GSDP owes an amount equal to 30% of one year's economic output. The N.K. Singh committee recommended states target 20% by 2024-25, but many exceed 30%. High debt means more revenue goes to interest payments instead of public services.",
-      "inContext": "Ranges from under 15% to over 40% across states",
+      "detail": "While fiscal deficit measures the annual flow of new borrowing, debt-to-GSDP measures the total stock of accumulated debt. A state with 30% debt-to-GSDP owes an amount equal to 30% of one year's economic output. The N.K. Singh committee recommended states target 20% by 2022-23, but many exceed 30%. High debt means more revenue goes to interest payments instead of public services.",
+      "inContext": "Ranges from about 18% to over 50% across states",
       "relatedTerms": [
         "fiscal-deficit",
         "frbm-act"

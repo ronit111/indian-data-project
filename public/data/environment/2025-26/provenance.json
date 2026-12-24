@@ -1,7 +1,7 @@
 {
   "domain": "environment",
   "year": "2025-26",
-  "generated": "2026-10-15",
+  "generated": "2026-12-24",
   "spec": 1,
   "figures": {
     "summary.forestPct": {
@@ -30,7 +30,7 @@
       "basis": "Forest cover alone (7,15,343 km²). The often-quoted 25.17% adds tree cover outside forests."
     },
     "summary.pm25": {
-      "value": 53.3,
+      "value": 54.1,
       "unit": "µg/m³",
       "label": "PM2.5 annual mean exposure",
       "chain": [

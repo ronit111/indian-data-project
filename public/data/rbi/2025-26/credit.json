@@ -288,11 +288,11 @@
         "value": 6.97
       },
       {
-        "year": "2025-26 @",
-        "value": 6.47
+        "year": "2025-26",
+        "value": 6.42
       }
     ],
     "unit": "%",
-    "source": "World Bank FR.INR.DPST"
+    "source": "RBI Handbook Table 59 (1-3yr Term Deposits, midpoint)"
   }
 }

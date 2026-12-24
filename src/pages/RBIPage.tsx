@@ -90,7 +90,7 @@ export default function RBIPage() {
 
       {/* 04 Where the money lands — credit as real-economy consequence */}
       <NarrativeBridge
-        text="The money supply is the reservoir. Credit is where it flows — into home loans, business working capital, and farm financing. When the repo rate drops, banks lend more. The expansion of private credit as a share of GDP shows how many more Indians now have access to formal loans than a decade ago."
+        text="The money supply is the reservoir. Credit is where it flows — into home loans, business working capital, and farm financing. When the repo rate drops, banks lend more. Private credit as a share of GDP shows how deep formal lending runs in the economy."
       />
 
       {credit && <CreditSection data={credit} />}

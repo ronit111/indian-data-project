@@ -43,7 +43,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
     return all;
   }, [inflation]);
 
-  const hasBreakdown = series.length > 1;
+  const latest = inflation.series[inflation.series.length - 1];
 
   return (
     <section ref={ref} id="inflation" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -58,9 +58,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {hasBreakdown
-            ? 'The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices remain the most volatile component, while core inflation (excluding food and fuel) has been steadily declining.'
-            : 'The RBI targets CPI (Consumer Price Index) inflation between 2-6%. After peaking at 6.7% in 2022-23, headline inflation has returned to 4.0% in 2025-26 — right at the target midpoint.'}
+          The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices swing far more than the overall index, and they pulled it down to {latest.cpiHeadline}% in {latest.period}, near the bottom of the band.
         </p>
         </div>
         <div className="story-body">

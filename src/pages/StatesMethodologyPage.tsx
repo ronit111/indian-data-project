@@ -52,7 +52,7 @@ const SECTIONS = [
               >
                 Finance Commission of India
               </a>{' '}
-              — Supplementary data on tax devolution formulas, grants, and inter-governmental fiscal transfers. The 15th Finance Commission report is the current reference.
+              — Supplementary data on tax devolution formulas, grants, and inter-governmental fiscal transfers. The data here falls in the 15th Finance Commission period (2021-26); the 16th covers 2026-31.
             </span>
           </li>
         </ul>
@@ -130,7 +130,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Debt-to-GSDP Ratio</strong> — Total outstanding liabilities as a share of GSDP. The N.K. Singh committee recommended states target 20% by 2024-25. Higher ratios mean more revenue diverted to interest payments.
+              <strong>Debt-to-GSDP Ratio</strong> — Total outstanding liabilities as a share of GSDP. The N.K. Singh committee recommended states target 20% by 2022-23. Higher ratios mean more revenue diverted to interest payments.
             </span>
           </li>
         </ul>
@@ -148,7 +148,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>RBI Handbook</strong> — Published annually (typically March-April). GSDP, per capita NSDP, and fiscal deficit data are now auto-extracted from the Handbook XLSX tables via an automated scraper, with curated data as fallback. There is a 1-2 year lag because state GDP estimates require compilation from all 36 states/UTs.
+              <strong>RBI Handbook</strong> — Published annually; the latest edition is November 2026. GSDP, per capita NSDP, deficit and debt figures come from the Handbook tables. There is a 1-2 year lag because state GDP estimates require compilation from all 36 states/UTs.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -160,7 +160,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Pipeline</strong> — The pipeline automatically downloads RBI Handbook XLSX files, parses state-level tables (GSDP, per capita, fiscal deficit), and generates JSON outputs. Curated data (revenue, debt/GSDP) supplements the automated extraction. The GitHub Actions workflow runs semi-annually after expected publication dates.
+              <strong>Pipeline</strong> — Deficit and debt ratios are calculated from RBI Handbook rupee figures (Tables 160 and 172, 2022-23) divided by the same year’s GSDP (Table 21). Union territories without their own legislature have no such accounts and are left out rather than shown as zero. The GitHub Actions workflow runs semi-annually after expected publication dates.
             </span>
           </li>
         </ul>
@@ -186,7 +186,7 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            Growth rates are year-on-year at constant (2011-12) prices. Multi-year compound growth rates would give a different picture for states with volatile annual growth.
+            Growth rates are year-on-year at current prices, so they include inflation. Multi-year compound growth rates would give a different picture for states with volatile annual growth.
           </span>
         </li>
         <li className="flex gap-3 items-start">

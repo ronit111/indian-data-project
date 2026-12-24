@@ -6,25 +6,12 @@ import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { HealthSpendingData, ForexData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import { AnimatedCounter } from '../viz/AnimatedCounter.tsx';
+import { healthPerCapitaINR } from './perCapita.ts';
 
 const MIN_POINTS = 3;
 interface SpendingSectionProps {
   data: HealthSpendingData;
   forex?: ForexData | null;
-}
-
-/**
- * Build a year→INR/USD lookup from the forex exchange rate series.
- * Forex uses fiscal years ("2014-15"), spending uses calendar years ("2014").
- * Map fiscal "2014-15" → calendar "2014" (the starting year of the fiscal pair).
- */
-function buildRateMap(forex: ForexData): Map<string, number> {
-  const map = new Map<string, number>();
-  for (const pt of forex.exchangeRate.series) {
-    const calYear = pt.year.split('-')[0];
-    map.set(calYear, pt.value);
-  }
-  return map;
 }
 
 export function SpendingSection({ data, forex }: SpendingSectionProps) {
@@ -51,29 +38,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
     return series;
   }, [data]);
 
-  // Convert per-capita USD → INR using exchange rate data
-  const perCapitaINR = useMemo(() => {
-    if (!forex || data.healthExpPerCapitaTimeSeries.length === 0) return null;
-    const rateMap = buildRateMap(forex);
-
-    const inrSeries: { year: string; value: number }[] = [];
-    for (const pt of data.healthExpPerCapitaTimeSeries) {
-      const rate = rateMap.get(pt.year);
-      if (rate) {
-        inrSeries.push({ year: pt.year, value: Math.round(pt.value * rate) });
-      }
-    }
-    if (inrSeries.length === 0) return null;
-
-    const latest = inrSeries[inrSeries.length - 1];
-    const earliest = inrSeries[0];
-    const dailyAmount = latest.value / 365;
-    const growthPct = earliest.value > 0
-      ? Math.round(((latest.value - earliest.value) / earliest.value) * 100)
-      : 0;
-
-    return { series: inrSeries, latest, earliest, dailyAmount, growthPct };
-  }, [data, forex]);
+  const perCapitaINR = useMemo(() => healthPerCapitaINR(data, forex), [data, forex]);
 
   const perCapitaSeries: LineSeries[] = useMemo(() => {
     if (!perCapitaINR || perCapitaINR.series.length < MIN_POINTS) return [];
@@ -98,7 +63,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India spends 3.3% of GDP on health — far below peers (US 18%, UK 12%, China 7%). This is not a poverty-driven inevitability: Sri Lanka and Thailand, with smaller economies, spend a higher share. The choice to underspend translates directly into the infrastructure deficit in the previous section — fewer hospital beds, fewer doctors, larger caseloads. The ₹21/day figure below is the per-citizen consequence of that choice.
+          India spends 3.3% of GDP on health — far below peers (US 17%, UK 11%, China 6%). This is not a poverty-driven inevitability: Sri Lanka and Thailand, with smaller economies, spend a higher share. The choice to underspend translates directly into the infrastructure deficit in the previous section — fewer hospital beds, fewer doctors, larger caseloads. {perCapitaINR ? `The ₹${perCapitaINR.daily}/day figure below is the per-citizen consequence of that choice.` : ''}
         </p>
         </div>
         <div className="story-body">
@@ -119,7 +84,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
           </div>
         )}
 
-        {/* ─── Per-Capita Hero — "₹21/day" ─── */}
+        {/* ─── Per-Capita Hero ─── */}
         {perCapitaINR && (
           <>
             <div className="mt-16 mb-3">
@@ -136,7 +101,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
               >
                 <span className="text-mark font-mono">
                   <AnimatedCounter
-                    target={Math.round(perCapitaINR.dailyAmount)}
+                    target={perCapitaINR.daily}
                     prefix="₹"
                     trigger={isVisible}
                     duration={2}

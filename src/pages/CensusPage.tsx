@@ -43,6 +43,10 @@ export default function CensusPage() {
     );
   }
 
+  const byImr = [...(health?.stateImr ?? [])].sort((a, b) => a.value - b.value);
+  const imrLow = byImr[0];
+  const imrHigh = byImr[byImr.length - 1];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -50,7 +54,7 @@ export default function CensusPage() {
       exit={{ opacity: 0 }}
     >
       <SEOHead
-        title="Census & Demographics — India's 1.45 Billion Story | Indian Data Project"
+        title="Census & Demographics — India's 1.46 Billion Story | Indian Data Project"
         description="Population trends, age structure, vital statistics, health outcomes, literacy, and urbanization across India's 36 states and union territories — visualized from Census, NFHS, SRS, and World Bank data."
         path="/census"
         image="/og-census.png"
@@ -61,9 +65,9 @@ export default function CensusPage() {
       {summary && <KeyTakeaways
         pills={[
           { value: '68 of 100', label: 'Indians are working-age — the dividend window peaks around 2035', sectionId: 'age' },
-          { value: String(summary.sexRatio), label: 'Girls per 1,000 boys — 57 are "missing"', sectionId: 'health' },
+          { value: String(summary.sexRatio), label: `Females per 1,000 males — ${1000 - summary.sexRatio} are "missing"`, sectionId: 'health' },
           { value: '1 in 4', label: "Indians who can't read or write", sectionId: 'literacy' },
-          { value: `${summary.populationGrowthRate}%`, label: 'Population growth — at a historic low', sectionId: 'population' },
+          { value: `${summary.populationGrowthRate}%`, label: 'Population growth — less than half the 2000 rate', sectionId: 'population' },
         ]}
       />}
 
@@ -74,7 +78,7 @@ export default function CensusPage() {
       {population && <PopulationSection data={population} />}
 
       <NarrativeBridge
-        text="The growth is slowing. But who are these 1.45 billion people? That's where the story gets interesting — and urgent."
+        text={`The growth is slowing. But who are these ${summary ? `${(summary.totalPopulation / 1e9).toFixed(2)} billion ` : ''}people? That's where the story gets interesting — and urgent.`}
       />
 
       {demographics && <AgeDemographicsSection data={demographics} />}
@@ -86,7 +90,7 @@ export default function CensusPage() {
       {demographics && <VitalStatsSection data={demographics} />}
 
       <NarrativeBridge
-        text="But national averages mask a split so dramatic it's hard to believe these are the same country. A child born in Kerala has survival odds matching Western Europe. A child in some northern states faces odds comparable to sub-Saharan Africa."
+        text={`But national averages mask a split so dramatic it's hard to believe these are the same country.${imrLow && imrHigh ? ` A child born in ${imrHigh.name} is ${(imrHigh.value / imrLow.value).toFixed(1)} times as likely to die before the age of one as a child born in ${imrLow.name}.` : ''}`}
       />
 
       {health && <HealthSection data={health} />}
@@ -98,7 +102,7 @@ export default function CensusPage() {
       {literacy && <LiteracySection data={literacy} />}
 
       <NarrativeBridge
-        text="And where these literate, healthy, working-age Indians live matters enormously. Urban areas create most formal-sector jobs. India is 35% urban — far below the global average of 56%."
+        text={`And where these literate, healthy, working-age Indians live matters enormously. Urban areas create most formal-sector jobs.${summary ? ` India is ${summary.urbanizationRate.toFixed(0)}% urban — far below the global average of about 58%.` : ''}`}
       />
 
       {demographics && <UrbanizationSection data={demographics} />}

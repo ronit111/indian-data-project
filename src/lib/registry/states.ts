@@ -28,7 +28,7 @@ registerChart({
     return {
       label: 'Largest State Economy',
       value: `${top.name}`,
-      context: `GSDP: Rs ${(top.gsdp / 100000).toFixed(1)} lakh crore (${d.year})`,
+      context: `GSDP: Rs ${(top.gsdp / 100000).toFixed(1)} lakh crore (FY 2022-23)`,
     };
   },
 });

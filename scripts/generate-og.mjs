@@ -89,7 +89,7 @@ const VARIANTS = [
   {
     filename: 'og-census.png',
     title: 'Census & Demographics',
-    tagline: '1.45 billion people — population, literacy, health, and urbanization',
+    tagline: '1.46 billion people — population, literacy, health, and urbanization',
     accentFrom: '#8B5CF6',
     accentTo: '#A78BFA',
     cornerTL: 'rgba(139,92,246,0.25)',

@@ -1,5 +1,6 @@
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type { StatesSummary, GSDPData, EnrollmentData, CensusSummary, HealthcareSummary } from '../data/schema.ts';
+import { METRIC_DEFS } from '../stateReportEngine.ts';
 
 const statesSummary = (bag: TopicDataBag) => bag['states/summary'] as StatesSummary | undefined;
 const gsdp = (bag: TopicDataBag) => bag['states/gsdp'] as GSDPData | undefined;
@@ -9,13 +10,13 @@ const censusSummary = (bag: TopicDataBag) => bag['census/summary'] as CensusSumm
 export const regionalInequality: TopicDef = {
   id: 'regional-inequality',
   title: 'Regional Inequality',
-  subtitle: 'Delhi\'s per capita income is 7x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
+  subtitle: 'Delhi\'s per capita income is nearly 8x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
   accent: 'var(--violet)',
   contributingDomains: ['states', 'budget', 'census', 'education', 'healthcare'],
   requiredData: [
     'states/summary', 'states/gsdp',
     'budget/statewise', 'census/summary', 'census/literacy',
-    'education/enrollment', 'healthcare/infrastructure',
+    'education/enrollment', 'healthcare/infrastructure', 'healthcare/summary',
   ],
   summaryData: ['states/summary', 'census/summary'],
 
@@ -24,15 +25,15 @@ export const regionalInequality: TopicDef = {
       const s = statesSummary(bag);
       return s ? `₹${(s.averagePerCapita / 1000).toFixed(0)}K` : '—';
     },
-    label: 'Average Per Capita GSDP',
-    context: 'The average hides a 9x gap between richest and poorest states',
+    label: 'Average Per Capita NSDP',
+    context: 'The average hides a nearly 10x gap between richest and poorest states',
   },
 
   takeaways: [
     { value: (bag) => { const s = statesSummary(bag); return s ? `${s.statesWithData}` : '—'; }, label: 'States with data', sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s?.topGsdpState ? `₹${(s.topGsdpValue / 100000).toFixed(1)}L Cr` : '—'; }, label: `Top state GSDP`, sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s ? s.growthRange : '—'; }, label: 'GSDP growth range', sectionId: 'income-divide' },
-    { value: '7x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
+    { value: '7.6x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
   ],
 
   narrativeBridge: 'India is not one economy — it is many. A child born in Kerala has a fundamentally different life trajectory than one born in Bihar. Per capita income, education access, healthcare infrastructure, and the city-village divide within each state all compound to make "India\'s average" a fiction that obscures more than it reveals.',
@@ -42,11 +43,11 @@ export const regionalInequality: TopicDef = {
       id: 'income-divide',
       sectionNumber: 1,
       title: 'The Income Divide',
-      annotation: 'Per capita NSDP ranges from ₹69,000 in Bihar to nearly ₹5 lakh in Delhi. Southern and western states cluster at the top; Bihar, UP, and Jharkhand lag.',
+      annotation: 'Per capita NSDP ranges from ₹54,637 in Bihar to ₹5.33 lakh in Goa, with Delhi at ₹4.17 lakh. Southern and western states cluster near the top; Bihar, UP, and Jharkhand lag.',
       domains: ['states'],
       sources: ['RBI Handbook'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Per Capita GSDP by State', unit: '₹', accent: 'var(--violet)',
+        chartType: 'horizontal-bar', chartTitle: 'Per Capita NSDP by State', unit: '₹', accent: 'var(--violet)',
         extractData: (bag) => {
           const d = gsdp(bag);
           if (!d?.states?.length) return null;
@@ -60,7 +61,7 @@ export const regionalInequality: TopicDef = {
       id: 'education-disparity',
       sectionNumber: 2,
       title: 'Education Access',
-      annotation: 'Primary enrollment is near-universal everywhere, but secondary education diverges sharply. Kerala and Goa have secondary GER above 100%, while Bihar and Jharkhand remain below 70%.',
+      annotation: 'Primary enrollment is near-universal in most states, but secondary education diverges sharply. Goa\'s secondary GER is above 100% and Kerala\'s is close to it, while Bihar\'s is barely above 50%.',
       domains: ['education', 'census'],
       sources: ['UDISE+ 2024-25', 'Census 2011'],
       charts: [{
@@ -141,6 +142,6 @@ export const regionalInequality: TopicDef = {
 
   ctaLinks: [
     { label: 'State Finances', route: '/states', domain: 'states', description: 'GSDP, revenue, and fiscal health by state' },
-    { label: 'Your State Report', route: '/states/your-state', domain: 'states', description: 'How your state compares across 25 metrics' },
+    { label: 'Your State Report', route: '/states/your-state', domain: 'states', description: `How your state compares across ${METRIC_DEFS.length} metrics` },
   ],
 };

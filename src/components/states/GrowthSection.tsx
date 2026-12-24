@@ -67,7 +67,7 @@ export function GrowthSection({ data }: GrowthSectionProps) {
         </ChartActionsWrapper>
 
         <p className="source-attribution">
-          Source: {data.source} ({data.year})
+          Source: {data.source} (FY 2022-23)
         </p>
         </div>
       </div>

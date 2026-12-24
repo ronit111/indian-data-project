@@ -25,6 +25,10 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
       }));
   }, [data]);
 
+  const byRate = [...data.stateUnemployment].filter((s) => s.value > 0).sort((a, b) => a.value - b.value);
+  const low = byRate[0];
+  const high = byRate[byRate.length - 1];
+
   return (
     <section ref={ref} id="rural-urban" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -38,7 +42,7 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Unemployment varies enormously across states — from about 1% in Gujarat and Madhya Pradesh to over 8% in Goa and 7% in Kerala. Lower headline rates in rural states often mask massive underemployment in agriculture.
+          {low && high ? `Unemployment varies enormously across states — from ${low.value.toFixed(1)}% in ${low.name} to ${high.value.toFixed(1)}% in ${high.name}. ` : ''}Lower headline rates in rural states often mask massive underemployment in agriculture.
         </p>
         </div>
         <div className="story-body">

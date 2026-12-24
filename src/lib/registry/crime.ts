@@ -117,7 +117,7 @@ registerChart({
     return {
       label: 'Cybercrime FIRs',
       value: `${(latest.cases / 1000).toFixed(1)}K`,
-      context: `I4C portal received ${(d.i4cComplaints / 100000).toFixed(1)}L complaints. Only ~3% become FIRs.`,
+      context: `I4C portal received ${(d.i4cComplaints / 100000).toFixed(1)}L complaints. Under 4% become FIRs.`,
     };
   },
 });

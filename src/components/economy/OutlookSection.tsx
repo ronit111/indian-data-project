@@ -10,16 +10,16 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
 
   const cards = [
     {
-      label: 'GDP Growth Projection',
+      label: 'GDP Growth, 2025-26',
       value: summary.projectedGrowthLow === summary.projectedGrowthHigh
         ? `${summary.projectedGrowthLow}%`
         : `${summary.projectedGrowthLow}–${summary.projectedGrowthHigh}%`,
-      note: 'FY 2025-26 Economic Survey projection',
+      note: 'January 2026 estimate; the June 2026 estimate, on a new base year, is 7.7%',
     },
     {
       label: 'CPI Inflation',
       value: `${summary.cpiInflation}%`,
-      note: 'Annual average',
+      note: '2025-26 average',
     },
     {
       label: 'Fiscal Deficit',
@@ -46,7 +46,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         <p
           className="text-annotation mb-10 max-w-xl"
         >
-          Growth is projected to stay fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 60% of Indians in rural areas, the ~43% still in agriculture, and the young people entering the workforce at 1.2 crore a year. These are the four numbers that set the challenge.
+          Growth is projected to stay fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 64% of Indians in rural areas, the ~42% of workers still in agriculture, and the young people entering the workforce at 1.2 crore a year. These are the four numbers that set the challenge.
         </p>
         </div>
         <div className="story-body">

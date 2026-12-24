@@ -4,111 +4,111 @@
     "series": [
       {
         "year": "2000-01",
-        "value": 41.06
+        "value": 42.28
       },
       {
         "year": "2001-02",
-        "value": 49.05
+        "value": 54.11
       },
       {
         "year": "2002-03",
-        "value": 71.61
+        "value": 76.1
       },
       {
         "year": "2003-04",
-        "value": 103.74
+        "value": 112.96
       },
       {
         "year": "2004-05",
-        "value": 131.63
+        "value": 141.51
       },
       {
         "year": "2005-06",
-        "value": 137.82
+        "value": 151.62
       },
       {
         "year": "2006-07",
-        "value": 178.05
+        "value": 199.18
       },
       {
         "year": "2007-08",
-        "value": 276.58
+        "value": 309.72
       },
       {
         "year": "2008-09",
-        "value": 257.42
+        "value": 251.99
       },
       {
         "year": "2009-10",
-        "value": 284.68
+        "value": 279.06
       },
       {
         "year": "2010-11",
-        "value": 300.48
+        "value": 304.82
       },
       {
         "year": "2011-12",
-        "value": 298.74
+        "value": 294.4
       },
       {
         "year": "2012-13",
-        "value": 300.43
+        "value": 292.05
       },
       {
         "year": "2013-14",
-        "value": 298.09
+        "value": 304.22
       },
       {
         "year": "2014-15",
-        "value": 325.08
+        "value": 341.64
       },
       {
         "year": "2015-16",
-        "value": 353.32
+        "value": 360.18
       },
       {
         "year": "2016-17",
-        "value": 361.69
+        "value": 369.95
       },
       {
         "year": "2017-18",
-        "value": 412.61
+        "value": 424.55
       },
       {
         "year": "2018-19",
-        "value": 399.17
+        "value": 412.87
       },
       {
         "year": "2019-20",
-        "value": 463.47
+        "value": 477.81
       },
       {
         "year": "2020-21",
-        "value": 590.23
+        "value": 576.98
       },
       {
         "year": "2021-22",
-        "value": 638.48
+        "value": 607.31
       },
       {
         "year": "2022-23",
-        "value": 567.3
+        "value": 578.45
       },
       {
         "year": "2023-24",
-        "value": 627.79
+        "value": 646.42
       },
       {
         "year": "2024-25",
-        "value": 643.04
+        "value": 668.33
       },
       {
         "year": "2025-26",
-        "value": 700.07
+        "value": 691.11
       }
     ],
     "unit": "US$ billion",
-    "source": "World Bank FI.RES.TOTL.CD"
+    "source": "Reserve Bank of India, end-March each year"
   },
   "exchangeRate": {
     "series": [

@@ -98,7 +98,7 @@ export default function EconomyPage() {
 
       {/* 02 Inflation — the invisible tax on growth */}
       <NarrativeBridge
-        text="If growth is real, why doesn't it feel real? Because prices eat into it. When GDP grows 7% and inflation runs at 5%, your real gain is only 2% — and food inflation hits the poorest hardest."
+        text="If growth is real, why doesn't it feel real? Because prices eat into it. When your pay rises 7% and prices rise 5%, your real gain is only 2% — and food inflation hits the poorest hardest."
       />
 
       <InflationSection inflation={inflation} />
@@ -126,7 +126,7 @@ export default function EconomyPage() {
 
       {/* 06 Outlook — the road ahead */}
       <NarrativeBridge
-        text="The macro is promising. The micro is the test. Growth is projected to stay fast by global standards — but whether it reaches the 60% of Indians in rural areas and the 1.2 crore young people entering the workforce each year is the real question."
+        text="The macro is promising. The micro is the test. Growth is projected to stay fast by global standards — but whether it reaches the 64% of Indians in rural areas and the 1.2 crore young people entering the workforce each year is the real question."
       />
 
       <OutlookSection summary={summary} />

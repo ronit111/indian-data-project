@@ -44,6 +44,10 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
     return series;
   }, [data]);
 
+  const industryFirst = data.industryTimeSeries[0]?.value.toFixed(0);
+  const industryLast = data.industryTimeSeries[data.industryTimeSeries.length - 1]?.value.toFixed(0);
+  const manufacturing = data.currentSectors.find((s) => s.id === 'manufacturing')?.employmentShare.toFixed(0);
+
   return (
     <section ref={ref} id="structural" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -57,7 +61,7 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Agriculture employed 60% of Indians in 2000. Today it's under 45%. Services have surged past 30%. But look at the industry line. It barely moves. India is moving workers directly from farms to services — skipping the manufacturing phase that powered China, South Korea, and Japan. That flat line is the structural problem hiding inside India's transformation story.
+          Agriculture employed 60% of Indians in 2000. Today it's under 45%. Services have surged past 30%. Industry has grown too, from {industryFirst}% to {industryLast}%, but that includes construction: factories employ only about {manufacturing}%. India is moving workers from farms to building sites and services — skipping the manufacturing phase that powered China, South Korea, and Japan. That thin factory share is the structural problem hiding inside India's transformation story.
         </p>
         </div>
         <div className="story-body">

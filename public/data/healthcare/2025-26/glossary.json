@@ -40,8 +40,8 @@
       "id": "oop-expenditure",
       "term": "Out-of-Pocket Expenditure (OOP)",
       "simple": "Healthcare costs paid directly by patients from their own pockets, without insurance or government coverage.",
-      "detail": "India's OOP health spending is ~45% of total health expenditure (World Bank 2021) — among the highest globally (global average: ~18%). This means for every ₹100 spent on healthcare, ₹45 comes from patient pockets. High OOP pushes ~5.5 crore Indians into poverty annually due to medical expenses. It's the primary driver of catastrophic health expenditure. The solution: expanding public health insurance (Ayushman Bharat) and reducing dependence on private providers.",
-      "inContext": "India OOP: ~45% (World Bank 2021, global avg: 18%). Pushes ~5.5 crore into poverty annually.",
+      "detail": "India's OOP health spending is ~44% of total health expenditure (World Bank 2023) — among the highest globally (global average: ~18%). This means for every ₹100 spent on healthcare, ₹44 comes from patient pockets. A WHO estimate put the number of Indians pushed into poverty by health costs at about 5.5 crore in 2011-12. It's the primary driver of catastrophic health expenditure. The solution: expanding public health insurance (Ayushman Bharat) and reducing dependence on private providers.",
+      "inContext": "India OOP: ~44% (World Bank 2023, global avg: 18%). Pushed ~5.5 crore into poverty in 2011-12 (WHO estimate).",
       "relatedTerms": [
         "health-expenditure",
         "ayushman-bharat"
@@ -51,8 +51,8 @@
       "id": "health-expenditure",
       "term": "Health Expenditure (% of GDP)",
       "simple": "How much of the country's total economic output is spent on healthcare from all sources.",
-      "detail": "India's total health expenditure is ~3.3% of GDP (World Bank 2021). Government health spending is ~1.3% of GDP — one of the lowest globally. The National Health Policy 2017 targets 2.5% of GDP for government health spending by 2025. For comparison: US spends 18% of GDP (mostly private), UK 12% (mostly public), China 7%. India's challenge isn't just spending level but allocation: most goes to curative hospital care rather than preventive primary care.",
-      "inContext": "Total health exp: ~3.3% GDP. Govt: ~1.3%. NHP target: 2.5%. US: 18%, UK: 12%.",
+      "detail": "India's total health expenditure is ~3.3% of GDP (World Bank 2021). Government health spending is ~1.3% of GDP — one of the lowest globally. The National Health Policy 2017 targets 2.5% of GDP for government health spending by 2025. For comparison: US spends 17% of GDP, UK 11% (mostly public), China 6%. India's challenge isn't just spending level but allocation: most goes to curative hospital care rather than preventive primary care.",
+      "inContext": "Total health exp: ~3.3% GDP. Govt: ~1.3%. NHP target: 2.5%. US: 17%, UK: 11%.",
       "relatedTerms": [
         "oop-expenditure",
         "ayushman-bharat"
@@ -73,8 +73,8 @@
       "id": "tb-incidence",
       "term": "TB Incidence",
       "simple": "The number of new tuberculosis cases per 100,000 people per year.",
-      "detail": "India accounts for 27% of global TB cases — the highest burden of any country. Incidence: ~187 per 100,000 (2024, WHO-derived World Bank series). The National TB Elimination Programme targets elimination by 2025 (5 years ahead of the global SDG target of 2030). Despite this ambitious target, India still reports ~28 lakh new cases annually. Multi-drug resistant TB (MDR-TB) is an additional challenge at ~1.2 lakh cases/year.",
-      "inContext": "India: ~187 TB cases per 100K (2024). 27% of global burden. Target: elimination by 2025.",
+      "detail": "India accounts for 27% of global TB cases — the highest burden of any country. Incidence: ~187 per 100,000 (2024, WHO-derived World Bank series). The National TB Elimination Programme set a target of elimination by 2025 (5 years ahead of the global SDG target of 2030). Despite this ambitious target, India still sees ~28 lakh new cases annually. Multi-drug resistant TB (MDR-TB) is an additional challenge at ~1.2 lakh cases/year.",
+      "inContext": "India: ~187 TB cases per 100K (2024). 27% of global burden. Target was elimination by 2025.",
       "relatedTerms": [
         "disease-burden"
       ]
@@ -83,7 +83,7 @@
       "id": "hospital-beds",
       "term": "Hospital Beds per 1,000 Population",
       "simple": "The number of hospital beds available for every 1,000 people in the country.",
-      "detail": "India has about 0.5 beds per 1,000 (government hospitals only) — far below the WHO recommendation of 3.5 per 1,000. Including private hospitals, the World Bank all-beds series puts the total at ~1.6 per 1,000 (2021). The variation is extreme: Delhi has 12+ per 1,000 while Bihar has less than 0.5. COVID-19 exposed this deficit acutely. Most beds are concentrated in urban areas, leaving rural India with minimal hospital infrastructure.",
+      "detail": "India has about 0.5 beds per 1,000 (government hospitals only) — far below the WHO recommendation of 3.5 per 1,000. Including private hospitals, the World Bank all-beds series puts the total at ~1.6 per 1,000 (2021). The variation is extreme: Delhi has about 1.2 per 1,000 while Bihar has about 0.1. COVID-19 exposed this deficit acutely. Most beds are concentrated in urban areas, leaving rural India with minimal hospital infrastructure.",
       "inContext": "India: 0.5 govt beds/1000. Total (incl. private): ~1.6 (World Bank 2021). WHO recommends: 3.5.",
       "relatedTerms": [
         "phc",
@@ -106,7 +106,7 @@
       "id": "immunization",
       "term": "Universal Immunization Programme (UIP)",
       "simple": "India's national programme providing free vaccines to all children and pregnant women.",
-      "detail": "UIP covers 12 vaccines for children (BCG, OPV, DPT, hepatitis B, measles, JE, pneumococcal, rotavirus, etc.) and 2 for pregnant women (tetanus). India is the world's largest vaccine producer and consumer. Full immunization coverage (all scheduled doses) has risen from 44% (NFHS-4, 2015-16) to 76% (NFHS-5, 2019-21) and 83% (NFHS-6, 2023-24). Mission Indradhanush (2014) intensified coverage in low-performing districts.",
+      "detail": "UIP covers 12 vaccines for children (BCG, OPV, DPT, hepatitis B, measles, JE, pneumococcal, rotavirus, etc.) and 2 for pregnant women (tetanus). India is the world's largest vaccine producer and consumer. Full immunization coverage (all scheduled doses) has risen from 62% (NFHS-4, 2015-16) to 76% (NFHS-5, 2019-21) and 83% (NFHS-6, 2023-24). Mission Indradhanush (2014) intensified coverage in low-performing districts.",
       "inContext": "Full immunization: 83% nationally (NFHS-6). Range: 64% (Nagaland) to 94% (Goa).",
       "relatedTerms": [
         "phc",

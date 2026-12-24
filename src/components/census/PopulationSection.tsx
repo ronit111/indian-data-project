@@ -43,6 +43,9 @@ export function PopulationSection({ data }: PopulationSectionProps) {
     return series;
   }, [data]);
 
+  const latest = data.nationalTimeSeries[data.nationalTimeSeries.length - 1];
+  const billions = latest ? (latest.value / 1e9).toFixed(2) : '';
+
   return (
     <section ref={ref} id="population" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -50,13 +53,13 @@ export function PopulationSection({ data }: PopulationSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          1.45 billion and slowing
+          {billions} billion and slowing
         </h2>
 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India overtook China as the world's most populous country in 2023. But India is not growing fast anymore — the growth rate has halved in two decades, from 1.9% in 2000 to under 0.9% today. The real story is not the size of the population. It's the shape: who these 1.45 billion people are, and how old they are.
+          India overtook China as the world's most populous country in 2023. But India is not growing fast anymore — the growth rate has halved, from 1.9% in 2000 to under 0.9% today. The real story is not the size of the population. It's the shape: who these {billions} billion people are, and how old they are.
         </p>
         </div>
         <div className="story-body">

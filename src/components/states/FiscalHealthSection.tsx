@@ -12,6 +12,8 @@ interface FiscalHealthSectionProps {
 export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
+  const punjabDebt = Math.round(data.states.find((s) => s.id === 'PB')?.debtToGsdp ?? 0);
+
   const scatterData: ScatterDataPoint[] = useMemo(() => {
     // Find top 3 most stressed states for annotation
     const sorted = [...data.states]
@@ -46,7 +48,7 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Each dot is a state. The FRBM (Fiscal Responsibility and Budget Management) Act caps state borrowing at 3% of GSDP — that vertical line. States to the right ignore it. States high up carry crushing debt loads: Punjab at 47% debt-to-GSDP spends more on interest payments than on schools or hospitals. That crowding-out creates a doom loop: high debt → high interest → less public investment → slower growth → more borrowing. States left of zero are running a surplus — but they are the exception.
+          Each dot is a state. The FRBM (Fiscal Responsibility and Budget Management) Act caps state borrowing at 3% of GSDP — that vertical line. States to the right ignore it. States high up carry crushing debt loads: Punjab at {punjabDebt}% debt-to-GSDP spends more on interest payments than on schools or hospitals. That crowding-out creates a doom loop: high debt → high interest → less public investment → slower growth → more borrowing.
         </p>
         </div>
         <div className="story-body">
@@ -66,7 +68,7 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
         <RelatedTopics sectionId="fiscal-health" domain="states" />
 
         <p className="source-attribution">
-          Source: {data.source} ({data.year})
+          Source: {data.source} (FY 2022-23)
         </p>
         </div>
       </div>

@@ -63,7 +63,7 @@ export function ExternalSection({ external }: ExternalSectionProps) {
 
         {/* Forex reserves callout */}
         <p className="mt-6 text-xl font-bold">
-            Forex reserves: ${external.series[external.series.length - 1]?.forexReserves ?? '—'} billion ({external.series[external.series.length - 1]?.year})
+            Forex reserves: ${external.series[external.series.length - 1]?.forexReserves ?? '—'} billion (end of March, {external.series[external.series.length - 1]?.year})
           </p>
 
         <p className="source-attribution">

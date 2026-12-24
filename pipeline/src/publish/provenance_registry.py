@@ -165,9 +165,11 @@ def economy_figures(files: dict[str, dict]) -> dict[str, dict]:
                    lambda f: round(f["summary.json"]["nominalGDP"] * 1e7
                                    / f["summary.json"]["population"])
                    == f["summary.json"]["perCapitaGDP"])])
-    _figure(figures, files, "summary.cpiInflation", "CPI inflation projection",
+    _figure(figures, files, "summary.cpiInflation", "CPI inflation (average, 2025-26)",
             "%", s["cpiInflation"],
-            [es, curation("Curated from the official projection", published)],
+            [doc("RBI Annual Report 2025-26, Appendix Table 1", "Reserve Bank of India",
+                 "https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1474"),
+             curation("Curated from the official figure", published)],
             [Check("Matches the 2025-26 point in the inflation series",
                    lambda f: any(p.get("period", p.get("year")) == "2025-26"
                                  and p["cpiHeadline"] == f["summary.json"]["cpiInflation"]
@@ -206,10 +208,12 @@ def rbi_figures(files: dict[str, dict]) -> dict[str, dict]:
                    == f["summary.json"]["crr"])])
     _figure(figures, files, "summary.forexReservesUSD", "Foreign exchange reserves",
             "US$ billion", s["forexReservesUSD"],
-            [WB_API(published),
-             doc("RBI Handbook of Statistics on Indian Economy (Table 147, history)",
+            [doc("RBI Half-Yearly Report on Management of Foreign Exchange Reserves (end-March 2026)",
                  "Reserve Bank of India",
-                 "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+Economy")],
+                 "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23811"),
+             doc("Economic Survey 2025-26, Statistical Appendix, Table 5.1B (earlier years)",
+                 "Ministry of Finance, Government of India",
+                 "https://www.indiabudget.gov.in/economicsurvey/")],
             [Check("Equals the latest point of the published reserves series",
                    lambda f: round(f["forex.json"]["reservesUSD"]["series"][-1]["value"], 2)
                    == f["summary.json"]["forexReservesUSD"])])
@@ -440,12 +444,10 @@ def healthcare_figures(files: dict[str, dict]) -> dict[str, dict]:
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.outOfPocketPct",
             "Health spending paid out of pocket", "%", s["outOfPocketPct"],
-            [WB_API(), curation("Curated at the 2021 vintage (WB SH.XPD.OOPC.CH.ZS)",
+            [WB_API(), curation("World Bank SH.XPD.OOPC.CH.ZS, latest year (2023)",
                                 published)],
-            [Check("Matches the 2021 point of the published out-of-pocket series",
-                   lambda f: round(next(p["value"]
-                                        for p in f["spending.json"]["outOfPocketTimeSeries"]
-                                        if str(p["year"]) == "2021"), 1)
+            [Check("Matches the latest point of the published out-of-pocket series",
+                   lambda f: round(f["spending.json"]["outOfPocketTimeSeries"][-1]["value"], 1)
                    == f["summary.json"]["outOfPocketPct"])])
     _figure(figures, files, "summary.tbIncidence", "Tuberculosis incidence", "per 100,000",
             s["tbIncidence"],

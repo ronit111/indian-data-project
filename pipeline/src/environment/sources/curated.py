@@ -214,7 +214,7 @@ NATIONAL_TOTALS = {
     "co2PerCapita": 1.9,                # tonnes, World Bank 2021
     "forestPct": 21.76,                  # ISFR 2023 forest cover (7,15,343 km2). NOTE: 25.17% is forest+TREE cover; forest cover alone is 21.76%.
     "renewablesPct": 43.4,              # CEA Mar 2024 (solar+wind+hydro+bio+smallHydro / total)
-    "pm25": 53.3,                        # μg/m3, World Bank 2021
+    "pm25": 54.1,                        # μg/m3, World Bank 2023 (54.05)
     "coalPct": 47.73,                   # CEA 31.03.2024 (coal-only / 441,970 MW grand total)
     "ghgTotal": 3347.9,                 # Mt CO2e, World Bank 2021
 }

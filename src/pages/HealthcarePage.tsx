@@ -12,6 +12,7 @@ import { OutOfPocketSection } from '../components/healthcare/OutOfPocketSection.
 import { ImmunizationSection } from '../components/healthcare/ImmunizationSection.tsx';
 import { DiseaseBurdenSection } from '../components/healthcare/DiseaseBurdenSection.tsx';
 import { DoctorGapSection } from '../components/healthcare/DoctorGapSection.tsx';
+import { healthPerCapitaINR } from '../components/healthcare/perCapita.ts';
 import { DomainCTA } from '../components/ui/StoryEnd.tsx';
 
 export default function HealthcarePage() {
@@ -43,6 +44,9 @@ export default function HealthcarePage() {
     );
   }
 
+  const daily = spending ? healthPerCapitaINR(spending, forex)?.daily : undefined;
+  const bihar = infrastructure?.stateInfrastructure.find((s) => s.id === 'BR');
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -60,21 +64,21 @@ export default function HealthcarePage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: '₹21/day', label: 'Per-capita health spending — about a cup of chai', sectionId: 'spending' },
-          { value: `${summary.outOfPocketPct} paise`, label: 'Of every health rupee from your pocket — not the government', sectionId: 'oop' },
+          ...(daily ? [{ value: `₹${daily}/day`, label: 'Per-capita health spending — about a cup of chai', sectionId: 'spending' }] : []),
+          { value: `${Math.round(summary.outOfPocketPct)} paise`, label: 'Of every health rupee from your pocket — not the government', sectionId: 'oop' },
           { value: `${summary.hospitalBedsPer1000} beds`, label: 'Government hospital beds per 1,000 (~1.6 incl. private; WHO recommends 3.5)', sectionId: 'infrastructure' },
-          { value: `${summary.healthExpGDP}% GDP`, label: 'India spends on health — roughly half the global average', sectionId: 'spending' },
+          { value: `${summary.healthExpGDP}% GDP`, label: 'India spends on health — about a third of the global average', sectionId: 'spending' },
         ]}
       />}
 
       <NarrativeBridge
-        text="7 doctors per 10,000 people. That's what stands between 1.4 billion Indians and illness. The WHO recommends 10. India is 30% short. In Bihar, it's closer to 1."
+        text={`7 doctors per 10,000 people. That's what stands between 1.4 billion Indians and illness. The WHO recommends 10. India is 30% short.${bihar ? ` In Bihar, it's ${bihar.doctorsPer10K}.` : ''}`}
       />
 
       {infrastructure && <InfrastructureSection data={infrastructure} />}
 
       <NarrativeBridge
-        text="Why is the infrastructure so thin? Follow the money. India spends roughly 21 rupees per citizen per day on health. About the price of a cup of chai. This is not an inevitability; it is a choice."
+        text={`Why is the infrastructure so thin? Follow the money. ${daily ? `India spends roughly ₹${daily} per citizen per day on health. About the price of a cup of chai. ` : ''}This is not an inevitability; it is a choice.`}
       />
 
       {spending && <SpendingSection data={spending} forex={forex} />}
@@ -82,7 +86,7 @@ export default function HealthcarePage() {
       {spending && <OutOfPocketSection data={spending} />}
 
       <NarrativeBridge
-        text="When the government doesn't pay, families do. 45 paise of every health rupee comes from patients' own pockets. One medical emergency can push a family into poverty. But the story is not all deficit. When India commits resources and political will, the results are extraordinary."
+        text="When the government doesn't pay, families do. 44 paise of every health rupee comes from patients' own pockets. One medical emergency can push a family into poverty. But the story is not all deficit. When India commits resources and political will, the results are extraordinary."
       />
 
       {disease && <ImmunizationSection data={disease} />}
@@ -90,7 +94,7 @@ export default function HealthcarePage() {
       {disease && <DiseaseBurdenSection data={disease} />}
 
       <NarrativeBridge
-        text="Immunization proves the system can deliver. But the national averages hide the sharpest inequality of all. The states with the fewest doctors have the most deaths. Geography is destiny in Indian healthcare."
+        text="Immunization proves the system can deliver. But the national averages hide the sharpest inequality of all. Many of the states with the fewest doctors also lose the most infants. Geography is destiny in Indian healthcare."
       />
 
       {infrastructure && <DoctorGapSection data={infrastructure} />}

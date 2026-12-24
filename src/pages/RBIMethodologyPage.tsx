@@ -75,7 +75,7 @@ const SECTIONS = [
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Repo Rate</strong> — The rate at which RBI lends to commercial banks. Updated
-              after each MPC meeting (~6 per year). All 28 decisions from 2014 onward are included.
+              after each MPC meeting (~6 per year). The rate history runs from 2014 onward.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -96,7 +96,7 @@ const SECTIONS = [
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>Stance</strong> — The MPC's forward guidance: Accommodative (bias toward cuts),
-              Neutral (no bias), Withdrawal of Accommodation (bias toward hikes), or Tightening.
+              Neutral (no bias), Withdrawal of Accommodation (bias toward hikes), Calibrated Tightening (rates can rise or hold, not fall), or Tightening.
             </span>
           </li>
         </ul>
@@ -121,10 +121,10 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Broad Money Growth</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.ZG</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Broad Money Growth</td><td className="py-2 pr-4 font-mono text-xs">RBI Handbook, Table 231</td><td className="py-2">%</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Broad Money (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.GD.ZS</td><td className="py-2">% of GDP</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Private Credit (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FD.AST.PRVT.GD.ZS</td><td className="py-2">% of GDP</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Forex Reserves</td><td className="py-2 pr-4 font-mono text-xs">FI.RES.TOTL.CD</td><td className="py-2">US$ billion</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Forex Reserves</td><td className="py-2 pr-4 text-xs">RBI, not World Bank</td><td className="py-2">US$ billion</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Exchange Rate</td><td className="py-2 pr-4 font-mono text-xs">PA.NUS.FCRF</td><td className="py-2">INR per USD</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 font-mono text-xs">FP.CPI.TOTL.ZG</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Lending Interest Rate</td><td className="py-2 pr-4 font-mono text-xs">FR.INR.LEND</td><td className="py-2">%</td></tr>
@@ -164,13 +164,13 @@ const SECTIONS = [
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <strong>World Bank indicators</strong> — Annual data with a 1-2 year lag. Updated when
-              the pipeline is re-run. Time series typically cover 2014 to 2-3 years prior.
+              the pipeline is re-run. Most series start in 2000-01; the latest year varies by indicator.
             </span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 62) and forex reserves (Table 147) are automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
+              <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 62) is automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
             </span>
           </li>
         </ul>
@@ -191,15 +191,15 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            Some World Bank indicators (domestic credit by financial sector, deposit rate) may return
+            Some World Bank indicators (such as domestic credit by the financial sector) may return
             no data for India. These produce empty charts in the explorer.
           </span>
         </li>
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            Forex reserves are shown in US$ billion. Day-to-day reserve movements (from RBI weekly
-            bulletins) are not captured; only annual averages from the World Bank are shown.
+            Forex reserves are the RBI's total at the end of March each year, in US$ billion. Weekly
+            movements between those dates are not shown.
           </span>
         </li>
         <li className="flex gap-3 items-start">

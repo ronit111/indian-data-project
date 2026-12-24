@@ -61,7 +61,7 @@ export function RevenueSection({ data }: RevenueSectionProps) {
         <CrossDomainLink domain="states" sectionId="revenue" />
 
         <p className="source-attribution">
-          Source: {data.source} ({data.year})
+          Source: {data.source} (FY 2022-23)
         </p>
         </div>
       </div>

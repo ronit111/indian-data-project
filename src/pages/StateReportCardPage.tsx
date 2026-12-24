@@ -22,6 +22,12 @@ import {
   loadWater,
   loadTurnout,
   loadCrimeIndicators,
+  loadCensusSummary,
+  loadEducationSummary,
+  loadEmploymentSummary,
+  loadEnvironmentSummary,
+  loadCrimeSummary,
+  loadWomenSafety,
 } from '../lib/dataLoader.ts';
 import { StateSelector } from '../components/personalization/StateSelector.tsx';
 import { ReportCardGrid } from '../components/report-card/ReportCardGrid.tsx';
@@ -65,6 +71,12 @@ export default function StateReportCardPage() {
       { key: 'water', fn: () => loadWater(year) },
       { key: 'turnout', fn: () => loadTurnout(year) },
       { key: 'crimeIndicators', fn: () => loadCrimeIndicators(year) },
+      { key: 'censusSummary', fn: () => loadCensusSummary(year) },
+      { key: 'educationSummary', fn: () => loadEducationSummary(year) },
+      { key: 'employmentSummary', fn: () => loadEmploymentSummary(year) },
+      { key: 'environmentSummary', fn: () => loadEnvironmentSummary(year) },
+      { key: 'crimeSummary', fn: () => loadCrimeSummary(year) },
+      { key: 'womenSafety', fn: () => loadWomenSafety(year) },
     ] as const;
 
     Promise.allSettled(loaders.map((l) => l.fn())).then((results) => {

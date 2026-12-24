@@ -12,6 +12,7 @@ import type {
   EmploymentSummary, HealthcareSummary, EnvironmentSummary, ElectionsSummary, CrimeSummary,
 } from '../lib/data/schema.ts';
 import { TOPIC_CONFIGS, FEATURED_TOPIC_IDS } from '../lib/topicConfigs/index.ts';
+import { ALL_STORY_KITS } from '../lib/storyKitConfigs/index.ts';
 import type { TopicDataBag } from '../lib/topicConfig.ts';
 import { useUIStore } from '../store/uiStore.ts';
 import { TopicCard } from '../components/topics/TopicCard.tsx';
@@ -136,7 +137,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
 
 const TOOLS = [
   { to: '/open-data', title: 'Open Data', note: '80 JSON endpoints. No auth. No rate limits. Build anything.' },
-  { to: '/for-journalists', title: 'For Journalists', note: '12 story kits, a chart gallery and an embed builder.' },
+  { to: '/for-journalists', title: 'For Journalists', note: `${ALL_STORY_KITS.length} story kits, a chart gallery and an embed builder.` },
   { to: '/for-teachers', title: 'For Teachers', note: '8 NCERT-mapped lesson plans. Classroom mode ready.' },
   { to: '/contribute', title: 'Contribute', note: 'Add data, fix errors, suggest features. This is a civic project.' },
 ];

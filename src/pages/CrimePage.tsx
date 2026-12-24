@@ -62,13 +62,13 @@ export default function CrimePage() {
         pills={[
           { value: '15 out of 100', label: 'convictions per 100 crimes reported the same year — the pipeline leaks at every stage', sectionId: 'justice-pipeline' },
           { value: `${(summary.totalCrimes / 100000).toFixed(1)}L`, label: `crimes reported in 2023 — one every 5 seconds`, sectionId: 'crime-overview' },
-          { value: `${(summary.womenCrimes / 1000).toFixed(0)}K`, label: 'crimes against women — one case every 71 seconds', sectionId: 'women-safety' },
-          { value: `${Math.round(summary.roadDeaths / 365)}`, label: 'road deaths per day — more than all violent crime combined', sectionId: 'road-accidents' },
+          { value: `${(summary.womenCrimes / 1000).toFixed(0)}K`, label: `crimes against women — one case every ${Math.round(31536000 / summary.womenCrimes)} seconds`, sectionId: 'women-safety' },
+          { value: `${Math.round(summary.roadDeaths / 365)}`, label: 'road deaths per day — about six times the number murdered', sectionId: 'road-accidents' },
         ]}
       />}
 
       <NarrativeBridge
-        text="62 lakh crimes. One every 5 seconds. And those are only the ones that were reported. Follow one crime from the moment it happens to conviction — on average, that journey takes 3.5 years. For 1.59 crore families, it hasn't started."
+        text="62 lakh crimes. One every 5 seconds. And those are only the ones that were reported. Follow one crime from the moment it happens to conviction — on average, that journey takes 3.5 years. For 1.59 crore pending cases, it still isn't over."
       />
 
       {overview && <CrimeOverviewSection data={overview} />}
@@ -80,13 +80,13 @@ export default function CrimePage() {
       {womenSafety && <WomenSafetySection data={womenSafety} />}
 
       <NarrativeBridge
-        text="Crime is not only about people harming people. India's roads killed 1.73 lakh in 2023 — more than all violent crime combined. India has 1% of the world's vehicles but 11% of global road deaths. This is not fate. It is preventable death at industrial scale."
+        text="Crime is not only about people harming people. India's roads killed 1.73 lakh in 2023 — about six times the number murdered. India has 1% of the world's vehicles but 11% of global road deaths. This is not fate. It is preventable death at industrial scale."
       />
 
       {roadAccidents && <RoadAccidentsSection data={roadAccidents} />}
 
       <NarrativeBridge
-        text="While roads kill in the physical world, a new frontier of crime is exploding in the digital one. Cybercrime FIRs tripled in 5 years. But of 22.68 lakh complaints filed online, under 4% became FIRs. The digital economy grew faster than digital policing."
+        text="While roads kill in the physical world, a new frontier of crime is exploding in the digital one. Cybercrime FIRs nearly quadrupled in six years. But of 22.68 lakh complaints filed online, under 4% became FIRs. The digital economy grew faster than digital policing."
       />
 
       {cybercrime && <CybercrimeSection data={cybercrime} />}

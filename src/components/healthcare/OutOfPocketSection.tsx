@@ -33,13 +33,13 @@ export function OutOfPocketSection({ data }: OutOfPocketSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          45 paise of every health rupee
+          44 paise of every health rupee
         </h2>
 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          45 paise of every health rupee comes from patients' own pockets. Not the government. Not an insurer. You. This out-of-pocket rate is among the highest in the world, and it has real consequences: about 5.5 crore Indians are pushed into poverty every year by healthcare costs alone. Families skip treatment, sell assets, borrow money. The rate has improved from over 70 paise in 2000, but remains far above the global average. Ayushman Bharat covers hospitalization for 55 crore citizens — but the everyday doctor visit, the medicines, the outpatient care remain largely uncovered.
+          44 paise of every health rupee comes from patients' own pockets. Not the government. Not an insurer. You. This out-of-pocket rate is among the highest in the world, and it has real consequences: a WHO estimate for 2011-12 found about 5.5 crore Indians pushed into poverty by health costs in one year. Families skip treatment, sell assets, borrow money. The rate has improved from over 70 paise in 2000, but remains far above the global average. Ayushman Bharat covers hospitalization for 55 crore citizens — but the everyday doctor visit, the medicines, the outpatient care remain largely uncovered.
         </p>
         </div>
         <div className="story-body">

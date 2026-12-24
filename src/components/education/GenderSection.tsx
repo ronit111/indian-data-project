@@ -47,7 +47,7 @@ export function GenderSection({ data }: GenderSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Girls have nearly caught up with boys in secondary enrollment. In some states, more girls now attend secondary school than boys.
+          Girls have caught up with boys in secondary enrollment, and now edge past them. In some states, more girls now attend secondary school than boys.
         </p>
         </div>
         <div className="story-body">

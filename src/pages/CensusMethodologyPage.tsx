@@ -7,13 +7,13 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          Census and demographics data draws from four tiers of authoritative sources, each covering different time periods and geographic levels:
+          Census and demographics data draws from five authoritative sources in three tiers, each covering different time periods and geographic levels:
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--violet)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000–2024, automated).{' '}
+              <strong style={{ color: 'var(--violet)' }}>Tier 1 — World Bank Open Data</strong> (national, 2000–2025, automated).{' '}
               <a
                 href="https://data.worldbank.org/country/india"
                 target="_blank"
@@ -23,7 +23,7 @@ const SECTIONS = [
               >
                 data.worldbank.org
               </a>{' '}
-              — 21 indicators covering population, age structure, vital statistics, urbanization, health outcomes, and literacy. Auto-refreshed semi-annually via GitHub Actions.
+              — 19 indicators covering population, age structure, vital statistics, urbanization, health outcomes, and literacy. Auto-refreshed quarterly via GitHub Actions.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -112,9 +112,9 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Total Population (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">persons</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Total Population (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">persons</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">State Population</td><td className="py-2 pr-4 text-xs">NPC Projections</td><td className="py-2 pr-4 text-xs">2026 projected</td><td className="py-2">persons</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Population Growth (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Population Growth (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">%</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Population Density</td><td className="py-2 pr-4 text-xs">Census 2011</td><td className="py-2 pr-4 text-xs">2011</td><td className="py-2">per sq km</td></tr>
               <tr><td className="py-2 pr-4">Decadal Growth (2001-11)</td><td className="py-2 pr-4 text-xs">Census 2011</td><td className="py-2 pr-4 text-xs">2011</td><td className="py-2">%</td></tr>
             </tbody>
@@ -146,7 +146,7 @@ const SECTIONS = [
             <tbody style={{ color: 'var(--text-secondary)' }}>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">IMR (national trend)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">per 1000 births</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">IMR (state-level)</td><td className="py-2 pr-4 text-xs">SRS 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">per 1000 births</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">MMR (national trend)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2020</td><td className="py-2">per 100K births</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">MMR (national trend)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">per 100K births</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Under-5 Mortality</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2">per 1000 births</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">TFR (state-level)</td><td className="py-2 pr-4 text-xs">NFHS-6</td><td className="py-2 pr-4 text-xs">2023-24</td><td className="py-2">children/woman</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Stunting</td><td className="py-2 pr-4 text-xs">NFHS-6</td><td className="py-2 pr-4 text-xs">2023-24</td><td className="py-2">% under-5</td></tr>
@@ -180,7 +180,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Sex Ratio</strong> — Number of females per 1,000 males. Census 2011 national: 943. Above 1,000 indicates more females (only Kerala at 1,084 in 2011).
+              <strong>Sex Ratio</strong> — Number of females per 1,000 males. Census 2011 national: 943. Above 1,000 indicates more females (in 2011, only Kerala at 1,084 and Puducherry at 1,037).
             </span>
           </li>
         </ul>
@@ -192,7 +192,7 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          India's last census was in 2011. Census 2021 was never conducted — first delayed by COVID-19, then by administrative and political factors. Census 2027 is planned to begin houselisting in April 2026 with enumeration in February 2027. This creates a 16-year data gap for state-level population counts.
+          India's last census was in 2011. Census 2021 was never conducted — first delayed by COVID-19, then by administrative and political factors. Census 2027 was scheduled to begin houselisting in April 2026, with enumeration in February 2027. This creates a 16-year data gap for state-level population counts.
         </p>
         <p className="mt-4">
           We bridge this gap with a multi-vintage approach:
@@ -208,7 +208,7 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000–2024</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Time series trends</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Time series trends</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">NPC Projections</td><td className="py-2 pr-4 text-xs">2026 (projected)</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">State population estimates</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">SRS 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Infant mortality rate (IMR)</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">NFHS-6</td><td className="py-2 pr-4 text-xs">2023-24</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">Health, nutrition, gender</td></tr>
@@ -233,7 +233,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>World Bank indicators</strong> — Auto-refreshed semi-annually (January + July) via GitHub Actions. World Bank data has a ~1 year lag.
+              <strong>World Bank indicators</strong> — Auto-refreshed quarterly via GitHub Actions. World Bank data has a ~1 year lag.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -266,7 +266,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Census 2011 is 14+ years old.</strong> State-level literacy, density, and sex ratio figures are from 2011. State population uses NPC 2026 projections (not enumerated counts). The actual current values for literacy and urbanization are likely different — particularly for fast-urbanizing and high-growth states.
+              <strong>Census 2011 is 15+ years old.</strong> State-level literacy, density, and sex ratio figures are from 2011. State population uses NPC 2026 projections (not enumerated counts). The actual current values for literacy and urbanization are likely different — particularly for fast-urbanizing and high-growth states.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -368,7 +368,7 @@ export default function CensusMethodologyPage() {
           className="text-base max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          How we source, validate, and present demographic data across four tiers of government sources. Every number traces to an authoritative publication.
+          How we source, validate, and present demographic data across three tiers of sources. Every number traces to an authoritative publication.
         </p>
       </motion.div>
 

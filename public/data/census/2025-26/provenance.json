@@ -1,7 +1,7 @@
 {
   "domain": "census",
   "year": "2025-26",
-  "generated": "2026-10-15",
+  "generated": "2026-12-24",
   "spec": 1,
   "figures": {
     "summary.totalPopulation": {

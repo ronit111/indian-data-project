@@ -76,6 +76,11 @@ REPO_RATE_DECISIONS = [
     {"date": "2025-04-09", "rate": 6.00, "change": -0.25, "stance": "Neutral"},
     {"date": "2025-06-06", "rate": 5.50, "change": -0.50, "stance": "Neutral"},
     {"date": "2025-12-05", "rate": 5.25, "change": -0.25, "stance": "Neutral"},
+
+    # 2026 tightening. Held at 5.25% in Feb, Apr, Jun and Aug 2026.
+    # Source: Governor's Statements, press releases prid=63744 and prid=64117
+    {"date": "2026-10-07", "rate": 5.50, "change": 0.25,  "stance": "Calibrated Tightening"},
+    {"date": "2026-12-04", "rate": 6.00, "change": 0.50,  "stance": "Calibrated Tightening"},
 ]
 
 
@@ -83,10 +88,10 @@ REPO_RATE_DECISIONS = [
 # Source: RBI Monetary Policy Report, April 2026 + RBI Current Rates page.
 # As of the April 8, 2026 MPC decision (repo held at 5.25%; neutral stance).
 CURRENT_RATES = {
-    "repo_rate": 5.25,         # Policy rate (cut to 5.25% on Dec 5, 2025; held Feb & Apr 2026)
-    "sdf_rate": 5.00,          # Standing Deposit Facility (repo - 25bps)
-    "msf_rate": 5.50,          # Marginal Standing Facility (repo + 25bps)
-    "bank_rate": 5.50,         # Same as MSF
+    "repo_rate": 6.00,         # Raised 25bps on Oct 7 and 50bps on Dec 4, 2026
+    "sdf_rate": 5.75,          # Standing Deposit Facility (repo - 25bps)
+    "msf_rate": 6.25,          # Marginal Standing Facility (repo + 25bps)
+    "bank_rate": 6.25,         # Same as MSF
     "crr": 3.00,               # Cash Reserve Ratio (cut 100bps to 3.0%, staggered Sep-Nov 2025)
     "slr": 18.00,              # Statutory Liquidity Ratio
 }
@@ -109,6 +114,7 @@ CRR_HISTORY = [
     {"year": "2023-24", "value": 4.50},
     {"year": "2024-25", "value": 4.00},   # Cut 50bps Dec 2024
     {"year": "2025-26", "value": 3.00},   # Cut 100bps to 3.0% (announced Jun 6 2025, phased Sep-Nov 2025)
+    {"year": "2026-27", "value": 3.00},   # Unchanged as of Dec 2026 (rbi.org.in, current rates)
 ]
 
 

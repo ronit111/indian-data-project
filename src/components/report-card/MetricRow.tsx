@@ -13,7 +13,7 @@ const QUARTILE_LABELS: Record<number, string> = {
 };
 
 export function MetricRow({ metric }: MetricRowProps) {
-  const { def, value, nationalAvg, rank, totalStates, quartile } = metric;
+  const { def, value, benchmark, rank, totalStates, quartile } = metric;
 
   if (value == null) return null;
 
@@ -21,8 +21,8 @@ export function MetricRow({ metric }: MetricRowProps) {
     <div className="flex items-start justify-between gap-4 py-3 border-t" style={{ borderColor: 'var(--rule)' }}>
       <div className="min-w-0">
         <p className="font-semibold">{def.label}</p>
-        {nationalAvg != null && (
-          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>National avg: {formatMetricValue(nationalAvg, def.unit)}</p>
+        {benchmark && (
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{benchmark.label}: {formatMetricValue(benchmark.value, def.unit)}</p>
         )}
       </div>
       <div className="text-right shrink-0">

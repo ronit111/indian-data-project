@@ -44,6 +44,7 @@ export function EconomyOpening({ summary, growth }: { summary: EconomySummary; g
 }
 
 const STANCE: Record<string, string> = {
+  'Calibrated Tightening': 'More rises are possible; cuts are off the table for now',
   Accommodative: 'Leaning toward lower rates to support growth',
   Neutral: 'Watching both inflation and growth before deciding',
   'Withdrawal of Accommodation': 'Gradually pulling back support to control inflation',

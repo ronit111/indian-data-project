@@ -41,7 +41,7 @@ export const CLASS11_GEOGRAPHY_ENVIRONMENT: LessonPlanDef = {
     },
     {
       registryKey: 'environment/water-stress',
-      teachingNote: 'Water stress is less visible than air pollution but potentially more dangerous. Show reservoir storage levels and groundwater depletion. Punjab and Rajasthan are in critical stage. This connects directly to agriculture sustainability.',
+      teachingNote: 'Water stress is less visible than air pollution but potentially more dangerous. Show reservoir storage levels and groundwater depletion. Punjab and Rajasthan are over-exploited. This connects directly to agriculture sustainability.',
       discussionQuestions: [
         'Why is groundwater depletion a bigger crisis than river pollution?',
         'How does water stress in Punjab affect India\'s food security?',

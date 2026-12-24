@@ -9,9 +9,11 @@ const MIN_POINTS = 3;
 
 interface TeacherSectionProps {
   data: QualityData;
+  /** All school levels (UDISE+), from the education summary */
+  ptrNational?: number;
 }
 
-export function TeacherSection({ data }: TeacherSectionProps) {
+export function TeacherSection({ data, ptrNational }: TeacherSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
   const ptrSeries: LineSeries[] = useMemo(() => {
@@ -48,6 +50,10 @@ export function TeacherSection({ data }: TeacherSectionProps) {
       }));
   }, [data]);
 
+  const byPtr = [...data.stateInfrastructure].filter((s) => s.ptr > 0).sort((a, b) => a.ptr - b.ptr);
+  const low = byPtr[0];
+  const high = byPtr[byPtr.length - 1];
+
   return (
     <section ref={ref} id="teacher" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -61,7 +67,8 @@ export function TeacherSection({ data }: TeacherSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India has 25 students per primary teacher on average — better than the global average. But the gap between states is enormous: the Pupil-Teacher Ratio (PTR) ranges from 8 in Sikkim to 35 in Jharkhand.
+          {ptrNational ? `India has ${ptrNational} students per teacher on average, across all school levels. ` : ''}
+          {low && high ? `The gap between states is enormous: the Pupil-Teacher Ratio (PTR) ranges from ${low.ptr} in ${low.name} to ${high.ptr} in ${high.name}.` : ''}
         </p>
         </div>
         <div className="story-body">

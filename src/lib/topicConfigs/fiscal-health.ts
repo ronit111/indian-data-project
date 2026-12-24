@@ -1,3 +1,4 @@
+import { repoByYear } from './repoByYear.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type {
   BudgetSummary,
@@ -181,7 +182,7 @@ export const fiscalHealth: TopicDef = {
       sectionNumber: 3,
       title: 'The Monetary Lever',
       annotation:
-        'The RBI\'s repo rate is the single most powerful lever affecting loans, deposits, and investment. After hiking aggressively to tame inflation, the RBI has begun cautious cuts — signaling that growth now matters as much as price stability.',
+        'The RBI\'s repo rate is the single most powerful lever affecting loans, deposits, and investment. After cutting it through 2025, the RBI raised it twice in late 2026, to 6%, as inflation picked up again.',
       domains: ['rbi'],
       sources: ['RBI MPC Statements'],
       charts: [
@@ -197,10 +198,7 @@ export const fiscalHealth: TopicDef = {
               {
                 name: 'Repo Rate',
                 color: 'var(--cyan)',
-                data: d.decisions.map((p) => ({
-                  label: p.date,
-                  value: p.rate,
-                })),
+                data: repoByYear(d.decisions),
               },
             ];
           },

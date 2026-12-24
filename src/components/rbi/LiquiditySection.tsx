@@ -75,7 +75,7 @@ export function LiquiditySection({ data }: LiquiditySectionProps) {
         </div>
 
         <p className="source-attribution mt-4">
-          Source: {data.broadMoneyGrowth.source}
+          Source: {data.broadMoneyGrowth.source}. Share of GDP: {data.broadMoneyPctGDP.source}, latest {data.broadMoneyPctGDP.series[data.broadMoneyPctGDP.series.length - 1]?.year}
         </p>
         </div>
       </div>

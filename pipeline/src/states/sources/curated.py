@@ -191,45 +191,42 @@ STATE_REVENUE_DATA: list[dict] = [
 
 
 # ── STATE FISCAL DATA ───────────────────────────────────────────────────
-# Source: RBI Handbook of Statistics on Indian States, Tables 29-33
-# Fiscal deficit as % of GSDP, outstanding debt as % of GSDP
-#
-# PLACEHOLDER — To be populated by Codex from RBI Handbook data
+# Source: RBI Handbook of Statistics on Indian States (November 2026 edition)
+#   deficitCrore: Table 160, Gross Fiscal Deficit, 2022-23 actuals (minus = surplus)
+#   liabilitiesCrore: Table 172, Outstanding Liabilities, end-March 2023
+# https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+States
+# Kept to 2022-23 so it matches the GSDP year on the page. The five union
+# territories without a legislature have no accounts here and are left out.
 STATE_FISCAL_DATA: list[dict] = [
-    {"id": "AP", "name": "Andhra Pradesh", "fiscalDeficitPctGsdp": 4.0, "debtToGsdp": 33.1},
-    {"id": "AR", "name": "Arunachal Pradesh", "fiscalDeficitPctGsdp": 5.0, "debtToGsdp": 51.4},
-    {"id": "AS", "name": "Assam", "fiscalDeficitPctGsdp": 5.9, "debtToGsdp": 27.0},
-    {"id": "BR", "name": "Bihar", "fiscalDeficitPctGsdp": 6.0, "debtToGsdp": 39.3},
-    {"id": "CG", "name": "Chhattisgarh", "fiscalDeficitPctGsdp": 1.0, "debtToGsdp": 23.5},
-    {"id": "GA", "name": "Goa", "fiscalDeficitPctGsdp": 1.2, "debtToGsdp": 34.1},
-    {"id": "GJ", "name": "Gujarat", "fiscalDeficitPctGsdp": 0.8, "debtToGsdp": 19.2},
-    {"id": "HR", "name": "Haryana", "fiscalDeficitPctGsdp": 3.2, "debtToGsdp": 31.4},
-    {"id": "HP", "name": "Himachal Pradesh", "fiscalDeficitPctGsdp": 6.5, "debtToGsdp": 45.2},
-    {"id": "JH", "name": "Jharkhand", "fiscalDeficitPctGsdp": 1.1, "debtToGsdp": 28.4},
-    {"id": "KA", "name": "Karnataka", "fiscalDeficitPctGsdp": 2.1, "debtToGsdp": 25.1},
-    {"id": "KL", "name": "Kerala", "fiscalDeficitPctGsdp": 2.5, "debtToGsdp": 37.9},
-    {"id": "MP", "name": "Madhya Pradesh", "fiscalDeficitPctGsdp": 3.3, "debtToGsdp": 29.4},
-    {"id": "MH", "name": "Maharashtra", "fiscalDeficitPctGsdp": 1.9, "debtToGsdp": 18.1},
-    {"id": "MN", "name": "Manipur", "fiscalDeficitPctGsdp": 4.4, "debtToGsdp": 42.6},
-    {"id": "ML", "name": "Meghalaya", "fiscalDeficitPctGsdp": 6.0, "debtToGsdp": 42.9},
-    {"id": "MZ", "name": "Mizoram", "fiscalDeficitPctGsdp": 3.6, "debtToGsdp": 37.2},
-    {"id": "NL", "name": "Nagaland", "fiscalDeficitPctGsdp": 4.2, "debtToGsdp": 45.7},
-    {"id": "OD", "name": "Odisha", "fiscalDeficitPctGsdp": 2.0, "debtToGsdp": 19.5},
-    {"id": "PB", "name": "Punjab", "fiscalDeficitPctGsdp": 5.0, "debtToGsdp": 47.1},
-    {"id": "RJ", "name": "Rajasthan", "fiscalDeficitPctGsdp": 3.8, "debtToGsdp": 37.3},
-    {"id": "SK", "name": "Sikkim", "fiscalDeficitPctGsdp": 4.5, "debtToGsdp": 31.3},
-    {"id": "TN", "name": "Tamil Nadu", "fiscalDeficitPctGsdp": 3.4, "debtToGsdp": 31.7},
-    {"id": "TS", "name": "Telangana", "fiscalDeficitPctGsdp": 2.5, "debtToGsdp": 26.7},
-    {"id": "TR", "name": "Tripura", "fiscalDeficitPctGsdp": 2.1, "debtToGsdp": 31.4},
-    {"id": "UP", "name": "Uttar Pradesh", "fiscalDeficitPctGsdp": 2.8, "debtToGsdp": 30.4},
-    {"id": "UK", "name": "Uttarakhand", "fiscalDeficitPctGsdp": 1.0, "debtToGsdp": 26.5},
-    {"id": "WB", "name": "West Bengal", "fiscalDeficitPctGsdp": 3.3, "debtToGsdp": 39.1},
-    {"id": "AN", "name": "Andaman and Nicobar Islands", "fiscalDeficitPctGsdp": 0, "debtToGsdp": 0},
-    {"id": "CH", "name": "Chandigarh", "fiscalDeficitPctGsdp": 0, "debtToGsdp": 0},
-    {"id": "DN", "name": "Dadra and Nagar Haveli and Daman and Diu", "fiscalDeficitPctGsdp": 0, "debtToGsdp": 0},
-    {"id": "DL", "name": "Delhi", "fiscalDeficitPctGsdp": -0.4, "debtToGsdp": 1.6},
-    {"id": "JK", "name": "Jammu and Kashmir", "fiscalDeficitPctGsdp": 2.2, "debtToGsdp": 33.0},
-    {"id": "LA", "name": "Ladakh", "fiscalDeficitPctGsdp": 0, "debtToGsdp": 0},
-    {"id": "LD", "name": "Lakshadweep", "fiscalDeficitPctGsdp": 0, "debtToGsdp": 0},
-    {"id": "PY", "name": "Puducherry", "fiscalDeficitPctGsdp": -0.8, "debtToGsdp": 27.5},
+    {"id": "AP", "name": "Andhra Pradesh", "deficitCrore": 52508, "liabilitiesCrore": 431988.7},
+    {"id": "AR", "name": "Arunachal Pradesh", "deficitCrore": 1738, "liabilitiesCrore": 18057.6},
+    {"id": "AS", "name": "Assam", "deficitCrore": 28405, "liabilitiesCrore": 129203.6},
+    {"id": "BR", "name": "Bihar", "deficitCrore": 44823, "liabilitiesCrore": 293412.6},
+    {"id": "CG", "name": "Chhattisgarh", "deficitCrore": 4691, "liabilitiesCrore": 109135.0},
+    {"id": "GA", "name": "Goa", "deficitCrore": 1044, "liabilitiesCrore": 30394.8},
+    {"id": "GJ", "name": "Gujarat", "deficitCrore": 16846, "liabilitiesCrore": 422941.7},
+    {"id": "HR", "name": "Haryana", "deficitCrore": 31027, "liabilitiesCrore": 309146.1},
+    {"id": "HP", "name": "Himachal Pradesh", "deficitCrore": 12380, "liabilitiesCrore": 86596.0},
+    {"id": "JH", "name": "Jharkhand", "deficitCrore": 4617, "liabilitiesCrore": 118524.0},
+    {"id": "KA", "name": "Karnataka", "deficitCrore": 46622, "liabilitiesCrore": 569471.1},
+    {"id": "KL", "name": "Kerala", "deficitCrore": 25555, "liabilitiesCrore": 387797.9},
+    {"id": "MP", "name": "Madhya Pradesh", "deficitCrore": 41203, "liabilitiesCrore": 365907.9},
+    {"id": "MH", "name": "Maharashtra", "deficitCrore": 67602, "liabilitiesCrore": 660880.1},
+    {"id": "MN", "name": "Manipur", "deficitCrore": 1757, "liabilitiesCrore": 17127.1},
+    {"id": "ML", "name": "Meghalaya", "deficitCrore": 2796, "liabilitiesCrore": 19984.9},
+    {"id": "MZ", "name": "Mizoram", "deficitCrore": 1108, "liabilitiesCrore": 11418.5},
+    {"id": "NL", "name": "Nagaland", "deficitCrore": 1563, "liabilitiesCrore": 16980.4},
+    {"id": "OD", "name": "Odisha", "deficitCrore": 15219, "liabilitiesCrore": 148238.4},
+    {"id": "PB", "name": "Punjab", "deficitCrore": 33930, "liabilitiesCrore": 320595.6},
+    {"id": "RJ", "name": "Rajasthan", "deficitCrore": 51029, "liabilitiesCrore": 506561.5},
+    {"id": "SK", "name": "Sikkim", "deficitCrore": 1903, "liabilitiesCrore": 13345.5},
+    {"id": "TN", "name": "Tamil Nadu", "deficitCrore": 81886, "liabilitiesCrore": 758931.5},
+    {"id": "TS", "name": "Telangana", "deficitCrore": 32557, "liabilitiesCrore": 349727.6},
+    {"id": "TR", "name": "Tripura", "deficitCrore": 1513, "liabilitiesCrore": 22721.3},
+    {"id": "UP", "name": "Uttar Pradesh", "deficitCrore": 64636, "liabilitiesCrore": 693865.3},
+    {"id": "UK", "name": "Uttarakhand", "deficitCrore": 2949, "liabilitiesCrore": 80636.3},
+    {"id": "WB", "name": "West Bengal", "deficitCrore": 49786, "liabilitiesCrore": 598353.6},
+    {"id": "DL", "name": "Delhi", "deficitCrore": -4565, "liabilitiesCrore": 15789.1},
+    {"id": "JK", "name": "Jammu and Kashmir", "deficitCrore": 4855, "liabilitiesCrore": 72665.4},
+    {"id": "PY", "name": "Puducherry", "deficitCrore": -349, "liabilitiesCrore": 12287.1},
 ]
