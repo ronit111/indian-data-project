@@ -80,7 +80,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
               aim: 4,
             }}
             isVisible={isVisible}
-            formatValue={(v) => v.toFixed(1)}
+            formatValue={(v) => v.toFixed(Number.isInteger(Math.round(v * 100) / 10) ? 1 : 2)}
             unit="%"
           />
           </ChartActionsWrapper>
