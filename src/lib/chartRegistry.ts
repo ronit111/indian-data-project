@@ -4,6 +4,7 @@
  */
 
 import { BUDGET_YEAR } from './budgetYear.ts';
+import { ALL_TOPICS } from './topicConfigs/index.ts';
 
 // ─── Types ───────────────────────────────────────────────────────────
 
@@ -166,10 +167,24 @@ export function getAllCharts(): Map<string, ChartRegistryEntry> {
   return registry;
 }
 
+/** Sections whose id on the page differs from their registry id */
+const PAGE_LINKS: Record<string, string> = {
+  'crime/overview': '/crime#crime-overview',
+  'crime/crimes-against-women': '/crime#women-safety',
+  'crime/police': '/crime#police-infrastructure',
+  'crime/justice': '/crime#justice-pipeline',
+  'crime/indicators': '/crime/explore',
+};
+
 /** Build the permalink URL for a chart section */
 export function getPermalink(domain: string, sectionId: string): string {
   const meta = DOMAIN_META[domain];
   if (!meta) return `/#${sectionId}`;
+  const pageLink = PAGE_LINKS[`${domain}/${sectionId}`];
+  if (pageLink) return pageLink;
+  // Topic keys are "{topicId}-{sectionId}", and each topic has its own page
+  const topic = domain === 'topics' && ALL_TOPICS.find((t) => sectionId.startsWith(`${t.id}-`));
+  if (topic) return `/topics/${topic.id}#${sectionId.slice(topic.id.length + 1)}`;
   return `${meta.basePath}#${sectionId}`;
 }
 

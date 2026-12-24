@@ -20,8 +20,8 @@ def build_fiscal(survey_year: str) -> dict:
     All values are from official Budget documents and the Economic Survey 2025-26.
     Source: Table 2.1 of Statistical Appendix + Budget at a Glance (various years)
 
-    Note: Revenue deficit and primary deficit for FY2025-26 are Budget Estimates.
-    Earlier years use Revised/Actual figures where available.
+    Note: FY2025-26 is the Revised Estimate (Budget at a Glance 2026-27).
+    Earlier years are actuals and match budget/2026-27/trends.json.
     """
     series = [
         {
@@ -45,8 +45,8 @@ def build_fiscal(survey_year: str) -> dict:
         {
             "year": "2022-23",
             "fiscalDeficitPctGDP": 6.4,
-            "revenueDeficitPctGDP": 3.9,
-            "primaryDeficitPctGDP": 2.8,
+            "revenueDeficitPctGDP": 4.0,
+            "primaryDeficitPctGDP": 3.0,
         },
         {
             "year": "2023-24",
@@ -56,13 +56,13 @@ def build_fiscal(survey_year: str) -> dict:
         },
         {
             "year": "2024-25",
-            "fiscalDeficitPctGDP": 4.8,  # Revised Estimate
-            "revenueDeficitPctGDP": 1.8,
-            "primaryDeficitPctGDP": 1.3,
+            "fiscalDeficitPctGDP": 4.8,  # Actuals
+            "revenueDeficitPctGDP": 1.7,
+            "primaryDeficitPctGDP": 1.4,
         },
         {
             "year": "2025-26",
-            "fiscalDeficitPctGDP": 4.4,  # Budget Estimate
+            "fiscalDeficitPctGDP": 4.4,  # Revised Estimate
             "revenueDeficitPctGDP": 1.5,
             "primaryDeficitPctGDP": 0.8,
         },

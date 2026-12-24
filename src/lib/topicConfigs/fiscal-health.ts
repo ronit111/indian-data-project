@@ -1,3 +1,4 @@
+import { repoByYear } from './repoByYear.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type {
   BudgetSummary,
@@ -35,7 +36,7 @@ export const fiscalHealth: TopicDef = {
   title: "India's Fiscal Health",
   subtitle:
     'The budget borrows, the RBI manages rates, and the economy grows — is the math adding up?',
-  accent: '#FF6B35',
+  accent: 'var(--saffron)',
   contributingDomains: ['budget', 'economy', 'rbi', 'states'],
   requiredData: [
     'budget/summary',
@@ -116,14 +117,14 @@ export const fiscalHealth: TopicDef = {
           chartType: 'area',
           chartTitle: 'Real GDP Growth (%)',
           unit: '%',
-          accent: '#4AEADC',
+          accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = gdpGrowth(bag);
             if (!d?.series?.length || d.series.length < 3) return null;
             return [
               {
                 name: 'GDP Growth',
-                color: '#4AEADC',
+                color: 'var(--cyan)',
                 data: d.series.map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -152,14 +153,14 @@ export const fiscalHealth: TopicDef = {
           chartType: 'area',
           chartTitle: 'Fiscal Deficit (% of GDP)',
           unit: '% of GDP',
-          accent: '#FF6B35',
+          accent: 'var(--saffron)',
           extractData: (bag) => {
             const d = fiscal(bag);
             if (!d?.series?.length || d.series.length < 3) return null;
             return [
               {
                 name: 'Fiscal Deficit',
-                color: '#FF6B35',
+                color: 'var(--saffron)',
                 data: d.series.map((p) => ({
                   label: p.year,
                   value: p.fiscalDeficitPctGDP,
@@ -181,7 +182,7 @@ export const fiscalHealth: TopicDef = {
       sectionNumber: 3,
       title: 'The Monetary Lever',
       annotation:
-        'The RBI\'s repo rate is the single most powerful lever affecting loans, deposits, and investment. After hiking aggressively to tame inflation, the RBI has begun cautious cuts — signaling that growth now matters as much as price stability.',
+        'The RBI\'s repo rate is the single most powerful lever affecting loans, deposits, and investment. After cutting it through 2025, the RBI raised it twice in late 2026, to 6%, as inflation picked up again.',
       domains: ['rbi'],
       sources: ['RBI MPC Statements'],
       charts: [
@@ -189,18 +190,15 @@ export const fiscalHealth: TopicDef = {
           chartType: 'line',
           chartTitle: 'Repo Rate History',
           unit: '%',
-          accent: '#4AEADC',
+          accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = monetaryPolicy(bag);
             if (!d?.decisions?.length || d.decisions.length < 3) return null;
             return [
               {
                 name: 'Repo Rate',
-                color: '#4AEADC',
-                data: d.decisions.map((p) => ({
-                  label: p.date,
-                  value: p.rate,
-                })),
+                color: 'var(--cyan)',
+                data: repoByYear(d.decisions),
               },
             ];
           },

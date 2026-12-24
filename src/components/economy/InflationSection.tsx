@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -45,32 +43,25 @@ export function InflationSection({ inflation }: InflationSectionProps) {
     return all;
   }, [inflation]);
 
-  const hasBreakdown = series.length > 1;
+  const latest = inflation.series[inflation.series.length - 1];
 
   return (
     <section ref={ref} id="inflation" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           Taming inflation
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {hasBreakdown
-            ? 'The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices remain the most volatile component, while core inflation (excluding food and fuel) has been steadily declining.'
-            : 'The RBI targets CPI (Consumer Price Index) inflation between 2-6%. After peaking at 6.7% in 2022-23, headline inflation has returned to 4.0% in 2025-26 — right at the target midpoint.'}
-        </motion.p>
+          The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices swing far more than the overall index, and they pulled it down to {latest.cpiHeadline}% in {latest.period}, near the bottom of the band.
+        </p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="economy/inflation" data={inflation}>
           <LineChart
@@ -78,7 +69,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
             band={{
               lower: inflation.targetBand.lower,
               upper: inflation.targetBand.upper,
-              color: '#4AEADC',
+              color: 'var(--cyan)',
               label: 'RBI target (2-6%)',
             }}
             isVisible={isVisible}
@@ -94,6 +85,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
         <p className="source-attribution">
           Source: {inflation.source}
         </p>
+        </div>
       </div>
     </section>
   );

@@ -35,36 +35,36 @@
     },
     {
       "year": "2022-23",
-      "exports": 23.3,
-      "imports": 26.8,
-      "tradeBalance": -3.6,
+      "exports": 24.0,
+      "imports": 26.6,
+      "tradeBalance": -2.6,
       "cadPctGDP": -2.0,
-      "forexReserves": 579
+      "forexReserves": 578
     },
     {
       "year": "2023-24",
-      "exports": 21.4,
-      "imports": 23.5,
-      "tradeBalance": -2.1,
+      "exports": 22.3,
+      "imports": 23.9,
+      "tradeBalance": -1.6,
       "cadPctGDP": -0.7,
       "forexReserves": 646
     },
     {
       "year": "2024-25",
-      "exports": 21.2,
-      "imports": 23.5,
-      "tradeBalance": -2.3,
-      "cadPctGDP": -1.1,
-      "forexReserves": 658
+      "exports": 22.1,
+      "imports": 23.9,
+      "tradeBalance": -1.8,
+      "cadPctGDP": -0.6,
+      "forexReserves": 668
     },
     {
       "year": "2025-26",
-      "exports": 22.5,
-      "imports": 25.3,
-      "tradeBalance": -2.8,
-      "cadPctGDP": -0.8,
-      "forexReserves": 670
+      "exports": 22.2,
+      "imports": 24.5,
+      "tradeBalance": -2.3,
+      "cadPctGDP": -0.6,
+      "forexReserves": 691
     }
   ],
-  "source": "https://api.worldbank.org/v2/country/ind + Economic Survey 2025-26 Ch.4 + RBI BoP data"
+  "source": "World Bank (exports and imports), Reserve Bank of India (current account, reserves at end-March)"
 }

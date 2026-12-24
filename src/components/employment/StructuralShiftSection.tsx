@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -46,32 +44,31 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
     return series;
   }, [data]);
 
+  const industryFirst = data.industryTimeSeries[0]?.value.toFixed(0);
+  const industryLast = data.industryTimeSeries[data.industryTimeSeries.length - 1]?.value.toFixed(0);
+  const manufacturing = data.currentSectors.find((s) => s.id === 'manufacturing')?.employmentShare.toFixed(0);
+
   return (
     <section ref={ref} id="structural" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           The structural shift
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Agriculture employed 60% of Indians in 2000. Today it's under 45%. Services have surged past 30%. But look at the industry line. It barely moves. India is moving workers directly from farms to services — skipping the manufacturing phase that powered China, South Korea, and Japan. That flat line is the structural problem hiding inside India's transformation story.
-        </motion.p>
+          Agriculture employed 60% of Indians in 2000. Today it's under 45%. Services have surged past 30%. Industry has grown too, from {industryFirst}% to {industryLast}%, but that includes construction: factories employ only about {manufacturing}%. India is moving workers from farms to building sites and services — skipping the manufacturing phase that powered China, South Korea, and Japan. That thin factory share is the structural problem hiding inside India's transformation story.
+        </p>
+        </div>
+        <div className="story-body">
 
         {sectorSeries.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Employment by Sector (% of total)
             </p>
             <ChartActionsWrapper registryKey="employment/structural" data={data}>
@@ -92,6 +89,7 @@ export function StructuralShiftSection({ data }: StructuralShiftSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

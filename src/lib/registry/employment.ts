@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { ParticipationData, SectoralData, UnemploymentData } from '../data/schema.ts';
 
 const DOMAIN = 'employment';
-const ACCENT = '#F59E0B';
+const ACCENT = 'var(--amber)';
 const YEAR = '2025-26';
 const base = `/data/employment/${YEAR}`;
 
@@ -84,20 +84,16 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'gender-gap',
-  title: 'Gender Employment Gap',
-  source: 'World Bank, PLFS 2025',
+  title: 'Labour Force Participation by State',
+  source: 'PLFS 2025',
   accentColor: ACCENT,
-  dataFiles: [`${base}/unemployment.json`],
-  chartType: 'line',
+  dataFiles: [`${base}/participation.json`],
+  chartType: 'horizontal-bar',
   toTabular: (data) => {
-    const d = data as UnemploymentData;
+    const d = data as ParticipationData;
     return {
-      headers: ['Year', 'Female Unemployment (%)', 'Male Unemployment (%)'],
-      rows: d.femaleTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.maleTimeSeries[i]?.value ?? '',
-      ]),
+      headers: ['State', 'LFPR (%)'],
+      rows: d.stateLfpr.map((s) => [s.name, s.value]),
     };
   },
 });
@@ -126,16 +122,16 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'rural-urban',
-  title: 'Rural vs Urban Employment',
-  source: 'World Bank, PLFS 2025',
+  title: 'Unemployment by State',
+  source: 'PLFS 2025',
   accentColor: ACCENT,
-  dataFiles: [`${base}/participation.json`],
+  dataFiles: [`${base}/unemployment.json`],
   chartType: 'horizontal-bar',
   toTabular: (data) => {
-    const d = data as ParticipationData;
+    const d = data as UnemploymentData;
     return {
-      headers: ['State', 'LFPR (%)'],
-      rows: d.stateLfpr.map((s) => [s.name, s.value]),
+      headers: ['State', 'Unemployment (%)'],
+      rows: d.stateUnemployment.map((s) => [s.name, s.value]),
     };
   },
 });

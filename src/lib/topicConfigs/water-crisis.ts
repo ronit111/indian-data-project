@@ -9,7 +9,7 @@ export const waterCrisis: TopicDef = {
   id: 'water-crisis',
   title: 'Water Crisis',
   subtitle: 'India has 18% of the world\'s population but only 4% of its freshwater. The numbers are getting worse.',
-  accent: '#06B6D4',
+  accent: 'var(--cyan)',
   contributingDomains: ['environment', 'census', 'healthcare'],
   requiredData: [
     'environment/summary', 'environment/water',
@@ -42,7 +42,7 @@ export const waterCrisis: TopicDef = {
       domains: ['environment', 'census'],
       sources: ['CWC', 'CGWB'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Groundwater Stage by State (Most Stressed)', unit: '%', accent: '#06B6D4',
+        chartType: 'horizontal-bar', chartTitle: 'Groundwater Stage by State (Most Stressed)', unit: '%', accent: 'var(--cyan)',
         extractData: (bag) => {
           const d = water(bag);
           if (!d?.groundwaterStage?.length) return null;
@@ -68,10 +68,10 @@ export const waterCrisis: TopicDef = {
           const overExploited = d.groundwaterStage.filter(s => s.stagePct > 70).length;
           const safe = d.groundwaterStage.filter(s => s.stagePct < 40).length;
           return [
-            { label: 'Over-Exploited', value: `${critical} states`, accent: '#EF4444' },
-            { label: 'Stressed (>70%)', value: `${overExploited} states`, accent: '#F97316' },
-            { label: 'Safe (<40%)', value: `${safe} states`, accent: '#22C55E' },
-            { label: 'Total Tracked', value: `${d.groundwaterStage.length}`, accent: '#06B6D4' },
+            { label: 'Over-Exploited', value: `${critical} states`, accent: 'var(--crimson-light)' },
+            { label: 'Stressed (>70%)', value: `${overExploited} states`, accent: 'var(--saffron)' },
+            { label: 'Safe (<40%)', value: `${safe} states`, accent: 'var(--emerald)' },
+            { label: 'Total Tracked', value: `${d.groundwaterStage.length}`, accent: 'var(--cyan)' },
           ];
         },
       }],
@@ -92,10 +92,10 @@ export const waterCrisis: TopicDef = {
           const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number; outOfPocketPct: number } | undefined;
           if (!c && !e && !h) return null;
           return [
-            { label: 'Population', value: c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—', accent: '#8B5CF6' },
-            { label: 'Freshwater use', value: '~80% agriculture', accent: '#F43F5E' },
-            { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} / 1K` : '—', accent: '#EC4899' },
-            { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: '#F59E0B' },
+            { label: 'Population', value: c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—', accent: 'var(--violet)' },
+            { label: 'Freshwater use', value: '~80% agriculture', accent: 'var(--rose)' },
+            { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} / 1K` : '—', accent: 'var(--rose)' },
+            { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: 'var(--amber)' },
           ];
         },
       }],

@@ -4,8 +4,8 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
   id: 'youth-employment',
   title: "The Jobs Question: Youth & Employment",
   subtitle: "India adds 12 million young people to the working-age population every year. Is the economy creating enough jobs — and the right kind?",
-  accent: '#F59E0B',
-  narrativeContext: `Employment is arguably India's most politically charged data topic. The PLFS data shows a complex picture: headline unemployment has dropped, but much of the employment is informal, self-employed, or disguised underemployment. Youth unemployment remains 3x the adult rate. This kit gives you the data to write a nuanced employment story — not just the headline rate.`,
+  accent: 'var(--amber)',
+  narrativeContext: `Employment is arguably India's most politically charged data topic. The PLFS data shows a complex picture: headline unemployment has dropped, but much of the employment is informal, self-employed, or disguised underemployment. Youth unemployment remains nearly 4x the overall rate. This kit gives you the data to write a nuanced employment story — not just the headline rate.`,
   charts: [
     {
       registryKey: 'employment/participation',
@@ -13,11 +13,11 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
     },
     {
       registryKey: 'employment/youth',
-      caption: 'Youth unemployment (15-24) vs. adult unemployment. The youth rate is 3x higher — a structural mismatch between education output and job availability.',
+      caption: 'Youth unemployment (15-24) vs. overall unemployment. The youth rate is nearly 4x higher — a structural mismatch between education output and job availability.',
     },
     {
       registryKey: 'employment/structural',
-      caption: 'Sectoral employment shifts: agriculture still employs 42% of workers but contributes only 17% of GDP. The services transition is incomplete.',
+      caption: 'Sectoral employment shifts: agriculture still employs 42% of workers but contributes only about 15% of GVA. The services transition is incomplete.',
     },
     {
       registryKey: 'employment/informality',

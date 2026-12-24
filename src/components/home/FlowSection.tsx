@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { SankeyDiagram } from '../viz/SankeyDiagram.tsx';
 import type { SankeyData, StatewiseData } from '../../lib/data/schema.ts';
@@ -16,24 +15,21 @@ export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionPro
 
   return (
     <section ref={ref} id="flow" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           {'Follow the money'}
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           {'Revenue sources flow through the Central Government to spending heads. Wider bands mean larger amounts.'}
-        </motion.p>
+        </p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="budget/flow" data={sankey}>
           <SankeyDiagram data={sankey} isVisible={isVisible} />
@@ -50,6 +46,7 @@ export function FlowSection({ sankey, statewise, totalSpending }: FlowSectionPro
         <p className="source-attribution">
           {`Source: Union Budget ${sankey.year}, Budget at a Glance and Receipt Budget`}
         </p>
+        </div>
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { AirQualityData, ForestData, EnergyData, WaterData } from '../data/schema.ts';
 
 const DOMAIN = 'environment';
-const ACCENT = '#14B8A6';
+const ACCENT = 'var(--teal)';
 const YEAR = '2025-26';
 const base = `/data/environment/${YEAR}`;
 
@@ -55,7 +55,7 @@ registerChart({
     return {
       label: 'Forest Cover',
       value: `${latest.value.toFixed(1)}%`,
-      context: `Percentage of India's land area under forest cover (ISFR 2023).`,
+      context: `Share of India's land area, World Bank, ${latest.year}. India's own survey (ISFR 2023) counts 21.76% of geographical area.`,
     };
   },
 });

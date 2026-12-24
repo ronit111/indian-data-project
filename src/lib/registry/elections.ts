@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { TurnoutData, ResultsData, CandidatesData, RepresentationData } from '../data/schema.ts';
 
 const DOMAIN = 'elections';
-const ACCENT = '#6366F1';
+const ACCENT = 'var(--indigo)';
 const YEAR = '2025-26';
 const base = `/data/elections/${YEAR}`;
 

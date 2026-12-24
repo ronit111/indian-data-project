@@ -49,13 +49,13 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
   return (
     <div className="grid lg:grid-cols-2 gap-8">
       {/* Controls */}
-      <div className="space-y-6">
+      <div className="space-y-6 min-w-0">
         {/* Chart selector */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="embed-chart" className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
             Select Chart
           </label>
-          <select
+          <select id="embed-chart"
             value={selectedKey}
             onChange={(e) => setSelectedKey(e.target.value)}
             className="w-full rounded-lg px-4 py-3 text-sm font-mono appearance-none cursor-pointer"
@@ -80,10 +80,10 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
         {/* Size controls */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label htmlFor="embed-width" className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
               Width
             </label>
-            <input
+            <input id="embed-width"
               type="text"
               value={width}
               onChange={(e) => setWidth(e.target.value)}
@@ -96,10 +96,10 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label htmlFor="embed-height" className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
               Height (px)
             </label>
-            <input
+            <input id="embed-height"
               type="text"
               value={height}
               onChange={(e) => setHeight(e.target.value)}
@@ -116,7 +116,7 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
         {/* Snippet */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            <label className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
               Embed Code
             </label>
             <button
@@ -147,8 +147,8 @@ export function EmbedConfigurator({ defaultDomain, defaultSection }: EmbedConfig
       </div>
 
       {/* Live preview */}
-      <div>
-        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+      <div className="min-w-0">
+        <label className="block text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
           Live Preview
         </label>
         <div

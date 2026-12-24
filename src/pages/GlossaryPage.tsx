@@ -2,15 +2,12 @@ import { BUDGET_YEAR } from '../lib/budgetYear.ts';
 import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
 import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
 import { loadGlossary } from '../lib/dataLoader.ts';
 import type { GlossaryTerm, GlossaryData } from '../lib/data/schema.ts';
 
 const DOMAIN_CONFIG = {
   budget: {
-    accent: 'var(--saffron)',
-    accentDim: 'rgba(255,107,53,0.12)',
     label: `Budget ${BUDGET_YEAR}`,
     title: 'Budget Glossary',
     description: 'Key budget terms explained in plain language. No economics degree required.',
@@ -20,8 +17,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of Union Budget terms: fiscal deficit, revenue receipts, capital expenditure, cess, devolution, and more.',
   },
   economy: {
-    accent: 'var(--cyan)',
-    accentDim: 'rgba(74,234,220,0.12)',
     label: 'Economic Survey 2025-26',
     title: 'Economy Glossary',
     description: 'Economic terms and indicators explained simply. What GDP, inflation, and trade numbers actually mean.',
@@ -31,8 +26,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of economic terms: GDP growth, CPI inflation, trade deficit, current account, sectoral composition, and more.',
   },
   rbi: {
-    accent: 'var(--gold)',
-    accentDim: 'rgba(255,200,87,0.12)',
     label: 'RBI Data',
     title: 'RBI Glossary',
     description: 'Monetary policy terms in plain language. What the repo rate, CRR, and MPC decisions actually mean for you.',
@@ -42,8 +35,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of RBI terms: repo rate, CRR, SLR, MPC, inflation targeting, forex reserves, and more.',
   },
   states: {
-    accent: 'var(--emerald)',
-    accentDim: 'rgba(74,222,128,0.12)',
     label: 'State Finances',
     title: 'State Finances Glossary',
     description: 'State-level economic terms explained simply. What GSDP, devolution, and fiscal deficit mean for your state.',
@@ -53,8 +44,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of state finance terms: GSDP, per capita income, devolution, FRBM Act, fiscal deficit, and more.',
   },
   census: {
-    accent: 'var(--violet)',
-    accentDim: 'rgba(139,92,246,0.12)',
     label: 'Census & Demographics',
     title: 'Census Glossary',
     description: 'Demographic terms explained in plain language. What population density, fertility rate, and sex ratio actually mean.',
@@ -64,8 +53,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of demographic terms: census, population density, TFR, IMR, MMR, demographic dividend, urbanization, literacy rate, and more.',
   },
   education: {
-    accent: 'var(--blue)',
-    accentDim: 'rgba(59,130,246,0.12)',
     label: 'Education',
     title: 'Education Glossary',
     description: 'Education terms explained in plain language. What GER, dropout rate, and pupil-teacher ratio actually mean.',
@@ -75,8 +62,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of education terms: GER, NER, dropout rate, PTR, ASER, UDISE, NEP 2020, foundational literacy, and more.',
   },
   employment: {
-    accent: 'var(--amber)',
-    accentDim: 'rgba(245,158,11,0.12)',
     label: 'Employment',
     title: 'Employment Glossary',
     description: 'Labour market terms explained in plain language. What LFPR, unemployment rate, and informal sector actually mean.',
@@ -86,8 +71,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of employment terms: LFPR, unemployment rate, PLFS, informal sector, gig economy, structural transformation, and more.',
   },
   healthcare: {
-    accent: 'var(--rose)',
-    accentDim: 'rgba(244,63,94,0.12)',
     label: 'Healthcare',
     title: 'Healthcare Glossary',
     description: 'Healthcare terms explained in plain language. What out-of-pocket spending, PHC, and disease burden actually mean.',
@@ -97,8 +80,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of healthcare terms: PHC, CHC, out-of-pocket spending, immunization, TB incidence, hospital beds, and more.',
   },
   environment: {
-    accent: 'var(--teal)',
-    accentDim: 'rgba(20,184,166,0.12)',
     label: 'Environment',
     title: 'Environment Glossary',
     description: 'Environment terms explained in plain language. What AQI, PM2.5, forest cover, and groundwater stage actually mean.',
@@ -108,8 +89,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of environment terms: AQI, PM2.5, NAAQS, forest cover, ISFR, renewable energy, CO2 emissions, groundwater, and more.',
   },
   elections: {
-    accent: 'var(--indigo)',
-    accentDim: 'rgba(99,102,241,0.12)',
     label: 'Elections',
     title: 'Elections Glossary',
     description: 'Election terms explained in plain language. What FPTP, NOTA, EVM, delimitation, and vote share actually mean.',
@@ -119,8 +98,6 @@ const DOMAIN_CONFIG = {
     seoDescription: 'Plain-language definitions of election terms: Lok Sabha, FPTP, constituency, EVM, NOTA, vote share, delimitation, coalition, ADR, and more.',
   },
   crime: {
-    accent: 'var(--crimson)',
-    accentDim: 'rgba(220,38,38,0.12)',
     label: 'Crime & Safety',
     title: 'Crime & Safety Glossary',
     description: 'Crime terms explained in plain language. What IPC, FIR, cognizable offence, chargesheet, conviction rate, and NCRB actually mean.',
@@ -136,16 +113,10 @@ type Domain = keyof typeof DOMAIN_CONFIG;
 function TermCard({
   term,
   year,
-  index,
-  accent,
-  accentDim,
   onRelatedClick,
 }: {
   term: GlossaryTerm;
   year: string;
-  index: number;
-  accent: string;
-  accentDim: string;
   onRelatedClick: (id: string) => void;
 }) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
@@ -157,45 +128,19 @@ function TermCard({
       initial={{ opacity: 0, y: 16 }}
       animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8 scroll-mt-24"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-      }}
+      className="panel scroll-mt-24"
     >
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
-        <span
-          className="w-2 h-2 rounded-full flex-shrink-0"
-          style={{ background: accent }}
-        />
         <h2
-          className="text-lg font-semibold"
+          className="text-2xl font-bold"
           style={{ color: 'var(--text-primary)' }}
         >
           {term.term}
         </h2>
       </div>
 
-      {/* Simple definition — the hero */}
-      <div
-        className="rounded-lg px-4 py-3 mb-4"
-        style={{ background: accentDim }}
-      >
-        <p
-          className="text-[10px] font-mono uppercase tracking-wider mb-1"
-          style={{ color: accent }}
-        >
-          In simple terms
-        </p>
-        <p
-          className="text-sm font-medium leading-relaxed"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {term.simple}
-        </p>
-      </div>
+      <p className="text-lg font-semibold leading-snug mb-3 mt-1">{term.simple}</p>
 
       {/* Detail */}
       <p
@@ -211,12 +156,8 @@ function TermCard({
           className="flex items-start gap-2 mb-4 text-sm"
           style={{ color: 'var(--text-secondary)' }}
         >
-          <span
-            className="mt-0.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
-            style={{ background: accent }}
-          />
           <span>
-            <span className="font-mono text-xs" style={{ color: accent }}>
+            <span className="font-semibold">
               {year}:
             </span>{' '}
             {term.inContext}
@@ -226,28 +167,14 @@ function TermCard({
 
       {/* Related terms */}
       {term.relatedTerms && term.relatedTerms.length > 0 && (
-        <div className="flex items-center gap-2 flex-wrap pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-          <span
-            className="text-[10px] font-mono uppercase tracking-wider"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Related
-          </span>
+        <div className="flex items-baseline gap-x-4 gap-y-1 flex-wrap pt-3" style={{ borderTop: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}>
+          <span className="font-semibold">Related:</span>
           {term.relatedTerms.map((relId) => (
             <button
               key={relId}
               onClick={() => onRelatedClick(relId)}
-              className="px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors bg-transparent"
-              style={{
-                color: accent,
-                border: `1px solid ${accent}33`,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = accentDim;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent';
-              }}
+              className="p-0 bg-transparent border-0 cursor-pointer underline underline-offset-4"
+              style={{ color: 'var(--ink)', font: 'inherit' }}
             >
               {relId.replace(/-/g, ' ')}
             </button>
@@ -283,10 +210,10 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       // Brief highlight
-      el.style.boxShadow = `0 0 0 2px ${config.accent}`;
+      el.style.boxShadow = `0 0 0 2px var(--mark)`;
       setTimeout(() => { el.style.boxShadow = ''; }, 1500);
     }
-  }, [config.accent]);
+  }, []);
 
   const terms = glossary?.terms ?? [];
   const filtered = filter
@@ -317,19 +244,13 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
 
       {/* Page header */}
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-4 md:pt-14 md:pb-6"
+        className="page-x page-read pt-10 pb-4 md:pt-14 md:pb-6"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p
-          className="text-xs font-mono uppercase tracking-wider mb-2"
-          style={{ color: config.accent }}
-        >
-          {config.label}
-        </p>
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           {config.title}
@@ -343,7 +264,7 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
       </motion.div>
 
       {/* Search + alpha index */}
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-4">
+      <div className="page-x page-read pb-4">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -370,17 +291,11 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
               onChange={(e) => setFilter(e.target.value)}
               placeholder={`Filter ${terms.length} terms...`}
               aria-label="Filter glossary terms"
-              className="w-full pl-9 pr-4 py-2.5 rounded-lg text-sm bg-transparent outline-none transition-colors"
+              className="w-full pl-9 pr-4 py-2.5 rounded-lg text-sm bg-transparent transition-colors"
               style={{
                 color: 'var(--text-primary)',
                 background: 'var(--bg-surface)',
                 border: 'var(--border-subtle)',
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.borderColor = config.accent;
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.borderColor = '';
               }}
             />
           </div>
@@ -394,18 +309,10 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
                   const term = terms.find((t) => t.term[0].toUpperCase() === letter);
                   if (term) scrollToTerm(term.id);
                 }}
-                className="w-7 h-7 rounded text-xs font-mono font-medium cursor-pointer transition-colors bg-transparent flex items-center justify-center"
+                className="w-9 h-9 rounded text-base font-semibold cursor-pointer transition-colors bg-transparent flex items-center justify-center"
                 style={{
-                  color: 'var(--text-muted)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = config.accent;
-                  e.currentTarget.style.borderColor = `${config.accent}44`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = 'var(--text-muted)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                  color: 'var(--ink)',
+                  border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
                 }}
               >
                 {letter}
@@ -426,15 +333,12 @@ export default function GlossaryPage({ domain }: { domain: Domain }) {
       </div>
 
       {/* Term cards */}
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-4">
-        {filtered.map((term, i) => (
+      <div className="page-x page-read pb-16 space-y-4">
+        {filtered.map((term) => (
           <TermCard
             key={term.id}
             term={term}
             year={domain === 'budget' ? BUDGET_YEAR : '2025-26'}
-            index={i}
-            accent={config.accent}
-            accentDim={config.accentDim}
             onRelatedClick={scrollToTerm}
           />
         ))}

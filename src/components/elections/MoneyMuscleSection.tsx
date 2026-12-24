@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { CandidatesData } from '../../lib/data/schema.ts';
@@ -38,72 +36,33 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
 
   return (
     <section ref={ref} id="money-muscle" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           Money &amp; muscle in Parliament
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           These numbers come from the candidates themselves. Not allegations. Not media reports. Sworn affidavits filed under oath with the Election Commission of India. {criminal.pctAny}% of elected MPs declared criminal cases. {criminal.pctSerious}% face serious charges — murder, attempt to murder, kidnapping, rape. The average MP declared assets of ₹{assets.avgCrore.toFixed(0)} crore. The 64 crore people who showed up chose this Parliament.
-        </motion.p>
+        </p>
+        </div>
+        <div className="story-body">
 
-        {/* Summary stat cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10"
-        >
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--negative)' }}>
-              {criminal.withAnyCases}
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              MPs with criminal cases
-            </p>
-          </div>
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--saffron)' }}>
-              {criminal.withSeriousCases}
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Serious charges
-            </p>
-          </div>
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--gold)' }}>
-              ₹{assets.avgCrore}Cr
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Avg declared assets
-            </p>
-          </div>
-          <div className="p-3 rounded-lg text-center" style={{ background: 'var(--bg-raised)' }}>
-            <p className="text-xl font-mono font-bold" style={{ color: 'var(--indigo)' }}>
-              {education.postGradAndAbove}%
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Post-graduates
-            </p>
-          </div>
-        </motion.div>
+        <div className="fact-row">
+          <p><strong>{criminal.withAnyCases}</strong><span>MPs with criminal cases</span></p>
+          <p><strong>{criminal.withSeriousCases}</strong><span>Face serious charges</span></p>
+          <p><strong>₹{assets.avgCrore}Cr</strong><span>Average declared assets</span></p>
+          <p><strong>{education.postGradAndAbove}%</strong><span>Post-graduates</span></p>
+        </div>
 
         {/* Wealthiest MPs */}
         {wealthBars.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Wealthiest MPs — declared assets (₹ crore)
             </p>
             <ChartActionsWrapper registryKey="elections/money-muscle" data={data}>
@@ -112,8 +71,6 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `₹${v.toLocaleString('en-IN')} Cr`}
                 unit=""
-                labelWidth={180}
-                barHeight={22}
               />
             </ChartActionsWrapper>
           </div>
@@ -122,7 +79,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         {/* Most criminal cases */}
         {criminalBars.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Most criminal cases — from sworn affidavits
             </p>
             <ChartActionsWrapper registryKey="elections/money-muscle" data={data}>
@@ -131,27 +88,21 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `${v} cases`}
                 unit=""
-                labelWidth={200}
-                barHeight={22}
               />
             </ChartActionsWrapper>
           </div>
         )}
 
         {/* Education breakdown — inline donut-style display */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-          className="mt-10 p-5 rounded-lg"
-          style={{ background: 'var(--bg-raised)' }}
+        <div
+          className="mt-10"
         >
-          <p className="text-xs font-mono uppercase tracking-wider mb-4" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-4" style={{ color: 'var(--text-muted)' }}>
             Education profile of 543 MPs
           </p>
-          <div className="flex items-center gap-1 h-6 rounded-full overflow-hidden mb-3">
+          <div className="flex items-center gap-0.5 h-6 mb-3">
             <div
-              className="h-full rounded-l-full"
+              className="h-full"
               style={{ width: `${education.postGradAndAbove}%`, background: 'var(--indigo)' }}
             />
             <div
@@ -159,7 +110,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
               style={{ width: `${education.graduate}%`, background: 'var(--indigo-light)' }}
             />
             <div
-              className="h-full rounded-r-full"
+              className="h-full"
               style={{ width: `${education.belowGraduate}%`, background: 'var(--text-muted)' }}
             />
           </div>
@@ -177,7 +128,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
               Below graduate ({education.belowGraduate}%)
             </span>
           </div>
-        </motion.div>
+        </div>
 
         <RelatedTopics sectionId="candidates" domain="elections" />
 
@@ -185,6 +136,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

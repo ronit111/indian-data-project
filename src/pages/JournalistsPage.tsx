@@ -1,27 +1,26 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { getAllCharts } from '../lib/chartRegistry.ts';
+import { ALL_TOPICS } from '../lib/topicConfigs/index.ts';
+import { DATA_ENDPOINTS } from '../lib/dataEndpoints.ts';
 
 const FEATURE_CARDS = [
   {
     to: '/for-journalists/gallery',
     title: 'Chart Gallery',
     description: 'Browse all charts with domain and type filters. Download CSV, copy embed code, or generate citations.',
-    accent: 'var(--saffron)',
     stat: () => `${getAllCharts().size}+ charts`,
   },
   {
     to: '/for-journalists/story-kits',
     title: 'Story Kits',
     description: 'Curated data bundles with editorial context, suggested story angles, and pre-selected charts.',
-    accent: 'var(--cyan)',
     stat: () => 'Curated narratives',
   },
   {
     to: '/for-journalists/embed-builder',
     title: 'Embed Builder',
     description: 'Build customizable iframe embeds for any chart. Live preview, copy-paste ready.',
-    accent: 'var(--gold)',
     stat: () => 'Any chart, any size',
   },
 ];
@@ -31,16 +30,16 @@ export default function JournalistsPage() {
     <>
       <SEOHead
         title="For Journalists — Indian Data Project"
-        description="Data tools for journalists: chart gallery, story kits, embed builder, and citation generator. Free, open data from 10 government sources."
+        description="Data tools for journalists: chart gallery, story kits, embed builder, and citation generator. Free, open data from official sources."
         path="/for-journalists"
         image="/og-journalists.png"
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 pb-24 md:pb-12">
+      <div className="page-x page-work py-12 pb-24 md:pb-12">
         {/* Hero */}
         <section className="mb-16">
           <h1
-            className="text-3xl sm:text-4xl font-bold mb-3"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
           >
             For Journalists
@@ -55,37 +54,13 @@ export default function JournalistsPage() {
         </section>
 
         {/* Feature cards */}
-        <div className="grid sm:grid-cols-3 gap-6 mb-16">
+        <ul className="story-actions mb-16">
           {FEATURE_CARDS.map((card) => (
-            <Link
-              key={card.to}
-              to={card.to}
-              className="group block h-full rounded-xl overflow-hidden no-underline transition-transform duration-200 hover:-translate-y-1"
-              style={{ background: 'var(--bg-surface)' }}
-            >
-              <div className="h-1" style={{ background: card.accent }} />
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-3">
-                  <h2
-                    className="text-base font-bold"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    {card.title}
-                  </h2>
-                  <span
-                    className="text-xs font-mono"
-                    style={{ color: card.accent }}
-                  >
-                    {card.stat()}
-                  </span>
-                </div>
-                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  {card.description}
-                </p>
-              </div>
-            </Link>
+            <li key={card.to}>
+              <Link to={card.to}><strong>{card.title}</strong><span>{card.description}</span><span>{card.stat()}</span></Link>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Quick links */}
         <section>
@@ -96,19 +71,18 @@ export default function JournalistsPage() {
             Quick Access
           </h2>
           <div
-            className="rounded-xl p-6"
-            style={{ background: 'var(--bg-surface)', border: '1px solid var(--bg-raised)' }}
+            className="panel"
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <QuickLink
                 to="/open-data"
                 label="Open Data API"
-                desc="Direct JSON access to all 80 endpoints"
+                desc={`Direct JSON access to all ${DATA_ENDPOINTS.length} endpoints`}
               />
               <QuickLink
                 to="/topics"
                 label="Cross-Domain Topics"
-                desc="12 thematic narratives weaving multiple datasets"
+                desc={`${ALL_TOPICS.length} thematic narratives weaving multiple datasets`}
               />
               <QuickLink
                 to="/budget"
@@ -118,7 +92,7 @@ export default function JournalistsPage() {
               <QuickLink
                 to="/elections"
                 label="Elections Data"
-                desc="Lok Sabha 1962-2024: turnout, parties, representation"
+                desc="Lok Sabha 1957-2024: turnout, parties, representation"
               />
             </div>
           </div>
@@ -132,21 +106,10 @@ function QuickLink({ to, label, desc }: { to: string; label: string; desc: strin
   return (
     <Link
       to={to}
-      className="flex items-start gap-3 p-3 rounded-lg no-underline transition-colors hover:bg-[var(--bg-raised)]"
+      className="flex items-start gap-3 py-2 no-underline hover:underline underline-offset-4"
     >
-      <svg
-        className="w-4 h-4 mt-0.5 shrink-0"
-        fill="none"
-        stroke="var(--text-muted)"
-        viewBox="0 0 24 24"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M9 5l7 7-7 7" />
-      </svg>
       <div>
-        <span className="text-sm font-medium block" style={{ color: 'var(--text-primary)' }}>
+        <span className="font-semibold block" style={{ color: 'var(--text-primary)' }}>
           {label}
         </span>
         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>

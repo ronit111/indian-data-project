@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { EnergyData } from '../../lib/data/schema.ts';
@@ -36,7 +35,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
     return [{
       id: 'coal_pct',
       name: 'Electricity from coal (%)',
-      color: '#6B7280',
+      color: 'var(--text-muted)',
       data: data.coalElecTimeSeries,
     }];
   }, [data]);
@@ -45,17 +44,13 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
 
   return (
     <section ref={ref} id="carbon-footprint" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={4} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           Carbon footprint
-        </motion.h2>
+        </h2>
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -63,37 +58,28 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="text-annotation mb-8 max-w-xl"
         >
-          India emits about 1.9 tonnes of CO₂ (carbon dioxide) per person per year — well below the US (14) and China (8), as of 2022. But with 1.4 billion people, the total ranks 3rd globally. India needs energy to develop, yet is among the most climate-vulnerable nations.
+          India emits about 2.2 tonnes of CO₂ (carbon dioxide) per person per year — well below the US (13.6) and China (9.3), as of 2024. But with 1.4 billion people, the total ranks 3rd globally. India needs energy to develop, yet is among the most climate-vulnerable nations.
         </motion.p>
+        </div>
+        <div className="story-body">
 
         {/* Peer reference context */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-          className="mb-8 flex flex-wrap gap-4"
+        <div
+          className="fact-row"
         >
           {[
-            { label: 'India', value: '1.9t', color: 'var(--teal)' },
-            { label: 'World Avg', value: '4.7t', color: 'var(--text-muted)' },
-            { label: 'China', value: '8.0t', color: 'var(--amber)' },
-            { label: 'US', value: '14.0t', color: 'var(--negative)' },
+            { label: 'India', value: '2.2t' },
+            { label: 'World Avg', value: '4.7t' },
+            { label: 'China', value: '9.3t' },
+            { label: 'US', value: '13.6t' },
           ].map((peer) => (
-            <div
-              key={peer.label}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg"
-              style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-            >
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: peer.color }} />
-              <span className="text-caption font-mono font-bold" style={{ color: 'var(--text-primary)' }}>{peer.value}</span>
-              <span className="text-caption" style={{ color: 'var(--text-muted)' }}>{peer.label}</span>
-            </div>
+            <p key={peer.label}><strong>{peer.value}</strong><span>{peer.label}</span></p>
           ))}
-        </motion.div>
+        </div>
 
         {co2Series.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               CO₂ emissions per capita (tonnes)
             </p>
             <ChartActionsWrapper registryKey="environment/carbon-footprint" data={data}>
@@ -109,7 +95,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
 
         {coalSeries.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Electricity from coal (%)
             </p>
             <ChartActionsWrapper registryKey="environment/carbon-footprint" data={data}>
@@ -130,7 +116,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
             className="text-annotation"
             style={{ color: 'var(--text-muted)' }}
           >
-            CO₂ per capita time series data is currently unavailable from the World Bank API. The curated national figure (1.9 tonnes) is shown above.
+            CO₂ per capita time series data is currently unavailable from the World Bank API. The latest national figure is shown above.
           </motion.p>
         )}
 
@@ -140,6 +126,7 @@ export function CarbonFootprintSection({ data }: CarbonFootprintSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

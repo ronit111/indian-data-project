@@ -1,3 +1,4 @@
+import { IndicatorSelect } from '../components/ui/IndicatorSelect.tsx';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useEconomyStore } from '../store/economyStore.ts';
@@ -22,12 +23,12 @@ const INDICATOR_COLORS: Record<string, string> = {
   'gdp-growth': 'var(--cyan)',
   'cpi-inflation': 'var(--saffron)',
   'fiscal-deficit': 'var(--gold)',
-  'revenue-deficit': 'var(--saffron-light, #ff8c5a)',
+  'revenue-deficit': 'var(--saffron-light)',
   'exports-pct-gdp': 'var(--cyan)',
   'imports-pct-gdp': 'var(--saffron)',
-  'agri-va-pct-gdp': '#4AEADC',
-  'industry-va-pct-gdp': '#FF6B35',
-  'services-va-pct-gdp': '#FFC857',
+  'agri-va-pct-gdp': 'var(--cyan)',
+  'industry-va-pct-gdp': 'var(--saffron)',
+  'services-va-pct-gdp': 'var(--gold)',
 };
 
 const stagger = {
@@ -85,13 +86,13 @@ export default function EconomyExplorePage() {
 
       {/* Page header */}
       <motion.div
-        className="max-w-7xl mx-auto px-6 sm:px-8 pt-10 pb-6 md:pt-14 md:pb-8"
+        className="page-x pt-10 pb-6 md:pt-14 md:pb-8"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
         <motion.h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
           variants={fadeUp}
         >
@@ -118,7 +119,7 @@ export default function EconomyExplorePage() {
         </motion.div>
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pb-16">
+      <div className="page-x pb-16">
         {loading && (
           <div className="space-y-6">
             <SkeletonText lines={3} />
@@ -138,7 +139,7 @@ export default function EconomyExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--cyan)', color: '#06080f', border: 'none' }}
+              style={{ background: 'var(--cyan)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>
@@ -149,7 +150,8 @@ export default function EconomyExplorePage() {
           <div className="flex flex-col md:flex-row gap-6">
             {/* Indicator list */}
             <div className="md:w-64 flex-shrink-0">
-              <div className="space-y-1">
+              <IndicatorSelect items={filteredIndicators} value={activeIndicator?.id} onChange={setIndicatorId} />
+              <div className="hidden md:block space-y-1">
                 {filteredIndicators.map((ind) => {
                   const isActive = activeIndicator?.id === ind.id;
                   return (
@@ -167,7 +169,7 @@ export default function EconomyExplorePage() {
                       {ind.series.length > 0 && (
                         <span
                           className="block font-mono text-xs mt-0.5"
-                          style={{ color: INDICATOR_COLORS[ind.id] || 'var(--cyan)' }}
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Latest: {ind.series[ind.series.length - 1].value}{ind.unit === 'percent' ? '%' : ''}
                         </span>

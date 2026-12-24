@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { EnrollmentData, QualityData, SpendingData } from '../data/schema.ts';
 
 const DOMAIN = 'education';
-const ACCENT = '#3B82F6';
+const ACCENT = 'var(--blue)';
 const YEAR = '2025-26';
 const base = `/data/education/${YEAR}`;
 

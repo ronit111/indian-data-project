@@ -23,7 +23,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from src.rbi.sources.world_bank import fetch_multiple
 from src.rbi.sources.rbi_handbook_economy import (
     fetch_interest_rates,
-    fetch_forex_reserves,
 )
 from src.rbi.transform.monetary_policy import (
     build_monetary_policy,
@@ -32,6 +31,9 @@ from src.rbi.transform.monetary_policy import (
 )
 from src.rbi.transform.liquidity import build_liquidity
 from src.rbi.transform.credit import build_credit
+from src.common.rbi_money import M3_SOURCE, m3_growth_series
+from src.common.rbi_cpi import CPI_SOURCE, cpi_series
+from src.common.rbi_reserves import RESERVES_SOURCE, reserves_series
 from src.rbi.transform.forex import build_forex
 from src.rbi.validate.schemas import (
     CreditData,
@@ -70,17 +72,14 @@ def run_rbi_pipeline():
     logger.info("Stage 1: FETCH")
     logger.info("  1a. RBI Handbook of Statistics on Indian Economy")
     handbook_rates = fetch_interest_rates()
-    handbook_forex = fetch_forex_reserves()
 
     # 1b. World Bank API
     logger.info("  1b. World Bank API")
     wb_data = fetch_multiple(
         [
-            "broad_money_growth",
             "broad_money_pct_gdp",
             "domestic_credit_pct_gdp",
             "private_credit_pct_gdp",
-            "reserves_usd",
             "exchange_rate",
             "inflation_cpi",
             "lending_rate",
@@ -103,12 +102,11 @@ def run_rbi_pipeline():
 
     # 2b. Liquidity (World Bank broad money indicators)
     liquidity_data = build_liquidity(
-        wb_data.get("broad_money_growth", []),
         wb_data.get("broad_money_pct_gdp", []),
         SURVEY_YEAR,
     )
 
-    # 2c. Credit (World Bank + Handbook Table 62 for lending/deposit rates)
+    # 2c. Credit (World Bank + Handbook Table 59 for lending/deposit rates)
     credit_data = build_credit(
         wb_data.get("domestic_credit_pct_gdp", []),
         wb_data.get("private_credit_pct_gdp", []),
@@ -118,12 +116,10 @@ def run_rbi_pipeline():
         handbook_rates=handbook_rates,
     )
 
-    # 2d. Forex (World Bank + Handbook Table 147 for extended history)
+    # 2d. Forex (RBI end-March reserves + World Bank exchange rate)
     forex_data = build_forex(
-        wb_data.get("reserves_usd", []),
         wb_data.get("exchange_rate", []),
         SURVEY_YEAR,
-        handbook_forex=handbook_forex,
     )
 
     # 2e. Summary (hub page card — latest values from all sources)
@@ -201,16 +197,13 @@ def _build_summary(
     if World Bank data is unavailable for a given indicator.
     """
     # Latest CPI from World Bank
-    cpi_data = wb_data.get("inflation_cpi", [])
-    cpi_latest = round(cpi_data[-1]["value"], 2) if cpi_data else None
+    cpi_latest = cpi_series(wb_data.get("inflation_cpi", []))[-1]["headline"]
 
-    # Latest forex reserves from World Bank (convert to USD billion)
-    reserves_data = wb_data.get("reserves_usd", [])
-    reserves_latest = round(reserves_data[-1]["value"] / 1e9, 2) if reserves_data else None
+    # Latest end-March reserves, the same series the forex chart shows
+    reserves_latest = forex_data["reservesUSD"]["series"][-1]["value"]
 
-    # Latest broad money growth from World Bank
-    bm_data = wb_data.get("broad_money_growth", [])
-    bm_latest = round(bm_data[-1]["value"], 2) if bm_data else None
+    # Latest broad money growth, the same series the chart shows
+    bm_latest = m3_growth_series()[-1]["value"]
 
     return {
         "year": SURVEY_YEAR,
@@ -239,19 +232,16 @@ def _build_indicators(
     indicators = []
 
     # ── Monetary category: repo rate series from curated decisions ──
-    # Build a series from decisions: one point per change
-    repo_series = [
-        {"year": d["date"][:4], "value": d["rate"]}
-        for d in sorted(REPO_RATE_DECISIONS, key=lambda x: x["date"])
-    ]
-    # Deduplicate: keep last decision per calendar year
-    seen_years = {}
-    for point in repo_series:
-        seen_years[point["year"]] = point["value"]
-    repo_yearly = [
-        {"year": calendar_to_fiscal(y), "value": v}
-        for y, v in sorted(seen_years.items())
-    ]
+    # Last rate set in each financial year (April to March), as the chart shows
+    by_year = {}
+    for d in sorted(REPO_RATE_DECISIONS, key=lambda x: x["date"]):
+        y, m = int(d["date"][:4]), int(d["date"][5:7])
+        by_year[y if m >= 4 else y - 1] = d["rate"]
+    repo_yearly = []
+    for y in range(min(by_year), max(by_year) + 1):
+        # A year with no change keeps the rate in force
+        rate = by_year.get(y, repo_yearly[-1]["value"] if repo_yearly else None)
+        repo_yearly.append({"year": calendar_to_fiscal(y), "value": rate})
 
     indicators.append({
         "id": "repo_rate",
@@ -263,23 +253,28 @@ def _build_indicators(
     })
 
     # ── CPI Inflation (monetary relevance) ──
-    cpi_raw = wb_data.get("inflation_cpi", [])
-    if cpi_raw:
-        indicators.append({
-            "id": "inflation_cpi",
-            "name": "CPI Inflation (Annual)",
-            "category": "monetary",
-            "unit": "%",
-            "series": [
-                {"year": calendar_to_fiscal(p["year"]), "value": round(p["value"], 2)}
-                for p in cpi_raw
-            ],
-            "source": "World Bank FP.CPI.TOTL.ZG",
-        })
+    indicators.append({
+        "id": "inflation_cpi",
+        "name": "CPI Inflation (Annual)",
+        "category": "monetary",
+        "unit": "%",
+        "series": [
+            {"year": r["year"], "value": r["headline"]}
+            for r in cpi_series(wb_data.get("inflation_cpi", []))
+        ],
+        "source": CPI_SOURCE,
+    })
 
     # ── Liquidity category ──
+    indicators.append({
+        "id": "broad_money_growth",
+        "name": "Broad Money Growth",
+        "category": "liquidity",
+        "unit": "%",
+        "series": m3_growth_series(),
+        "source": M3_SOURCE,
+    })
     wb_indicator_configs_liquidity = [
-        ("broad_money_growth", "Broad Money Growth", "liquidity", "%", "FM.LBL.BMNY.ZG"),
         ("broad_money_pct_gdp", "Broad Money (% of GDP)", "liquidity", "% of GDP", "FM.LBL.BMNY.GD.ZS"),
     ]
     for wb_key, name, category, unit, wb_code in wb_indicator_configs_liquidity:
@@ -323,8 +318,15 @@ def _build_indicators(
         })
 
     # ── External category ──
+    indicators.append({
+        "id": "reserves_usd",
+        "name": "Forex Reserves",
+        "category": "external",
+        "unit": "US$ billion",
+        "series": reserves_series(),
+        "source": RESERVES_SOURCE,
+    })
     wb_indicator_configs_external = [
-        ("reserves_usd", "Forex Reserves", "external", "US$ billion", "FI.RES.TOTL.CD"),
         ("exchange_rate", "Exchange Rate (INR/USD)", "external", "INR per USD", "PA.NUS.FCRF"),
     ]
     for wb_key, name, category, unit, wb_code in wb_indicator_configs_external:
@@ -332,17 +334,10 @@ def _build_indicators(
         if not raw:
             continue
 
-        # Special handling: reserves need conversion to billions
-        if wb_key == "reserves_usd":
-            series = [
-                {"year": calendar_to_fiscal(p["year"]), "value": round(p["value"] / 1e9, 2)}
-                for p in raw
-            ]
-        else:
-            series = [
-                {"year": calendar_to_fiscal(p["year"]), "value": round(p["value"], 2)}
-                for p in raw
-            ]
+        series = [
+            {"year": calendar_to_fiscal(p["year"]), "value": round(p["value"], 2)}
+            for p in raw
+        ]
 
         indicators.append({
             "id": wb_key,

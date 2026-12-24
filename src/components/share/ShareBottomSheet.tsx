@@ -63,7 +63,6 @@ export function ShareBottomSheet({ entry, data, svgRef, onClose }: ShareBottomSh
       await downloadChartPng(svg, {
         title: entry.title,
         source: entry.source,
-        accentColor: entry.accentColor,
         filename: `${entry.domain}-${entry.sectionId}.png`,
       });
       flash('PNG saved');
@@ -139,7 +138,7 @@ export function ShareBottomSheet({ entry, data, svgRef, onClose }: ShareBottomSh
         className="fixed bottom-0 left-0 right-0 z-50 rounded-t-2xl px-6 pt-4"
         style={{
           background: 'var(--bg-raised)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+          borderTop: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
           paddingBottom: 'max(5rem, calc(3.5rem + env(safe-area-inset-bottom)))',
         }}
       >
@@ -169,7 +168,7 @@ export function ShareBottomSheet({ entry, data, svgRef, onClose }: ShareBottomSh
           className="w-full py-3 rounded-xl font-medium text-sm cursor-pointer transition-colors duration-150"
           style={{
             background: '#25D366',
-            color: '#fff',
+            color: 'var(--bg-void)',
           }}
         >
           Share on WhatsApp
@@ -224,7 +223,7 @@ function SheetButton({
       style={{
         background: 'var(--bg-surface)',
         color: 'var(--text-secondary)',
-        border: '1px solid rgba(255, 255, 255, 0.06)',
+        border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
       }}
     >
       {icons[icon]}

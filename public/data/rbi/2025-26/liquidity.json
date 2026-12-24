@@ -4,95 +4,111 @@
     "series": [
       {
         "year": "2000-01",
-        "value": 15.17
+        "value": 16.8
       },
       {
         "year": "2001-02",
-        "value": 14.32
+        "value": 14.1
       },
       {
         "year": "2002-03",
-        "value": 16.76
+        "value": 14.7
       },
       {
         "year": "2003-04",
-        "value": 13.03
+        "value": 16.7
       },
       {
         "year": "2004-05",
-        "value": 16.73
+        "value": 12.0
       },
       {
         "year": "2005-06",
-        "value": 15.6
+        "value": 21.1
       },
       {
         "year": "2006-07",
-        "value": 21.63
+        "value": 21.7
       },
       {
         "year": "2007-08",
-        "value": 22.27
+        "value": 21.4
       },
       {
         "year": "2008-09",
-        "value": 20.5
+        "value": 19.3
       },
       {
         "year": "2009-10",
-        "value": 18.0
+        "value": 16.9
       },
       {
         "year": "2010-11",
-        "value": 17.8
+        "value": 16.1
       },
       {
         "year": "2011-12",
-        "value": 16.14
+        "value": 13.5
       },
       {
         "year": "2012-13",
-        "value": 11.05
+        "value": 13.6
       },
       {
         "year": "2013-14",
-        "value": 14.83
+        "value": 13.4
       },
       {
         "year": "2014-15",
-        "value": 10.59
+        "value": 10.9
       },
       {
         "year": "2015-16",
-        "value": 10.62
+        "value": 10.1
       },
       {
         "year": "2016-17",
-        "value": 6.8
+        "value": 6.9
       },
       {
         "year": "2017-18",
-        "value": 10.43
+        "value": 9.2
       },
       {
         "year": "2018-19",
-        "value": 10.52
+        "value": 10.5
       },
       {
         "year": "2019-20",
-        "value": 10.51
+        "value": 8.9
       },
       {
         "year": "2020-21",
-        "value": 12.48
+        "value": 12.2
       },
       {
         "year": "2021-22",
-        "value": 11.3
+        "value": 8.8
+      },
+      {
+        "year": "2022-23",
+        "value": 9.0
+      },
+      {
+        "year": "2023-24",
+        "value": 11.6
+      },
+      {
+        "year": "2024-25",
+        "value": 9.4
+      },
+      {
+        "year": "2025-26",
+        "value": 15.3
       }
     ],
     "unit": "%",
-    "source": "World Bank FM.LBL.BMNY.ZG"
+    "source": "Reserve Bank of India, Handbook of Statistics on Indian Economy, Table 231"
   },
   "broadMoneyPctGDP": {
     "series": [

@@ -62,7 +62,7 @@ export function DataEndpointRow({ endpoint }: DataEndpointRowProps) {
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
             {endpoint.description}
           </p>
-          <p className="text-[10px] mt-1" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
             Schema: <span className="font-mono">{endpoint.schema}</span>
             {' · '}
             <a
@@ -121,7 +121,7 @@ function SmallButton({
   return (
     <button
       onClick={onClick}
-      className="px-3 py-1.5 rounded text-[11px] font-medium cursor-pointer transition-colors whitespace-nowrap"
+      className="px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors whitespace-nowrap"
       style={{
         background: highlight
           ? 'var(--positive)'

@@ -164,7 +164,7 @@ const ROUTES = [
   // ── Census ──────────────────────────────────────────────────────
   {
     path: '/census',
-    title: "Census & Demographics — India's 1.45 Billion Story | Indian Data Project",
+    title: "Census & Demographics — India's 1.46 Billion Story | Indian Data Project",
     description: "Population trends, age structure, vital statistics, health outcomes, literacy, and urbanization across India's 36 states and union territories — visualized from Census, NFHS, SRS, and World Bank data.",
     image: '/og-census.png',
   },
@@ -383,7 +383,7 @@ const ROUTES = [
   {
     path: '/topics/regional-inequality',
     title: 'Regional Inequality — Indian Data Project',
-    description: "Goa's per capita income is 8x Bihar's. What does the data reveal about India's geographic divide?",
+    description: "Goa's per capita income is nearly 10x Bihar's. What does the data reveal about India's geographic divide?",
     image: '/og-topics.png',
   },
   {
@@ -401,13 +401,13 @@ const ROUTES = [
   {
     path: '/topics/democratic-health',
     title: "India's Democratic Health — Indian Data Project",
-    description: "Turnout has risen for 70 years. But nearly half of elected MPs face criminal charges. How healthy is India's democracy?",
+    description: "Turnout has risen since 1957. But nearly half of elected MPs face criminal charges. How healthy is India's democracy?",
     image: '/og-topics.png',
   },
   {
     path: '/topics/agriculture-food',
     title: 'Agriculture & Food Security — Indian Data Project',
-    description: "About 43% of India's workforce is in agriculture, but it produces only ~17% of GVA. Can India feed itself sustainably?",
+    description: "About 42% of India's workforce is in agriculture, but it produces only ~15% of GVA. Can India feed itself sustainably?",
     image: '/og-topics.png',
   },
   {
@@ -427,13 +427,13 @@ const ROUTES = [
   {
     path: '/for-journalists',
     title: 'For Journalists — Indian Data Project',
-    description: 'Data tools for journalists: chart gallery, story kits, embed builder, and citation generator. Free, open data from 10 government sources.',
+    description: 'Data tools for journalists: chart gallery, story kits, embed builder, and citation generator. Free, open data from official sources.',
     image: '/og-journalists.png',
   },
   {
     path: '/for-journalists/gallery',
     title: 'Chart Gallery — For Journalists — Indian Data Project',
-    description: 'Browse 90+ interactive charts across 10 data domains. Download CSV, copy embed code, generate citations.',
+    description: 'Browse 90+ interactive charts across 11 data domains. Download CSV, copy embed code, generate citations.',
     image: '/og-journalists.png',
   },
   {

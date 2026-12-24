@@ -4,7 +4,7 @@ export const CLASS11_ECONOMICS_GDP: LessonPlanDef = {
   id: 'class11-economics-gdp',
   title: 'National Income & GDP Growth',
   subtitle: 'Measuring the size and growth of the Indian economy using real data.',
-  accent: '#4AEADC',
+  accent: 'var(--cyan)',
   subject: 'economics',
   class: 11,
   chapter: 'Chapter 2: Indian Economy 1950-1990 / National Income Accounting (NCERT Economics)',
@@ -25,7 +25,7 @@ export const CLASS11_ECONOMICS_GDP: LessonPlanDef = {
     },
     {
       registryKey: 'economy/sectors',
-      teachingNote: 'Show how services now dominate GDP while agriculture\'s share has fallen. But connect to employment: 42% still work in agriculture that produces only 17% of GDP. This mismatch is the key insight.',
+      teachingNote: 'Show how services now dominate GDP while agriculture\'s share has fallen. But connect to employment: 42% still work in agriculture that produces only about 15% of GVA. This mismatch is the key insight.',
       discussionQuestions: [
         'If agriculture employs the most people but contributes the least to GDP, what does that tell us about productivity?',
         'Which sector do you think will grow the fastest in the next decade?',

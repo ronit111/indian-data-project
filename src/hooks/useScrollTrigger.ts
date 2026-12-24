@@ -25,7 +25,8 @@ export function useScrollTrigger<T extends HTMLElement = HTMLDivElement>(
       if (!entry) return;
 
       if (once) {
-        if (entry.isIntersecting && !hasTriggered.current) {
+        // Also counts when the reader has jumped past it, so nothing is left blank above
+        if ((entry.isIntersecting || entry.boundingClientRect.bottom < 0) && !hasTriggered.current) {
           hasTriggered.current = true;
           setIsVisible(true);
           setProgress(1);
@@ -47,8 +48,13 @@ export function useScrollTrigger<T extends HTMLElement = HTMLDivElement>(
       rootMargin,
     });
 
+    const show = () => setIsVisible(true);
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('beforeprint', show);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', show);
+    };
   }, [threshold, rootMargin, handleIntersect]);
 
   return [ref, isVisible, progress];

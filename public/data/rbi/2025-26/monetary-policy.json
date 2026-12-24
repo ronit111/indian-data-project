@@ -1,8 +1,20 @@
 {
   "year": "2025-26",
-  "currentRate": 5.25,
-  "currentStance": "Neutral",
+  "currentRate": 6.0,
+  "currentStance": "Calibrated Tightening",
   "decisions": [
+    {
+      "date": "2026-12-04",
+      "rate": 6.0,
+      "change": 0.5,
+      "stance": "Calibrated Tightening"
+    },
+    {
+      "date": "2026-10-07",
+      "rate": 5.5,
+      "change": 0.25,
+      "stance": "Calibrated Tightening"
+    },
     {
       "date": "2025-12-05",
       "rate": 5.25,
@@ -219,6 +231,10 @@
     },
     {
       "year": "2025-26",
+      "value": 3.0
+    },
+    {
+      "year": "2026-27",
       "value": 3.0
     }
   ],

@@ -4,6 +4,7 @@ import { TopicHero } from '../components/topics/TopicHero.tsx';
 import { TopicSection } from '../components/topics/TopicSection.tsx';
 import { TopicCTA } from '../components/topics/TopicCTA.tsx';
 import { KeyTakeaways, type TakeawayPill } from '../components/ui/KeyTakeaways.tsx';
+import { NarrativeBridge } from '../components/ui/NarrativeBridge.tsx';
 import { useTopicData } from '../hooks/useTopicData.ts';
 import { TOPIC_CONFIGS } from '../lib/topicConfigs/index.ts';
 import type { TopicDataBag } from '../lib/topicConfig.ts';
@@ -45,25 +46,17 @@ export default function TopicDetailPage() {
 
       {/* Key takeaways */}
       {!loading && (
-        <KeyTakeaways pills={pills} accent={topic.accent} />
+        <KeyTakeaways pills={pills} />
       )}
 
-      {/* Narrative bridge */}
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 py-8 md:py-12">
-        <p
-          className="text-sm sm:text-base leading-relaxed"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          {topic.narrativeBridge}
-        </p>
-      </div>
+      <NarrativeBridge text={topic.narrativeBridge} />
 
       {/* Loading state */}
       {loading && (
         <div className="py-24 text-center">
           <div
             className="inline-block w-6 h-6 border-2 rounded-full animate-spin"
-            style={{ borderColor: `${topic.accent}40`, borderTopColor: topic.accent }}
+            style={{ borderColor: 'var(--rule)', borderTopColor: 'var(--mark)' }}
           />
           <p className="text-sm mt-3" style={{ color: 'var(--text-muted)' }}>
             Loading data from {topic.contributingDomains.length} domains…
@@ -88,12 +81,11 @@ export default function TopicDetailPage() {
             section={section}
             bag={bag}
             topicId={topic.id}
-            accent={topic.accent}
           />
         ))}
 
       {/* CTA cards */}
-      {!loading && <TopicCTA links={topic.ctaLinks} accent={topic.accent} />}
+      {!loading && <TopicCTA links={topic.ctaLinks} />}
     </>
   );
 }

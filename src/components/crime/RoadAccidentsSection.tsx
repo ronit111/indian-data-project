@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
@@ -56,32 +54,27 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
 
   return (
     <section ref={ref} id="road-accidents" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={3} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           Roads that kill
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           {latest ? `${(latest.killed / 1000).toFixed(1)}K` : '—'} dead on Indian roads in 2023 — {perDay ?? '—'} every day.
           India has 1% of the world's vehicles but 11% of global road deaths.
           Over-speeding alone causes 68% of accidents.
-        </motion.p>
+        </p>
+        </div>
+        <div className="story-body">
 
         {/* Killed + Injured trend */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Road accident deaths and injuries, 2014–2023
           </p>
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
@@ -96,7 +89,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
 
         {/* Causes breakdown — waffle */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             What causes fatal accidents
           </p>
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
@@ -111,7 +104,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
 
         {/* State fatality rates — DotStrip */}
         <div className="mt-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             State fatality rates per lakh population — top 15
           </p>
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
@@ -130,6 +123,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

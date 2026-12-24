@@ -18,11 +18,9 @@ from src.common.world_bank import fetch_indicator as _fetch_indicator, fetch_mul
 
 # RBI-domain indicator codes
 INDICATORS = {
-    "broad_money_growth": "FM.LBL.BMNY.ZG",       # Broad money growth (annual %)
     "broad_money_pct_gdp": "FM.LBL.BMNY.GD.ZS",   # Broad money (% of GDP)
     "domestic_credit_pct_gdp": "FS.AST.DOMS.GD.ZS",  # Domestic credit by financial sector (% of GDP)
     "private_credit_pct_gdp": "FD.AST.PRVT.GD.ZS",   # Credit to private sector (% of GDP)
-    "reserves_usd": "FI.RES.TOTL.CD",              # Total reserves incl. gold (US$)
     "exchange_rate": "PA.NUS.FCRF",                 # Official exchange rate (INR per US$)
     "inflation_cpi": "FP.CPI.TOTL.ZG",             # CPI inflation (annual %)
     "lending_rate": "FR.INR.LEND",                  # Lending interest rate (%)

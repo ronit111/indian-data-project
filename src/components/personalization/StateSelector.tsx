@@ -34,7 +34,7 @@ export function StateSelector({ className = '', size = 'md', showLabel = true, v
       {showLabel && (
         <label
           htmlFor="state-selector"
-          className="block text-xs font-medium uppercase tracking-wider mb-1.5"
+          className="block text-xs font-medium mb-1.5"
           style={{ color: 'var(--text-muted)' }}
         >
           Your State / UT
@@ -49,7 +49,6 @@ export function StateSelector({ className = '', size = 'md', showLabel = true, v
           background: 'var(--bg-raised)',
           border: 'var(--border-subtle)',
           color: selectedStateId ? 'var(--text-primary)' : 'var(--text-muted)',
-          outline: 'none',
         }}
       >
         <option value="">Select your state</option>

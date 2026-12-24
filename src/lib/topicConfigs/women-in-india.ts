@@ -43,7 +43,7 @@ export const womenInIndia: TopicDef = {
   title: 'Women in India',
   subtitle:
     'From parliament to payrolls, classrooms to clinics — how is India doing on gender equity?',
-  accent: '#F43F5E',
+  accent: 'var(--rose)',
   contributingDomains: ['elections', 'employment', 'education', 'census', 'healthcare', 'crime'],
   requiredData: [
     'elections/summary',
@@ -68,7 +68,7 @@ export const womenInIndia: TopicDef = {
       return e ? `${e.womenMPsPct2024}%` : '—';
     },
     label: 'Women in Lok Sabha 2024',
-    context: 'The highest-ever share of women MPs, yet far from the 33% reservation target',
+    context: 'Down from the 2019 peak of 14.4%, and far from the 33% reservation target',
   },
 
   takeaways: [
@@ -126,14 +126,14 @@ export const womenInIndia: TopicDef = {
           chartType: 'line',
           chartTitle: 'Women MPs in Lok Sabha (1957-2024)',
           unit: '%',
-          accent: '#F43F5E',
+          accent: 'var(--rose)',
           extractData: (bag) => {
             const d = representation(bag);
             if (!d?.trend?.length) return null;
             return [
               {
                 name: 'Women MPs',
-                color: '#F43F5E',
+                color: 'var(--rose)',
                 data: d.trend.map((p) => ({
                   label: String(p.year),
                   value: p.pct,
@@ -154,7 +154,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 2,
       title: 'Economic Participation',
       annotation:
-        'India\'s female LFPR hovered around 20-25% for years — one of the lowest globally. Recent data shows a recovery, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), up from 33.9% three years earlier, while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
+        'India\'s female LFPR hovered around 20-25% for years — one of the lowest globally. Recent data shows a recovery, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [
@@ -162,7 +162,7 @@ export const womenInIndia: TopicDef = {
           chartType: 'line',
           chartTitle: 'Labour Force Participation: Male vs Female',
           unit: '%',
-          accent: '#F59E0B',
+          accent: 'var(--amber)',
           extractData: (bag) => {
             const d = participation(bag);
             if (!d) return null;
@@ -170,7 +170,7 @@ export const womenInIndia: TopicDef = {
             const series = [
               {
                 name: 'Male LFPR',
-                color: '#60A5FA',
+                color: 'var(--blue-light)',
                 data: (d.lfprMaleTimeSeries ?? []).map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -178,7 +178,7 @@ export const womenInIndia: TopicDef = {
               },
               {
                 name: 'Female LFPR',
-                color: '#F43F5E',
+                color: 'var(--rose)',
                 data: (d.lfprFemaleTimeSeries ?? []).map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -200,7 +200,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 3,
       title: 'Education & Health',
       annotation:
-        'The literacy gender gap has shrunk from 25 percentage points in 1991 to about 13.5 percentage points today, and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
+        'The literacy gender gap has shrunk from 25 percentage points in 1991 to about 15 percentage points today, and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
       domains: ['education', 'census', 'healthcare'],
       sources: ['Census of India', 'UDISE+', 'NFHS-6', 'World Bank'],
       charts: [
@@ -208,7 +208,7 @@ export const womenInIndia: TopicDef = {
           chartType: 'line',
           chartTitle: 'Literacy Rate: Male vs Female',
           unit: '%',
-          accent: '#3B82F6',
+          accent: 'var(--blue)',
           extractData: (bag) => {
             const d = literacy(bag);
             if (!d) return null;
@@ -216,7 +216,7 @@ export const womenInIndia: TopicDef = {
             const series = [
               {
                 name: 'Male Literacy',
-                color: '#60A5FA',
+                color: 'var(--blue-light)',
                 data: (d.maleTimeSeries ?? []).map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -224,7 +224,7 @@ export const womenInIndia: TopicDef = {
               },
               {
                 name: 'Female Literacy',
-                color: '#F43F5E',
+                color: 'var(--rose)',
                 data: (d.femaleTimeSeries ?? []).map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -238,14 +238,14 @@ export const womenInIndia: TopicDef = {
           chartType: 'line',
           chartTitle: 'Girls in Secondary Education (GER)',
           unit: '%',
-          accent: '#8B5CF6',
+          accent: 'var(--violet)',
           extractData: (bag) => {
             const d = enrollment(bag);
             if (!d?.femaleSecondary?.length || d.femaleSecondary.length < 3) return null;
             return [
               {
                 name: 'Female Secondary GER',
-                color: '#F43F5E',
+                color: 'var(--rose)',
                 data: d.femaleSecondary.map((p) => ({
                   label: p.year,
                   value: p.value,
@@ -255,7 +255,7 @@ export const womenInIndia: TopicDef = {
                 ? [
                     {
                       name: 'Male Secondary GER',
-                      color: '#60A5FA',
+                      color: 'var(--blue-light)',
                       data: d.maleSecondary.map((p) => ({
                         label: p.year,
                         value: p.value,
@@ -287,14 +287,14 @@ export const womenInIndia: TopicDef = {
           chartType: 'line',
           chartTitle: 'Crimes Against Women: National Trend',
           unit: 'cases',
-          accent: '#DC2626',
+          accent: 'var(--crimson)',
           extractData: (bag) => {
             const d = womenSafety(bag);
             if (!d?.nationalTrend?.length || d.nationalTrend.length < 3) return null;
             return [
               {
                 name: 'Total Cases',
-                color: '#DC2626',
+                color: 'var(--crimson)',
                 data: d.nationalTrend.map((p) => ({
                   label: p.year,
                   value: p.total,
@@ -307,7 +307,7 @@ export const womenInIndia: TopicDef = {
           chartType: 'horizontal-bar',
           chartTitle: 'Crime Types Against Women (2023)',
           unit: '%',
-          accent: '#DC2626',
+          accent: 'var(--crimson)',
           extractData: (bag) => {
             const d = womenSafety(bag);
             if (!d?.crimeTypes?.length) return null;
@@ -341,7 +341,7 @@ export const womenInIndia: TopicDef = {
       label: 'Elections',
       route: '/elections',
       domain: 'elections',
-      description: 'Women\'s representation trend from 1952 to 2024',
+      description: 'Women\'s representation trend from 1957 to 2024',
     },
     {
       label: 'Employment',

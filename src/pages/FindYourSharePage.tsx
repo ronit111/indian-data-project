@@ -45,7 +45,7 @@ export default function FindYourSharePage() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="max-w-5xl mx-auto px-6 sm:px-8 py-10 md:py-14"
+        className="page-x page-work py-10 md:py-14 min-h-screen"
       >
         <SkeletonChart height={200} />
         <div className="grid lg:grid-cols-2 gap-8 mt-8">
@@ -73,21 +73,21 @@ export default function FindYourSharePage() {
 
       {/* Page header — Pattern A */}
       <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 md:pt-14"
+        className="page-x page-work pt-10 md:pt-14"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
-        <div className="text-center mb-10">
+        <div className="mb-8">
           <motion.h1
-            className="text-composition font-bold mb-3"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
             variants={fadeUp}
           >
             Find Your Share
           </motion.h1>
           <motion.p
-            className="text-base max-w-xl mx-auto"
+            className="text-lg max-w-2xl"
             style={{ color: 'var(--text-secondary)' }}
             variants={fadeUp}
           >
@@ -96,102 +96,33 @@ export default function FindYourSharePage() {
         </div>
       </motion.div>
 
-      {/* Income input card */}
-      <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div
-          className="rounded-xl p-6 md:p-8 mb-8"
-          style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-        >
-          <IncomeInput />
-        </div>
-      </motion.div>
-
-      {/* Share bar — sticky, compact, always visible when breakdown exists */}
-      {breakdown && (
-        <div
-          className="sticky bottom-0 md:bottom-auto md:relative z-40 md:z-auto"
-        >
-          <div
-            className="max-w-5xl mx-auto px-6 sm:px-8 py-3"
-          >
-            <div
-              className="flex items-center justify-between rounded-xl px-5 py-3"
-              style={{
-                background: 'var(--bg-surface)',
-                border: 'var(--border-subtle)',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Your tax: <span className="font-mono font-bold" style={{ color: 'var(--text-primary)' }}>₹{formatIndianNumber(breakdown.totalTax)}</span>
-                </span>
-                <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-                  {formatPercent(breakdown.effectiveRate)} effective
-                </span>
+      <div className="page-x pb-16">
+        <div className="calc">
+          <div className="calc-input"><IncomeInput /></div>
+          {breakdown && (
+            <div>
+              <div className="calc-answer">
+                <p aria-live="polite">
+                  <span>You pay</span>
+                  <strong>₹{formatIndianNumber(breakdown.totalTax)}</strong>
+                  <span>in income tax, {formatPercent(breakdown.effectiveRate)} of your income</span>
+                </p>
+                <ShareCard breakdown={breakdown} regime={regime} shares={shares || undefined} />
               </div>
-              <ShareCard breakdown={breakdown} regime={regime} shares={shares || undefined} />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Results grid — staggered entrance */}
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 pb-16">
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Left: Tax Breakdown */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {breakdown && (
-              <div
-                className="rounded-xl p-6 md:p-8"
-                style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-              >
-                <h2
-                  className="text-sm font-semibold uppercase tracking-wider mb-5 flex items-center gap-2"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <span className="w-2 h-2 rounded-full" style={{ background: 'var(--saffron)' }} />
-                  Tax Breakdown
-                </h2>
+              {shares && (
+                <section className="panel">
+                  <h2 className="text-2xl font-bold mb-4">Where it goes</h2>
+                  <SpendingAllocation totalTax={breakdown.totalTax} shares={shares} />
+                </section>
+              )}
+              <section className="panel">
+                <h2 className="text-2xl font-bold mb-3">How the tax adds up</h2>
                 <TaxBreakdownDisplay breakdown={breakdown} />
-              </div>
-            )}
-          </motion.div>
-
-          {/* Right: Spending Allocation */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {breakdown && shares && (
-              <div
-                className="rounded-xl p-6 md:p-8"
-                style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-              >
-                <h2
-                  className="text-sm font-semibold uppercase tracking-wider mb-5 flex items-center gap-2"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <span className="w-2 h-2 rounded-full" style={{ background: 'var(--cyan)' }} />
-                  Where Your Tax Goes
-                </h2>
-                <SpendingAllocation totalTax={breakdown.totalTax} shares={shares} />
-              </div>
-            )}
-          </motion.div>
+              </section>
+            </div>
+          )}
         </div>
-
-        <p className="text-xs text-center mt-12" style={{ color: 'var(--text-muted)' }}>
+        <p className="source-attribution">
           Source: Income-tax Act 2025 rates for tax year {BUDGET_YEAR}, Union Budget {BUDGET_YEAR}
         </p>
       </div>

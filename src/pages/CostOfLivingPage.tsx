@@ -1,3 +1,4 @@
+import { formatIndianNumber } from '../lib/format.ts';
 import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useCostOfLivingStore } from '../store/costOfLivingStore.ts';
@@ -65,7 +66,7 @@ export default function CostOfLivingPage() {
 
   if (loading) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-5xl mx-auto px-6 sm:px-8 py-10 md:py-14">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="page-x page-work py-10 md:py-14 min-h-screen">
         <SkeletonChart height={200} />
         <div className="grid lg:grid-cols-2 gap-8 mt-8">
           <SkeletonText lines={8} />
@@ -92,21 +93,21 @@ export default function CostOfLivingPage() {
 
       {/* Page header */}
       <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 md:pt-14"
+        className="page-x page-work pt-10 md:pt-14"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
-        <div className="text-center mb-10">
+        <div className="mb-8">
           <motion.h1
-            className="text-composition font-bold mb-3"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
             variants={fadeUp}
           >
             Cost of Living Calculator
           </motion.h1>
           <motion.p
-            className="text-base max-w-xl mx-auto"
+            className="text-lg max-w-2xl"
             style={{ color: 'var(--text-secondary)' }}
             variants={fadeUp}
           >
@@ -120,87 +121,37 @@ export default function CostOfLivingPage() {
         </div>
       </motion.div>
 
-      {/* Comparison year selector */}
-      <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8 mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div className="flex items-center justify-center gap-3">
-          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Compare against</span>
-          <select
-            value={comparisonYear}
-            onChange={(e) => setComparisonYear(e.target.value)}
-            className="px-3 py-1.5 rounded-lg text-sm font-mono outline-none"
-            style={{
-              background: 'var(--bg-surface)',
-              border: 'var(--border-subtle)',
-              color: 'var(--text-primary)',
-            }}
-            aria-label="Comparison year"
-          >
-            {availableYears
-              .filter((y) => y !== latestYear)
-              .map((y) => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-          </select>
-        </div>
-      </motion.div>
-
-      {/* Input panel */}
-      <motion.div
-        className="max-w-5xl mx-auto px-6 sm:px-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div
-          className="rounded-xl p-6 md:p-8 mb-8"
-          style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-        >
-          <ExpenseInput />
-        </div>
-      </motion.div>
-
-      {/* Results */}
-      {result && (
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div
-              className="rounded-xl p-6 md:p-8"
-              style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-            >
-              <h2
-                className="text-sm font-semibold uppercase tracking-wider mb-5 flex items-center gap-2"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <span className="w-2 h-2 rounded-full" style={{ background: 'var(--saffron)' }} />
-                Inflation Impact
-              </h2>
-              <InflationImpactDisplay
-                result={result}
-                fromYear={comparisonYear}
-                toYear={latestYear}
-              />
+      <div className="page-x pb-16">
+        <div className="calc">
+          <div className="calc-input"><ExpenseInput /></div>
+          {result && (
+            <div>
+              <div className="calc-answer">
+                <p aria-live="polite">
+                  <label>
+                    The same month in{' '}
+                    <select value={comparisonYear} onChange={(e) => setComparisonYear(e.target.value)} className="field inline-block w-auto" aria-label="Comparison year">
+                      {availableYears
+                        .filter((y) => y !== latestYear)
+                        .map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                    </select>
+                  </label>
+                  <strong>₹{formatIndianNumber(result.adjustedTotal)}</strong>
+                  <span>would have bought what costs you ₹{formatIndianNumber(result.currentTotal)} now</span>
+                </p>
+                <CostShareCard result={result} fromYear={comparisonYear} toYear={latestYear} />
+              </div>
+              <InflationImpactDisplay result={result} />
             </div>
-          </motion.div>
-
-          <div className="flex justify-center mt-8">
-            <CostShareCard result={result} fromYear={comparisonYear} toYear={latestYear} />
-          </div>
-
-          <p className="text-xs text-center mt-12" style={{ color: 'var(--text-muted)' }}>
-            Source: CPI (Combined) from MOSPI via World Bank + IMF CPI by COICOP division (db.nomics.world).
-            Categories use division-specific CPI where available; falls back to headline CPI otherwise.
-          </p>
+          )}
         </div>
-      )}
+        <p className="source-attribution">
+          Source: CPI (Combined) from MOSPI via World Bank + IMF CPI by COICOP division (db.nomics.world).
+          Categories use division-specific CPI where available; falls back to headline CPI otherwise.
+        </p>
+      </div>
     </motion.div>
   );
 }

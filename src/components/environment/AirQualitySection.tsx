@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -55,30 +53,25 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
 
   return (
     <section ref={ref} id="air-quality" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={1} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           The air we breathe
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           India's average PM2.5 (fine particulate matter) level is about 10 times the WHO's 2021 safe limit of 5 μg/m³. The Indo-Gangetic Plain is the worst affected — Delhi, Patna, and Lucknow rarely see clean air.
-        </motion.p>
+        </p>
+        </div>
+        <div className="story-body">
 
         {pm25Series.length > 0 && (
           <div className="mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               PM2.5 exposure (annual mean, μg/m³)
             </p>
             <ChartActionsWrapper registryKey="environment/air-quality" data={data}>
@@ -94,7 +87,7 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
 
         {hasStateAQI && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               State-level air quality index
             </p>
             <ChartActionsWrapper registryKey="environment/air-quality" data={data}>
@@ -113,7 +106,7 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
 
         {cityDots.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               Most polluted cities — annual average AQI (2023)
             </p>
             <ChartActionsWrapper registryKey="environment/air-quality" data={data}>
@@ -132,10 +125,9 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
 
         {!hasStateAQI && cityDots.length === 0 && (
           <div
-            className="mt-10 p-5 rounded-lg max-w-2xl"
-            style={{ background: 'var(--bg-raised)', border: '1px solid rgba(255,255,255,0.06)' }}
+            className="panel mt-10 max-w-2xl"
           >
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
               City &amp; state air quality
             </p>
             <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
@@ -162,6 +154,7 @@ export function AirQualitySection({ data }: AirQualitySectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

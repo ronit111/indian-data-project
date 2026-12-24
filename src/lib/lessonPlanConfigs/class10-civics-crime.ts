@@ -4,7 +4,7 @@ export const CLASS10_CIVICS_CRIME: LessonPlanDef = {
   id: 'class10-civics-crime',
   title: 'Crime, Safety & the Justice System',
   subtitle: 'Understanding how India\'s criminal justice system works — from FIR to conviction — using real data.',
-  accent: '#DC2626',
+  accent: 'var(--crimson)',
   subject: 'political-science',
   class: 10,
   chapter: 'Chapter 8: Challenges to Democracy / Chapter 5: Popular Struggles and Movements (NCERT Political Science)',

@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { GSDPData, RevenueData, FiscalHealthData } from '../data/schema.ts';
 
 const DOMAIN = 'states';
-const ACCENT = '#4ADE80';
+const ACCENT = 'var(--emerald)';
 const YEAR = '2025-26';
 const base = `/data/states/${YEAR}`;
 
@@ -28,7 +28,7 @@ registerChart({
     return {
       label: 'Largest State Economy',
       value: `${top.name}`,
-      context: `GSDP: Rs ${(top.gsdp / 100000).toFixed(1)} lakh crore (${d.year})`,
+      context: `GSDP: Rs ${(top.gsdp / 100000).toFixed(1)} lakh crore (FY 2022-23)`,
     };
   },
 });

@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import type { GSDPData } from '../../lib/data/schema.ts';
@@ -28,6 +26,9 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
     return totalPop > 0 ? (totalGsdp * 100) / totalPop : 0;
   }, [data]);
 
+  const income = (id: string) => data.states.find((s) => s.id === id)?.perCapitaNsdp ?? 0;
+  const gap = Math.round(income('GA') / income('BR'));
+
   const topItems: BarItem[] = useMemo(() => {
     return data.states
       .filter((s) => s.perCapitaNsdp > 0)
@@ -43,26 +44,21 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
 
   return (
     <section ref={ref} id="percapita" className="composition" style={{ background: 'var(--bg-surface)' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={5} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           The real standard of living
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
-          This is the punchline. When you divide by population, the hierarchy reshuffles — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is 8-9x. A worker in Goa produces in one month what a worker in Bihar produces in eight. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
-        </motion.p>
+          This is the punchline. When you divide by population, the hierarchy reshuffles — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is about {gap}x. What a person in Goa produces in one month takes a person in Bihar about {gap} months. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
+        </p>
+        </div>
+        <div className="story-body">
 
         <ChartActionsWrapper registryKey="states/percapita" data={data}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -74,9 +70,10 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
               legendLabel="Per capita NSDP"
               isVisible={isVisible}
               nationalAvg={nationalAvg}
+              avgLabel="Average per person, all states"
             />
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
                 Top 8 by per capita NSDP
               </p>
               <HorizontalBarChart
@@ -84,26 +81,22 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
                 isVisible={isVisible}
                 formatValue={(v) => `₹${Math.round(v).toLocaleString('en-IN')}`}
                 unit=""
-                labelWidth={120}
-                barHeight={22}
               />
             </div>
           </div>
         </ChartActionsWrapper>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+        <p
           className="text-annotation mt-10 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          The mosaic is beautiful in theory. For the 22 crore people in Bihar — India's most populous laggard — it is the daily texture of constraint. Links to the Fiscal Federalism and Regional Inequality topics explore how redistribution works, and where it falls short.
-        </motion.p>
+          The mosaic is beautiful in theory. For the 13 crore people in Bihar — last on this measure — it is the daily texture of constraint. Links to the Fiscal Federalism and Regional Inequality topics explore how redistribution works, and where it falls short.
+        </p>
 
         <p className="source-attribution">
-          Source: {data.source} ({data.year})
+          Source: {data.source} (FY 2022-23)
         </p>
+        </div>
       </div>
     </section>
   );

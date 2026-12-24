@@ -1,7 +1,9 @@
-import { useMemo, useState, useRef, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
+import { useChartWidth } from '../../hooks/useChartWidth.ts';
+import { CHART_FONT, NARROW, TABULAR, TICK, pickTicks, textWidth } from '../../lib/chartText.ts';
 
 export interface DotStripDataPoint {
   id: string;
@@ -10,173 +12,109 @@ export interface DotStripDataPoint {
   color?: string;
 }
 
-interface DotStripReferenceLine {
-  value: number;
-  label: string;
-  color: string;
-}
-
 interface DotStripProps {
   data: DotStripDataPoint[];
   formatValue: (v: number) => string;
   valueLabel?: string;
   accentColor?: string;
-  referenceLine?: DotStripReferenceLine;
+  referenceLine?: { value: number; label: string; color: string };
   highlightIds?: string[];
   isVisible: boolean;
   ariaLabel?: string;
 }
 
-const MARGIN = { top: 10, right: 20, bottom: 30, left: 20 };
-const DOT_R = 5;
-const STRIP_H = 80;
+const PAD = 14;
 
-// Deterministic jitter from string hash
-function hashJitter(id: string): number {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = (hash << 5) - hash + id.charCodeAt(i);
-    hash |= 0;
-  }
-  return ((hash % 20) - 10); // -10 to +10 px
-}
-
+/** One dot per place along a single scale. Dots stack where values meet, so none are hidden. */
 export function DotStrip({
-  data,
-  formatValue,
-  valueLabel = 'Value',
-  accentColor = 'var(--saffron)',
-  referenceLine,
-  highlightIds = [],
-  isVisible,
-  ariaLabel,
+  data, formatValue, valueLabel = 'Value', accentColor = 'var(--saffron)', referenceLine, highlightIds = [], isVisible, ariaLabel,
 }: DotStripProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(600);
+  const [ref, width] = useChartWidth();
   const tooltip = useTooltip<DotStripDataPoint>();
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const r = width < NARROW ? 5.5 : 7;
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const observer = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width;
-      if (w) setWidth(w);
-    });
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const { x, dots, rise } = useMemo(() => {
+    const vals = [...data.map((d) => d.value), ...(referenceLine ? [referenceLine.value] : [])];
+    const x = scaleLinear().domain([Math.min(...vals), Math.max(...vals)]).nice().range([PAD, width - PAD]);
+    // Beeswarm: each dot takes the free spot nearest the line
+    const placed: { cx: number; dy: number; d: DotStripDataPoint }[] = [];
+    for (const d of [...data].sort((a, b) => a.value - b.value)) {
+      const cx = x(d.value);
+      const near = placed.filter((p) => Math.abs(p.cx - cx) < 2 * r + 1);
+      let dy = 0;
+      for (let k = 0; k < 80; k++) {
+        dy = Math.ceil(k / 2) * (k % 2 ? -1 : 1) * r;
+        if (near.every((p) => Math.hypot(p.cx - cx, p.dy - dy) >= 2 * r + 0.5)) break;
+      }
+      placed.push({ cx, dy, d });
+    }
+    return { x, dots: placed, rise: Math.max(24, ...placed.map((p) => Math.abs(p.dy) + r)) };
+  }, [data, referenceLine, width, r]);
 
-  const resolvedAccent = useMemo(() => {
-    if (!accentColor.startsWith('var(')) return accentColor;
-    const prop = accentColor.slice(4, -1);
-    return getComputedStyle(document.documentElement).getPropertyValue(prop).trim() || '#FF6B35';
-  }, [accentColor]);
+  // Name the ends and any highlighted places, as long as the names don't touch
+  const named = useMemo(() => {
+    const order = [dots[dots.length - 1], dots[0], ...dots.filter((p) => highlightIds.includes(p.d.id)).reverse()].filter(Boolean);
+    const taken: [number, number][] = [];
+    const out: { x: number; from: number; dy: number; text: string }[] = [];
+    for (const p of order) {
+      const text = p.d.label;
+      const w = textWidth(text, TICK, 600);
+      const tx = Math.min(Math.max(p.cx, w / 2), width - w / 2);
+      const span: [number, number] = [tx - w / 2 - 8, tx + w / 2 + 8];
+      if (out.some((o) => o.text === text) || taken.some(([a, b]) => span[0] < b && span[1] > a)) continue;
+      taken.push(span);
+      out.push({ x: tx, from: p.cx, dy: p.dy, text });
+    }
+    return out;
+  }, [dots, highlightIds, width]);
 
-  const innerW = width - MARGIN.left - MARGIN.right;
-  const midY = STRIP_H / 2;
-
-  const xScale = useMemo(() => {
-    const vals = data.map((d) => d.value);
-    const pad = (Math.max(...vals) - Math.min(...vals)) * 0.05 || 1;
-    return scaleLinear()
-      .domain([Math.min(...vals) - pad, Math.max(...vals) + pad])
-      .range([0, innerW])
-      .nice();
-  }, [data, innerW]);
-
-  const highlightSet = useMemo(() => new Set(highlightIds), [highlightIds]);
-  const ticks = xScale.ticks(6);
+  const top = (referenceLine ? 24 : 4) + 24;
+  const mid = top + rise;
+  const axisY = mid + rise + 12;
+  const H = axisY + 26;
+  const ticks = x.ticks(width < NARROW ? 4 : 7);
+  const shown = pickTicks(ticks.map(formatValue), ticks.map((t) => x(t)));
+  const refHalf = referenceLine ? textWidth(referenceLine.label, TICK, 600) / 2 : 0;
 
   return (
-    <div ref={containerRef} className="w-full">
-      <svg
-        viewBox={`0 0 ${width} ${STRIP_H + MARGIN.top + MARGIN.bottom}`}
-        className="w-full"
-        style={{ fontFamily: 'var(--font-mono)', fontSize: '0.625rem' }}
-        role="img"
-        aria-label={ariaLabel || `Dot strip: ${valueLabel}`}
-      >
-        <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
-          {/* Axis line */}
-          <line
-            x1={0} y1={midY} x2={innerW} y2={midY}
-            stroke="var(--bg-raised)" strokeWidth={1}
-          />
-
-          {/* Reference line */}
-          {referenceLine && (
-            <g>
-              <line
-                x1={xScale(referenceLine.value)} y1={4}
-                x2={xScale(referenceLine.value)} y2={STRIP_H - 4}
-                stroke={referenceLine.color} strokeWidth={1.5} strokeDasharray="4,3"
-              />
-              <text
-                x={xScale(referenceLine.value)} y={0}
-                textAnchor="middle" fill={referenceLine.color}
-                style={{ fontSize: '0.5625rem' }}
-              >{referenceLine.label}</text>
-            </g>
-          )}
-
-          {/* Dots */}
-          {data.map((d, i) => {
-            const cx = xScale(d.value);
-            const jy = hashJitter(d.id);
-            const cy = midY + jy;
-            const isHighlight = highlightSet.has(d.id);
-            const isHovered = hoveredId === d.id;
-            const fill = d.color || (isHighlight ? resolvedAccent : `${resolvedAccent}99`);
-
-            return (
-              <circle
-                key={d.id}
-                cx={cx} cy={cy}
-                r={isHovered ? DOT_R + 2 : (isHighlight ? DOT_R + 1 : DOT_R)}
-                fill={fill}
-                opacity={isVisible ? (hoveredId && !isHovered ? 0.25 : isHighlight ? 1 : 0.7) : 0}
-                style={{
-                  transition: `opacity 0.5s ease ${i * 0.02}s, r 0.15s ease`,
-                  cursor: 'pointer',
-                }}
-                onMouseEnter={(e) => {
-                  setHoveredId(d.id);
-                  tooltip.show(d, e);
-                }}
-                onMouseMove={tooltip.move}
-                onMouseLeave={() => {
-                  setHoveredId(null);
-                  tooltip.hide();
-                }}
-              />
-            );
-          })}
-
-          {/* X axis ticks */}
-          <g transform={`translate(0,${STRIP_H})`}>
-            {ticks.map((t) => (
-              <text
-                key={`t-${t}`}
-                x={xScale(t)} y={14}
-                textAnchor="middle" fill="var(--text-muted)"
-              >{formatValue(t)}</text>
-            ))}
+    <div ref={ref} className="w-full">
+      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `One dot per place: ${valueLabel}`}>
+        <line x1={0} x2={width} y1={axisY} y2={axisY} stroke="var(--chart-grid)" />
+        {shown.map((i) => (
+          <text key={ticks[i]} x={x(ticks[i])} y={axisY + 19} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{formatValue(ticks[i])}</text>
+        ))}
+        {referenceLine && (
+          <g>
+            <line x1={x(referenceLine.value)} x2={x(referenceLine.value)} y1={20} y2={axisY} stroke={referenceLine.color} strokeWidth={1.5} strokeDasharray="5 4" />
+            <text x={Math.max(refHalf, Math.min(width - refHalf, x(referenceLine.value)))} y={13} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill={referenceLine.color}>{referenceLine.label}</text>
           </g>
-        </g>
+        )}
+        {named.map((n) => (
+          <g key={n.text} style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 500ms ease 500ms' }}>
+            <line x1={n.from} x2={n.from} y1={top - 4} y2={mid + n.dy - r} stroke="var(--text-muted)" />
+            <text x={n.x} y={top - 9} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--bg-void)" strokeWidth={4} paintOrder="stroke">{n.text}</text>
+          </g>
+        ))}
+        {dots.map(({ cx, dy, d }) => (
+          <circle
+            key={d.id} cx={cx} cy={mid + dy} r={hovered === d.id ? r + 2 : r} fill={d.color || accentColor}
+            stroke={hovered === d.id ? 'var(--text-primary)' : 'none'} strokeWidth={2}
+            style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${(cx / width) * 500}ms` }}
+            onPointerEnter={(e) => { setHovered(d.id); tooltip.show(d, e); }}
+            onPointerMove={tooltip.move}
+            onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+          />
+        ))}
       </svg>
-
       <Tooltip
-        content={
-          tooltip.data && (
-            <>
-              <TooltipTitle>{tooltip.data.label}</TooltipTitle>
-              <TooltipRow label={valueLabel} value={formatValue(tooltip.data.value)} />
-            </>
-          )
-        }
-        visible={tooltip.visible}
-        x={tooltip.position.x}
-        y={tooltip.position.y}
+        content={tooltip.data && (
+          <>
+            <TooltipTitle>{tooltip.data.label}</TooltipTitle>
+            <TooltipRow label={valueLabel} value={formatValue(tooltip.data.value)} />
+          </>
+        )}
+        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
       />
     </div>
   );

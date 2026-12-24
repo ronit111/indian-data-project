@@ -120,7 +120,7 @@ NATIONAL_TOTALS = {
     "hospitalBedsPer1000": 0.5,         # NHP 2022 (govt hospitals only)
     "physiciansPer1000": 0.7,           # World Bank 2022
     "healthExpGDP": 3.3,                # World Bank 2021 (latest)
-    "outOfPocketPct": 45.1,              # World Bank 2021 (SH.XPD.OOPC.CH.ZS = 45.11)
-    "dptImmunization": 91.0,            # World Bank 2023
+    "outOfPocketPct": 43.9,              # World Bank 2023 (SH.XPD.OOPC.CH.ZS = 43.89)
+    "dptImmunization": 94.0,            # World Bank 2024
     "tbIncidence": 187.0,               # World Bank SH.TBS.INCD, 2024 point (WHO-derived); kept equal to disease.json series latest
 }

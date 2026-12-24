@@ -4,7 +4,6 @@
  * Handles the 'stat-row' pseudo-chart type for key metrics display.
  */
 
-import { motion } from 'framer-motion';
 import type { TopicChartDef, TopicDataBag } from '../../lib/topicConfig.ts';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { LineChart } from '../viz/LineChart.tsx';
@@ -20,27 +19,8 @@ interface TopicChartRendererProps {
 
 function StatRow({ data }: { data: Array<{ label: string; value: string; accent?: string }> }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-      {data.map((item, i) => (
-        <motion.div
-          key={item.label}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-lg px-4 py-3"
-          style={{ background: 'var(--bg-raised)' }}
-        >
-          <span
-            className="block font-mono text-lg md:text-xl font-bold"
-            style={{ color: item.accent ?? 'var(--text-primary)' }}
-          >
-            {item.value}
-          </span>
-          <span className="block text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-            {item.label}
-          </span>
-        </motion.div>
-      ))}
+    <div className="fact-row">
+      {data.map((item) => <p key={item.label}><strong>{item.value}</strong><span>{item.label}</span></p>)}
     </div>
   );
 }

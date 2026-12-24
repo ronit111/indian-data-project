@@ -76,6 +76,10 @@
     {
       "year": "2022",
       "value": 4.1
+    },
+    {
+      "year": "2023",
+      "value": 4.18
     }
   ],
   "spendGovtTimeSeries": [
@@ -97,27 +101,27 @@
     },
     {
       "year": "2006",
-      "value": 11.69
+      "value": 12.08
     },
     {
       "year": "2009",
-      "value": 11.19
+      "value": 11.6
     },
     {
       "year": "2010",
-      "value": 11.83
+      "value": 12.02
     },
     {
       "year": "2011",
-      "value": 13.56
+      "value": 13.69
     },
     {
       "year": "2012",
-      "value": 13.99
+      "value": 14.16
     },
     {
       "year": "2013",
-      "value": 14.05
+      "value": 14.18
     },
     {
       "year": "2014",
@@ -125,7 +129,7 @@
     },
     {
       "year": "2015",
-      "value": 15.69
+      "value": 15.83
     },
     {
       "year": "2016",
@@ -154,17 +158,13 @@
     {
       "year": "2022",
       "value": 14.16
+    },
+    {
+      "year": "2023",
+      "value": 14.64
     }
   ],
   "outOfSchoolTimeSeries": [
-    {
-      "year": "2000",
-      "value": 13922653
-    },
-    {
-      "year": "2001",
-      "value": 16117290
-    },
     {
       "year": "2002",
       "value": 16538593
@@ -203,43 +203,43 @@
     },
     {
       "year": "2016",
-      "value": 5010197
+      "value": 4527728
     },
     {
       "year": "2017",
-      "value": 7328295
+      "value": 6862825
     },
     {
       "year": "2018",
-      "value": 7721150
+      "value": 7314981
     },
     {
       "year": "2019",
-      "value": 8894878
+      "value": 8400290
     },
     {
       "year": "2020",
-      "value": 4873048
+      "value": 3989763
     },
     {
       "year": "2021",
-      "value": 2758325
+      "value": 1734551
     },
     {
       "year": "2022",
-      "value": 180672.1
+      "value": 103701.27
     },
     {
       "year": "2023",
-      "value": 1722439.07
+      "value": 548703.07
     },
     {
       "year": "2024",
-      "value": 119748.75
+      "value": 119748.74
     },
     {
       "year": "2025",
-      "value": 134967.05
+      "value": 140148.49
     }
   ],
   "source": "World Bank Development Indicators"

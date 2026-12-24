@@ -8,8 +8,8 @@ const budgetSummary = (bag: TopicDataBag) => bag['budget/summary'] as BudgetSumm
 export const democraticHealth: TopicDef = {
   id: 'democratic-health',
   title: "India's Democratic Health",
-  subtitle: 'Turnout has risen for 70 years. But nearly half of elected MPs face criminal charges, and parliament routinely underspends health and education budgets.',
-  accent: '#818CF8',
+  subtitle: 'Turnout has risen since 1957. But nearly half of elected MPs face criminal charges, and parliament routinely underspends health and education budgets.',
+  accent: 'var(--indigo-light)',
   contributingDomains: ['elections', 'census', 'education', 'crime', 'budget'],
   requiredData: [
     'elections/summary', 'elections/turnout', 'elections/candidates',
@@ -41,15 +41,15 @@ export const democraticHealth: TopicDef = {
       id: 'participation-arc',
       sectionNumber: 1,
       title: 'The Participation Arc',
-      annotation: 'Voter turnout has steadily increased over 7 decades, from 48% in 1957 to a peak of 67.4% in 2019. The 2024 election saw 65.8% turnout across 96.88 crore electors.',
+      annotation: 'Voter turnout has climbed, unevenly, from 48% in 1957 to a peak of 67.4% in 2019. The 2024 election saw 65.8% turnout across 96.88 crore electors.',
       domains: ['elections'],
       sources: ['Election Commission of India'],
       charts: [{
-        chartType: 'area', chartTitle: 'Lok Sabha Turnout (1957-2024)', unit: '%', accent: '#818CF8',
+        chartType: 'area', chartTitle: 'Lok Sabha Turnout (1957-2024)', unit: '%', accent: 'var(--indigo-light)',
         extractData: (bag) => {
           const d = turnout(bag);
           if (!d?.nationalTrend?.length || d.nationalTrend.length < 3) return null;
-          return [{ name: 'Turnout', color: '#818CF8', data: d.nationalTrend.map((p) => ({ label: p.year, value: p.turnout })) }];
+          return [{ name: 'Turnout', color: 'var(--indigo-light)', data: d.nationalTrend.map((p) => ({ label: p.year, value: p.turnout })) }];
         },
       }],
       deepLinks: [{ label: 'Turnout data', route: '/elections#turnout', domain: 'elections' }],
@@ -67,10 +67,10 @@ export const democraticHealth: TopicDef = {
           const e = elecSummary(bag);
           if (!e) return null;
           return [
-            { label: 'Criminal Cases', value: `${e.criminalPct}%`, accent: '#EF4444' },
-            { label: 'Serious Criminal', value: `${e.seriousCriminalPct}%`, accent: '#F97316' },
-            { label: 'Women MPs', value: `${e.womenMPsPct2024}%`, accent: '#F43F5E' },
-            { label: 'Avg Assets', value: `₹${e.avgAssetsCrore} Cr`, accent: '#FFC857' },
+            { label: 'Criminal Cases', value: `${e.criminalPct}%`, accent: 'var(--crimson-light)' },
+            { label: 'Serious Criminal', value: `${e.seriousCriminalPct}%`, accent: 'var(--saffron)' },
+            { label: 'Women MPs', value: `${e.womenMPsPct2024}%`, accent: 'var(--rose)' },
+            { label: 'Avg Assets', value: `₹${e.avgAssetsCrore} Cr`, accent: 'var(--gold)' },
           ];
         },
       }],
@@ -93,10 +93,10 @@ export const democraticHealth: TopicDef = {
           const e = elecSummary(bag);
           if (!b && !e) return null;
           return [
-            { label: 'MPs with Criminal Cases', value: e ? `${e.criminalPct}%` : '—', accent: '#EF4444' },
-            { label: 'Women MPs', value: e ? `${e.womenMPsPct2024}%` : '—', accent: '#F43F5E' },
-            { label: 'Govt Spending / Citizen / Day', value: b ? `₹${Math.round(b.perCapitaDailyExpenditure)}` : '—', accent: '#818CF8' },
-            { label: 'Fiscal Deficit % GDP', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: '#FF6B35' },
+            { label: 'MPs with Criminal Cases', value: e ? `${e.criminalPct}%` : '—', accent: 'var(--crimson-light)' },
+            { label: 'Women MPs', value: e ? `${e.womenMPsPct2024}%` : '—', accent: 'var(--rose)' },
+            { label: 'Govt Spending / Citizen / Day', value: b ? `₹${Math.round(b.perCapitaDailyExpenditure)}` : '—', accent: 'var(--indigo-light)' },
+            { label: 'Fiscal Deficit % GDP', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: 'var(--saffron)' },
           ];
         },
       }],

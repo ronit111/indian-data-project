@@ -9,7 +9,7 @@ export const healthOutcomes: TopicDef = {
   id: 'health-outcomes',
   title: 'Health Outcomes',
   subtitle: 'Hospital beds, infant survival, immunization — is India getting healthier?',
-  accent: '#EC4899',
+  accent: 'var(--rose)',
   contributingDomains: ['healthcare', 'census', 'budget', 'states'],
   requiredData: [
     'healthcare/summary', 'healthcare/infrastructure', 'healthcare/spending',
@@ -40,15 +40,15 @@ export const healthOutcomes: TopicDef = {
       id: 'child-health',
       sectionNumber: 1,
       title: 'Child Survival',
-      annotation: 'India\'s infant mortality rate has dropped from 66 per 1,000 live births in 2000 to about 25 today. Immunization coverage now exceeds 90% nationally, though state-level variation is wide.',
+      annotation: 'India\'s infant mortality rate has dropped from 66 per 1,000 live births in 2000 to about 23 today. Immunization coverage now exceeds 90% nationally, though state-level variation is wide.',
       domains: ['healthcare', 'census'],
       sources: ['SRS 2024', 'NFHS-6', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Infant Mortality Rate (per 1,000 live births)', unit: 'per 1,000', accent: '#EC4899',
+        chartType: 'line', chartTitle: 'Infant Mortality Rate (per 1,000 live births)', unit: 'per 1,000', accent: 'var(--rose)',
         extractData: (bag) => {
           const d = healthData(bag);
           if (!d?.imrNational?.length || d.imrNational.length < 3) return null;
-          return [{ name: 'IMR', color: '#EC4899', data: d.imrNational.map(p => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'IMR', color: 'var(--rose)', data: d.imrNational.map(p => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [{ label: 'Full health story', route: '/census#health', domain: 'census' }],
@@ -66,10 +66,10 @@ export const healthOutcomes: TopicDef = {
           const h = hcSummary(bag);
           if (!h) return null;
           return [
-            { label: 'Govt Beds / 1,000', value: `${h.hospitalBedsPer1000}`, accent: '#EC4899' },
-            { label: 'Physicians / 1,000', value: `${h.physiciansPer1000}`, accent: '#F43F5E' },
-            { label: 'Health Spend (% GDP)', value: `${h.healthExpGDP}%`, accent: '#8B5CF6' },
-            { label: 'Out-of-Pocket', value: `${h.outOfPocketPct}%`, accent: '#F59E0B' },
+            { label: 'Govt Beds / 1,000', value: `${h.hospitalBedsPer1000}`, accent: 'var(--rose)' },
+            { label: 'Physicians / 1,000', value: `${h.physiciansPer1000}`, accent: 'var(--rose)' },
+            { label: 'Health Spend (% GDP)', value: `${h.healthExpGDP}%`, accent: 'var(--violet)' },
+            { label: 'Out-of-Pocket', value: `${h.outOfPocketPct}%`, accent: 'var(--amber)' },
           ];
         },
       }],
@@ -79,15 +79,15 @@ export const healthOutcomes: TopicDef = {
       id: 'spending-gap',
       sectionNumber: 3,
       title: 'Who Pays?',
-      annotation: 'About 45% of all health spending in India comes out of patients\' pockets. Total health expenditure is ~3.3% of GDP, below the global average of ~6%. Ayushman Bharat has expanded coverage, but the financing gap persists.',
+      annotation: 'About 44% of all health spending in India comes out of patients\' pockets. Total health expenditure is ~3.3% of GDP, about a third of the 10% spent worldwide. Ayushman Bharat has expanded coverage, but the financing gap persists.',
       domains: ['healthcare', 'budget'],
       sources: ['NHP 2022', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Health Expenditure (% of GDP)', unit: '%', accent: '#8B5CF6',
+        chartType: 'line', chartTitle: 'Government Health Expenditure (% of GDP)', unit: '%', accent: 'var(--violet)',
         extractData: (bag) => {
           const d = hcSpending(bag);
           if (!d?.govtHealthExpTimeSeries?.length || d.govtHealthExpTimeSeries.length < 3) return null;
-          return [{ name: 'Govt Health Exp', color: '#8B5CF6', data: d.govtHealthExpTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'Govt Health Exp', color: 'var(--violet)', data: d.govtHealthExpTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [

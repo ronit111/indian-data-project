@@ -1,3 +1,4 @@
+import { repoByYear } from './repoByYear.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type {
   EconomySummary,
@@ -31,7 +32,7 @@ export const inflationCost: TopicDef = {
   title: 'Inflation & Cost of Living',
   subtitle:
     'Prices rise, purchasing power erodes — what\'s driving inflation and what can the RBI do about it?',
-  accent: '#FFC857',
+  accent: 'var(--gold)',
   contributingDomains: ['economy', 'rbi', 'budget'],
   requiredData: [
     'economy/summary',
@@ -97,7 +98,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 1,
       title: 'The Price Trajectory',
       annotation:
-        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then gradually eased below 5%. Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season. Core inflation (excluding food and fuel) has been more stable around 3-5%.',
+        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
       domains: ['economy'],
       sources: ['MOSPI (CPI)', 'World Bank'],
       charts: [
@@ -105,14 +106,14 @@ export const inflationCost: TopicDef = {
           chartType: 'line',
           chartTitle: 'CPI Inflation (%)',
           unit: '%',
-          accent: '#FFC857',
+          accent: 'var(--gold)',
           extractData: (bag) => {
             const d = inflation(bag);
             if (!d?.series?.length || d.series.length < 3) return null;
             const series = [
               {
                 name: 'CPI Headline',
-                color: '#FFC857',
+                color: 'var(--gold)',
                 data: d.series.map((p) => ({
                   label: p.period,
                   value: p.cpiHeadline,
@@ -126,7 +127,7 @@ export const inflationCost: TopicDef = {
             if (foodData.length >= 3) {
               series.push({
                 name: 'Food CPI',
-                color: '#F43F5E',
+                color: 'var(--rose)',
                 data: foodData,
               });
             }
@@ -145,7 +146,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 2,
       title: 'The RBI Response',
       annotation:
-        'When inflation crossed 6%, the RBI hiked the repo rate by 250 basis points in just 10 months. Now, with inflation cooling, rate cuts have begun. Each 25 bps cut changes EMIs for millions of borrowers.',
+        'When inflation crossed 6%, the RBI hiked the repo rate by 250 basis points in just 10 months. It cut rates through 2025 as prices cooled, then raised them twice in late 2026, to 6%. Each change moves EMIs for millions of borrowers.',
       domains: ['rbi'],
       sources: ['RBI MPC Statements'],
       charts: [
@@ -153,12 +154,13 @@ export const inflationCost: TopicDef = {
           chartType: 'line',
           chartTitle: 'Repo Rate vs CPI Inflation',
           unit: '%',
-          accent: '#4AEADC',
+          accent: 'var(--cyan)',
           extractData: (bag) => {
             const d = monetaryPolicy(bag);
             const inf = inflation(bag);
             if (!d?.decisions?.length || d.decisions.length < 3) return null;
 
+            const repo = repoByYear(d.decisions);
             const series: Array<{
               name: string;
               color: string;
@@ -166,11 +168,8 @@ export const inflationCost: TopicDef = {
             }> = [
               {
                 name: 'Repo Rate',
-                color: '#4AEADC',
-                data: d.decisions.map((p) => ({
-                  label: p.date,
-                  value: p.rate,
-                })),
+                color: 'var(--cyan)',
+                data: repo,
               },
             ];
 
@@ -178,8 +177,8 @@ export const inflationCost: TopicDef = {
             if (inf?.series?.length && inf.series.length >= 3) {
               series.push({
                 name: 'CPI Inflation',
-                color: '#FFC857',
-                data: inf.series.map((p) => ({
+                color: 'var(--gold)',
+                data: inf.series.filter((p) => p.period >= repo[0].label).map((p) => ({
                   label: p.period,
                   value: p.cpiHeadline,
                 })),
@@ -218,22 +217,22 @@ export const inflationCost: TopicDef = {
               {
                 label: 'Fiscal Deficit',
                 value: b ? `${b.fiscalDeficitPercentGDP}% of GDP` : '—',
-                accent: '#FF6B35',
+                accent: 'var(--saffron)',
               },
               {
                 label: 'CPI Inflation',
                 value: e ? `${e.cpiInflation}%` : '—',
-                accent: '#FFC857',
+                accent: 'var(--gold)',
               },
               {
                 label: 'Repo Rate',
                 value: r ? `${r.repoRate}%` : '—',
-                accent: '#4AEADC',
+                accent: 'var(--cyan)',
               },
               {
                 label: 'GDP Growth',
                 value: e ? `${e.realGDPGrowth}%` : '—',
-                accent: '#4ADE80',
+                accent: 'var(--emerald)',
               },
             ];
           },

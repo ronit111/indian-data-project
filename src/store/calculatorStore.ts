@@ -57,7 +57,7 @@ interface CalculatorState {
 }
 
 export const useCalculatorStore = create<CalculatorState>((set, get) => ({
-  income: 1000000,
+  income: 1500000,
   regime: 'new',
   deductions: { ...EMPTY_DEDUCTIONS },
   oldRegimeDeductions: 0,

@@ -5,9 +5,10 @@ import { Header } from './Header.tsx';
 import { MobileNav } from './MobileNav.tsx';
 import { Footer } from './Footer.tsx';
 import { SearchOverlay } from '../ui/SearchOverlay.tsx';
-import { FeedbackButton } from '../ui/FeedbackButton.tsx';
 import { BackToTop } from '../ui/BackToTop.tsx';
 import { PersonalizationBanner } from '../personalization/PersonalizationBanner.tsx';
+import { STORIES } from '../../lib/stories.ts';
+import { useStoryColours } from '../../hooks/useStoryColours.ts';
 import { usePersonalizationStore } from '../../store/personalizationStore.ts';
 
 export function PageShell({ children }: { children: ReactNode }) {
@@ -32,10 +33,8 @@ export function PageShell({ children }: { children: ReactNode }) {
     }
     return () => { document.documentElement.style.fontSize = ''; };
   }, [classroomMode]);
-  const isBudgetStory = location.pathname === '/budget';
-  const isEconomyStory = location.pathname === '/economy';
-  const isRBIStory = location.pathname === '/rbi';
-  const showScrollProgress = isBudgetStory || isEconomyStory || isRBIStory;
+  useStoryColours(location.pathname);
+  const showScrollProgress = STORIES.some((s) => location.pathname === `/${s.id}`);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
@@ -45,7 +44,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded"
-        style={{ background: 'var(--saffron)', color: 'var(--bg-void)' }}
+        style={{ background: 'var(--ink)', color: 'var(--ground)' }}
       >
         Skip to main content
       </a>
@@ -57,7 +56,7 @@ export function PageShell({ children }: { children: ReactNode }) {
           className="fixed top-16 left-0 right-0 h-0.5 z-40 origin-left"
           style={{
             scaleX,
-            backgroundColor: isRBIStory ? 'var(--gold)' : isEconomyStory ? 'var(--cyan)' : 'var(--saffron)',
+            backgroundColor: 'var(--mark)',
           }}
         />
       )}
@@ -65,7 +64,6 @@ export function PageShell({ children }: { children: ReactNode }) {
       <PersonalizationBanner />
       <main id="main-content" className="flex-1 pt-16">{children}</main>
       <Footer />
-      <FeedbackButton />
       <BackToTop />
       <MobileNav />
     </div>

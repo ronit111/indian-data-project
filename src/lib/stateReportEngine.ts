@@ -23,6 +23,12 @@ import type {
   WaterData,
   TurnoutData,
   CrimeIndicatorsData,
+  CensusSummary,
+  EducationSummary,
+  EmploymentSummary,
+  EnvironmentSummary,
+  CrimeSummary,
+  WomenSafetyData,
 } from './data/schema.ts';
 import { ALL_STATE_CODES } from './stateMapping.ts';
 
@@ -40,7 +46,8 @@ export interface MetricDef {
 export interface MetricResult {
   def: MetricDef;
   value: number | null;
-  nationalAvg: number | null;
+  /** The figure for India where we have one, otherwise the plain average of the states */
+  benchmark: { label: 'India' | 'Average of states'; value: number } | null;
   rank: number;
   totalStates: number;
   quartile: 1 | 2 | 3 | 4;
@@ -77,6 +84,12 @@ export interface AllDomainData {
   water?: WaterData;
   turnout?: TurnoutData;
   crimeIndicators?: CrimeIndicatorsData;
+  censusSummary?: CensusSummary;
+  educationSummary?: EducationSummary;
+  employmentSummary?: EmploymentSummary;
+  environmentSummary?: EnvironmentSummary;
+  crimeSummary?: CrimeSummary;
+  womenSafety?: WomenSafetyData;
 }
 
 // ─── Metric Definitions ─────────────────────────────────────────────
@@ -127,18 +140,18 @@ const METRIC_DEFS: MetricDef[] = [
 // ─── Domain panel config ────────────────────────────────────────────
 
 const PANEL_CONFIG: Record<string, { title: string; accentColor: string }> = {
-  economy: { title: 'Economy', accentColor: '#10B981' },
-  budget: { title: 'Share of Central Taxes', accentColor: '#FF6B35' },
-  revenue: { title: 'Revenue', accentColor: '#10B981' },
-  fiscal: { title: 'Fiscal Health', accentColor: '#10B981' },
-  demographics: { title: 'Demographics', accentColor: '#8B5CF6' },
-  education: { title: 'Education', accentColor: '#3B82F6' },
-  employment: { title: 'Employment', accentColor: '#F59E0B' },
-  healthcare: { title: 'Healthcare Infrastructure', accentColor: '#F43F5E' },
-  health: { title: 'Health Outcomes (NFHS-6)', accentColor: '#F43F5E' },
-  environment: { title: 'Environment', accentColor: '#14B8A6' },
-  elections: { title: 'Elections', accentColor: '#6366F1' },
-  crime: { title: 'Crime & Safety', accentColor: '#DC2626' },
+  economy: { title: 'Economy', accentColor: 'var(--positive)' },
+  budget: { title: 'Share of Central Taxes', accentColor: 'var(--saffron)' },
+  revenue: { title: 'Revenue', accentColor: 'var(--positive)' },
+  fiscal: { title: 'Fiscal Health', accentColor: 'var(--positive)' },
+  demographics: { title: 'Demographics', accentColor: 'var(--violet)' },
+  education: { title: 'Education', accentColor: 'var(--blue)' },
+  employment: { title: 'Employment', accentColor: 'var(--amber)' },
+  healthcare: { title: 'Healthcare Infrastructure', accentColor: 'var(--rose)' },
+  health: { title: 'Health Outcomes (NFHS-6)', accentColor: 'var(--rose)' },
+  environment: { title: 'Environment', accentColor: 'var(--teal)' },
+  elections: { title: 'Elections', accentColor: 'var(--indigo)' },
+  crime: { title: 'Crime & Safety', accentColor: 'var(--crimson)' },
 };
 
 // ─── Data extraction helpers ────────────────────────────────────────
@@ -154,20 +167,24 @@ function findInArray<T extends { id: string }>(
   return arr.find((s) => s.id === stateId) ?? arr.find((s) => s.id.toUpperCase() === stateId.toUpperCase());
 }
 
+// gsdp.json and revenue.json hold zeros for five union territories that have no figures; they are not ranked.
 const EXTRACTORS: Record<string, Extractor> = {
   perCapitaNsdp: (sid, d) => {
-    const s = findInArray(d.gsdp?.states, sid);
-    const all = d.gsdp?.states.map((x) => x.perCapitaNsdp) ?? [];
+    const states = d.gsdp?.states.filter((x) => x.gsdp > 0);
+    const s = findInArray(states, sid);
+    const all = states?.map((x) => x.perCapitaNsdp) ?? [];
     return { value: s?.perCapitaNsdp ?? null, all };
   },
   growthRate: (sid, d) => {
-    const s = findInArray(d.gsdp?.states, sid);
-    const all = d.gsdp?.states.map((x) => x.growthRate) ?? [];
+    const states = d.gsdp?.states.filter((x) => x.gsdp > 0);
+    const s = findInArray(states, sid);
+    const all = states?.map((x) => x.growthRate) ?? [];
     return { value: s?.growthRate ?? null, all };
   },
   gsdp: (sid, d) => {
-    const s = findInArray(d.gsdp?.states, sid);
-    const all = d.gsdp?.states.map((x) => x.gsdp) ?? [];
+    const states = d.gsdp?.states.filter((x) => x.gsdp > 0);
+    const s = findInArray(states, sid);
+    const all = states?.map((x) => x.gsdp) ?? [];
     return { value: s?.gsdp ?? null, all };
   },
   perCapitaTransfer: (sid, d) => {
@@ -181,8 +198,9 @@ const EXTRACTORS: Record<string, Extractor> = {
     return { value: s?.transfer ?? null, all };
   },
   selfSufficiencyRatio: (sid, d) => {
-    const s = findInArray(d.revenue?.states, sid);
-    const all = d.revenue?.states.map((x) => x.selfSufficiencyRatio) ?? [];
+    const states = d.revenue?.states.filter((x) => x.totalRevenue > 0);
+    const s = findInArray(states, sid);
+    const all = states?.map((x) => x.selfSufficiencyRatio) ?? [];
     return { value: s?.selfSufficiencyRatio ?? null, all };
   },
   fiscalDeficitPctGsdp: (sid, d) => {
@@ -320,6 +338,32 @@ const EXTRACTORS: Record<string, Extractor> = {
   },
 };
 
+// ─── National figures ───────────────────────────────────────────────
+
+/**
+ * National figures from the same source, year and definition as the state figures. A metric is
+ * left out when our national number is measured differently, for example urban share and infant
+ * mortality (World Bank against Census and SRS) or per capita income (GSDP against NSDP).
+ */
+const NATIONAL: Record<string, (d: AllDomainData) => number | undefined> = {
+  literacyOverall: (d) => d.censusSummary?.literacyRate,
+  gerSecondary: (d) => d.educationSummary?.gerSecondary,
+  unemploymentRate: (d) => d.employmentSummary?.unemploymentRate,
+  lfpr: (d) => d.employmentSummary?.lfpr,
+  forestCoverPct: (d) => d.environmentSummary?.forestPct,
+  voterTurnout2024: (d) => d.turnout?.nationalTrend.find((t) => t.year === '2024')?.turnout,
+  crimeRate: (d) => d.crimeSummary?.crimeRate,
+  womenCrimeRate: (d) => d.womenSafety?.nationalTrend.at(-1)?.rate,
+  policeRatio: (d) => d.crimeSummary?.policeRatioActual,
+};
+
+function benchmarkFor(key: string, data: AllDomainData, stateValues: number[]): MetricResult['benchmark'] {
+  const india = NATIONAL[key]?.(data);
+  if (india != null) return { label: 'India', value: india };
+  if (stateValues.length === 0) return null;
+  return { label: 'Average of states', value: stateValues.reduce((s, v) => s + v, 0) / stateValues.length };
+}
+
 // ─── Rank & quartile computation ────────────────────────────────────
 
 function computeRank(value: number, allValues: number[], higherIsBetter: boolean): { rank: number; total: number; quartile: 1 | 2 | 3 | 4 } {
@@ -329,11 +373,6 @@ function computeRank(value: number, allValues: number[], higherIsBetter: boolean
   const percentile = rank / total;
   const quartile: 1 | 2 | 3 | 4 = percentile <= 0.25 ? 1 : percentile <= 0.5 ? 2 : percentile <= 0.75 ? 3 : 4;
   return { rank, total, quartile };
-}
-
-function computeAvg(values: number[]): number | null {
-  if (values.length === 0) return null;
-  return values.reduce((s, v) => s + v, 0) / values.length;
 }
 
 // ─── Main builder ───────────────────────────────────────────────────
@@ -348,21 +387,21 @@ export function buildReportCard(
   const metricResults: MetricResult[] = METRIC_DEFS.map((def) => {
     const extractor = EXTRACTORS[def.key];
     if (!extractor) {
-      return { def, value: null, nationalAvg: null, rank: 0, totalStates: 0, quartile: 4 as const };
+      return { def, value: null, benchmark: null, rank: 0, totalStates: 0, quartile: 4 as const };
     }
 
     const { value, all } = extractor(sid, allData);
     const validAll = all.filter((v) => v != null && !isNaN(v));
 
     if (value == null || validAll.length === 0) {
-      return { def, value: null, nationalAvg: computeAvg(validAll), rank: 0, totalStates: validAll.length, quartile: 4 as const };
+      return { def, value: null, benchmark: benchmarkFor(def.key, allData, validAll), rank: 0, totalStates: validAll.length, quartile: 4 as const };
     }
 
     const { rank, total, quartile } = computeRank(value, validAll, def.higherIsBetter);
     return {
       def,
       value,
-      nationalAvg: computeAvg(validAll),
+      benchmark: benchmarkFor(def.key, allData, validAll),
       rank,
       totalStates: total,
       quartile,
@@ -373,7 +412,7 @@ export function buildReportCard(
   const domainOrder = ['economy', 'budget', 'revenue', 'fiscal', 'demographics', 'education', 'employment', 'healthcare', 'health', 'environment', 'elections', 'crime'];
   const panels: DomainPanel[] = domainOrder.map((domain) => {
     const metrics = metricResults.filter((m) => m.def.domain === domain);
-    const config = PANEL_CONFIG[domain] ?? { title: domain, accentColor: '#6B7280' };
+    const config = PANEL_CONFIG[domain] ?? { title: domain, accentColor: 'var(--text-muted)' };
     const dataAvailable = metrics.some((m) => m.value != null);
 
     return {

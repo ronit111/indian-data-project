@@ -37,7 +37,19 @@ export function SourceChain({
   const figure = useProvenance(domain, year, figureKey);
   const [pinned, setPinned] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
+  const popRef = useRef<HTMLSpanElement>(null);
   const popId = useId();
+
+  /** Slide the popover sideways so all of it stays on screen, wherever the figure sits. */
+  const keepOnScreen = () => {
+    const pop = popRef.current;
+    if (!pop) return;
+    pop.style.marginLeft = '0px';
+    const box = pop.getBoundingClientRect();
+    const edge = 12;
+    const shift = Math.max(edge - box.left, Math.min(0, document.documentElement.clientWidth - edge - box.right));
+    pop.style.marginLeft = `${shift}px`;
+  };
 
   // Tap-to-pin: close on any outside click / Escape
   useEffect(() => {
@@ -64,18 +76,19 @@ export function SourceChain({
   const documentStep = figure.chain.find((s) => s.kind === 'document');
 
   return (
-    <span ref={rootRef} className={`source-chain group relative inline-block ${className}`}>
+    <span ref={rootRef} className={`source-chain group relative inline-block ${className}`} onPointerEnter={keepOnScreen}>
       <button
         type="button"
         aria-expanded={pinned}
         aria-describedby={popId}
         onClick={(e) => {
           e.stopPropagation();
+          keepOnScreen();
           setPinned((p) => !p);
         }}
         className="source-chain-trigger cursor-help border-0 bg-transparent p-0 font-inherit text-inherit"
         style={{
-          borderBottom: '1px dotted rgba(74, 234, 220, 0.6)',
+          borderBottom: '1px dotted color-mix(in srgb, var(--cyan) 60%, transparent)',
           color: 'inherit',
           font: 'inherit',
         }}
@@ -85,16 +98,17 @@ export function SourceChain({
 
       <span
         id={popId}
+        ref={popRef}
         role="tooltip"
         aria-hidden={!pinned}
-        className={`source-chain-pop pointer-events-none absolute left-1/2 z-30 w-80 -translate-x-1/2 rounded-xl px-5 py-4 text-left opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:opacity-100 ${
-          pinned ? 'pointer-events-auto opacity-100' : ''
-        } ${placement === 'top' ? 'bottom-full mb-3' : 'top-full mt-3'}`}
+        className={`source-chain-pop pointer-events-none absolute left-1/2 z-30 w-80 -translate-x-1/2 rounded-xl px-5 py-4 text-left opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 ${
+ pinned ? 'pointer-events-auto opacity-100' : ''
+ } ${placement === 'top' ? 'bottom-full mb-3' : 'top-full mt-3'}`}
         style={{
           background: 'var(--bg-glass)',
           backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(74, 234, 220, 0.25)',
-          boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
+          border: '1px solid color-mix(in srgb, var(--cyan) 25%, transparent)',
+          boxShadow: '0 8px 24px color-mix(in srgb, var(--ink) 25%, transparent)',
           fontFamily: 'var(--font-body, inherit)',
           fontWeight: 400,
           fontSize: '0.8125rem',
@@ -124,7 +138,7 @@ export function SourceChain({
               {i < figure.chain.length - 1 && (
                 <span
                   className="absolute bottom-0 left-[2.5px] top-3.5 w-px"
-                  style={{ background: 'rgba(74, 234, 220, 0.25)' }}
+                  style={{ background: 'color-mix(in srgb, var(--cyan) 25%, transparent)' }}
                 />
               )}
               <span style={{ color: 'var(--text-secondary)' }}>
@@ -140,7 +154,7 @@ export function SourceChain({
               </span>
               {stepDetail(step) && (
                 <span
-                  className="block font-mono text-[11px]"
+                  className="block font-mono text-xs"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   {stepDetail(step)}
@@ -153,7 +167,7 @@ export function SourceChain({
         {figure.basis && (
           <span
             className="mt-2 block border-t pt-2 text-xs"
-            style={{ borderColor: 'rgba(255,255,255,0.06)', color: 'var(--text-muted)' }}
+            style={{ borderColor: 'color-mix(in srgb, var(--ink) 12%, transparent)', color: 'var(--text-muted)' }}
           >
             {figure.basis}
           </span>
@@ -161,9 +175,9 @@ export function SourceChain({
 
         <span
           className="mt-2 flex items-center justify-between border-t pt-2"
-          style={{ borderColor: 'rgba(255,255,255,0.06)' }}
+          style={{ borderColor: 'color-mix(in srgb, var(--ink) 12%, transparent)' }}
         >
-          <span className="font-mono text-[11px]" style={{ color: 'var(--positive)' }}>
+          <span className="font-mono text-xs" style={{ color: 'var(--positive)' }}>
             ✓ {checks.length} check{checks.length === 1 ? '' : 's'} recomputed
           </span>
           {documentStep?.url && (

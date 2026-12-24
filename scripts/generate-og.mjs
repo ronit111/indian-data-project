@@ -89,7 +89,7 @@ const VARIANTS = [
   {
     filename: 'og-census.png',
     title: 'Census & Demographics',
-    tagline: '1.45 billion people — population, literacy, health, and urbanization',
+    tagline: '1.46 billion people — population, literacy, health, and urbanization',
     accentFrom: '#8B5CF6',
     accentTo: '#A78BFA',
     cornerTL: 'rgba(139,92,246,0.25)',
@@ -273,7 +273,8 @@ async function generateOGCards() {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
 
-  for (const variant of VARIANTS) {
+  // Pass a filename to redraw one card: node scripts/generate-og.mjs og-census.png
+  for (const variant of VARIANTS.filter((v) => !process.argv[2] || v.filename === process.argv[2])) {
     await page.setContent(buildHTML(variant), { waitUntil: 'load', timeout: 60000 });
     await page.evaluate(() => document.fonts.ready).catch(() => {});
     await new Promise(r => setTimeout(r, 1000));
@@ -288,7 +289,7 @@ async function generateOGCards() {
   }
 
   await browser.close();
-  console.log(`\nAll ${VARIANTS.length} OG cards generated.`);
+  console.log(`\nDone.`);
 }
 
 generateOGCards().catch(console.error);

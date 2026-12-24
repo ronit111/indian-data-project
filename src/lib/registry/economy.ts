@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { GDPGrowthData, InflationData, FiscalData, ExternalData, SectorsData } from '../data/schema.ts';
 
 const DOMAIN = 'economy';
-const ACCENT = '#4AEADC';
+const ACCENT = 'var(--cyan)';
 const YEAR = '2025-26';
 const base = `/data/economy/${YEAR}`;
 

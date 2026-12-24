@@ -22,6 +22,12 @@ import {
   loadWater,
   loadTurnout,
   loadCrimeIndicators,
+  loadCensusSummary,
+  loadEducationSummary,
+  loadEmploymentSummary,
+  loadEnvironmentSummary,
+  loadCrimeSummary,
+  loadWomenSafety,
 } from '../lib/dataLoader.ts';
 import { StateSelector } from '../components/personalization/StateSelector.tsx';
 import { ReportCardGrid } from '../components/report-card/ReportCardGrid.tsx';
@@ -65,6 +71,12 @@ export default function StateReportCardPage() {
       { key: 'water', fn: () => loadWater(year) },
       { key: 'turnout', fn: () => loadTurnout(year) },
       { key: 'crimeIndicators', fn: () => loadCrimeIndicators(year) },
+      { key: 'censusSummary', fn: () => loadCensusSummary(year) },
+      { key: 'educationSummary', fn: () => loadEducationSummary(year) },
+      { key: 'employmentSummary', fn: () => loadEmploymentSummary(year) },
+      { key: 'environmentSummary', fn: () => loadEnvironmentSummary(year) },
+      { key: 'crimeSummary', fn: () => loadCrimeSummary(year) },
+      { key: 'womenSafety', fn: () => loadWomenSafety(year) },
     ] as const;
 
     Promise.allSettled(loaders.map((l) => l.fn())).then((results) => {
@@ -89,7 +101,7 @@ export default function StateReportCardPage() {
 
   if (loading) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-4xl mx-auto px-6 sm:px-8 py-10 md:py-14">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="page-x page-work py-10 md:py-14">
         <SkeletonChart height={100} />
         <div className="space-y-4 mt-8">
           <SkeletonText lines={4} />
@@ -117,21 +129,21 @@ export default function StateReportCardPage() {
 
       {/* Page header */}
       <motion.div
-        className="max-w-4xl mx-auto px-6 sm:px-8 pt-10 md:pt-14"
+        className="page-x page-work pt-10 md:pt-14"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
-        <div className="text-center mb-8">
+        <div className="mb-6">
           <motion.h1
-            className="text-composition font-bold mb-3"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
             variants={fadeUp}
           >
             Your State Report Card
           </motion.h1>
           <motion.p
-            className="text-base max-w-xl mx-auto mb-6"
+            className="text-lg max-w-2xl"
             style={{ color: 'var(--text-secondary)' }}
             variants={fadeUp}
           >
@@ -141,7 +153,7 @@ export default function StateReportCardPage() {
 
         {/* State selector */}
         <motion.div
-          className="flex justify-center mb-10"
+          className="mb-8"
           variants={fadeUp}
         >
           <StateSelector
@@ -156,17 +168,16 @@ export default function StateReportCardPage() {
       {/* State name hero */}
       <motion.div
         key={stateId}
-        className="max-w-4xl mx-auto px-6 sm:px-8 mb-8"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
+        className="page-x page-work"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.3 }}
       >
         <div
-          className="rounded-xl p-6 text-center"
-          style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
+          className="panel"
         >
           <h2
-            className="text-2xl md:text-3xl font-bold font-mono"
+            className="text-4xl md:text-5xl font-bold"
             style={{ color: 'var(--text-primary)' }}
           >
             {report.state.name}
@@ -178,14 +189,14 @@ export default function StateReportCardPage() {
       </motion.div>
 
       {/* Report card grid */}
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 pb-16">
+      <div className="page-x page-work pb-16">
         <ReportCardGrid report={report} />
 
-        <div className="flex justify-center mt-8">
+        <div className="mt-8">
           <ReportShareCard report={report} />
         </div>
 
-        <p className="text-xs text-center mt-12" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs mt-12" style={{ color: 'var(--text-muted)' }}>
           Sources: RBI Handbook (GSDP, Revenue, Fiscal Health), Census 2011 + NPC 2026 (Demographics),
           UDISE+ 2024-25 (Education), PLFS 2025 (Employment), NHP 2022 + NFHS-6 (Healthcare),
           Union Budget {BUDGET_YEAR} (Share of Central Taxes), FSI + CGWB (Environment), ECI (Elections).

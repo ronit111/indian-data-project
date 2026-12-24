@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
-import { SectionNumber } from '../ui/SectionNumber.tsx';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
@@ -43,37 +41,34 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
     })),
   [data]);
 
+  const [first, second] = [...data.stateRates].sort((a, b) => b.rate - a.rate);
+
   const latest = data.nationalTrend[data.nationalTrend.length - 1];
   const perDay = latest ? Math.round(latest.total / 365) : null;
 
   return (
     <section ref={ref} id="women-safety" className="composition">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <SectionNumber number={2} className="mb-6 block" isVisible={isVisible} />
-
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <div className="story-section">
+        <div className="story-head">
+        <h2
           className="text-composition mb-2"
         >
           Crimes against women
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        <p
           className="text-annotation mb-8 max-w-xl"
         >
           {latest ? `${(latest.total / 1000).toFixed(0)}K` : '—'} reported cases in 2023 — {perDay ?? '—'} every day.
-          Cruelty by husband or relatives accounts for 1 in 3 cases.
+          Cruelty by husband or relatives accounts for nearly 1 in 3 cases.
           The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
-        </motion.p>
+        </p>
+        </div>
+        <div className="story-body">
 
         {/* National trend */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             Crimes against women (total cases), 2014–2023
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
@@ -88,7 +83,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
 
         {/* Crime types */}
         <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
             By type — cruelty, kidnapping, and assault dominate
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
@@ -97,8 +92,6 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
               isVisible={isVisible}
               formatValue={(v) => `${(v / 1000).toFixed(1)}K`}
               unit=""
-              labelWidth={200}
-              barHeight={26}
             />
           </ChartActionsWrapper>
         </div>
@@ -106,8 +99,8 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {/* State choropleth */}
         {choroData.length > 0 && (
           <div className="mt-10">
-            <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
-              State rates per lakh women — Rajasthan and Delhi lead
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
+              State rates per lakh women — {first?.name} and {second?.name} lead
             </p>
             <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
               <GenericChoropleth
@@ -128,6 +121,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         <p className="source-attribution">
           Source: {data.source}
         </p>
+        </div>
       </div>
     </section>
   );

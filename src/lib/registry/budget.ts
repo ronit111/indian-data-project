@@ -12,7 +12,7 @@ import type {
 } from '../data/schema.ts';
 
 const DOMAIN = 'budget';
-const ACCENT = '#FF6B35';
+const ACCENT = 'var(--saffron)';
 const base = `/data/budget/${BUDGET_YEAR}`;
 
 registerChart({

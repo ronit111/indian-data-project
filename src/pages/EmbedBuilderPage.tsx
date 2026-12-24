@@ -11,10 +11,10 @@ export default function EmbedBuilderPage() {
         image="/og-journalists.png"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pb-24 md:pb-12">
+      <div className="page-x py-12 pb-24 md:pb-12">
         <div className="mb-10">
           <h1
-            className="text-2xl sm:text-3xl font-bold mb-2"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
           >
             Embed Builder

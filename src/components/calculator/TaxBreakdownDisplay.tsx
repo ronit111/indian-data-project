@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import type { TaxBreakdown } from '../../lib/taxEngine.ts';
-import { formatIndianNumber, formatPercent } from '../../lib/format.ts';
+import { formatIndianNumber } from '../../lib/format.ts';
 
 interface TaxBreakdownDisplayProps {
   breakdown: TaxBreakdown;
@@ -14,38 +14,6 @@ const rowFade = {
 export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
   return (
     <div className="space-y-5">
-      {/* Metric cards with left accent borders */}
-      <div className="grid grid-cols-2 gap-4">
-        <div
-          className="rounded-lg p-4"
-          style={{
-            background: 'var(--bg-surface)',
-            borderLeft: '3px solid var(--saffron)',
-          }}
-        >
-          <p className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-            Total Tax
-          </p>
-          <p className="text-xl md:text-2xl font-bold font-mono" style={{ color: 'var(--saffron)' }}>
-            ₹{formatIndianNumber(breakdown.totalTax)}
-          </p>
-        </div>
-        <div
-          className="rounded-lg p-4"
-          style={{
-            background: 'var(--bg-surface)',
-            borderLeft: '3px solid var(--cyan)',
-          }}
-        >
-          <p className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-            Effective Rate
-          </p>
-          <p className="text-xl md:text-2xl font-bold font-mono" style={{ color: 'var(--cyan)' }}>
-            {formatPercent(breakdown.effectiveRate)}
-          </p>
-        </div>
-      </div>
-
       {breakdown.rebateApplied && (
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -54,7 +22,7 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
           className="rounded-lg px-4 py-3"
           style={{
             background: 'var(--positive-dim)',
-            border: '1px solid rgba(52, 211, 153, 0.2)',
+            border: '1px solid color-mix(in srgb, var(--positive) 20%, transparent)',
           }}
         >
           <p className="text-sm" style={{ color: 'var(--positive)' }}>
@@ -66,8 +34,8 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
       )}
 
       {/* Slab breakdown — staggered entrance */}
-      <div className="rounded-lg overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
-        <div className="px-4 py-3" style={{ borderBottom: 'var(--border-divider)' }}>
+      <div>
+        <div className="py-3" style={{ borderBottom: 'var(--border-divider)' }}>
           <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
             Slab-by-slab Breakdown
           </p>

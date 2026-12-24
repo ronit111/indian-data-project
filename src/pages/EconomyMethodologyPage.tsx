@@ -1,16 +1,5 @@
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
-import { SectionNumber } from '../components/ui/SectionNumber.tsx';
-import { useScrollTrigger } from '../hooks/useScrollTrigger.ts';
-
-const SECTION_COLORS: Record<string, string> = {
-  'Data Sources': 'var(--cyan)',
-  'GDP Methodology': 'var(--cyan)',
-  'Inflation (CPI)': 'var(--saffron)',
-  'Fiscal Year Mapping': 'var(--gold)',
-  'Open Data Licenses': 'var(--cyan)',
-  'Limitations': 'var(--gold)',
-};
 
 const SECTIONS = [
   {
@@ -23,7 +12,7 @@ const SECTIONS = [
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://api.worldbank.org/v2/country/ind/indicator/"
@@ -38,7 +27,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://www.indiabudget.gov.in/economicsurvey/"
@@ -53,7 +42,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://data.rbi.org.in/"
@@ -68,7 +57,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
                 href="https://api.mospi.gov.in"
@@ -91,19 +80,21 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          GDP growth rates use real GDP at constant prices (base year 2011-12). MOSPI NAS API provides
+          GDP growth rates use real GDP at constant prices (base year 2011-12). MoSPI moved to a 2022-23 base
+          in February 2026; this site still shows the 2011-12 series. MOSPI NAS API provides
           GDP/GVA at both current and constant prices, with World Bank as fallback. Calendar year data
           (e.g. CY 2024) is mapped to India's fiscal year (April-March) as FY 2024-25.
         </p>
         <div
           className="mt-4 rounded-lg px-5 py-4"
-          style={{ background: 'var(--bg-surface)', borderLeft: '3px solid var(--cyan)' }}
+          style={{ background: 'var(--bg-surface)', }}
         >
           <p className="text-sm font-medium mb-1" style={{ color: 'var(--cyan)' }}>Note</p>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            The 2025-26 GDP growth figure (7.4%) is an advance estimate from the Economic Survey.
-            This will be revised when actual data becomes available. Previous year figures may also be
-            revised by NSO.
+            The 2025-26 GDP growth figure (7.4%) and the sector growth rates are the First Advance
+            Estimates of January 2026. On the new 2022-23 base, MoSPI's June 2026 provisional estimate is
+            7.7%; it is not mixed in here because the earlier years use the older base. Five-year sector
+            averages cover 2021-22 to 2025-26.
           </p>
         </div>
       </>
@@ -114,21 +105,18 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          CPI inflation uses the Consumer Price Index (Combined) with base year 2012=100, published
-          by NSO. Three series are shown:
+          CPI inflation is the financial-year average of the all-India Consumer Price Index (Combined), from
+          the RBI, starting in 2012-13. Earlier years are World Bank calendar-year averages. From January
+          2026 the index uses a new 2024 base. Two series are shown:
         </p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--saffron)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Headline CPI</strong> — the all-items index, the RBI's primary target metric</span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span><strong>Food CPI</strong> — food and beverages component, the most volatile</span>
-          </li>
-          <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
-            <span><strong>Core CPI</strong> — excludes food and fuel, indicates underlying price pressures</span>
           </li>
         </ul>
         <p className="mt-4">
@@ -155,7 +143,7 @@ const SECTIONS = [
         <p>Data comes from the following open data licenses:</p>
         <ul className="mt-4 space-y-3">
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               World Bank data under{' '}
               <a
@@ -170,7 +158,7 @@ const SECTIONS = [
             </span>
           </li>
           <li className="flex gap-3 items-start">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               Government of India data under{' '}
               <a
@@ -197,29 +185,28 @@ const SECTIONS = [
     content: (
       <ul className="space-y-3">
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             World Bank data typically lags 1-2 years. The most recent fiscal year data often comes
             from advance estimates, not final actuals.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             GDP revisions can be significant. India has revised GDP figures multiple times in recent
             years, sometimes by over 1 percentage point.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            Food CPI and Core CPI breakdowns are only available for FY2024-25 and FY2025-26
-            (from the Economic Survey). Earlier years show headline CPI only, sourced from
-            the World Bank. Full historical food/core series requires RBI DBIE integration.
+            Food inflation is shown from 2012-13 to 2024-25. There is no single full-year food figure for
+            2025-26, because the index changed base in January 2026.
           </span>
         </li>
         <li className="flex gap-3 items-start">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--gold)' }} />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
             Forex reserves and CAD figures for the latest year are provisional and subject to
             revision by the RBI.
@@ -230,35 +217,21 @@ const SECTIONS = [
   },
 ];
 
-function MethodologyCard({ section, index }: { section: (typeof SECTIONS)[number]; index: number }) {
-  const [ref, isVisible] = useScrollTrigger({ threshold: 0.1 });
-  const dotColor = SECTION_COLORS[section.title] || 'var(--text-muted)';
-  const isLimitations = section.title === 'Limitations';
+function MethodologyCard({ section }: { section: (typeof SECTIONS)[number] }) {
 
   return (
-    <motion.section
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl p-6 md:p-8"
-      style={{
-        background: 'var(--bg-raised)',
-        border: 'var(--border-subtle)',
-        borderLeft: isLimitations ? '3px solid var(--gold)' : undefined,
-      }}
+    <section
+      className="panel"
     >
       <div className="flex items-center gap-3 mb-4">
-        <SectionNumber number={index + 1} isVisible={isVisible} />
-        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
-        <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
           {section.title}
         </h2>
       </div>
       <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {section.content}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -279,13 +252,13 @@ export default function EconomyMethodologyPage() {
       />
 
       <motion.div
-        className="max-w-3xl mx-auto px-6 sm:px-8 pt-10 pb-8 md:pt-14 md:pb-10"
+        className="page-x page-read pt-10 pb-8 md:pt-14 md:pb-10"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
         >
           Methodology
@@ -295,12 +268,12 @@ export default function EconomyMethodologyPage() {
         </p>
       </motion.div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pb-16 space-y-6">
-        {SECTIONS.map((section, i) => (
-          <MethodologyCard key={section.title} section={section} index={i} />
+      <div className="page-x page-read pb-16 space-y-6">
+        {SECTIONS.map((section) => (
+          <MethodologyCard key={section.title} section={section} />
         ))}
 
-        <p className="text-xs text-center pt-4" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs pt-4" style={{ color: 'var(--text-muted)' }}>
           Data from Economic Survey 2025-26, World Bank, RBI, MoSPI
         </p>
       </div>

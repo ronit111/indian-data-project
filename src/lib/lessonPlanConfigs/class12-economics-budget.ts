@@ -4,7 +4,7 @@ export const CLASS12_ECONOMICS_BUDGET: LessonPlanDef = {
   id: 'class12-economics-budget',
   title: 'Government Budget & Fiscal Policy',
   subtitle: 'Advanced analysis of India\'s fiscal framework — deficit, debt, and policy trade-offs.',
-  accent: '#FF6B35',
+  accent: 'var(--saffron)',
   subject: 'economics',
   class: 12,
   chapter: 'Chapter 5: Government Budget and the Economy (NCERT Macroeconomics)',

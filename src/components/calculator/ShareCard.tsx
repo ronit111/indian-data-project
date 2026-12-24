@@ -1,3 +1,4 @@
+import { cardStyle } from '../../lib/cardStyle.ts';
 import { useCallback, useRef, useState } from 'react';
 import type { TaxBreakdown } from '../../lib/taxEngine.ts';
 import type { ExpenditureSharesData } from '../../lib/data/schema.ts';
@@ -23,42 +24,33 @@ export function ShareCard({ breakdown, regime, shares }: ShareCardProps) {
     canvas.height = 630;
 
     // Background
-    const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
-    gradient.addColorStop(0, '#06080f');
-    gradient.addColorStop(1, '#0e1420');
-    ctx.fillStyle = gradient;
+    const c = cardStyle('budget');
+    ctx.fillStyle = c.ground;
     ctx.fillRect(0, 0, 1200, 630);
 
-    // Top accent line
-    const accentGrad = ctx.createLinearGradient(0, 0, 1200, 0);
-    accentGrad.addColorStop(0, '#FF6B35');
-    accentGrad.addColorStop(1, '#FFC857');
-    ctx.fillStyle = accentGrad;
-    ctx.fillRect(0, 0, 1200, 3);
-
     // Left column — tax info
-    ctx.fillStyle = '#b0b8c4';
-    ctx.font = '500 18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18, 500);
     ctx.fillText('Indian Data Project', 60, 48);
 
-    ctx.fillStyle = '#f0ece6';
-    ctx.font = 'bold 28px Inter, sans-serif';
+    ctx.fillStyle = c.ink;
+    ctx.font = c.figure(28, 700);
     ctx.fillText(`On ₹${formatIndianNumber(breakdown.grossIncome)} (${formatLPA(breakdown.grossIncome)})`, 60, 100);
 
-    ctx.fillStyle = '#FFC857';
-    ctx.font = 'bold 56px JetBrains Mono, monospace';
+    ctx.fillStyle = c.mark;
+    ctx.font = c.figure(56, 700);
     ctx.fillText(`₹${formatIndianNumber(breakdown.totalTax)}`, 60, 175);
 
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '22px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(22);
     ctx.fillText(
       `${regime === 'new' ? 'New' : 'Old'} Regime  ·  ${formatPercent(breakdown.effectiveRate)} effective`,
       60, 215
     );
 
     if (breakdown.totalDeductions > 0) {
-      ctx.fillStyle = '#FFC857';
-      ctx.font = '20px Inter, sans-serif';
+      ctx.fillStyle = c.mark;
+      ctx.font = c.font(20);
       ctx.fillText(`₹${formatIndianNumber(breakdown.totalDeductions)} in deductions`, 60, 250);
     }
 
@@ -68,62 +60,42 @@ export function ShareCard({ breakdown, regime, shares }: ShareCardProps) {
       const startX = 660;
       const startY = 48;
 
-      ctx.fillStyle = '#5c6a7e';
-      ctx.font = '500 16px Inter, sans-serif';
-      ctx.fillText('WHERE YOUR TAX GOES', startX, startY);
+      ctx.fillStyle = c.soft;
+      ctx.font = c.font(16, 500);
+      ctx.fillText('Where your tax goes', startX, startY);
 
       // Divider line
-      ctx.strokeStyle = '#1a2230';
+      ctx.strokeStyle = c.rule;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(startX, startY + 12);
       ctx.lineTo(1140, startY + 12);
       ctx.stroke();
 
-      const barColors = ['#4AEADC', '#4AEADC', '#FF6B35', '#6BA8A0', '#ff8c5a', '#FFC857'];
-
       topShares.forEach((share, i) => {
-        const y = startY + 40 + i * 52;
+        const y = startY + 48 + i * 74;
         const amount = Math.round(breakdown.totalTax * (share.percentOfExpenditure / 100));
-        const barWidth = (share.percentOfExpenditure / topShares[0].percentOfExpenditure) * 420;
 
-        // Bar
-        ctx.fillStyle = barColors[i] || '#5c6a7e';
-        ctx.globalAlpha = 0.25;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(startX, y, barWidth, 24, 4);
-        } else {
-          ctx.rect(startX, y, barWidth, 24);
-        }
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.ink;
+        ctx.font = c.font(22, 600);
+        ctx.fillText(share.name, startX, y);
 
-        // Percent inside bar
-        ctx.fillStyle = barColors[i] || '#5c6a7e';
-        ctx.font = 'bold 13px Inter, sans-serif';
-        ctx.fillText(`${share.percentOfExpenditure}%`, startX + 8, y + 17);
-
-        // Name and amount
-        ctx.fillStyle = '#f0ece6';
-        ctx.font = '600 15px Inter, sans-serif';
-        ctx.fillText(share.name, startX, y + 44);
-
-        ctx.fillStyle = '#5c6a7e';
-        ctx.font = '14px JetBrains Mono, monospace';
+        ctx.font = c.figure(22);
         const amountText = `₹${formatIndianNumber(amount)}`;
-        const amountWidth = ctx.measureText(amountText).width;
-        ctx.fillText(amountText, 1140 - amountWidth, y + 44);
+        ctx.fillText(amountText, 1140 - ctx.measureText(amountText).width, y);
+
+        ctx.fillStyle = c.mark;
+        ctx.fillRect(startX, y + 12, (share.percentOfExpenditure / topShares[0].percentOfExpenditure) * 480, 18);
       });
     }
 
     // Footer
-    ctx.fillStyle = '#5c6a7e';
-    ctx.font = '18px Inter, sans-serif';
+    ctx.fillStyle = c.soft;
+    ctx.font = c.font(18);
     ctx.fillText('indiandataproject.org/calculator', 60, 590);
 
     // Separator before footer
-    ctx.strokeStyle = '#1a2230';
+    ctx.strokeStyle = c.rule;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(60, 560);
@@ -178,7 +150,7 @@ export function ShareCard({ breakdown, regime, shares }: ShareCardProps) {
         style={{
           background: status !== 'idle' ? 'var(--positive-dim)' : 'transparent',
           color: status !== 'idle' ? 'var(--positive)' : 'var(--text-secondary)',
-          border: status !== 'idle' ? '1px solid rgba(52, 211, 153, 0.3)' : '1px solid rgba(255, 255, 255, 0.10)',
+          border: status !== 'idle' ? '1px solid var(--positive)' : '1px solid var(--rule)',
         }}
       >
         <span className="flex items-center gap-2">

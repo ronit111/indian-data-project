@@ -4,7 +4,7 @@ export const STATE_DIVIDE: StoryKitDef = {
   id: 'state-divide',
   title: "India's Great State Divide",
   subtitle: "India isn't one economy — it's 28. The gap between the richest and poorest states is wider than the gap between some countries.",
-  accent: '#4ADE80',
+  accent: 'var(--emerald)',
   narrativeContext: `Maharashtra's GSDP exceeds that of many nations, while Bihar's per-capita income is comparable to sub-Saharan Africa. This kit brings together state-level economic data with demographic and health indicators to paint a complete picture of India's internal inequality. Useful for any story about federalism, Finance Commission allocations, or regional development.`,
   charts: [
     {

@@ -17,7 +17,7 @@ export const educationEmployment: TopicDef = {
   id: 'education-employment',
   title: 'Education → Employment Pipeline',
   subtitle: 'India produces millions of graduates each year — but are they getting jobs?',
-  accent: '#3B82F6',
+  accent: 'var(--blue)',
   contributingDomains: ['education', 'employment', 'census', 'budget'],
   requiredData: [
     'education/summary', 'education/enrollment', 'education/spending',
@@ -53,11 +53,11 @@ export const educationEmployment: TopicDef = {
       domains: ['education'],
       sources: ['UDISE+ 2024-25', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Gross Enrollment Ratio — Secondary', unit: '%', accent: '#3B82F6',
+        chartType: 'line', chartTitle: 'Gross Enrollment Ratio — Secondary', unit: '%', accent: 'var(--blue)',
         extractData: (bag) => {
           const d = enrollment(bag);
           if (!d?.secondaryTimeSeries?.length || d.secondaryTimeSeries.length < 3) return null;
-          return [{ name: 'Secondary GER', color: '#3B82F6', data: d.secondaryTimeSeries.map(p => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'Secondary GER', color: 'var(--blue)', data: d.secondaryTimeSeries.map(p => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [{ label: 'Explore education data', route: '/education#enrollment', domain: 'education' }],
@@ -70,13 +70,13 @@ export const educationEmployment: TopicDef = {
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Unemployment Rate', unit: '%', accent: '#F59E0B',
+        chartType: 'line', chartTitle: 'Unemployment Rate', unit: '%', accent: 'var(--amber)',
         extractData: (bag) => {
           const d = unemployment(bag);
           if (!d) return null;
           const series = [];
-          if (d.totalTimeSeries?.length >= 3) series.push({ name: 'National', color: '#F59E0B', data: d.totalTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
-          if (d.youthTimeSeries?.length >= 3) series.push({ name: 'Youth (15-24, WB/ILO)', color: '#F43F5E', data: d.youthTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
+          if (d.totalTimeSeries?.length >= 3) series.push({ name: 'National', color: 'var(--amber)', data: d.totalTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
+          if (d.youthTimeSeries?.length >= 3) series.push({ name: 'Youth (15-24, WB/ILO)', color: 'var(--rose)', data: d.youthTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;
         },
       }],
@@ -90,11 +90,11 @@ export const educationEmployment: TopicDef = {
       domains: ['education', 'budget'],
       sources: ['UDISE+', 'Union Budget'],
       charts: [{
-        chartType: 'line', chartTitle: 'Education Spending (% of GDP)', unit: '%', accent: '#8B5CF6',
+        chartType: 'line', chartTitle: 'Education Spending (% of GDP)', unit: '%', accent: 'var(--violet)',
         extractData: (bag) => {
           const d = spending(bag);
           if (!d?.spendGDPTimeSeries?.length || d.spendGDPTimeSeries.length < 3) return null;
-          return [{ name: 'Govt Education Spend', color: '#8B5CF6', data: d.spendGDPTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
+          return [{ name: 'Govt Education Spend', color: 'var(--violet)', data: d.spendGDPTimeSeries.map((p: { year: string; value: number }) => ({ label: p.year, value: p.value })) }];
         },
       }],
       deepLinks: [

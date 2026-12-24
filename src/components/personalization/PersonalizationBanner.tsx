@@ -59,7 +59,7 @@ export function PersonalizationBanner() {
         className="overflow-hidden"
         style={{ background: 'var(--bg-raised)', borderBottom: 'var(--border-subtle)' }}
       >
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 flex items-center justify-between h-10">
+        <div className="page-x page-work flex items-center justify-between h-10">
           <div className="flex items-center gap-2">
             <span
               className="w-1.5 h-1.5 rounded-full"
@@ -75,7 +75,7 @@ export function PersonalizationBanner() {
           <div className="flex items-center gap-3">
             <a
               href="/states/your-state"
-              className="text-[10px] font-medium px-2 py-0.5 rounded"
+              className="text-xs font-medium px-2 py-0.5 rounded"
               style={{ background: 'var(--bg-surface)', color: 'var(--cyan)' }}
             >
               Full report →

@@ -30,11 +30,10 @@ from src.states.sources.curated import (
 )
 from src.states.sources.rbi_handbook_states import (
     fetch_handbook_gsdp,
-    fetch_handbook_fiscal,
 )
 from src.states.transform.gsdp import build_gsdp
 from src.states.transform.revenue import build_revenue
-from src.states.transform.fiscal_health import build_fiscal_health
+from src.states.transform.fiscal_health import build_fiscal_health, fiscal_ratios
 from src.states.validate.schemas import (
     GSDPData,
     RevenueData,
@@ -65,7 +64,6 @@ def run_states_pipeline():
     logger.info("  1a. RBI Handbook of Statistics on Indian States")
 
     handbook_gsdp = fetch_handbook_gsdp()
-    handbook_fiscal = fetch_handbook_fiscal()
 
     # 1b. Use Handbook data if available, curated as fallback
     if handbook_gsdp:
@@ -79,13 +77,7 @@ def run_states_pipeline():
         base_year = BASE_YEAR
         logger.info(f"  Using curated GSDP fallback: {len(gsdp_source)} entries")
 
-    if handbook_fiscal:
-        # Merge: Handbook provides fiscal deficit %, curated provides debt/GSDP
-        fiscal_source = _merge_fiscal(handbook_fiscal, STATE_FISCAL_DATA)
-        logger.info(f"  Using Handbook fiscal data + curated debt/GSDP")
-    else:
-        fiscal_source = STATE_FISCAL_DATA
-        logger.info(f"  Using curated fiscal fallback: {len(fiscal_source)} entries")
+    fiscal_source = fiscal_ratios(STATE_FISCAL_DATA, gsdp_source)
 
     # Revenue data remains curated (Handbook doesn't have Tables 24-28 in a clean format)
     revenue_source = STATE_REVENUE_DATA
@@ -147,32 +139,6 @@ def run_states_pipeline():
     logger.info("=" * 60)
     logger.info("State Finances pipeline complete!")
     logger.info("=" * 60)
-
-
-def _merge_fiscal(
-    handbook_fiscal: list[dict],
-    curated_fiscal: list[dict],
-) -> list[dict]:
-    """
-    Merge Handbook fiscal deficit % with curated debt/GSDP ratios.
-
-    Handbook Table 164 provides fiscal deficit but not debt/GSDP.
-    Curated data has both. Use Handbook deficit % where available,
-    fall back to curated for debt/GSDP.
-    """
-    curated_by_id = {d["id"]: d for d in curated_fiscal}
-
-    result = []
-    for h in handbook_fiscal:
-        curated = curated_by_id.get(h["id"], {})
-        result.append({
-            "id": h["id"],
-            "name": h["name"],
-            "fiscalDeficitPctGsdp": h["fiscalDeficitPctGsdp"],
-            "debtToGsdp": curated.get("debtToGsdp", 0),
-        })
-
-    return result
 
 
 def _build_summary(gsdp_data: list[dict]) -> dict:

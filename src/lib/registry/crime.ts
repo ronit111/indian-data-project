@@ -10,7 +10,7 @@ import type {
 } from '../data/schema.ts';
 
 const DOMAIN = 'crime';
-const ACCENT = '#DC2626';
+const ACCENT = 'var(--crimson)';
 const YEAR = '2025-26';
 const base = `/data/crime/${YEAR}`;
 
@@ -117,7 +117,7 @@ registerChart({
     return {
       label: 'Cybercrime FIRs',
       value: `${(latest.cases / 1000).toFixed(1)}K`,
-      context: `I4C portal received ${(d.i4cComplaints / 100000).toFixed(1)}L complaints. Only ~3% become FIRs.`,
+      context: `I4C portal received ${(d.i4cComplaints / 100000).toFixed(1)}L complaints. Under 4% become FIRs.`,
     };
   },
 });

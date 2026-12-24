@@ -4,12 +4,12 @@ export const WOMEN_DATA: StoryKitDef = {
   id: 'women-data',
   title: "Women in Numbers: India's Gender Story",
   subtitle: "From parliament to the workforce to school enrollment — tracking where India is improving and where gaps persist.",
-  accent: '#F43F5E',
-  narrativeContext: `India's gender story is one of contradictions: female literacy is rising faster than male, but women's labor force participation collapsed by half over two decades before a recent recovery. Parliament has the lowest share of women among major democracies. This kit assembles the data from across 6 domains so you can tell a complete gender story without cherry-picking a single statistic.`,
+  accent: 'var(--rose)',
+  narrativeContext: `India's gender story is one of contradictions: female literacy is rising faster than male, but women's labor force participation fell by about a quarter between 2004 and 2018 before a recent recovery. Women hold fewer than one in seven Lok Sabha seats. This kit assembles the data from across 6 domains so you can tell a complete gender story without cherry-picking a single statistic.`,
   charts: [
     {
-      registryKey: 'employment/gender-gap',
-      caption: 'Female vs. male labor force participation rate. Women\'s LFPR dropped to 20% in 2017-18 before recovering to ~37% — still half the male rate.',
+      registryKey: 'employment/participation',
+      caption: 'Female vs. male labor force participation rate. Women\'s LFPR dropped from about 35% in 2004 to under 27% in 2018 before recovering to about 32% in 2025 — still under half the male rate.',
     },
     {
       registryKey: 'elections/gender-gap',

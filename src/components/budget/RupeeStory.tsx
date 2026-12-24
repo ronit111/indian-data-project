@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { BudgetSummary, ReceiptsData, TreemapData } from '../../lib/data/schema.ts';
-import { allocatePaise, layoutScenes, type Cluster } from '../../lib/rupee.ts';
+import { allocatePaise, layoutScenes, type PaiseRow } from '../../lib/rupee.ts';
 import { getChartEntry } from '../../lib/chartRegistry.ts';
 import { formatIndianNumber, formatRsCrore } from '../../lib/format.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -14,15 +14,11 @@ interface RupeeStoryProps {
   treemap: TreemapData;
 }
 
-// Literal colours, not CSS variables: PNG export resolves variables on :root only.
-const GOLD = '#FFB52E';
-const PAPER = '#FFF3E2';
-const CLOTH = '#6D0F1E';
 
 /** Keep in step with the same query in rupee-story.css */
 const SIDE_BY_SIDE = '(min-width: 1024px), (min-width: 640px) and (max-height: 500px)';
 
-type StepId = 'whole' | 'deficit' | 'revenue' | 'pot' | 'spending' | 'interest';
+type StepId = 'whole' | 'deficit' | 'revenue' | 'interest' | 'spending';
 
 /** Track an element's size, so the chart is drawn in real pixels at every width. */
 function useSize() {
@@ -100,26 +96,22 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
     const borrowed = from.find((g) => g.id === 'borrowings');
     const sources = [...from.filter((g) => g !== borrowed), ...(borrowed ? [borrowed] : [])];
     const borrowedPaise = borrowed?.paise ?? 0;
-    const split = [
-      { id: 'earned', name: 'Earned', amount: summary.totalReceipts, paise: 100 - borrowedPaise },
-      { id: 'borrowed', name: 'Borrowed', amount: summary.fiscalDeficit, paise: borrowedPaise },
-    ];
     const heads = (treemap.root.children ?? []).map((c) => ({ id: c.id, name: c.name, amount: c.value ?? 0 }));
     const spending = allocatePaise(
       heads.sort((a, b) => Number(a.id === 'other-expenditure') - Number(b.id === 'other-expenditure') || b.amount - a.amount),
     );
-    return { sources, split, spending, borrowedPaise };
+    return { sources, spending, borrowedPaise };
   }, [summary, receipts, treemap]);
 
   const layout = useMemo(
-    () => layoutScenes([model.split, model.sources, model.spending], w, h),
+    () => layoutScenes([model.sources, model.spending], w, h),
     [model, w, h],
   );
 
-  const [splitScene, sourceScene, spendScene] = layout.scenes;
+  const [sourceScene, spendScene] = layout.scenes;
   const scene = {
-    whole: layout.whole, deficit: splitScene, revenue: sourceScene,
-    pot: layout.whole, spending: spendScene, interest: spendScene,
+    whole: layout.whole, deficit: layout.whole, revenue: sourceScene,
+    spending: spendScene, interest: spendScene,
   }[active];
 
   const interest = model.spending.find((g) => g.id === 'interest-payments');
@@ -132,10 +124,10 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
 
   const pickedId = picked?.step === active ? picked.id : null;
   const focusId = pickedId ?? (active === 'interest' ? 'interest-payments' : null);
-  const pickedCluster = scene.clusters.find((c) => c.id === pickedId);
+  const pickedRow = scene.rows.find((c) => c.id === pickedId);
 
-  // Which cluster each paisa belongs to in this scene, in dot order
-  const owner = scene.clusters.flatMap((c) => Array.from({ length: c.paise }, () => c.id));
+  // Which row each paisa belongs to in this scene, in dot order
+  const owner = scene.rows.flatMap((c) => Array.from({ length: c.paise }, () => c.id));
   const showDebt = active === 'deficit' || active === 'revenue';
 
   const chart = active === 'revenue'
@@ -144,7 +136,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
       ? { key: 'budget/expenditure', data: treemap as unknown }
       : { key: 'budget/deficit', data: summary as unknown };
 
-  const detail = (c: Cluster) => `${c.name}: ${c.paise} paise of every rupee, ${formatRsCrore(c.amount)}`;
+  const detail = (c: PaiseRow) => `${c.name}: ${c.paise} paise of every rupee, ${formatRsCrore(c.amount)}`;
 
   return (
     <section className="rupee" aria-label="One rupee of the Union Budget">
@@ -152,20 +144,21 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
         <div className="rupee-stage">
           <div className="rupee-canvas" ref={stageRef}>
             <ChartActionsWrapper registryKey={chart.key} data={chart.data} srTable={false}>
-              <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg" data-export-bg={CLOTH}>
+              <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg">
                 {scene.points.map((p, i) => {
                   const hollow = showDebt && i >= earnedPaise;
                   const dim = focusId !== null && owner[i] !== focusId;
                   return (
                     <circle
                       key={i}
-                      r={layout.dot - (hollow ? 1 : 0)}
-                      fill={GOLD}
+                      r={layout.dot}
+                                            fill="var(--mark)"
                       fillOpacity={hollow ? 0 : 1}
-                      stroke={hollow ? PAPER : GOLD}
+                      stroke={hollow ? 'var(--ink)' : 'var(--mark)'}
                       strokeWidth={hollow ? 2 : 0}
                       className="rupee-dot"
                       style={{
+                        r: `${((active === 'whole' || active === 'deficit' ? layout.openDot : layout.dot) - (hollow ? 1 : 0)).toFixed(2)}px`,
                         transform: `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`,
                         opacity: dim ? 0.22 : 1,
                         transitionDelay: `${(i % 25) * 9}ms`,
@@ -173,28 +166,22 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
                     />
                   );
                 })}
-                {scene.clusters.map((c) => (
-                  <g key={`${active}-${c.id}`} className="rupee-label" style={{ opacity: focusId && focusId !== c.id ? 0.45 : 1 }}>
-                    <text x={c.cx} y={c.labelY} textAnchor="middle" fill={PAPER} fontSize={layout.type.paise} fontWeight={700}>
-                      {`${c.paise} paise`}
-                    </text>
-                    {c.lines.map((line, i) => (
-                      <text key={i} x={c.cx} y={c.labelY + layout.type.line * (i + 1)} textAnchor="middle" fill={PAPER} fontSize={layout.type.name} fillOpacity={0.82}>
-                        {line}
-                      </text>
-                    ))}
+                {scene.rows.map((c) => (
+                  <g key={`${active}-${c.id}`} className="rupee-label" style={{ opacity: focusId && focusId !== c.id ? 0.7 : 1 }}>
+                    <text x={0} y={c.textY} fill="var(--ink)" fontSize={layout.font}>{c.name}</text>
+                    <text x={w} y={c.textY} textAnchor="end" fill="var(--ink)" fontSize={layout.font} fontWeight={700}>{`${c.paise} paise`}</text>
                   </g>
                 ))}
               </svg>
             </ChartActionsWrapper>
-            {active !== 'deficit' && scene.clusters.map((c) => (
+            {scene.rows.map((c) => (
               <button
                 key={`${active}-${c.id}`}
                 type="button"
                 className="rupee-hit"
                 aria-pressed={pickedId === c.id}
                 aria-label={detail(c)}
-                style={{ left: c.cx - Math.max(c.r, 40), top: c.cy - c.r, width: Math.max(c.r, 40) * 2, height: c.labelY + layout.type.line * (c.lines.length + 0.5) - (c.cy - c.r) }}
+                style={{ left: c.box.x, top: c.box.y, width: c.box.w, height: c.box.h }}
                 onMouseEnter={() => setPicked({ step: active, id: c.id })}
                 onMouseLeave={() => setPicked(null)}
                 onFocus={() => setPicked({ step: active, id: c.id })}
@@ -204,9 +191,9 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
             ))}
           </div>
           <p className="rupee-readout" aria-hidden="true">
-            {pickedCluster
-              ? <><strong>{pickedCluster.name}</strong>{` ${formatRsCrore(pickedCluster.amount)}`}</>
-              : scene.clusters.length > 0 && active !== 'deficit' ? 'Pick a group to see it in crore' : ''}
+            {pickedRow
+              ? <><strong>{pickedRow.name}</strong>{` ${formatRsCrore(pickedRow.amount)}`}</>
+              : scene.rows.length > 0 ? 'Pick a group to see it in crore' : ''}
           </p>
         </div>
 
@@ -281,31 +268,23 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
             <DataTable registryKey="budget/revenue" data={receipts} />
           </Step>
 
-          <Step id="pot">
-            <h2 className="rupee-title">It all goes into one account</h2>
-            <p className="rupee-text">
-              Taxes and loans are pooled before they are spent. From here on, a borrowed paisa looks
-              the same as an earned one.
-            </p>
-          </Step>
-
-          <Step id="spending" anchor="spending">
-            <h2 className="rupee-title">Then the rupee is spent</h2>
-            <p className="rupee-text">
-              {`The same 100 paise, sorted by where they go. The largest named share is ${model.spending[0].name.toLowerCase()}.`}
-            </p>
-            <p className="rupee-source">{`Source: Union Budget ${treemap.year}, Expenditure Profile. Paise are rounded to add up to 100.`}</p>
-          </Step>
-
           {interest && (
-            <Step id="interest">
+            <Step id="interest" anchor="spending">
               <h2 className="rupee-title">{`${interest.paise} paise pays interest on old loans`}</h2>
               <p className="rupee-text">
-                {`That is ${formatRsCrore(interest.amount)}, equal to ${Math.round((interest.amount / summary.fiscalDeficit) * 100)}% of what the government will borrow in the same year.`}
+                {`Taxes and loans go into one account. ${model.spending[0].id === interest.id ? 'The largest named thing it pays for is interest' : 'Interest is one of the things it pays for'}: ${formatRsCrore(interest.amount)}. That equals ${Math.round((interest.amount / summary.fiscalDeficit) * 100)}% of what the government will borrow in the same year.`}
               </p>
               <p className="rupee-source">{`Source: Union Budget ${treemap.year}, Expenditure Profile and Budget at a Glance`}</p>
             </Step>
           )}
+
+          <Step id="spending" anchor={interest ? undefined : 'spending'}>
+            <h2 className="rupee-title">Where all 100 paise go</h2>
+            <p className="rupee-text">
+              Interest first, then everything else the same rupee pays for.
+            </p>
+            <p className="rupee-source">{`Source: Union Budget ${treemap.year}, Expenditure Profile. Paise are rounded to add up to 100.`}</p>
+          </Step>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@
       "term": "Repo Rate",
       "simple": "The interest rate at which the RBI lends money to banks overnight.",
       "detail": "When banks need short-term funds, they borrow from the RBI by pledging government securities as collateral (a 'repurchase agreement'). The repo rate is the RBI's primary tool for controlling inflation. Raising the repo rate makes borrowing costlier, slowing spending and cooling prices. Cutting it does the opposite.",
-      "inContext": "5.25% (as of December 2025, after four cuts from 6.50%)",
+      "inContext": "6.00% (since 4 December 2026, up from 5.25% in September)",
       "relatedTerms": [
         "reverse-repo-rate",
         "mpc",
@@ -61,7 +61,7 @@
       "term": "Monetary Policy Stance",
       "simple": "The RBI's signal about which direction interest rates are likely to move next.",
       "detail": "The stance tells markets what to expect. 'Accommodative' means the RBI is biased toward cutting rates (supporting growth). 'Neutral' means no bias either way. 'Withdrawal of accommodation' means the RBI is biased toward raising rates (fighting inflation). 'Tightening' means active rate hikes. The stance change often precedes actual rate changes.",
-      "inContext": "Neutral (as of December 2025)",
+      "inContext": "Calibrated tightening (as of December 2026)",
       "relatedTerms": [
         "mpc",
         "repo-rate"
@@ -71,8 +71,8 @@
       "id": "inflation-targeting",
       "term": "Inflation Targeting",
       "simple": "The RBI's legal mandate to keep CPI inflation at 4%, with a tolerance band of 2-6%.",
-      "detail": "Since 2016, the RBI is legally required to target 4% CPI inflation (±2%). If inflation stays above 6% or below 2% for three consecutive quarters, the MPC must explain why to Parliament. This framework replaced the earlier ad hoc approach and gives markets a clear anchor for expectations. The 4% target reflects a balance between price stability and growth.",
-      "inContext": "CPI inflation was 4.95% (latest reading)",
+      "detail": "Since 2016, the RBI is legally required to target 4% CPI inflation (±2%). If inflation stays above 6% or below 2% for three consecutive quarters, the RBI must explain why to the government. This framework replaced the earlier ad hoc approach and gives markets a clear anchor for expectations. The 4% target reflects a balance between price stability and growth.",
+      "inContext": "CPI inflation was 2.1% (2025-26)",
       "relatedTerms": [
         "mpc",
         "cpi-inflation"
@@ -82,8 +82,8 @@
       "id": "cpi-inflation",
       "term": "CPI Inflation",
       "simple": "The rate at which consumer prices are rising — what the RBI watches most closely.",
-      "detail": "Consumer Price Index inflation measures the year-on-year change in prices of a household basket (food, fuel, housing, clothing, etc.). The RBI targets CPI because it directly reflects what citizens experience. Food inflation (which has a 46% weight in India's CPI) is the most volatile component and often drives headline numbers.",
-      "inContext": "4.95% (latest reading)",
+      "detail": "Consumer Price Index inflation measures the year-on-year change in prices of a household basket (food, fuel, housing, clothing, etc.). The RBI targets CPI because it directly reflects what citizens experience. Food inflation (which has a 36.75% weight in India's CPI on the 2024 base) is the most volatile component and often drives headline numbers.",
+      "inContext": "2.1% (2025-26 average)",
       "relatedTerms": [
         "inflation-targeting"
       ]
@@ -93,7 +93,7 @@
       "term": "M3 (Broad Money Supply)",
       "simple": "All the money circulating in the economy — cash, bank deposits, and other liquid assets combined.",
       "detail": "M3 is the broadest measure of money in the economy. It includes currency with the public, demand deposits (savings/current accounts), time deposits (fixed deposits), and other deposits with the RBI. M3 growth indicates how fast the money supply is expanding — too fast can fuel inflation, too slow can choke growth.",
-      "inContext": "11.3% growth (2024-25)",
+      "inContext": "15.3% growth (2025-26)",
       "relatedTerms": [
         "crr",
         "repo-rate"

@@ -1,7 +1,7 @@
 {
   "domain": "economy",
   "year": "2025-26",
-  "generated": "2026-07-03",
+  "generated": "2026-12-24",
   "spec": 1,
   "figures": {
     "summary.realGDPGrowth": {
@@ -24,7 +24,7 @@
           "kind": "curation",
           "name": "Curated from the official estimate",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",
@@ -35,7 +35,7 @@
       "basis": "NSO Provisional Estimate (May 2025), superseding the 6.4% First Advance Estimate."
     },
     "summary.perCapitaGDP": {
-      "value": 238103,
+      "value": 235929,
       "unit": "₹",
       "label": "Nominal GDP per person",
       "chain": [
@@ -44,14 +44,14 @@
           "name": "MOSPI eSankhyiki API (National Accounts)",
           "publisher": "Ministry of Statistics and Programme Implementation",
           "url": "https://api.mospi.gov.in/",
-          "retrieved": "2026-06-02"
+          "retrieved": "2026-12-24"
         },
         {
           "kind": "api",
           "name": "World Bank Development Indicators API",
           "publisher": "World Bank",
           "url": "https://api.worldbank.org/",
-          "retrieved": "2026-06-02"
+          "retrieved": "2026-12-24"
         },
         {
           "kind": "derivation",
@@ -66,21 +66,21 @@
       ]
     },
     "summary.cpiInflation": {
-      "value": 4.0,
+      "value": 2.1,
       "unit": "%",
-      "label": "CPI inflation projection",
+      "label": "CPI inflation (average, 2025-26)",
       "chain": [
         {
           "kind": "document",
-          "name": "Economic Survey 2025-26",
-          "publisher": "Ministry of Finance, Government of India",
-          "url": "https://www.indiabudget.gov.in/economicsurvey/"
+          "name": "RBI Annual Report 2025-26, Appendix Table 1",
+          "publisher": "Reserve Bank of India",
+          "url": "https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1474"
         },
         {
           "kind": "curation",
-          "name": "Curated from the official projection",
+          "name": "Curated from the official figure",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-06-02"
+          "published": "2026-12-24"
         },
         {
           "kind": "check",

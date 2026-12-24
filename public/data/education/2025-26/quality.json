@@ -23,23 +23,47 @@
     },
     {
       "year": "2013",
-      "value": 32.32
+      "value": 30.23
     },
     {
       "year": "2014",
-      "value": 31.29
+      "value": 29.04
     },
     {
       "year": "2015",
-      "value": 31.49
-    },
-    {
-      "year": "2016",
-      "value": 35.22
+      "value": 29.06
     },
     {
       "year": "2017",
-      "value": 32.75
+      "value": 28.31
+    },
+    {
+      "year": "2019",
+      "value": 27.66
+    },
+    {
+      "year": "2020",
+      "value": 26.46
+    },
+    {
+      "year": "2021",
+      "value": 26.25
+    },
+    {
+      "year": "2022",
+      "value": 28.21
+    },
+    {
+      "year": "2023",
+      "value": 27.21
+    },
+    {
+      "year": "2024",
+      "value": 27.56
+    },
+    {
+      "year": "2025",
+      "value": 24.3
     }
   ],
   "ptrSecondaryTimeSeries": [

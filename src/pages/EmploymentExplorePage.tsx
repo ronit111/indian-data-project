@@ -1,3 +1,4 @@
+import { IndicatorSelect } from '../components/ui/IndicatorSelect.tsx';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useEmploymentStore } from '../store/employmentStore.ts';
@@ -79,7 +80,6 @@ export default function EmploymentExplorePage() {
     return activeIndicator.states
       .filter((s) => s.value > 0)
       .sort((a, b) => b.value - a.value)
-      .slice(0, 25)
       .map((s) => ({
         id: s.id,
         label: s.name,
@@ -104,13 +104,13 @@ export default function EmploymentExplorePage() {
       />
 
       <motion.div
-        className="max-w-7xl mx-auto px-6 sm:px-8 pt-10 pb-6 md:pt-14 md:pb-8"
+        className="page-x pt-10 pb-6 md:pt-14 md:pb-8"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
         <motion.h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
           variants={fadeUp}
         >
@@ -136,7 +136,7 @@ export default function EmploymentExplorePage() {
         </motion.div>
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pb-16">
+      <div className="page-x pb-16">
         {loading && (
           <div className="space-y-6">
             <SkeletonText lines={3} />
@@ -156,7 +156,7 @@ export default function EmploymentExplorePage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--amber)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--amber)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>
@@ -166,7 +166,8 @@ export default function EmploymentExplorePage() {
         {indicators && (
           <div className="flex flex-col md:flex-row gap-6">
             <div className="md:w-64 flex-shrink-0">
-              <div className="space-y-1">
+              <IndicatorSelect items={filteredIndicators} value={activeIndicator?.id} onChange={setIndicatorId} />
+              <div className="hidden md:block space-y-1">
                 {filteredIndicators.map((ind) => {
                   const isActive = activeIndicator?.id === ind.id;
                   const topState = [...ind.states].sort((a, b) => b.value - a.value)[0];
@@ -185,7 +186,7 @@ export default function EmploymentExplorePage() {
                       {topState && (
                         <span
                           className="block font-mono text-xs mt-0.5"
-                          style={{ color: INDICATOR_COLORS[ind.id] || 'var(--amber)' }}
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Top: {topState.name}
                         </span>
@@ -218,8 +219,6 @@ export default function EmploymentExplorePage() {
                     isVisible={true}
                     formatValue={(v) => formatIndicatorValue(v, activeIndicator.unit)}
                     unit=""
-                    labelWidth={140}
-                    barHeight={24}
                   />
 
                   <p className="source-attribution mt-4">

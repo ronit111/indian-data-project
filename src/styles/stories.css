@@ -1,0 +1,111 @@
+/* Every story has one ground, one ink and one mark colour, on every page of that story.
+   The site itself is plain white. Set by PageShell as data-story on <html>, so the
+   header, menus and browser bar follow. Check contrast with scripts/check-story-colours.py.
+
+   Older components ask for colours by name (--saffron, --cyan). Those names still work:
+   they resolve to a version of that hue that is readable on the current ground, and the
+   story's own signature name resolves to its mark. */
+
+/* palette light */ :root {
+  --warm: #9A3208; --gold-ish: #6E4B00; --cool: #005C63; --sky: #1B579C; --leaf: #175A2B; --plum: #5A3AA6; --pink: #A3204F;
+}
+/* palette dark */ [data-story='budget'], [data-story='education'], [data-story='environment'], [data-story='elections'], [data-story='crime'] {
+  --warm: #FFA57A; --gold-ish: #FFCB57; --cool: #8BE8DE; --sky: #A9CCFF; --leaf: #9BE5A8; --plum: #D3C1FF; --pink: #FFB3C4;
+}
+
+/* Everything below is worked out from ground, ink and mark, so a story only sets those three */
+:root, [data-story] {
+  --bg-void: var(--ground);
+  --bg-surface: var(--ground);
+  --bg-raised: color-mix(in srgb, var(--ink) 8%, var(--ground));
+  --bg-hover: color-mix(in srgb, var(--ink) 15%, var(--ground));
+  --bg-glass: var(--ground);
+  --text-primary: var(--ink);
+  --text-secondary: color-mix(in srgb, var(--ink) 88%, var(--ground));
+  --text-muted: color-mix(in srgb, var(--ink) 80%, var(--ground));
+  --text-tertiary: var(--text-muted);
+  --rule: color-mix(in srgb, var(--ink) 28%, transparent);
+  --border-subtle: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  --border-divider: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+
+  --saffron: var(--warm);   --saffron-light: color-mix(in srgb, var(--warm) 68%, var(--ground));
+  --gold: var(--gold-ish);
+  --cyan: var(--cool);
+  --emerald: var(--leaf);
+  --violet: var(--plum);    --violet-light: color-mix(in srgb, var(--plum) 68%, var(--ground));
+  --blue: var(--sky);       --blue-light: color-mix(in srgb, var(--sky) 68%, var(--ground));
+  --amber: var(--gold-ish); --amber-light: color-mix(in srgb, var(--gold-ish) 68%, var(--ground));
+  --rose: var(--pink);      --rose-light: color-mix(in srgb, var(--pink) 68%, var(--ground));
+  --teal: var(--cool);      --teal-light: color-mix(in srgb, var(--cool) 68%, var(--ground));
+  --indigo: var(--plum);    --indigo-light: color-mix(in srgb, var(--plum) 68%, var(--ground));
+  --crimson: var(--warm);   --crimson-light: color-mix(in srgb, var(--warm) 68%, var(--ground));
+  --positive: var(--leaf);
+  --negative: var(--warm);
+
+  --saffron-dim: color-mix(in srgb, var(--saffron) 14%, transparent);
+  --gold-dim: color-mix(in srgb, var(--gold) 14%, transparent);
+  --cyan-dim: color-mix(in srgb, var(--cyan) 14%, transparent);
+  --emerald-dim: color-mix(in srgb, var(--emerald) 14%, transparent);
+  --violet-dim: color-mix(in srgb, var(--violet) 14%, transparent);
+  --blue-dim: color-mix(in srgb, var(--blue) 14%, transparent);
+  --amber-dim: color-mix(in srgb, var(--amber) 14%, transparent);
+  --rose-dim: color-mix(in srgb, var(--rose) 14%, transparent);
+  --teal-dim: color-mix(in srgb, var(--teal) 14%, transparent);
+  --indigo-dim: color-mix(in srgb, var(--indigo) 14%, transparent);
+  --crimson-dim: color-mix(in srgb, var(--crimson) 14%, transparent);
+  --positive-dim: color-mix(in srgb, var(--positive) 14%, transparent);
+  --negative-dim: color-mix(in srgb, var(--negative) 14%, transparent);
+  --chart-grid: color-mix(in srgb, var(--ink) 16%, transparent);
+  --map-base: var(--bg-raised);
+  --map-line: var(--ground);
+  --flow-in: var(--gold);
+  --flow-out: var(--cyan);
+}
+
+/* story site light */ :root {
+  --ground: #FFFFFF; --ink: #16171D; --mark: #16171D;
+}
+/* story budget dark */ [data-story='budget'] {
+  --ground: #6D0F1E; --ink: #FFF3E2; --mark: #FFB52E;
+  --saffron: var(--mark); --saffron-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story economy light */ [data-story='economy'] {
+  --ground: #DCE5EA; --ink: #1D3546; --mark: #0E5570;
+  --cyan: var(--mark);
+}
+/* story rbi light */ [data-story='rbi'] {
+  --ground: #E4DFF2; --ink: #3A2358; --mark: #5A2E93;
+  --gold: var(--mark);
+}
+/* story states light */ [data-story='states'] {
+  --ground: #F3CCB9; --ink: #5A220E; --mark: #7E2A0C;
+  --emerald: var(--mark);
+}
+/* story census light */ [data-story='census'] {
+  --ground: #F5DFE7; --ink: #5E1C3D; --mark: #8A1F55;
+  --violet: var(--mark); --violet-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story education dark */ [data-story='education'] {
+  --ground: #153F36; --ink: #DDF5EA; --mark: #F2F7D0;
+  --blue: var(--mark); --blue-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story employment light */ [data-story='employment'] {
+  --ground: #FFDA69; --ink: #3E250D; --mark: #5B2F00;
+  --amber: var(--mark); --amber-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story healthcare light */ [data-story='healthcare'] {
+  --ground: #CDF2F1; --ink: #00403F; --mark: #A3204F;
+  --rose: var(--mark); --rose-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story environment dark */ [data-story='environment'] {
+  --ground: #253F22; --ink: #E4F2BE; --mark: #D5EB98;
+  --teal: var(--mark); --teal-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story elections dark */ [data-story='elections'] {
+  --ground: #472052; --ink: #F6E4FF; --mark: #F2D8FF;
+  --indigo: var(--mark); --indigo-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}
+/* story crime dark */ [data-story='crime'] {
+  --ground: #343338; --ink: #EFEEF0; --mark: #E3DFF0;
+  --crimson: var(--mark); --crimson-light: color-mix(in srgb, var(--mark) 68%, var(--ground));
+}

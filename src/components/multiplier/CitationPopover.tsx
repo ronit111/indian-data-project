@@ -32,7 +32,7 @@ export function CitationPopover({ entry, onClose }: CitationPopoverProps) {
       style={{ background: 'var(--bg-raised)', border: '1px solid var(--bg-hover)' }}
     >
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+        <span className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
           Cite this chart
         </span>
         <button
@@ -73,7 +73,7 @@ export function CitationPopover({ entry, onClose }: CitationPopoverProps) {
         className="w-full py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors"
         style={{
           background: copied ? 'var(--positive)' : entry.accentColor,
-          color: copied ? 'var(--bg-void)' : '#fff',
+          color: copied ? 'var(--bg-void)' : 'var(--bg-void)',
           border: 'none',
         }}
       >

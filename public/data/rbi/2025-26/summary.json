@@ -1,13 +1,13 @@
 {
   "year": "2025-26",
-  "repoRate": 5.25,
-  "repoRateDate": "2025-12-05",
-  "stance": "Neutral",
+  "repoRate": 6.0,
+  "repoRateDate": "2026-12-04",
+  "stance": "Calibrated Tightening",
   "crr": 3.0,
   "slr": 18.0,
-  "cpiLatest": 2.4,
-  "forexReservesUSD": 700.07,
-  "broadMoneyGrowth": 11.3,
-  "lastUpdated": "2026-12-10",
+  "cpiLatest": 2.1,
+  "forexReservesUSD": 691.11,
+  "broadMoneyGrowth": 15.3,
+  "lastUpdated": "2026-12-24",
   "source": "Reserve Bank of India, World Bank"
 }

@@ -53,11 +53,11 @@ export default function OpenDataPage() {
         image="/og-open-data.png"
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 pb-24 md:pb-12">
+      <div className="page-x page-work py-12 pb-24 md:pb-12">
         {/* Hero */}
         <section className="mb-16">
           <h1
-            className="text-3xl sm:text-4xl font-bold mb-3"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
           >
             Open Data
@@ -69,26 +69,7 @@ export default function OpenDataPage() {
             Every dataset on this portal is a static JSON file with CORS enabled.
             No API key. No rate limit. No signup. Just fetch and build.
           </p>
-          <div className="flex items-center gap-4 mt-4">
-            <span
-              className="px-3 py-1 rounded-full text-xs font-bold"
-              style={{ background: 'var(--bg-raised)', color: 'var(--cyan)' }}
-            >
-              {DATA_ENDPOINTS.length} endpoints
-            </span>
-            <span
-              className="px-3 py-1 rounded-full text-xs font-bold"
-              style={{ background: 'var(--bg-raised)', color: 'var(--saffron)' }}
-            >
-              11 domains
-            </span>
-            <span
-              className="px-3 py-1 rounded-full text-xs font-bold"
-              style={{ background: 'var(--bg-raised)', color: 'var(--positive)' }}
-            >
-              CORS enabled
-            </span>
-          </div>
+          <p className="mt-4 font-semibold">{DATA_ENDPOINTS.length} endpoints, 11 domains, CORS enabled</p>
         </section>
 
         {/* Quick Start */}
@@ -119,9 +100,9 @@ export default function OpenDataPage() {
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <button
               onClick={() => setDomainFilter(null)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
-                background: !domainFilter ? 'var(--saffron)' : 'var(--bg-raised)',
+                background: !domainFilter ? 'var(--ink)' : 'var(--bg-raised)',
                 color: !domainFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
                 border: 'none',
               }}
@@ -136,10 +117,10 @@ export default function OpenDataPage() {
                 <button
                   key={dk}
                   onClick={() => setDomainFilter(isActive ? null : dk)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
                   style={{
                     background: isActive
-                      ? (meta?.accent ?? 'var(--saffron)')
+                      ? 'var(--ink)'
                       : 'var(--bg-raised)',
                     color: isActive ? 'var(--bg-void)' : 'var(--text-secondary)',
                     border: 'none',
@@ -188,8 +169,7 @@ export default function OpenDataPage() {
             Usage & Attribution
           </h2>
           <div
-            className="rounded-xl p-6 space-y-4"
-            style={{ background: 'var(--bg-surface)', border: '1px solid var(--bg-raised)' }}
+            className="panel space-y-4"
           >
             <div>
               <h3 className="text-sm font-bold mb-1" style={{ color: 'var(--text-primary)' }}>

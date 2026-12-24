@@ -1,3 +1,4 @@
+import { IndicatorSelect } from '../components/ui/IndicatorSelect.tsx';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useCrimeStore } from '../store/crimeStore.ts';
@@ -119,13 +120,13 @@ export default function CrimeExplorerPage() {
       />
 
       <motion.div
-        className="max-w-7xl mx-auto px-6 sm:px-8 pt-10 pb-6 md:pt-14 md:pb-8"
+        className="page-x pt-10 pb-6 md:pt-14 md:pb-8"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
         <motion.h1
-          className="text-composition font-bold mb-3"
+          className="page-title"
           style={{ color: 'var(--text-primary)' }}
           variants={fadeUp}
         >
@@ -145,11 +146,11 @@ export default function CrimeExplorerPage() {
             <button
               key={cat.id}
               onClick={() => { setCategory(cat.id); setIndicatorId(null); }}
-              className="px-3 py-1.5 rounded-full text-xs font-medium transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium transition-colors"
               style={{
                 background: selectedCategory === cat.id ? 'var(--crimson-dim)' : 'var(--bg-raised)',
                 color: selectedCategory === cat.id ? 'var(--crimson-light)' : 'var(--text-secondary)',
-                border: selectedCategory === cat.id ? '1px solid rgba(220,38,38,0.3)' : 'var(--border-subtle)',
+                border: selectedCategory === cat.id ? '1px solid color-mix(in srgb, var(--crimson) 30%, transparent)' : 'var(--border-subtle)',
               }}
             >
               {cat.label}
@@ -158,7 +159,7 @@ export default function CrimeExplorerPage() {
         </motion.div>
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pb-16">
+      <div className="page-x pb-16">
         {loading && (
           <div className="space-y-6">
             <SkeletonText lines={3} />
@@ -178,7 +179,7 @@ export default function CrimeExplorerPage() {
             <button
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--crimson)', color: '#fff', border: 'none' }}
+              style={{ background: 'var(--crimson)', color: 'var(--bg-void)', border: 'none' }}
             >
               Retry
             </button>
@@ -188,7 +189,8 @@ export default function CrimeExplorerPage() {
         {indicators && (
           <div className="flex flex-col md:flex-row gap-6">
             <div className="md:w-64 flex-shrink-0">
-              <div className="space-y-1">
+              <IndicatorSelect items={filteredIndicators} value={activeIndicator?.id} onChange={setIndicatorId} />
+              <div className="hidden md:block space-y-1">
                 {filteredIndicators.map((ind) => {
                   const isActive = activeIndicator?.id === ind.id;
                   const topState = [...ind.states].sort((a, b) => b.value - a.value)[0];
@@ -237,8 +239,6 @@ export default function CrimeExplorerPage() {
                     isVisible={true}
                     formatValue={(v) => formatIndicatorValue(v, activeIndicator.unit)}
                     unit=""
-                    labelWidth={180}
-                    barHeight={22}
                   />
                 </>
               )}

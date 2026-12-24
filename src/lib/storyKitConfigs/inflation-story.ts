@@ -4,7 +4,7 @@ export const INFLATION_STORY: StoryKitDef = {
   id: 'inflation-story',
   title: "The Price You Pay: India's Inflation Picture",
   subtitle: "From RBI rate decisions to kitchen budgets — the data chain that connects monetary policy to everyday prices.",
-  accent: '#4AEADC',
+  accent: 'var(--cyan)',
   narrativeContext: `Inflation in India is a story told across three domains: the RBI sets the repo rate, the Economic Survey tracks CPI trends, and household budgets absorb the impact. This kit connects the dots between monetary policy tools and price outcomes. Use it to explain why the RBI raised or held rates, what that means for EMIs and food prices, and how India's inflation compares globally.`,
   charts: [
     {
@@ -28,7 +28,7 @@ export const INFLATION_STORY: StoryKitDef = {
     "The RBI held rates at X% — here's why, and what it means for your home loan EMI.",
     "Food inflation is running at Y% while core is at Z%. What's driving the divergence?",
     "India's inflation targeting framework turns 10: has it worked? A data-driven assessment.",
-    "The Rs 100 basket: how the same grocery list costs different amounts across Indian cities.",
+    "The ₹100 basket: how the same grocery list costs different amounts across Indian cities.",
   ],
   dataSources: ['MOSPI (CPI)', 'RBI Monetary Policy statements', 'World Bank'],
   lastUpdated: '2025-07',

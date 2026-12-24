@@ -7,7 +7,7 @@
       "term": "GDP (Gross Domestic Product)",
       "simple": "The total value of all goods and services produced in India in a year.",
       "detail": "GDP measures the size of the economy. It includes everything from factory output and farm produce to software exports and haircuts. India's GDP is calculated by the National Statistical Office (NSO) and revised several times as more data comes in — from advance estimates to provisional to final figures.",
-      "inContext": "₹3,56,98,000 Cr (nominal GDP, 2025-26 estimate)",
+      "inContext": "₹3,45,47,157 Cr (nominal GDP, 2025-26 estimate)",
       "relatedTerms": ["gdp-growth", "nominal-vs-real-gdp", "per-capita-gdp"]
     },
     {
@@ -22,7 +22,7 @@
       "id": "nominal-vs-real-gdp",
       "term": "Nominal vs Real GDP",
       "simple": "Nominal GDP includes price inflation. Real GDP strips inflation out to show actual growth.",
-      "detail": "If prices rise 5% and output rises 5%, nominal GDP grows 10% but real GDP grows only 5%. Real GDP (at constant prices) gives a truer picture of whether the economy is actually producing more. India currently uses 2011-12 as the base year for real GDP calculations.",
+      "detail": "If prices rise 5% and output rises 5%, nominal GDP grows 10% but real GDP grows only 5%. Real GDP (at constant prices) gives a truer picture of whether the economy is actually producing more. MoSPI moved to a 2022-23 base year in February 2026; the real GDP figures on this site still use the 2011-12 series.",
       "relatedTerms": ["gdp", "gdp-growth", "base-year"]
     },
     {
@@ -30,7 +30,7 @@
       "term": "Inflation",
       "simple": "How fast prices are rising. If inflation is 4%, things cost 4% more than a year ago.",
       "detail": "Inflation is measured by tracking the prices of a basket of goods and services that a typical household buys. Moderate inflation (2-6%) is considered normal. Very high inflation erodes purchasing power — your salary buys less. Very low inflation or deflation can signal weak demand. The RBI targets 4% CPI inflation.",
-      "inContext": "4.0% CPI inflation (2024-25, Economic Survey estimate)",
+      "inContext": "2.1% CPI inflation (2025-26 average, RBI)",
       "relatedTerms": ["cpi", "wpi"]
     },
     {
@@ -67,7 +67,7 @@
       "term": "Current Account Deficit (CAD)",
       "simple": "A broader measure than trade deficit — includes services, investment income, and remittances.",
       "detail": "The current account tracks all cross-border flows of goods, services, income (interest, dividends), and transfers (like NRI remittances). India's trade deficit is partially offset by a large services surplus and remittance inflows. A CAD means the country is a net borrower from the rest of the world.",
-      "inContext": "-0.8% of GDP (2024-25, Economic Survey estimate)",
+      "inContext": "-0.6% of GDP (2025-26)",
       "relatedTerms": ["trade-deficit", "fdi"]
     },
     {
@@ -81,14 +81,14 @@
       "id": "sectoral-composition",
       "term": "Sectoral Composition",
       "simple": "What share of the economy comes from farming, factories, and services.",
-      "detail": "India's GDP is split into three broad sectors: agriculture (farming, forestry, fishing), industry (manufacturing, mining, construction, electricity), and services (IT, banking, trade, transport, government). Services now contribute about 50% of GVA, agriculture around 17%, industry around 26%, and construction around 8%.",
+      "detail": "India's GDP is split into three broad sectors: agriculture (farming, forestry, fishing), industry (manufacturing, mining, construction, electricity), and services (IT, banking, trade, transport, government). Services now contribute about 51% of GVA, agriculture around 15%, industry around 24%, and construction around 8%.",
       "relatedTerms": ["gdp"]
     },
     {
       "id": "base-year",
       "term": "Base Year",
       "simple": "The reference year used to calculate 'real' (inflation-adjusted) economic numbers.",
-      "detail": "When we say India's GDP grew 6.5% in 'real' terms, we're comparing to prices in the base year. India currently uses 2011-12 as the base year. The base year is periodically updated to reflect structural changes in the economy (new industries, changing consumption patterns). A base year revision can change historical growth rates.",
+      "detail": "When we say India's GDP grew 6.5% in 'real' terms, we're comparing to prices in the base year. The figures on this site use 2011-12; MoSPI moved to 2022-23 in February 2026. The base year is periodically updated to reflect structural changes in the economy (new industries, changing consumption patterns). A base year revision can change historical growth rates.",
       "relatedTerms": ["nominal-vs-real-gdp", "gdp-growth"]
     },
     {
@@ -111,7 +111,7 @@
       "term": "Per Capita GDP",
       "simple": "GDP divided by population — how much economic output each person would get if it were split equally.",
       "detail": "Per capita GDP gives a sense of average living standards, though it hides inequality. India's per capita GDP is much lower than its total GDP ranking suggests because of its large population. Per capita GDP is useful for comparing living standards across countries or tracking progress over time.",
-      "inContext": "₹2,46,034 per person (2025-26, Economic Survey)",
+      "inContext": "₹2,35,929 per person (2025-26, MoSPI GDP over World Bank population)",
       "relatedTerms": ["gdp"]
     }
   ]

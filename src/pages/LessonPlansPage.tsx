@@ -48,10 +48,10 @@ export default function LessonPlansPage() {
         image="/og-teachers.png"
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 pb-24 md:pb-12">
+      <div className="page-x page-work py-12 pb-24 md:pb-12">
         <div className="mb-8">
           <h1
-            className="text-2xl sm:text-3xl font-bold mb-2"
+            className="page-title"
             style={{ color: 'var(--text-primary)' }}
           >
             Lesson Plans
@@ -64,14 +64,14 @@ export default function LessonPlansPage() {
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-2 mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider mr-2" style={{ color: 'var(--text-muted)' }}>
+          <span className="text-xs font-bold mr-2" style={{ color: 'var(--text-muted)' }}>
             Class
           </span>
           <button
             onClick={() => setClassFilter(null)}
-            className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
             style={{
-              background: !classFilter ? 'var(--saffron)' : 'var(--bg-raised)',
+              background: !classFilter ? 'var(--ink)' : 'var(--bg-raised)',
               color: !classFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
               border: 'none',
             }}
@@ -82,9 +82,9 @@ export default function LessonPlansPage() {
             <button
               key={c}
               onClick={() => setClassFilter(classFilter === c ? null : c)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
-                background: classFilter === c ? 'var(--saffron)' : 'var(--bg-raised)',
+                background: classFilter === c ? 'var(--ink)' : 'var(--bg-raised)',
                 color: classFilter === c ? 'var(--bg-void)' : 'var(--text-secondary)',
                 border: 'none',
               }}
@@ -95,14 +95,14 @@ export default function LessonPlansPage() {
 
           <div className="w-px h-5 mx-2" style={{ background: 'var(--bg-raised)' }} />
 
-          <span className="text-xs font-bold uppercase tracking-wider mr-2" style={{ color: 'var(--text-muted)' }}>
+          <span className="text-xs font-bold mr-2" style={{ color: 'var(--text-muted)' }}>
             Subject
           </span>
           <button
             onClick={() => setSubjectFilter(null)}
-            className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
             style={{
-              background: !subjectFilter ? 'var(--cyan)' : 'var(--bg-raised)',
+              background: !subjectFilter ? 'var(--ink)' : 'var(--bg-raised)',
               color: !subjectFilter ? 'var(--bg-void)' : 'var(--text-secondary)',
               border: 'none',
             }}
@@ -113,9 +113,9 @@ export default function LessonPlansPage() {
             <button
               key={s.value}
               onClick={() => setSubjectFilter(subjectFilter === s.value ? null : s.value)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors"
               style={{
-                background: subjectFilter === s.value ? 'var(--cyan)' : 'var(--bg-raised)',
+                background: subjectFilter === s.value ? 'var(--ink)' : 'var(--bg-raised)',
                 color: subjectFilter === s.value ? 'var(--bg-void)' : 'var(--text-secondary)',
                 border: 'none',
               }}
@@ -126,7 +126,7 @@ export default function LessonPlansPage() {
         </div>
 
         {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mb-12">
           {filtered.map((plan) => (
             <LessonPlanCard key={plan.id} plan={plan} />
           ))}
@@ -140,25 +140,24 @@ export default function LessonPlansPage() {
         {/* Expanded detail */}
         {activePlan && (
           <div ref={detailRef} className="scroll-mt-24">
-            <div className="rounded-xl overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
-              <div className="h-1" style={{ background: activePlan.accent }} />
-              <div className="p-8">
+            <div className="panel max-w-3xl">
+              <div>
                 {/* Header */}
                 <div className="flex items-center gap-2 mb-3">
                   <span
-                    className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-                    style={{ background: `${activePlan.accent}20`, color: activePlan.accent }}
+                    className="px-2 py-0.5 rounded-md text-xs font-bold"
+                    style={{ background: 'var(--bg-raised)' }}
                   >
                     Class {activePlan.class}
                   </span>
                   <span
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium"
+                    className="px-2 py-0.5 rounded-md text-xs font-medium"
                     style={{ background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
                   >
                     {SUBJECT_OPTIONS.find((s) => s.value === activePlan.subject)?.label ?? activePlan.subject}
                   </span>
                 </div>
-                <h2 className="text-xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
+                <h2 className="text-3xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
                   {activePlan.title}
                 </h2>
                 <p className="text-xs mb-2" style={{ color: 'var(--text-muted)' }}>
@@ -170,13 +169,13 @@ export default function LessonPlansPage() {
 
                 {/* Learning objectives */}
                 <div className="mb-8">
-                  <h3 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <h3 className="text-sm font-bold mb-3" style={{ color: 'var(--text-muted)' }}>
                     Learning Objectives
                   </h3>
                   <ul className="space-y-1">
                     {activePlan.learningObjectives.map((obj, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                        <span className="text-[10px] mt-0.5" style={{ color: activePlan.accent }}>●</span>
+                        <span className="text-xs mt-0.5" style={{ color: activePlan.accent }}>●</span>
                         {obj}
                       </li>
                     ))}
@@ -190,7 +189,7 @@ export default function LessonPlansPage() {
                     if (!entry) return null;
                     const parts = chart.registryKey.split('/');
                     return (
-                      <div key={chart.registryKey} className="rounded-lg p-5" style={{ background: 'var(--bg-raised)' }}>
+                      <div key={chart.registryKey} className="panel">
                         <div className="flex items-center justify-between mb-3">
                           <h3 className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                             {i + 1}. {entry.title}
@@ -199,7 +198,7 @@ export default function LessonPlansPage() {
                             href={getEmbedUrl(parts[0], parts.slice(1).join('/'))}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] px-2 py-1 rounded"
+                            className="text-xs px-3 py-1.5 rounded"
                             style={{ background: 'var(--bg-hover)', color: 'var(--cyan)' }}
                           >
                             Open chart
@@ -207,20 +206,20 @@ export default function LessonPlansPage() {
                         </div>
 
                         {/* Teaching note */}
-                        <div className="rounded-lg p-3 mb-3" style={{ background: 'rgba(74,234,220,0.05)', border: '1px solid rgba(74,234,220,0.1)' }}>
-                          <p className="text-xs font-medium mb-1" style={{ color: 'var(--cyan)' }}>Teaching Note</p>
+                        <div className="mb-4">
+                          <p className="text-xs font-medium mb-1">Teaching Note</p>
                           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{chart.teachingNote}</p>
                         </div>
 
                         {/* Discussion questions */}
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
+                          <p className="text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
                             Discussion Questions
                           </p>
                           <ul className="space-y-1">
                             {chart.discussionQuestions.map((q, j) => (
                               <li key={j} className="text-xs flex items-start gap-2" style={{ color: 'var(--text-secondary)' }}>
-                                <span className="font-mono text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>Q{j + 1}</span>
+                                <span className="font-mono text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>Q{j + 1}</span>
                                 {q}
                               </li>
                             ))}
@@ -229,7 +228,7 @@ export default function LessonPlansPage() {
 
                         {/* Permalink for embedding in class */}
                         <div className="mt-3 pt-3 border-t" style={{ borderColor: 'var(--bg-hover)' }}>
-                          <p className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                          <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
                             Link: indiandataproject.org{getPermalink(parts[0], parts.slice(1).join('/'))}
                           </p>
                         </div>
@@ -240,15 +239,15 @@ export default function LessonPlansPage() {
 
                 {/* Wrap-up questions */}
                 <div className="mb-8">
-                  <h3 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <h3 className="text-sm font-bold mb-3" style={{ color: 'var(--text-muted)' }}>
                     Wrap-Up Questions
                   </h3>
                   <ul className="space-y-2">
                     {activePlan.wrapUpQuestions.map((q, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
                         <span
-                          className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold"
-                          style={{ background: `${activePlan.accent}20`, color: activePlan.accent }}
+                          className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
+                    style={{ background: 'var(--bg-raised)' }}
                         >
                           {i + 1}
                         </span>
@@ -260,7 +259,7 @@ export default function LessonPlansPage() {
 
                 {/* Further reading */}
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <h3 className="text-sm font-bold mb-3" style={{ color: 'var(--text-muted)' }}>
                     Further Reading
                   </h3>
                   <div className="flex flex-wrap gap-2">

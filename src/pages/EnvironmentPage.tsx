@@ -5,13 +5,13 @@ import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
 import { NarrativeBridge } from '../components/ui/NarrativeBridge.tsx';
 import { useEnvironmentStore } from '../store/environmentStore.ts';
 import { useEnvironmentData } from '../hooks/useEnvironmentData.ts';
-import { EnvironmentHeroSection } from '../components/environment/EnvironmentHeroSection.tsx';
+import { EnvironmentOpening } from '../components/story/openings.tsx';
 import { AirQualitySection } from '../components/environment/AirQualitySection.tsx';
 import { ForestCoverSection } from '../components/environment/ForestCoverSection.tsx';
 import { EnergyTransitionSection } from '../components/environment/EnergyTransitionSection.tsx';
 import { CarbonFootprintSection } from '../components/environment/CarbonFootprintSection.tsx';
 import { WaterStressSection } from '../components/environment/WaterStressSection.tsx';
-import { DomainCTA } from '../components/ui/DomainCTA.tsx';
+import { DomainCTA } from '../components/ui/StoryEnd.tsx';
 
 export default function EnvironmentPage() {
   const year = useEnvironmentStore((s) => s.selectedYear);
@@ -19,7 +19,7 @@ export default function EnvironmentPage() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-24 space-y-12">
+      <div className="page-x py-24 space-y-12">
         <SkeletonChart height={400} />
         <SkeletonChart height={300} />
         <SkeletonChart height={300} />
@@ -29,7 +29,7 @@ export default function EnvironmentPage() {
 
   if (error) {
     return (
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-24 text-center">
+      <div className="page-x py-24 text-center">
         <p style={{ color: 'var(--text-secondary)' }}>Failed to load environment data.</p>
         <button
           className="mt-4 px-4 py-2 rounded-lg text-sm"
@@ -55,10 +55,9 @@ export default function EnvironmentPage() {
         image="/og-environment.png"
       />
 
-      <EnvironmentHeroSection summary={summary} />
+      {summary && <EnvironmentOpening summary={summary} />}
 
       <KeyTakeaways
-        accent="#14B8A6"
         pills={[
           { value: `${summary?.pm25?.toFixed(0) ?? '—'} μg/m³`, label: 'PM2.5 — 10× the WHO safe limit', sectionId: 'air-quality' },
           { value: `${summary?.forestPct?.toFixed(1) ?? '—'}%`, label: 'Forest cover (target: 33%)', sectionId: 'forest-cover' },
@@ -67,73 +66,31 @@ export default function EnvironmentPage() {
         ]}
       />
 
-      <div className="composition-divider" />
-
       <NarrativeBridge
         text="Every breath a Delhi resident takes in winter contains 10× the safe limit. The invisible crisis is worse."
-        highlights={{
-          '10×': 'var(--negative)',
-          'invisible': 'var(--saffron)',
-          'worse': 'var(--saffron)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {airQuality && <AirQualitySection data={airQuality} />}
 
-      <div className="composition-divider" />
-
       <NarrativeBridge
         text="But India's environmental story is not all deterioration. Beneath the smog, forests are neither a clear win nor a clear loss."
-        highlights={{
-          'deterioration': 'var(--negative)',
-          'forests': 'var(--teal)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {forest && <ForestCoverSection data={forest} />}
 
-      <div className="composition-divider" />
-
       <NarrativeBridge
         text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity 22× in a decade. But coal has not shrunk. India is adding clean on top of dirty."
-        highlights={{
-          'unmistakable': 'var(--teal)',
-          '22×': 'var(--teal)',
-          'shrunk': 'var(--saffron)',
-          'dirty': 'var(--saffron)',
-        }}
       />
-
-      <div className="composition-divider" />
 
       {energy && <EnergyTransitionSection data={energy} />}
 
-      <div className="composition-divider" />
-
       {energy && <CarbonFootprintSection data={energy} />}
-
-      <div className="composition-divider" />
 
       <NarrativeBridge
         text="All this energy comes at a cost — India ranks 3rd globally in total emissions. But the most existential crisis is invisible. It is underfoot."
-        highlights={{
-          '3rd': 'var(--saffron)',
-          'globally': 'var(--saffron)',
-          'existential': 'var(--negative)',
-          'invisible': 'var(--negative)',
-          'underfoot': 'var(--negative)',
-        }}
       />
 
-      <div className="composition-divider" />
-
       {water && <WaterStressSection data={water} />}
-
-      <div className="composition-divider" />
 
       <DomainCTA domain="environment" />
     </motion.div>

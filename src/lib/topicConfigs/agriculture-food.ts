@@ -10,8 +10,8 @@ const sectoral = (bag: TopicDataBag) => bag['employment/sectoral'] as SectoralDa
 export const agricultureFood: TopicDef = {
   id: 'agriculture-food',
   title: 'Agriculture & Food Security',
-  subtitle: '42% of India\'s workforce is in agriculture, but it produces only 17% of GDP. Can India feed itself sustainably?',
-  accent: '#22C55E',
+  subtitle: '42% of India\'s workforce is in agriculture, but it produces only about 15% of GVA. Can India feed itself sustainably?',
+  accent: 'var(--emerald)',
   contributingDomains: ['budget', 'economy', 'employment', 'environment'],
   requiredData: [
     'budget/summary', 'economy/summary', 'economy/sectors',
@@ -31,12 +31,12 @@ export const agricultureFood: TopicDef = {
 
   takeaways: [
     { value: '~42%', label: 'Workforce in agriculture', sectionId: 'agri-paradox' },
-    { value: '~17%', label: 'Agriculture share of GDP', sectionId: 'agri-paradox' },
+    { value: '~15%', label: 'Agriculture share of GVA', sectionId: 'agri-paradox' },
     { value: (bag) => { const e = ecoSummary(bag); return e ? `${e.cpiInflation}%` : '—'; }, label: 'CPI inflation (food-driven)', sectionId: 'food-prices' },
     { value: (bag) => { const e = envSummary(bag); return e ? `${e.forestPct}%` : '—'; }, label: 'Forest cover', sectionId: 'sustainability' },
   ],
 
-  narrativeBridge: 'Agriculture is India\'s employment backbone but its productivity laggard. The sector supports ~42% of the workforce but contributes just 17% of GDP (GVA share) — a productivity gap that keeps rural incomes low. Meanwhile, food prices drive inflation spikes, and water stress threatens future harvests.',
+  narrativeBridge: 'Agriculture is India\'s employment backbone but its productivity laggard. The sector supports ~42% of the workforce but contributes just 15% of GVA — a productivity gap that keeps rural incomes low. Meanwhile, food prices drive inflation spikes, and water stress threatens future harvests.',
 
   sections: [
     {
@@ -47,15 +47,15 @@ export const agricultureFood: TopicDef = {
       domains: ['employment', 'economy'],
       sources: ['PLFS', 'World Bank (ILO)', 'NSO'],
       charts: [{
-        chartType: 'area', chartTitle: 'Sectoral Employment Shares', unit: '% of workforce', accent: '#22C55E',
+        chartType: 'area', chartTitle: 'Sectoral Employment Shares', unit: '% of workforce', accent: 'var(--emerald)',
         extractData: (bag) => {
           const d = sectoral(bag);
           if (!d) return null;
           const MIN_POINTS = 3;
           const series = [];
-          if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: '#22C55E', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
-          if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: '#F59E0B', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
-          if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: '#3B82F6', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.agricultureTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Agriculture', color: 'var(--emerald)', data: d.agricultureTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.industryTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Industry', color: 'var(--amber)', data: d.industryTimeSeries.map(p => ({ label: p.year, value: p.value })) });
+          if (d.servicesTimeSeries?.length >= MIN_POINTS) series.push({ name: 'Services', color: 'var(--blue)', data: d.servicesTimeSeries.map(p => ({ label: p.year, value: p.value })) });
           return series.length > 0 ? series : null;
         },
       }],
@@ -65,7 +65,7 @@ export const agricultureFood: TopicDef = {
       id: 'food-prices',
       sectionNumber: 2,
       title: 'Food Prices & Inflation',
-      annotation: 'Food accounts for ~46% of India\'s CPI basket. Vegetable and pulse price spikes can push headline inflation above the RBI\'s 6% upper limit — forcing rate hikes that cool the entire economy.',
+      annotation: 'Food and beverages make up 36.75% of India\'s CPI basket (2024 base). Vegetable and pulse price spikes can push headline inflation above the RBI\'s 6% upper limit — forcing rate hikes that cool the entire economy.',
       domains: ['economy', 'budget'],
       sources: ['MOSPI (CPI)', 'Union Budget'],
       charts: [{
@@ -75,9 +75,9 @@ export const agricultureFood: TopicDef = {
           const b = budgetSummary(bag);
           if (!e && !b) return null;
           return [
-            { label: 'CPI Inflation', value: e ? `${e.cpiInflation}%` : '—', accent: '#FFC857' },
-            { label: 'GDP Growth', value: e ? `${e.realGDPGrowth}%` : '—', accent: '#4AEADC' },
-            { label: 'Fiscal Deficit', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: '#FF6B35' },
+            { label: 'CPI Inflation', value: e ? `${e.cpiInflation}%` : '—', accent: 'var(--gold)' },
+            { label: 'GDP Growth', value: e ? `${e.realGDPGrowth}%` : '—', accent: 'var(--cyan)' },
+            { label: 'Fiscal Deficit', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: 'var(--saffron)' },
           ];
         },
       }],
@@ -99,10 +99,10 @@ export const agricultureFood: TopicDef = {
           const e = envSummary(bag);
           if (!e) return null;
           return [
-            { label: 'Forest Cover', value: `${e.forestPct}%`, accent: '#22C55E' },
-            { label: 'CO₂ / Capita', value: `${e.co2PerCapita} t`, accent: '#14B8A6' },
-            { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: '#F43F5E' },
-            { label: 'Renewables', value: `${e.renewablesPct}%`, accent: '#06B6D4' },
+            { label: 'Forest Cover', value: `${e.forestPct}%`, accent: 'var(--emerald)' },
+            { label: 'CO₂ / Capita', value: `${e.co2PerCapita} t`, accent: 'var(--teal)' },
+            { label: 'PM2.5', value: `${e.pm25} µg/m³`, accent: 'var(--rose)' },
+            { label: 'Renewables', value: `${e.renewablesPct}%`, accent: 'var(--cyan)' },
           ];
         },
       }],

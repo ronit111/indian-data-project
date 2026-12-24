@@ -3,8 +3,7 @@ RBI Handbook of Statistics on Indian Economy — data extraction.
 
 Downloads and parses XLSX tables to provide:
   - Table 43: Monetary policy rate history (repo, CRR, SLR, SDF, MSF)
-  - Table 62: Interest rate structure (lending, deposit, WALR, MCLR)
-  - Table 147: Foreign exchange reserves time series
+  - Table 59: Interest rate structure (lending, deposit, WALR, MCLR)
 
 Supplements curated data and fills gaps in World Bank series.
 
@@ -19,7 +18,6 @@ from src.common.rbi_handbook import (
     fetch_economy_tables,
     parse_rate_table,
     parse_interest_rate_table,
-    parse_forex_table,
 )
 
 logger = logging.getLogger(__name__)
@@ -50,7 +48,7 @@ def fetch_rate_history() -> list[dict[str, Any]] | None:
 
 def fetch_interest_rates() -> list[dict[str, Any]] | None:
     """
-    Fetch interest rate structure from Table 62.
+    Fetch interest rate structure from Table 59.
 
     Returns annual data: [{year, callMoneyRate, depositRate1to3, lendingRate,
     mclr1Year, walrOutstanding, walrFresh, wadtdr}]
@@ -58,30 +56,11 @@ def fetch_interest_rates() -> list[dict[str, Any]] | None:
     This fills the empty World Bank lending/deposit rate series.
     Returns None if the Handbook is unreachable.
     """
-    tables = fetch_economy_tables([62])
-    if 62 not in tables:
-        logger.warning("Table 62 unavailable — lending/deposit rates remain empty")
+    tables = fetch_economy_tables([59])
+    if 59 not in tables:
+        logger.warning("Table 59 unavailable — lending/deposit rates remain empty")
         return None
 
-    rates = parse_interest_rate_table(tables[62])
-    logger.info(f"  Handbook Table 62: {len(rates)} years of interest rate data")
+    rates = parse_interest_rate_table(tables[59])
+    logger.info(f"  Handbook Table 59: {len(rates)} years of interest rate data")
     return rates if rates else None
-
-
-def fetch_forex_reserves() -> list[dict[str, Any]] | None:
-    """
-    Fetch forex reserves history from Table 147.
-
-    Returns annual data: [{year, totalCrore, totalUsdMillion}]
-    from 1967-68 onwards.
-
-    Returns None if the Handbook is unreachable.
-    """
-    tables = fetch_economy_tables([147])
-    if 147 not in tables:
-        logger.warning("Table 147 unavailable — using World Bank reserves data only")
-        return None
-
-    reserves = parse_forex_table(tables[147])
-    logger.info(f"  Handbook Table 147: {len(reserves)} years of forex data")
-    return reserves if reserves else None

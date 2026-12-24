@@ -36,7 +36,6 @@ export function ChartActions({ entry, data, svgRef }: ChartActionsProps) {
       await downloadChartPng(svg, {
         title: entry.title,
         source: entry.source,
-        accentColor: entry.accentColor,
         filename: `${entry.domain}-${entry.sectionId}.png`,
       });
       flash('downloaded', 'PNG saved');

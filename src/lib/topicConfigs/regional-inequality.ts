@@ -1,5 +1,6 @@
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type { StatesSummary, GSDPData, EnrollmentData, CensusSummary, HealthcareSummary } from '../data/schema.ts';
+import { METRIC_DEFS } from '../stateReportEngine.ts';
 
 const statesSummary = (bag: TopicDataBag) => bag['states/summary'] as StatesSummary | undefined;
 const gsdp = (bag: TopicDataBag) => bag['states/gsdp'] as GSDPData | undefined;
@@ -9,13 +10,13 @@ const censusSummary = (bag: TopicDataBag) => bag['census/summary'] as CensusSumm
 export const regionalInequality: TopicDef = {
   id: 'regional-inequality',
   title: 'Regional Inequality',
-  subtitle: 'Delhi\'s per capita income is 7x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
-  accent: '#8B5CF6',
+  subtitle: 'Delhi\'s per capita income is nearly 8x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
+  accent: 'var(--violet)',
   contributingDomains: ['states', 'budget', 'census', 'education', 'healthcare'],
   requiredData: [
     'states/summary', 'states/gsdp',
     'budget/statewise', 'census/summary', 'census/literacy',
-    'education/enrollment', 'healthcare/infrastructure',
+    'education/enrollment', 'healthcare/infrastructure', 'healthcare/summary',
   ],
   summaryData: ['states/summary', 'census/summary'],
 
@@ -24,15 +25,15 @@ export const regionalInequality: TopicDef = {
       const s = statesSummary(bag);
       return s ? `₹${(s.averagePerCapita / 1000).toFixed(0)}K` : '—';
     },
-    label: 'Average Per Capita GSDP',
-    context: 'The average hides a 9x gap between richest and poorest states',
+    label: 'Average Per Capita NSDP',
+    context: 'The average hides a nearly 10x gap between richest and poorest states',
   },
 
   takeaways: [
     { value: (bag) => { const s = statesSummary(bag); return s ? `${s.statesWithData}` : '—'; }, label: 'States with data', sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s?.topGsdpState ? `₹${(s.topGsdpValue / 100000).toFixed(1)}L Cr` : '—'; }, label: `Top state GSDP`, sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s ? s.growthRange : '—'; }, label: 'GSDP growth range', sectionId: 'income-divide' },
-    { value: '7x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
+    { value: '7.6x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
   ],
 
   narrativeBridge: 'India is not one economy — it is many. A child born in Kerala has a fundamentally different life trajectory than one born in Bihar. Per capita income, education access, healthcare infrastructure, and the city-village divide within each state all compound to make "India\'s average" a fiction that obscures more than it reveals.',
@@ -42,11 +43,11 @@ export const regionalInequality: TopicDef = {
       id: 'income-divide',
       sectionNumber: 1,
       title: 'The Income Divide',
-      annotation: 'Per capita NSDP ranges from ₹69,000 in Bihar to nearly ₹5 lakh in Delhi. Southern and western states cluster at the top; Bihar, UP, and Jharkhand lag.',
+      annotation: 'Per capita NSDP ranges from ₹54,637 in Bihar to ₹5.33 lakh in Goa, with Delhi at ₹4.17 lakh. Southern and western states cluster near the top; Bihar, UP, and Jharkhand lag.',
       domains: ['states'],
       sources: ['RBI Handbook'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Per Capita GSDP by State', unit: '₹', accent: '#8B5CF6',
+        chartType: 'horizontal-bar', chartTitle: 'Per Capita NSDP by State', unit: '₹', accent: 'var(--violet)',
         extractData: (bag) => {
           const d = gsdp(bag);
           if (!d?.states?.length) return null;
@@ -60,11 +61,11 @@ export const regionalInequality: TopicDef = {
       id: 'education-disparity',
       sectionNumber: 2,
       title: 'Education Access',
-      annotation: 'Primary enrollment is near-universal everywhere, but secondary education diverges sharply. Kerala and Goa have secondary GER above 100%, while Bihar and Jharkhand remain below 70%.',
+      annotation: 'Primary enrollment is near-universal in most states, but secondary education diverges sharply. Goa\'s secondary GER is above 100% and Kerala\'s is close to it, while Bihar\'s is barely above 50%.',
       domains: ['education', 'census'],
       sources: ['UDISE+ 2024-25', 'Census 2011'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Secondary GER by State (Top/Bottom 10)', unit: '%', accent: '#3B82F6',
+        chartType: 'horizontal-bar', chartTitle: 'Secondary GER by State (Top/Bottom 10)', unit: '%', accent: 'var(--blue)',
         extractData: (bag) => {
           const d = enrollment(bag);
           if (!d?.states?.length) return null;
@@ -90,10 +91,10 @@ export const regionalInequality: TopicDef = {
           const h = bag['healthcare/summary'] as HealthcareSummary | undefined;
           if (!c && !h) return null;
           return [
-            { label: 'Urban Share', value: c ? `${c.urbanizationRate}%` : '—', accent: '#6366F1' },
-            { label: 'Rural Share', value: c ? `${(100 - c.urbanizationRate).toFixed(1)}%` : '—', accent: '#8B5CF6' },
-            { label: 'Govt Hospital Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: '#F43F5E' },
-            { label: 'Literacy Rate', value: c ? `${c.literacyRate}%` : '—', accent: '#4ADE80' },
+            { label: 'Urban Share', value: c ? `${c.urbanizationRate}%` : '—', accent: 'var(--indigo)' },
+            { label: 'Rural Share', value: c ? `${(100 - c.urbanizationRate).toFixed(1)}%` : '—', accent: 'var(--violet)' },
+            { label: 'Govt Hospital Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: 'var(--rose)' },
+            { label: 'Literacy Rate', value: c ? `${c.literacyRate}%` : '—', accent: 'var(--emerald)' },
           ];
         },
       }],
@@ -115,10 +116,10 @@ export const regionalInequality: TopicDef = {
           const s = statesSummary(bag);
           if (!s) return null;
           return [
-            { label: 'States with Data', value: `${s.statesWithData}`, accent: '#8B5CF6' },
-            { label: 'Top State', value: s.topGsdpState, accent: '#4ADE80' },
-            { label: 'Avg Per Capita', value: `₹${(s.averagePerCapita / 1000).toFixed(0)}K`, accent: '#FF6B35' },
-            { label: 'Growth Range', value: s.growthRange, accent: '#4AEADC' },
+            { label: 'States with Data', value: `${s.statesWithData}`, accent: 'var(--violet)' },
+            { label: 'Top State', value: s.topGsdpState, accent: 'var(--emerald)' },
+            { label: 'Avg Per Capita', value: `₹${(s.averagePerCapita / 1000).toFixed(0)}K`, accent: 'var(--saffron)' },
+            { label: 'Growth Range', value: s.growthRange, accent: 'var(--cyan)' },
           ];
         },
       }],
@@ -141,6 +142,6 @@ export const regionalInequality: TopicDef = {
 
   ctaLinks: [
     { label: 'State Finances', route: '/states', domain: 'states', description: 'GSDP, revenue, and fiscal health by state' },
-    { label: 'Your State Report', route: '/states/your-state', domain: 'states', description: 'How your state compares across 25 metrics' },
+    { label: 'Your State Report', route: '/states/your-state', domain: 'states', description: `How your state compares across ${METRIC_DEFS.length} metrics` },
   ],
 };

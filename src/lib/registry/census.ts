@@ -2,7 +2,7 @@ import { registerChart } from '../chartRegistry.ts';
 import type { PopulationData, DemographicsData, HealthData, LiteracyData } from '../data/schema.ts';
 
 const DOMAIN = 'census';
-const ACCENT = '#8B5CF6';
+const ACCENT = 'var(--violet)';
 const YEAR = '2025-26';
 const base = `/data/census/${YEAR}`;
 

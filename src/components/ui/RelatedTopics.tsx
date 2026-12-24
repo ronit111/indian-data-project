@@ -1,5 +1,5 @@
 /**
- * Cross-link pills that appear in existing domain sections,
+ * Cross-links that appear in existing domain sections,
  * pointing users to relevant cross-domain topics.
  */
 
@@ -20,29 +20,17 @@ export function RelatedTopics({ sectionId, domain }: RelatedTopicsProps) {
     topic.crossLinks.some(
       (cl) => cl.domain === domain && cl.sectionId === sectionId
     )
-  ).slice(0, 2); // Max 2 pills to avoid clutter
+  ).slice(0, 2); // Max 2 to avoid clutter
 
   if (matches.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2 mt-4">
+    <ul className="story-links">
       {matches.map((topic) => (
-        <Link
-          key={topic.id}
-          to={`/topics/${topic.id}`}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium no-underline transition-[filter] duration-150 hover:brightness-125"
-          style={{
-            background: `${topic.accent}12`,
-            color: topic.accent,
-            border: `1px solid ${topic.accent}25`,
-          }}
-        >
-          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M7 3H3v4M13 13H9V9M3 7l4-4M13 9l-4 4" />
-          </svg>
-          {topic.title}
-        </Link>
+        <li key={topic.id}>
+          <Link to={`/topics/${topic.id}`}>{topic.title}</Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

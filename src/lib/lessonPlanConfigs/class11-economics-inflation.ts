@@ -4,7 +4,7 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
   id: 'class11-economics-inflation',
   title: 'Money and Inflation',
   subtitle: 'Understanding how prices rise, how the RBI responds, and what it means for households.',
-  accent: '#FFC857',
+  accent: 'var(--gold)',
   subject: 'economics',
   class: 11,
   chapter: 'Chapter: Money and Banking / Inflation (NCERT Economics)',
@@ -20,7 +20,7 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
       teachingNote: 'Show the CPI inflation trend. The green band shows the RBI\'s 2-6% target. When inflation breaches the band, the RBI must explain to the government why. Ask students to find the months where this happened.',
       discussionQuestions: [
         'Why does the RBI target 4% inflation rather than 0%?',
-        'What happens to a family earning Rs 30,000/month when inflation is 7%?',
+        'What happens to a family earning ₹30,000/month when inflation is 7%?',
       ],
     },
     {
@@ -41,7 +41,7 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
     },
   ],
   wrapUpQuestions: [
-    'Your grandparents say "things were so cheap in our time." Is this inflation? Calculate how much Rs 100 in 1990 is worth today.',
+    'Your grandparents say "things were so cheap in our time." Is this inflation? Calculate how much ₹100 in 1990 is worth today.',
     'Why do newspapers always report what the RBI decided about the repo rate?',
     'If inflation is bad for consumers, who benefits from it?',
   ],
