@@ -28,13 +28,14 @@ def calendar_to_fiscal(cal_year: int) -> str:
 
 REPO_RATE_DECISIONS = [
     # Pre-MPC era (RBI Governor decisions)
-    # Source: RBI press releases 2014-2016
-    {"date": "2014-01-28", "rate": 8.00, "change": 0.25,  "stance": "Tightening"},
-    {"date": "2015-01-15", "rate": 7.75, "change": -0.25, "stance": "Easing"},
-    {"date": "2015-03-04", "rate": 7.50, "change": -0.25, "stance": "Easing"},
-    {"date": "2015-06-02", "rate": 7.25, "change": -0.25, "stance": "Easing"},
-    {"date": "2015-09-29", "rate": 6.75, "change": -0.50, "stance": "Easing"},
-    {"date": "2016-04-05", "rate": 6.50, "change": -0.25, "stance": "Easing"},
+    # Source: RBI press releases 2014-2016. "Not stated": no one-word stance was
+    # confirmed from the statement itself.
+    {"date": "2014-01-28", "rate": 8.00, "change": 0.25,  "stance": "Not stated"},
+    {"date": "2015-01-15", "rate": 7.75, "change": -0.25, "stance": "Not stated"},
+    {"date": "2015-03-04", "rate": 7.50, "change": -0.25, "stance": "Not stated"},
+    {"date": "2015-06-02", "rate": 7.25, "change": -0.25, "stance": "Not stated"},
+    {"date": "2015-09-29", "rate": 6.75, "change": -0.50, "stance": "Not stated"},
+    {"date": "2016-04-05", "rate": 6.50, "change": -0.25, "stance": "Accommodative"},
 
     # MPC era (Oct 2016 onwards)
     # Source: RBI MPC Statements — https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
@@ -55,7 +56,7 @@ REPO_RATE_DECISIONS = [
 
     # Post-COVID tightening cycle
     # Source: RBI MPC statements 2022-2023
-    {"date": "2022-05-04", "rate": 4.40, "change": 0.40, "stance": "Withdrawal of Accommodation"},
+    {"date": "2022-05-04", "rate": 4.40, "change": 0.40, "stance": "Accommodative"},
     {"date": "2022-06-08", "rate": 4.90, "change": 0.50, "stance": "Withdrawal of Accommodation"},
     {"date": "2022-08-05", "rate": 5.40, "change": 0.50, "stance": "Withdrawal of Accommodation"},
     {"date": "2022-09-30", "rate": 5.90, "change": 0.50, "stance": "Withdrawal of Accommodation"},
@@ -68,12 +69,12 @@ REPO_RATE_DECISIONS = [
     {"date": "2025-02-07", "rate": 6.25, "change": -0.25, "stance": "Neutral"},
 
     # 2025-26 easing cycle — cumulative 125 bps of cuts since Feb 2025;
-    # neutral stance adopted June 2025. Current rate (5.25%) and the Dec-2025
+    # accommodative from April 2025, back to neutral in June 2025. Current rate (5.25%) and the Dec-2025
     # cut are primary-confirmed from the RBI Monetary Policy Report, April 2026
     # (Section I.3 / Executive Summary). Apr/Jun 2025 announcement dates per
     # RBI's published MPC meeting schedule. Holds (Aug/Oct 2025, Feb/Apr 2026)
     # left the rate at the prior level and are omitted.
-    {"date": "2025-04-09", "rate": 6.00, "change": -0.25, "stance": "Neutral"},
+    {"date": "2025-04-09", "rate": 6.00, "change": -0.25, "stance": "Accommodative"},
     {"date": "2025-06-06", "rate": 5.50, "change": -0.50, "stance": "Neutral"},
     {"date": "2025-12-05", "rate": 5.25, "change": -0.25, "stance": "Neutral"},
 
@@ -100,8 +101,8 @@ MPC_SCHEDULE_SOURCE = "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.asp
 
 
 # ── CRR history (fiscal year end values) ─────────────────────────────────
-# Source: RBI Handbook of Statistics on Indian Economy, Table 45
-# https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22654
+# Source: RBI Handbook of Statistics on Indian Economy, Table 40 (rate in force at the end of March)
+# https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
 # Dec 2024: cut 50bps to 4.00% (phased: Dec 14 to 4.25%, Dec 28 to 4.00%)
 CRR_HISTORY = [
     {"year": "2014-15", "value": 4.00},
@@ -109,8 +110,8 @@ CRR_HISTORY = [
     {"year": "2016-17", "value": 4.00},
     {"year": "2017-18", "value": 4.00},
     {"year": "2018-19", "value": 4.00},
-    {"year": "2019-20", "value": 4.00},
-    {"year": "2020-21", "value": 3.50},   # Reduced during COVID (Mar 2020)
+    {"year": "2019-20", "value": 3.00},
+    {"year": "2020-21", "value": 3.50},   # 3.00 from 28 March 2020; 3.50 from 27 March 2021
     {"year": "2021-22", "value": 4.00},   # Restored in phases
     {"year": "2022-23", "value": 4.50},   # Hiked May 2022
     {"year": "2023-24", "value": 4.50},

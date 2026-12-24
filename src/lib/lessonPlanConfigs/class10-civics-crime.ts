@@ -6,8 +6,8 @@ export const CLASS10_CIVICS_CRIME: LessonPlanDef = {
   subtitle: 'Understanding how India\'s criminal justice system works — from FIR to conviction — using real data.',
   accent: 'var(--crimson)',
   subject: 'political-science',
-  class: 10,
-  chapter: 'Chapter 8: Challenges to Democracy / Chapter 5: Popular Struggles and Movements (NCERT Political Science)',
+  class: 11,
+  chapter: 'Chapter 6: Judiciary (NCERT Political Science, Indian Constitution at Work)',
   learningObjectives: [
     'Understand the scale and composition of crime in India using NCRB data',
     'Analyze the justice pipeline — from FIR to chargesheet to conviction — and identify where cases are lost',
@@ -25,7 +25,7 @@ export const CLASS10_CIVICS_CRIME: LessonPlanDef = {
     },
     {
       registryKey: 'crime/crimes-against-women',
-      teachingNote: 'Connect to the textbook discussion on gender inequality and democratic challenges. Show that 4.42 lakh cases were registered in 2024, and that official surveys find most women who face violence never seek help, so the actual number is higher. Discuss why women may not report crimes.',
+      teachingNote: 'Connect to the textbook discussion of how courts protect rights. Show that 4.42 lakh cases were registered in 2024, and that official surveys find most women who face violence never seek help, so the actual number is higher. Discuss why women may not report crimes.',
       discussionQuestions: [
         'What barriers prevent women from reporting crimes? Think of social, economic, and institutional reasons.',
         'Do you think stricter laws alone can reduce crimes against women? What else is needed?',
@@ -42,7 +42,7 @@ export const CLASS10_CIVICS_CRIME: LessonPlanDef = {
   ],
   wrapUpQuestions: [
     'Based on the data, would you say India\'s criminal justice system is working effectively? Give evidence.',
-    'The textbook talks about "challenges to democracy." How is the justice gap a challenge to Indian democracy?',
+    'How is the justice gap a challenge to Indian democracy?',
     'If you were in charge, what single change would you make to improve the system? Use data to support your answer.',
   ],
   furtherReading: [

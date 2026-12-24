@@ -154,7 +154,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 2,
       title: 'Economic Participation',
       annotation:
-        'India\'s female LFPR hovered around 20-25% for years — one of the lowest globally. Recent data shows a recovery, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
+        'India\'s female LFPR fell from about 35% in 2004 to under 27% in 2018 (ILO). It has since recovered, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [
@@ -200,7 +200,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 3,
       title: 'Education & Health',
       annotation:
-        'The literacy gender gap has shrunk from 25 percentage points in 1991 to 17 in 2011 (Census, ages 7 and over), and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
+        'The literacy gender gap has shrunk from 25 percentage points in 1991 to 16 in 2011 (Census, ages 7 and over), and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
       domains: ['education', 'census', 'healthcare'],
       sources: ['Census of India', 'UDISE+', 'NFHS-6', 'World Bank'],
       charts: [

@@ -25,7 +25,7 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
     },
     {
       registryKey: 'education/spending',
-      caption: 'Education spending as % of GDP: are we investing enough to close the skills gap? India spends less than the global average.',
+      caption: 'Education spending as % of GDP: are we investing enough to close the skills gap? India spends about the global average, and less than its own 6% target.',
     },
   ],
   suggestedAngles: [

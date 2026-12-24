@@ -148,7 +148,7 @@ def economy_figures(files: dict[str, dict]) -> dict[str, dict]:
     _figure(figures, files, "summary.realGDPGrowth", "Real GDP growth (FY2024-25)",
             "%", s["realGDPGrowth"],
             [MOSPI_API("National Accounts", published),
-             doc("National Accounts Statistics 2026 (press note of 31 August 2026)",
+             doc("National Accounts Statistics 2026 (PIB explainer, 1 September 2026)",
                  "National Statistical Office, MoSPI",
                  "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/"
                  "doc_9759_20260901_14422101.pdf"),

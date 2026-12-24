@@ -7,9 +7,9 @@ export const CLASS11_GEOGRAPHY_ENVIRONMENT: LessonPlanDef = {
   accent: 'var(--teal)',
   subject: 'geography',
   class: 11,
-  chapter: 'Chapter: Environment and Natural Resources / Hazards and Disasters (NCERT Geography)',
+  chapter: 'Chapter 5: Natural Vegetation / Chapter 6: Natural Hazards and Disasters (NCERT Geography, India: Physical Environment)',
   learningObjectives: [
-    'Analyze India\'s air quality crisis using PM2.5 and AQI data',
+    'Analyze India\'s air quality crisis using PM2.5 data',
     'Understand forest cover trends and the role of protected areas',
     'Examine India\'s energy transition from coal to renewables',
     'Assess water stress indicators and groundwater depletion',

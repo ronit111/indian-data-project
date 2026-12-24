@@ -17,7 +17,7 @@
         },
         {
           "kind": "curation",
-          "name": "Curated from each MPC statement; primary-confirmed against the RBI Monetary Policy Report, April 2026",
+          "name": "Read from each Governor's Statement and matched to the rate shown on the RBI homepage",
           "publisher": "Indian Data Project pipeline",
           "published": "2026-12-25"
         },

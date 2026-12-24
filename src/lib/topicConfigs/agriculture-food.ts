@@ -90,7 +90,7 @@ export const agricultureFood: TopicDef = {
       id: 'sustainability',
       sectionNumber: 3,
       title: 'Sustainability Pressures',
-      annotation: 'Agriculture accounts for ~80% of India\'s freshwater use. Groundwater depletion, soil degradation, and climate variability threaten long-term food security. The transition to sustainable farming is urgent but underinvested.',
+      annotation: 'Agriculture accounts for about 90% of India\'s freshwater use (World Bank, 2022). Groundwater depletion, soil degradation, and climate variability threaten long-term food security. The transition to sustainable farming is urgent but underinvested.',
       domains: ['environment'],
       sources: ['CWC/CGWB', 'ISFR 2023'],
       charts: [{

@@ -6,7 +6,7 @@ import {
   loadEmploymentSummary, loadHealthcareSummary, loadEnvironmentSummary, loadElectionsSummary, loadCrimeSummary,
 } from '../lib/dataLoader.ts';
 import { BUDGET_YEAR } from '../lib/budgetYear.ts';
-import { formatIndianNumber, formatCount } from '../lib/format.ts';
+import { daysInYear, formatIndianNumber, formatCount } from '../lib/format.ts';
 import type {
   BudgetSummary, EconomySummary, RBISummary, StatesSummary, CensusSummary, EducationSummary,
   EmploymentSummary, HealthcareSummary, EnvironmentSummary, ElectionsSummary, CrimeSummary,
@@ -129,7 +129,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       figures: [
         { value: v(crime, (d) => formatCount(d.totalCrimes)), label: `crimes recorded in ${crime?.dataYear ?? '2024'}` },
         { value: v(crime, (d) => `${d.convictionRatePct}%`), label: 'Conviction rate' },
-        { value: v(crime, (d) => `${Math.round(d.roadDeaths / 365)}`), label: 'Road deaths a day' },
+        { value: v(crime, (d) => `${Math.round(d.roadDeaths / daysInYear(d.dataYear))}`), label: 'Road deaths a day' },
       ],
     },
   ];

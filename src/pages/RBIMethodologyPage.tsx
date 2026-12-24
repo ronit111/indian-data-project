@@ -39,8 +39,8 @@ const SECTIONS = [
               >
                 World Bank Open Data API
               </a>{' '}
-              — Historical time series for money supply, credit, forex reserves and
-              interest rates, and inflation up to 2011-12 (no authentication required, JSON format)
+              — Historical time series for money supply, credit and
+              interest rates (no authentication required, JSON format)
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -170,7 +170,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 62) is automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
+              <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 59) is automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
             </span>
           </li>
         </ul>

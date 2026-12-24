@@ -37,7 +37,7 @@ export function FiscalSection({ fiscal }: FiscalSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The fiscal deficit peaked at over 9% of GDP during COVID — a deliberate spend-to-survive choice. The path back to 3% (the FRBM Act target) is a deliberate trade-off: less government borrowing today means cheaper loans for businesses and homebuyers tomorrow. The government is on the path. It isn't there yet.
+          The fiscal deficit peaked at over 9% of GDP during COVID — a deliberate spend-to-survive choice. It has fallen every year since. The FRBM Act’s original mark was 3%. The government now aims to bring central debt to about 50% of GDP by 2030-31. Less government borrowing leaves more room for businesses and homebuyers to borrow.
         </p>
         </div>
         <div className="story-body">
@@ -47,7 +47,7 @@ export function FiscalSection({ fiscal }: FiscalSectionProps) {
           items={items}
           target={{
             value: fiscal.targetFiscalDeficit,
-            label: `FRBM target (${fiscal.targetFiscalDeficit}%)`,
+            label: `FRBM Act’s original mark (${fiscal.targetFiscalDeficit}%)`,
             color: 'var(--cyan)',
           }}
           isVisible={isVisible}

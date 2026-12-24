@@ -6,8 +6,8 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
   subtitle: 'India is now the world\'s most populous country. What does the data tell us about structure, growth, and distribution?',
   accent: 'var(--violet)',
   subject: 'geography',
-  class: 10,
-  chapter: 'Chapter 6: Population (NCERT Geography)',
+  class: 12,
+  chapter: 'Chapter 1: Population: Distribution, Density, Growth and Composition (NCERT Geography, India: People and Economy)',
   learningObjectives: [
     'Understand India\'s population size, growth rate, and density distribution',
     'Interpret age structure and the concept of "demographic dividend"',
@@ -33,7 +33,7 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
     },
     {
       registryKey: 'census/urbanization',
-      teachingNote: 'Show urbanization trends. Only 36% of India is urban, compared to 58% globally (World Bank, 2025). But urban share is rising fast. Connect to Chapter 6\'s discussion of rural-urban migration patterns.',
+      teachingNote: 'Show urbanization trends. Only 36% of India is urban, compared to 58% globally (World Bank, 2025). But urban share is rising fast. Connect to why people move from villages to cities.',
       discussionQuestions: [
         'Why are people moving from villages to cities?',
         'What problems does rapid urbanization create?',

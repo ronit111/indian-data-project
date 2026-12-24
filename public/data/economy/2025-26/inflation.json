@@ -7,25 +7,25 @@
   "series": [
     {
       "period": "2000-01",
-      "cpiHeadline": 4.0,
+      "cpiHeadline": 3.8,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2001-02",
-      "cpiHeadline": 3.8,
-      "cpiFood": null,
-      "cpiCore": null
-    },
-    {
-      "period": "2002-03",
       "cpiHeadline": 4.3,
       "cpiFood": null,
       "cpiCore": null
     },
     {
+      "period": "2002-03",
+      "cpiHeadline": 4.0,
+      "cpiFood": null,
+      "cpiCore": null
+    },
+    {
       "period": "2003-04",
-      "cpiHeadline": 3.8,
+      "cpiHeadline": 3.9,
       "cpiFood": null,
       "cpiCore": null
     },
@@ -37,43 +37,43 @@
     },
     {
       "period": "2005-06",
-      "cpiHeadline": 4.2,
+      "cpiHeadline": 4.4,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2006-07",
-      "cpiHeadline": 5.8,
+      "cpiHeadline": 6.7,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2007-08",
-      "cpiHeadline": 6.4,
+      "cpiHeadline": 6.2,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2008-09",
-      "cpiHeadline": 8.3,
+      "cpiHeadline": 9.1,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2009-10",
-      "cpiHeadline": 10.9,
+      "cpiHeadline": 12.4,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2010-11",
-      "cpiHeadline": 12.0,
+      "cpiHeadline": 10.4,
       "cpiFood": null,
       "cpiCore": null
     },
     {
       "period": "2011-12",
-      "cpiHeadline": 8.9,
+      "cpiHeadline": 8.4,
       "cpiFood": null,
       "cpiCore": null
     },
@@ -166,27 +166,27 @@
     {
       "division": "01",
       "name": "Food & Non-Alcoholic Beverages",
-      "source": "IMF CPI (db.nomics.world) FY 2014-19 + MOSPI eSankhyiki API (api.mospi.gov.in) FY 2019+",
+      "source": "MOSPI eSankhyiki API (api.mospi.gov.in)",
       "series": [
         {
           "period": "2014-15",
-          "value": 6.9
+          "value": 6.6
         },
         {
           "period": "2015-16",
-          "value": 5.0
+          "value": 5.1
         },
         {
           "period": "2016-17",
-          "value": 5.3
+          "value": 4.5
         },
         {
           "period": "2017-18",
-          "value": 1.3
+          "value": 2.2
         },
         {
           "period": "2018-19",
-          "value": 1.3
+          "value": 0.7
         },
         {
           "period": "2019-20",
@@ -194,7 +194,7 @@
         },
         {
           "period": "2020-21",
-          "value": 7.0
+          "value": 7.4
         },
         {
           "period": "2021-22",
@@ -217,7 +217,7 @@
     {
       "division": "04",
       "name": "Housing, Water, Electricity, Gas",
-      "source": "IMF CPI (db.nomics.world) FY 2014-19 + MOSPI eSankhyiki API (api.mospi.gov.in) FY 2019+",
+      "source": "MOSPI eSankhyiki API (api.mospi.gov.in)",
       "series": [
         {
           "period": "2014-15",
@@ -225,19 +225,19 @@
         },
         {
           "period": "2015-16",
-          "value": 5.0
+          "value": 4.9
         },
         {
           "period": "2016-17",
-          "value": 4.5
+          "value": 5.2
         },
         {
           "period": "2017-18",
-          "value": 5.7
+          "value": 6.5
         },
         {
           "period": "2018-19",
-          "value": 7.3
+          "value": 6.8
         },
         {
           "period": "2019-20",
@@ -268,27 +268,27 @@
     {
       "division": "06",
       "name": "Health",
-      "source": "IMF CPI (db.nomics.world) FY 2014-19 + MOSPI eSankhyiki API (api.mospi.gov.in) FY 2019+",
+      "source": "MOSPI eSankhyiki API (api.mospi.gov.in)",
       "series": [
         {
           "period": "2014-15",
-          "value": 5.5
+          "value": 5.2
         },
         {
           "period": "2015-16",
-          "value": 5.3
+          "value": 5.4
         },
         {
           "period": "2016-17",
-          "value": 4.9
+          "value": 4.6
         },
         {
           "period": "2017-18",
-          "value": 4.2
+          "value": 4.4
         },
         {
           "period": "2018-19",
-          "value": 6.2
+          "value": 7.1
         },
         {
           "period": "2019-20",
@@ -296,7 +296,7 @@
         },
         {
           "period": "2020-21",
-          "value": 5.4
+          "value": 5.1
         },
         {
           "period": "2021-22",
@@ -319,27 +319,27 @@
     {
       "division": "07",
       "name": "Transport & Communication",
-      "source": "IMF CPI (db.nomics.world) FY 2014-19 + MOSPI eSankhyiki API (api.mospi.gov.in) FY 2019+",
+      "source": "MOSPI eSankhyiki API (api.mospi.gov.in)",
       "series": [
         {
           "period": "2014-15",
-          "value": 4.5
+          "value": 2.5
         },
         {
           "period": "2015-16",
-          "value": -1.3
+          "value": 0.4
         },
         {
           "period": "2016-17",
-          "value": 1.9
+          "value": 3.1
         },
         {
           "period": "2017-18",
-          "value": 4.5
+          "value": 2.7
         },
         {
           "period": "2018-19",
-          "value": 6.6
+          "value": 5.2
         },
         {
           "period": "2019-20",
@@ -347,7 +347,7 @@
         },
         {
           "period": "2020-21",
-          "value": 10.6
+          "value": 9.8
         },
         {
           "period": "2021-22",
@@ -370,27 +370,27 @@
     {
       "division": "10",
       "name": "Education",
-      "source": "IMF CPI (db.nomics.world) FY 2014-19 + MOSPI eSankhyiki API (api.mospi.gov.in) FY 2019+",
+      "source": "MOSPI eSankhyiki API (api.mospi.gov.in)",
       "series": [
         {
           "period": "2014-15",
-          "value": 7.5
+          "value": 7.2
         },
         {
           "period": "2015-16",
-          "value": 7.0
+          "value": 6.3
         },
         {
           "period": "2016-17",
-          "value": 5.7
+          "value": 5.3
         },
         {
           "period": "2017-18",
-          "value": 5.1
+          "value": 4.5
         },
         {
           "period": "2018-19",
-          "value": 6.1
+          "value": 6.6
         },
         {
           "period": "2019-20",
@@ -398,7 +398,7 @@
         },
         {
           "period": "2020-21",
-          "value": 2.3
+          "value": 2.8
         },
         {
           "period": "2021-22",
@@ -419,5 +419,5 @@
       ]
     }
   ],
-  "source": "Reserve Bank of India (Handbook of Statistics, Table 236; Annual Report 2025-26) from 2012-13; World Bank before that + IMF CPI (db.nomics.world) + MOSPI eSankhyiki CPI API (api.mospi.gov.in)"
+  "source": "Reserve Bank of India (Handbook of Statistics, Table 236; Annual Report 2025-26): all-India CPI from 2012-13, CPI for Industrial Workers before that + MOSPI eSankhyiki CPI API (api.mospi.gov.in)"
 }

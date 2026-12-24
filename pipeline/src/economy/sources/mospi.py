@@ -67,21 +67,32 @@ def _fetch_month(year: int, month: int) -> dict[tuple[str, str], dict[str, Any]]
 
 def _compute_fy_averages(
     monthly_data: dict[str, dict[tuple[str, str], dict[str, Any]]],
+    previous_year: dict[str, dict[tuple[str, str], dict[str, Any]]] | None = None,
 ) -> dict[tuple[str, str], float]:
     """Average the monthly year-on-year rates for a finished financial year.
 
     January to March must be present. The 2012-base index stopped in December
     2025, so 2025-26 has only nine months on it; averaging those and calling it
-    2025-26 showed food at -0.8%. A few missing months are allowed because
-    prices were not collected for some groups in the April-May 2020 lockdown.
+    2025-26 showed food at -0.8%.
+
+    For April and May 2020 (lockdown) MoSPI published an index but no rate. The
+    rate is then worked out from that index and the same month a year earlier. A
+    few months may still be missing: housing has no index for early 2019-20.
     """
+    def rate(month_key: str, key: tuple[str, str]) -> float | None:
+        point = monthly_data[month_key].get(key)
+        if point is None:
+            return None
+        if point.get("inflation") is not None:
+            return point["inflation"]
+        year_ago = (previous_year or {}).get(f"{int(month_key[:4]) - 1}{month_key[4:]}", {}).get(key)
+        if point.get("index") and year_ago and year_ago.get("index"):
+            return (point["index"] / year_ago["index"] - 1) * 100
+        return None
+
     averages: dict[tuple[str, str], float] = {}
     for key in TARGET_GROUPS:
-        by_month = {
-            month_key: data[key]["inflation"]
-            for month_key, data in monthly_data.items()
-            if key in data and data[key].get("inflation") is not None
-        }
+        by_month = {m: r for m in monthly_data if (r := rate(m, key)) is not None}
         has_last_quarter = {m[-2:] for m in by_month} >= {"01", "02", "03"}
         values = list(by_month.values())
         if has_last_quarter and len(values) >= 9:
@@ -106,8 +117,8 @@ def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
     or None if the API is unreachable.
 
     Args:
-        start_fy: First fiscal year to fetch (default: 2019-20, where our
-                  IMF/DBnomics data ends).
+        start_fy: First fiscal year to fetch. Earlier years are stored in
+                  transform/inflation.py.
     """
     now = datetime.now()
     current_fy_start = now.year if now.month >= 4 else now.year - 1
@@ -123,6 +134,7 @@ def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
     # Collect all fiscal year averages
     all_fy_averages: dict[str, dict[tuple[str, str], float]] = {}
     api_reachable = False
+    previous_year: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
 
     for fy in fiscal_years:
         months = _fiscal_year_months(fy)
@@ -142,7 +154,8 @@ def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
             monthly_data[month_key] = data
             time.sleep(1)  # Conservative rate limiting
 
-        fy_avg = _compute_fy_averages(monthly_data)
+        fy_avg = _compute_fy_averages(monthly_data, previous_year)
+        previous_year = monthly_data
         if fy_avg:
             all_fy_averages[fy] = fy_avg
             logger.info(f"  FY {fy}: {len(fy_avg)} divisions averaged")

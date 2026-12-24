@@ -25,8 +25,8 @@ export const INFLATION_STORY: StoryKitDef = {
     },
   ],
   suggestedAngles: [
-    "The RBI held rates at X% — here's why, and what it means for your home loan EMI.",
-    "Food inflation is running at Y% while core is at Z%. What's driving the divergence?",
+    "The RBI raised its rate to 6% in December 2026. What does that mean for your home loan EMI?",
+    "Food prices rose 9.04% in the year to November 2026, against 6.17% overall. What is driving the gap?",
     "India's inflation targeting framework turns 10: has it worked? A data-driven assessment.",
     "The ₹100 basket: how the same grocery list costs different amounts across Indian cities.",
   ],

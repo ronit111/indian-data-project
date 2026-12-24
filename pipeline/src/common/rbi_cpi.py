@@ -2,10 +2,14 @@
 Consumer price inflation by financial year (April to March), all India.
 
 One series for every page that shows inflation, so they cannot disagree.
-World Bank FP.CPI.TOTL.ZG is a calendar-year average; it is used only for the
-years before the all-India CPI (Combined) existed, where nothing better does.
+The all-India CPI (Combined) starts in 2012-13. Before that the RBI table gives
+the CPI for Industrial Workers, the measure in general use at the time. World Bank
+figures are calendar-year averages and are not used: they put the 2009-10 peak a
+year late.
 
 Sources:
+- 2000-01 to 2011-12: the same RBI table, CPI-IW general index.
+  https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24061
 - 2012-13 to 2024-25: RBI Handbook of Statistics on Indian Economy, Table 236,
   "Consumer Price Index (Average of Months) - Annual Variation", all-India
   general index (Combined) and Combined food and beverages.
@@ -20,11 +24,16 @@ Add one row a year, from the Handbook (published each year around August).
 """
 
 CPI_SOURCE = (
-    "Reserve Bank of India (Handbook of Statistics, Table 236; Annual Report 2025-26) "
-    "from 2012-13; World Bank before that"
+    "Reserve Bank of India (Handbook of Statistics, Table 236; Annual Report 2025-26): "
+    "all-India CPI from 2012-13, CPI for Industrial Workers before that"
 )
 
-CPI_FIRST_YEAR = "2012-13"
+# financial year: headline %, CPI for Industrial Workers
+CPI_INDUSTRIAL_WORKERS = {
+    "2000-01": 3.8, "2001-02": 4.3, "2002-03": 4.0, "2003-04": 3.9,
+    "2004-05": 3.8, "2005-06": 4.4, "2006-07": 6.7, "2007-08": 6.2,
+    "2008-09": 9.1, "2009-10": 12.4, "2010-11": 10.4, "2011-12": 8.4,
+}
 
 # financial year: (headline %, food and beverages %)
 CPI_COMBINED = {
@@ -58,13 +67,8 @@ CPI_LATEST_MONTH = {
 }
 
 
-def cpi_series(wb_cpi_data: list[dict]) -> list[dict]:
-    """[{year, headline, food}]: World Bank before 2012-13, RBI from then on."""
-    rows = []
-    for point in wb_cpi_data:
-        y = int(point["year"])
-        fy = f"{y}-{str(y + 1)[-2:]}"
-        if fy < CPI_FIRST_YEAR:
-            rows.append({"year": fy, "headline": round(point["value"], 1), "food": None})
+def cpi_series() -> list[dict]:
+    """[{year, headline, food}] by financial year, oldest first."""
+    rows = [{"year": fy, "headline": h, "food": None} for fy, h in CPI_INDUSTRIAL_WORKERS.items()]
     rows += [{"year": fy, "headline": h, "food": f} for fy, (h, f) in CPI_COMBINED.items()]
-    return sorted(rows, key=lambda r: r["year"])
+    return rows

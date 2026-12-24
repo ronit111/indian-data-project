@@ -8,7 +8,7 @@ const sectoral = (bag: TopicDataBag) => bag['employment/sectoral'] as SectoralDa
 export const youthJobs: TopicDef = {
   id: 'youth-jobs',
   title: 'Youth & Jobs',
-  subtitle: 'India\'s demographic dividend is a ticking clock — 65% of the population is under 35. Are there enough jobs?',
+  subtitle: 'India\'s demographic dividend is a ticking clock — about 58% of the population is under 35. Are there enough jobs?',
   accent: 'var(--amber)',
   contributingDomains: ['employment', 'education', 'census', 'economy'],
   requiredData: [
@@ -23,7 +23,7 @@ export const youthJobs: TopicDef = {
       return e ? `${e.youthUnemployment}%` : '—';
     },
     label: 'Youth Unemployment Rate',
-    context: 'Among 15-29 year olds — India\'s largest age cohort',
+    context: 'Among 15-29 year olds, about a quarter of the population',
   },
 
   takeaways: [
@@ -82,7 +82,7 @@ export const youthJobs: TopicDef = {
       id: 'quality-of-work',
       sectionNumber: 3,
       title: 'Quality of Work',
-      annotation: 'Over half the workforce is self-employed, mostly in agriculture. Manufacturing\'s share has stagnated around 12%. The "good jobs" challenge is structural, not cyclical.',
+      annotation: 'Over half the workforce is self-employed, mostly in agriculture. Manufacturing\'s share is about 12%. The "good jobs" challenge is structural, not cyclical.',
       domains: ['employment', 'economy'],
       sources: ['PLFS (MoSPI)'],
       charts: [{

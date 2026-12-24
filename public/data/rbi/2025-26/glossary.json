@@ -29,7 +29,7 @@
       "term": "CRR (Cash Reserve Ratio)",
       "simple": "The percentage of deposits banks must keep with the RBI as cash — they can't lend this out.",
       "detail": "If CRR is 4%, a bank with ₹100 Cr in deposits must park ₹4 Cr with the RBI. Banks earn zero interest on CRR deposits. When the RBI raises CRR, banks have less money to lend, tightening liquidity. When it cuts CRR, more money flows into the lending system.",
-      "inContext": "3.0% (cut in phases during 2025, from 4.5% in late 2024)",
+      "inContext": "3.0% (cut from 4.5% to 4.0% in December 2024, then to 3.0% in phases from September to November 2025)",
       "relatedTerms": [
         "slr",
         "repo-rate"

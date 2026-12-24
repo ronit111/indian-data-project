@@ -55,7 +55,7 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
           {breakdown.totalDeductions > 0 && (
             <motion.div variants={rowFade}>
               <SlabRow
-                label="Deductions (80C, 80D, etc.)"
+                label="Deductions (80C, 80D and others)"
                 value={`− ₹${formatIndianNumber(breakdown.totalDeductions)}`}
                 valueColor="var(--gold)"
               />

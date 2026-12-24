@@ -28,18 +28,18 @@ export const waterCrisis: TopicDef = {
   takeaways: [
     { value: '4%', label: 'Share of global freshwater', sectionId: 'water-stress' },
     { value: (bag) => { const c = censusSummary(bag); return c ? formatCount(c.totalPopulation) : '—'; }, label: 'Population dependent on it', sectionId: 'water-stress' },
-    { value: '~80%', label: 'Freshwater used by agriculture', sectionId: 'groundwater-depletion' },
+    { value: '~90%', label: 'Freshwater used by agriculture', sectionId: 'groundwater-depletion' },
     { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000} per 1,000` : '—'; }, label: 'Govt beds per 1,000', sectionId: 'health-link' },
   ],
 
-  narrativeBridge: 'India\'s water crisis is not just about scarcity — it\'s about distribution, contamination, and governance. Some states are mining groundwater faster than it recharges. Rivers are polluted. Agriculture consumes 80% of freshwater. And climate change is making rainfall more erratic.',
+  narrativeBridge: 'India\'s water crisis is not just about scarcity — it\'s about distribution, contamination, and governance. Some states are mining groundwater faster than it recharges. Rivers are polluted. Agriculture uses about 90% of freshwater. And climate change is making rainfall more erratic.',
 
   sections: [
     {
       id: 'water-stress',
       sectionNumber: 1,
       title: 'Water stress by state',
-      annotation: 'India is classified as "water-stressed" — per capita availability has dropped from 5,177 cubic meters in 1951 to below 1,500 today. By 2030, demand is projected to outstrip supply in many basins.',
+      annotation: 'India is classified as "water-stressed" — per capita availability has dropped from 5,177 cubic meters in 1951 to about 1,486 in 2021.',
       domains: ['environment', 'census'],
       sources: ['CWC', 'CGWB'],
       charts: [{
@@ -57,7 +57,7 @@ export const waterCrisis: TopicDef = {
       id: 'groundwater-depletion',
       sectionNumber: 2,
       title: 'Groundwater Depletion',
-      annotation: 'India is the world\'s largest user of groundwater, extracting more than the US and China combined. Punjab, Rajasthan and Haryana draw more each year than can safely be drawn, so their stores keep shrinking.',
+      annotation: 'India is the world\'s largest user of groundwater, drawing about a quarter of the global total (World Bank). Punjab, Rajasthan and Haryana draw more each year than can safely be drawn, so their stores keep shrinking.',
       domains: ['environment'],
       sources: ['CGWB', 'CWC'],
       charts: [{
@@ -96,7 +96,7 @@ export const waterCrisis: TopicDef = {
           if (!c && !e && !h) return null;
           return [
             { label: 'Population', value: c ? formatCount(c.totalPopulation) : '—', accent: 'var(--violet)' },
-            { label: 'Freshwater use', value: '~80% agriculture', accent: 'var(--rose)' },
+            { label: 'Freshwater use', value: '~90% agriculture', accent: 'var(--rose)' },
             { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} per 1,000` : '—', accent: 'var(--rose)' },
             { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: 'var(--amber)' },
           ];

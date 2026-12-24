@@ -45,15 +45,15 @@ const SECTIONS = [
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
               <a
-                href="https://data.rbi.org.in/"
+                href="https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium link-hover"
                 style={{ color: 'var(--cyan)' }}
               >
-                RBI DBIE (Database on Indian Economy)
+                RBI Handbook of Statistics on Indian Economy
               </a>{' '}
-              — Balance of Payments, forex reserves, CPI monthly data
+              — Yearly inflation and current account balance, with RBI press releases for the latest year
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -105,7 +105,7 @@ const SECTIONS = [
       <>
         <p>
           CPI inflation is the financial-year average of the all-India Consumer Price Index (Combined), from
-          the RBI, starting in 2012-13. Earlier years are World Bank calendar-year averages. From January
+          the RBI, starting in 2012-13. Earlier years are the CPI for Industrial Workers, also from the RBI, so the two are not one continuous measure. From January
           2026 the index uses a new 2024 base. Two series are shown:
         </p>
         <ul className="mt-4 space-y-3">

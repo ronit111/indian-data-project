@@ -83,19 +83,19 @@
       "series": [
         {
           "year": "2000-01",
-          "value": 4.0
+          "value": 3.8
         },
         {
           "year": "2001-02",
-          "value": 3.8
-        },
-        {
-          "year": "2002-03",
           "value": 4.3
         },
         {
+          "year": "2002-03",
+          "value": 4.0
+        },
+        {
           "year": "2003-04",
-          "value": 3.8
+          "value": 3.9
         },
         {
           "year": "2004-05",
@@ -103,31 +103,31 @@
         },
         {
           "year": "2005-06",
-          "value": 4.2
+          "value": 4.4
         },
         {
           "year": "2006-07",
-          "value": 5.8
+          "value": 6.7
         },
         {
           "year": "2007-08",
-          "value": 6.4
+          "value": 6.2
         },
         {
           "year": "2008-09",
-          "value": 8.3
+          "value": 9.1
         },
         {
           "year": "2009-10",
-          "value": 10.9
+          "value": 12.4
         },
         {
           "year": "2010-11",
-          "value": 12.0
+          "value": 10.4
         },
         {
           "year": "2011-12",
-          "value": 8.9
+          "value": 8.4
         },
         {
           "year": "2012-13",
@@ -186,7 +186,7 @@
           "value": 2.1
         }
       ],
-      "source": "Reserve Bank of India (Handbook of Statistics, Table 236; Annual Report 2025-26) from 2012-13; World Bank before that + IMF CPI (db.nomics.world) + MOSPI eSankhyiki CPI API (api.mospi.gov.in)"
+      "source": "Reserve Bank of India (Handbook of Statistics, Table 236; Annual Report 2025-26): all-India CPI from 2012-13, CPI for Industrial Workers before that + MOSPI eSankhyiki CPI API (api.mospi.gov.in)"
     },
     {
       "id": "fiscal-deficit",

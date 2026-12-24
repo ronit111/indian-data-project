@@ -93,8 +93,10 @@ const SECTIONS = [
         >
           <p className="text-sm font-medium mb-1" style={{ color: 'var(--gold)' }}>Note</p>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            The calculator does not account for HRA, 80C, 80D, or other specific deductions
-            under the Old Regime. It uses gross income and standard deduction only.
+            Under the Old Regime the calculator takes the standard deduction plus what you enter for 80C,
+            80D, NPS, home loan interest, HRA and savings interest (80TTA). Other deductions are not covered.
+            The Income Tax Act, 2025 renumbers these sections from April 2026; the familiar old numbers are used here.
+            It is an estimate, not tax advice.
           </p>
         </div>
       </>

@@ -1,7 +1,7 @@
 {
   "domain": "economy",
   "year": "2025-26",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "spec": 1,
   "figures": {
     "summary.realGDPGrowth": {
@@ -14,11 +14,11 @@
           "name": "MOSPI eSankhyiki API (National Accounts)",
           "publisher": "Ministry of Statistics and Programme Implementation",
           "url": "https://api.mospi.gov.in/",
-          "retrieved": "2026-12-24"
+          "retrieved": "2026-12-25"
         },
         {
           "kind": "document",
-          "name": "National Accounts Statistics 2026 (press note of 31 August 2026)",
+          "name": "National Accounts Statistics 2026 (PIB explainer, 1 September 2026)",
           "publisher": "National Statistical Office, MoSPI",
           "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9759_20260901_14422101.pdf"
         },
@@ -55,14 +55,14 @@
           "name": "MOSPI eSankhyiki API (National Accounts)",
           "publisher": "Ministry of Statistics and Programme Implementation",
           "url": "https://api.mospi.gov.in/",
-          "retrieved": "2026-12-24"
+          "retrieved": "2026-12-25"
         },
         {
           "kind": "api",
           "name": "World Bank Development Indicators API",
           "publisher": "World Bank",
           "url": "https://api.worldbank.org/",
-          "retrieved": "2026-12-24"
+          "retrieved": "2026-12-25"
         },
         {
           "kind": "derivation",
@@ -91,7 +91,7 @@
           "kind": "curation",
           "name": "Curated from the official figure",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "kind": "check",

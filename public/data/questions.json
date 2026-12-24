@@ -131,7 +131,7 @@
     "id": "economy-india-vs-china",
     "domain": "economy",
     "question": "Is India's economy doing better than China's?",
-    "answer": "India's 7.2% growth in 2024-25 is among the fastest for large economies globally.",
+    "answer": "India's 7.8% growth in 2025-26 is among the fastest for large economies globally.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -139,7 +139,7 @@
     "id": "economy-cad",
     "domain": "economy",
     "question": "What is current account deficit?",
-    "answer": "India imports more than it exports — the gap (CAD) is -0.6% of GDP currently.",
+    "answer": "It means India pays the world more than it earns from it, counting goods, services and money sent home. In 2025-26 the deficit was 0.6% of GDP.",
     "sectionId": "external",
     "route": "/economy#external"
   },
@@ -195,7 +195,7 @@
     "id": "economy-survey-future",
     "domain": "economy",
     "question": "What does the Economic Survey say about India's future?",
-    "answer": "In January 2026 it put 2025-26 growth at 7.4%. MoSPI now puts it at 7.8%, on a newer base year.",
+    "answer": "In January 2026 it put 2025-26 growth at 7.4%. MoSPI now puts it at 7.8%, on a newer base year. For 2026-27 the Survey projected 6.8% to 7.2%.",
     "sectionId": "growth",
     "route": "/economy#growth"
   },
@@ -203,7 +203,7 @@
     "id": "economy-govt-debt",
     "domain": "economy",
     "question": "How much does the government owe in total?",
-    "answer": "Central government debt and the fiscal deficit path are tracked in fiscal data.",
+    "answer": "The central government's debt is estimated at 55.6% of GDP for 2026-27, down from 56.1% in 2025-26 (Budget 2026-27).",
     "sectionId": "fiscal",
     "route": "/economy#fiscal"
   },
@@ -275,7 +275,7 @@
     "id": "rbi-bank-lending",
     "domain": "rbi",
     "question": "Are banks lending enough to businesses?",
-    "answer": "Credit growth data shows how much banks are lending to different sectors.",
+    "answer": "See bank lending to the private sector as a share of GDP, and the rates banks charge.",
     "sectionId": "credit",
     "route": "/rbi#credit"
   },
@@ -491,7 +491,7 @@
     "id": "census-peak-population",
     "domain": "census",
     "question": "When will India's population stop growing?",
-    "answer": "Projections suggest India's population will peak around 2060-2065.",
+    "answer": "Projections suggest India's population will peak in the early 2060s (UN, 2024).",
     "sectionId": "population",
     "route": "/census#population"
   },
@@ -643,7 +643,7 @@
     "id": "employment-women",
     "domain": "employment",
     "question": "Why don't more Indian women work?",
-    "answer": "Female LFPR is among the world's lowest — social norms and safety are major barriers.",
+    "answer": "40.0% of women are in the workforce, against 79.1% of men — social norms and safety are major barriers.",
     "sectionId": "gender-gap",
     "route": "/employment#gender-gap"
   },
@@ -1187,7 +1187,7 @@
     "id": "budget-income-tax-slabs",
     "domain": "budget",
     "question": "How much tax do I pay on my salary?",
-    "answer": "Under the new tax regime, income up to ₹12 lakh is effectively tax-free. Above that, rates range from 5% to 30% in slabs.",
+    "answer": "Under the new tax regime, income up to ₹12 lakh is effectively tax-free. Above that, tax is counted from ₹4 lakh up, in slabs from 5% to 30%, with some relief just over ₹12 lakh.",
     "sectionId": "calculator",
     "route": "/budget/calculator"
   },

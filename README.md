@@ -32,7 +32,7 @@ Each domain has a scrollytelling narrative, interactive explorer, methodology pa
 
 - **11 cross-domain topics** weaving data across multiple domains into thematic narratives (`/topics`)
 - **3 personalization calculators** — tax breakdown, EMI impact, cost-of-living deflator
-- **State report card** — your state ranked across 28 metrics from 12 domains (`/states/your-state`)
+- **State report card** — your state ranked across 27 metrics from 12 domains (`/states/your-state`)
 - **161 citizen questions** searchable via Cmd+K ("Why are prices rising?", "How safe is my city?")
 - **80 open JSON endpoints** — no API key, no rate limit, CORS enabled (`/open-data`)
 - **Journalist toolkit** — chart gallery, story kits, embed builder (`/for-journalists`)

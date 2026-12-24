@@ -216,7 +216,7 @@ const ROUTES = [
   // ── Employment ──────────────────────────────────────────────────
   {
     path: '/employment',
-    title: 'Employment — 57 Crore Workers | Indian Data Project',
+    title: 'Employment — 62 Crore Workers | Indian Data Project',
     description: "Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 62-crore workforce — visualized from PLFS and World Bank data.",
     image: '/og-employment.png',
   },
@@ -269,13 +269,13 @@ const ROUTES = [
   {
     path: '/environment',
     title: 'Environment — 54 \u03BCg/m\u00B3 PM2.5 | Indian Data Project',
-    description: "India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, CPCB, FSI, CEA, and CGWB data.",
+    description: "India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, FSI, CEA, and CGWB data.",
     image: '/og-environment.png',
   },
   {
     path: '/environment/explore',
     title: 'Explore Environment Data — Indian Data Project',
-    description: 'Browse and compare state-wise air quality, forest cover, and water stress indicators across all Indian states.',
+    description: 'Browse and compare forest cover and water stress indicators across all Indian states.',
     image: '/og-environment.png',
   },
   {
@@ -395,7 +395,7 @@ const ROUTES = [
   {
     path: '/topics/youth-jobs',
     title: 'Youth & Jobs — Indian Data Project',
-    description: "India's demographic dividend is a ticking clock — 65% of the population is under 35. Are there enough jobs?",
+    description: "India's demographic dividend is a ticking clock — about 58% of the population is under 35. Are there enough jobs?",
     image: '/og-topics.png',
   },
   {

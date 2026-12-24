@@ -28,7 +28,7 @@ export function EconomyOpening({ summary, growth }: { summary: EconomySummary; g
       domain="economy" title="Economic Survey 2025-26" year={summary.year}
       figure={`${summary.realGDPGrowth}%`} figureKey="summary.realGDPGrowth"
       caption={`real GDP growth${own ? ` in ${own.year}` : ''}`}
-      lede="India's GDP crossed ₹300 lakh crore. Your salary didn't notice."
+      lede="India's GDP is about ₹345 lakh crore. Your salary didn't notice."
       facts={[`₹${formatIndianNumber(summary.perCapitaGDP)} per capita GDP`]}
     >
       <Columns

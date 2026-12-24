@@ -86,7 +86,6 @@ def run_rbi_pipeline():
             "domestic_credit_pct_gdp",
             "private_credit_pct_gdp",
             "exchange_rate",
-            "inflation_cpi",
             "lending_rate",
             "deposit_rate",
             "bank_branches",
@@ -216,7 +215,7 @@ def _build_summary(
     if World Bank data is unavailable for a given indicator.
     """
     # Latest full-year CPI average (RBI); the current month is published beside it
-    cpi_year = cpi_series(wb_data.get("inflation_cpi", []))[-1]
+    cpi_year = cpi_series()[-1]
 
     # Latest end-March reserves, the same series the forex chart shows
     reserves_latest = forex_data["reservesUSD"]["series"][-1]["value"]
@@ -282,7 +281,7 @@ def _build_indicators(
         "unit": "%",
         "series": [
             {"year": r["year"], "value": r["headline"]}
-            for r in cpi_series(wb_data.get("inflation_cpi", []))
+            for r in cpi_series()
         ],
         "source": CPI_SOURCE,
     })

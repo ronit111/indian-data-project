@@ -52,7 +52,7 @@ export const inflationCost: TopicDef = {
       return e ? `${e.cpiInflation}%` : '—';
     },
     label: 'CPI inflation, 2025-26 average',
-    context: 'The RBI targets 4% ± 2%. Above 6% triggers policy action.',
+    context: 'The RBI targets 4% ± 2%. Above 6% for three quarters in a row, it must explain itself to the government.',
   },
 
   takeaways: [
@@ -106,7 +106,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 1,
       title: 'The Price Trajectory',
       annotation:
-        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. By November 2026 it was back up to 6.17% (provisional). Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
+        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. By November 2026 it was back up to 6.17% (provisional). Food inflation is the most volatile part.',
       domains: ['economy'],
       sources: ['MOSPI (CPI)', 'World Bank'],
       charts: [
@@ -154,7 +154,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 2,
       title: 'The RBI Response',
       annotation:
-        'When inflation crossed 6%, the RBI hiked the repo rate by 250 basis points in just 10 months. It cut rates through 2025 as prices cooled, then raised them twice in late 2026, to 6%. Each change moves EMIs for millions of borrowers.',
+        'When inflation crossed 6%, the RBI hiked the repo rate by 250 basis points in about nine months. It cut rates through 2025 as prices cooled, then raised them twice in late 2026, to 6%. Each change moves EMIs for millions of borrowers.',
       domains: ['rbi'],
       sources: ['RBI MPC Statements'],
       charts: [

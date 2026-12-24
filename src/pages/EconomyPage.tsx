@@ -72,7 +72,7 @@ export default function EconomyPage() {
 
       {/* 01 Growth — the GDP headline vs your headline */}
       <NarrativeBridge
-        text="India's GDP crossed ₹300 lakh crore. Your salary didn't notice. 7% growth is real — but per-capita income grows slower because population grows too, and gains concentrate in specific sectors and geographies."
+        text="India's GDP is about ₹345 lakh crore. Your salary didn't notice. 7% growth is real — but per-capita income grows slower because population grows too, and gains concentrate in specific sectors and geographies."
       />
 
       <GrowthSection gdp={gdpGrowth} />
