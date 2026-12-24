@@ -85,7 +85,7 @@ export function DotStrip({
       <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `One dot per place: ${valueLabel}`}>
         <line x1={0} x2={width} y1={axisY} y2={axisY} stroke="var(--chart-grid)" />
         {shown.map((i) => (
-          <text key={ticks[i]} x={x(ticks[i])} y={axisY + 19} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{formatValue(ticks[i])}</text>
+          <text key={ticks[i]} x={Math.max(18, Math.min(width - 18, x(ticks[i])))} y={axisY + 19} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{formatValue(ticks[i])}</text>
         ))}
         {referenceLine && (
           <g>

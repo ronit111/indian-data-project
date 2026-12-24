@@ -59,7 +59,7 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's primary Gross Enrollment Ratio (GER) stands at ~91% under the tightened post-2022 methodology — and it exceeded 100% under the old one. Either way, access is near-universal. Getting nearly every child into a classroom in a country this large and this poor is a genuine civilizational achievement. The revolution is real: secondary enrollment climbed {change(data.secondaryTimeSeries)}, tertiary enrollment {change(data.tertiaryTimeSeries)}. Let the triumph land before asking what happens next.
+          India's primary Gross Enrollment Ratio (GER) stands at ~91% under the tightened post-2022 methodology — and it exceeded 100% under the old one. Either way, access is near-universal. Getting nearly every child into a classroom in a country this large and this poor is a genuine civilizational achievement. The revolution is real: secondary enrollment climbed {change(data.secondaryTimeSeries)}, tertiary enrollment {change(data.tertiaryTimeSeries)}.
         </p>
         </div>
         <div className="story-body">

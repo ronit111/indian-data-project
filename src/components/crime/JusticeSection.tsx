@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -49,7 +50,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
               isVisible={isVisible}
               unit=""
               ariaLabel="Justice pipeline: from investigation to conviction"
-              formatValue={(v) => `${(v / 100000).toFixed(1)}L`}
+              formatValue={formatCount}
             />
           </ChartActionsWrapper>
           <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
