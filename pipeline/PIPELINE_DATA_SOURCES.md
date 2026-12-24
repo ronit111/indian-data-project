@@ -47,6 +47,12 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | `_CURATED_MOSPI_FALLBACK` | `pipeline/src/economy/transform/inflation.py` | MOSPI eSankhyiki API (verified 2026-03-01) | FY 2019-20 to 2024-25 | Only if MOSPI API goes down; replaced by live API data when available |
 | Fiscal deficit series | `pipeline/src/economy/transform/fiscal.py` | Union Budget + CGA reports | 7-year series | Annual: Union Budget (Feb 1) |
 
+### Crime Domain
+
+| Constant | File | Source | Data Vintage | Update Trigger |
+|----------|------|--------|-------------|----------------|
+| `I4C_CONTEXT` | `pipeline/src/crime/sources/curated.py` | [Home Ministry reply, Lok Sabha question 251, 21 July 2026](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU251_hTDkTd.pdf) | 2021 to 2025 | When a later reply gives complaints and FIRs for one period |
+
 ### RBI Domain
 
 | Constant | File | Source | Data Vintage | Update Trigger |
@@ -54,6 +60,8 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | `REPO_RATE_DECISIONS` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI MPC Statements (rbi.org.in) | Changes of rate or stance, Jan 2014 to Dec 2026 (holds omitted) | Bi-monthly: after each MPC meeting (~6x/year) |
 | `LAST_MEETING_REVIEWED`, `MPC_MEETING_SCHEDULE` | `pipeline/src/rbi/transform/monetary_policy.py` | [RBI meeting schedule 2026-27](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422) | Checked to Dec 4, 2026; dates to Feb 5, 2027 | After every MPC meeting, holds included. The freshness monitor fails until it is done |
 | `M3_GROWTH` | `pipeline/src/common/rbi_money.py` | RBI Handbook Table 231; 2025-26 from the [Monetary Policy Report, April 2026](https://rbi.org.in/scripts/PublicationsView.aspx?Id=23800) | To 15 March 2026 | Annual |
+| `CPI_LATEST_MONTH` | `pipeline/src/common/rbi_cpi.py` | [MoSPI CPI press release](https://mospi.gov.in/) | November 2026 (provisional) | Monthly, about the 12th; also the November 2026 text in `questions.json`, `llms.txt`, `index.html`, the RBI and economy glossaries and `topicConfigs/inflation-cost.ts` |
+| `EXCHANGE_FY_AVERAGE` | `pipeline/src/common/rbi_exchange.py` | [RBI Handbook Table 133](https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23958), financial-year average | 2000-01 to 2025-26 | Annual (Handbook, about August) |
 | `CURRENT_RATES` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Current Rates page | As of Dec 4, 2026 | After any MPC rate change |
 | `CRR_HISTORY` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Handbook of Statistics, Table 45 | 12-year series (2014-2026) | After CRR changes (infrequent) |
 
@@ -71,7 +79,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
 | `CENSUS_2011_STATES` | `pipeline/src/census/sources/curated.py` | Census of India 2011, Primary Census Abstract | 2011 | Next Census (TBD) |
-| `NPC_2026_PROJECTIONS` | `pipeline/src/census/sources/curated.py` | National Population Commission projections 2011-2036 | NPC 2020 report | Static (projection model won't change) |
+| `NPC_2026_PROJECTIONS` | `pipeline/src/census/sources/curated.py` | National Commission on Population projections 2011-2036 | NPC 2020 report | Static (projection model won't change) |
 | `NFHS6_STATE_HEALTH` | `pipeline/src/census/sources/curated.py` | NFHS-6 State/UT Factsheets (2023-24; IMR/U5MR retained from NFHS-5) | 2023-24 | NFHS-7 |
 | `SRS_STATE_IMR` | `pipeline/src/census/sources/curated.py` | Sample Registration System Statistical Report 2024 | 2024 | Annual: SRS report (typically 1-2 year lag) |
 | `SRS_NATIONAL_IMR` | `pipeline/src/census/sources/curated.py` | SRS Statistical Report 2024, Statement 46 (p. 143): https://censusindia.gov.in/nada/index.php/catalog/47152 | 2024 | Same report as `SRS_STATE_IMR`; update both together |
@@ -91,7 +99,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | PLFS Quarterly | `pipeline/src/employment/sources/curated.py` | PLFS Quarterly Bulletin, Oct-Dec 2025 | Q3 2025-26 | Quarterly: PLFS bulletin (~3 month lag) |
 | `PLFS_STATE_DATA` | `pipeline/src/employment/sources/curated.py` | PLFS Annual Report 2025 (Tables 15.0/18.0, 15+) | 2025 | Annual: PLFS annual report (typically Aug) |
 | `SECTORAL_EMPLOYMENT` | `pipeline/src/employment/sources/curated.py` | PLFS Annual Report 2025 (KLEMS dropped 2026-06) | 2025 | Annual |
-| `NATIONAL_TOTALS` | `pipeline/src/employment/sources/curated.py` | PLFS Annual + Quarterly | Q3 2025-26 | Quarterly |
+| `NATIONAL_TOTALS` | `pipeline/src/employment/sources/curated.py` | PLFS 2025 annual report and press note (workers: 61.6 crore, January to December 2025) | 2025 | Annual |
 
 ### Healthcare Domain
 
@@ -108,7 +116,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 - **NFHS-5 lesson**: Original AI-assisted curation had 57 wrong values (field misalignment). Now verified against machine-readable reference CSV (github.com/pratapvardhan/NFHS-5, CC-BY-4.0). Always cross-check against machine-readable sources, not just PDFs.
 - **Census literacy**: Use Census 2011 national figure (74.04%) directly. Do not compute weighted average of state literacy using total population (literacy is defined for age 7+, not total population).
 - **World Bank lag**: ~1 year behind national releases. Always supplement with curated government data for the latest year.
-- **CPI three-tier strategy**: IMF baseline (2014-19, static) + MOSPI API (2019+, live) + curated fallback (hardcoded, used only if MOSPI API is down). The pipeline auto-selects the best available source.
+- **CPI three-tier strategy**: IMF baseline (2014-19, static) + MOSPI API (2019+, live) + curated fallback (hardcoded, used only if MOSPI API is down). The pipeline auto-selects the best available source. A year counts only if January to March are present, so 2025-26 has no category figures: the 2012-base index stopped in December 2025.
 
 ---
 
@@ -156,7 +164,7 @@ This checks: state sums ≈ national totals, PTR = students/teachers, percentage
 2. **PLFS methodology**: "Usual Status" (annual, ages 15+) ≠ "Current Weekly Status" (quarterly, urban). Always specify which methodology a number uses.
 3. **NFHS-5 vs SRS**: NFHS-5 IMR (survey-based, 2019-21) ≠ SRS IMR (civil registration, 2024). Both are legitimate but not comparable.
 4. **Forest cover**: ISFR reports "forest cover" (21.76%) and "forest + tree cover" (25.17%) separately. The 25.17% is often miscited as "forest cover."
-5. **Two sources for one idea**: infant mortality (SRS 24, UN estimate 23.3), self-employment (PLFS 56.2%, ILO modelled 74.9%) and primary GER (UDISE+ 90.9, UNESCO about 111) are separate measurements. Label both; never join them in one line.
+5. **Two sources for one idea**: infant mortality (SRS 24, UN estimate 23.3), self-employment (PLFS 56.2%, ILO modelled 74.9%), labour force participation (PLFS 59.3, ILO about 56), the farm share of workers (PLFS 43%, ILO 42%) and primary GER (UDISE+ 90.9, UNESCO about 111) are separate measurements. Label both; never join them in one line.
 6. **World Bank out-of-school count (SE.PRM.UNER)**: population minus enrolment, so it jumps when the enrolment source changes. Not published.
 7. **M3 for 2025-26**: Handbook Table 231 prints 15.3%, but "March" moved from the last reporting Friday to the last day of the month (Table 232, note 1). Do not use it.
 8. **GDP base year**: growth is on the 2022-23 base from 2023-24. Older years are on the 2011-12 base and are kept as a separate line.

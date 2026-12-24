@@ -58,7 +58,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Kerala's literacy rate approaches 94%, rivaling developed nations. Bihar sits near 62%. The gender gap is narrowing — from 26 percentage points in 2001 to about {male && female ? Math.round(male.value - female.value) : ''} now — but it remains the defining divide.
+          Kerala's literacy rate approaches 94%, rivaling developed nations. Bihar sits near 62%. The gender gap is narrowing — from 26 percentage points in 2001 (ages 15 and over, World Bank) to about {male && female ? Math.round(male.value - female.value) : ''} now — but it remains the defining divide.
         </p>
         </div>
         <div className="story-body">

@@ -27,7 +27,7 @@ export const youthJobs: TopicDef = {
   },
 
   takeaways: [
-    { value: (bag) => { const e = empSummary(bag); return e ? `${e.youthUnemployment}%` : '—'; }, label: 'Youth unemployment', sectionId: 'youth-challenge' },
+    { value: (bag) => { const e = empSummary(bag); return e ? `${e.youthUnemployment}%` : '—'; }, label: 'Youth unemployment (PLFS, 15-29)', sectionId: 'youth-challenge' },
     { value: (bag) => { const e = empSummary(bag); return e ? `${e.lfpr}%` : '—'; }, label: 'Overall LFPR', sectionId: 'participation' },
     { value: (bag) => { const e = empSummary(bag); return e ? `${e.selfEmployedPct}%` : '—'; }, label: 'Self-employed', sectionId: 'quality-of-work' },
     { value: (bag) => { const e = empSummary(bag); return e ? `${(e.workforceTotal).toFixed(0)} Cr` : '—'; }, label: 'Total workforce', sectionId: 'participation' },
@@ -40,7 +40,7 @@ export const youthJobs: TopicDef = {
       id: 'youth-challenge',
       sectionNumber: 1,
       title: 'The Youth Challenge',
-      annotation: 'Youth (15-24, WB/ILO) unemployment is now nearly 4x the national average. The more educated you are, the higher your unemployment rate — a painful paradox reflecting the skills-jobs mismatch.',
+      annotation: 'Unemployment among 15 to 24 year olds is nearly 4 times the overall rate on the ILO estimates charted here. In India\'s own survey (PLFS 2025), which counts ages 15 to 29, it is just over 3 times. The more educated you are, the higher your unemployment rate — a painful paradox reflecting the skills-jobs mismatch.',
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [{

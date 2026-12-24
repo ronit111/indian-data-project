@@ -46,7 +46,12 @@ export default function CostOfLivingPage() {
     }
   }, [availableYears, comparisonYear, setComparisonYear]);
 
-  const latestYear = availableYears.length > 0 ? availableYears[availableYears.length - 1] : '2024-25';
+  // End at the last year every category has. The headline runs a year further, but
+  // using it for food would give a number no source publishes.
+  const latestYear = useMemo(() => {
+    const ends = (inflation?.cpiByCategory ?? []).map((c) => c.series[c.series.length - 1]?.period ?? '');
+    return [...ends, availableYears[availableYears.length - 1] ?? '2024-25'].sort()[0];
+  }, [inflation, availableYears]);
 
   const result = useMemo(() => {
     if (!inflation) return null;
@@ -111,10 +116,10 @@ export default function CostOfLivingPage() {
             style={{ color: 'var(--text-secondary)' }}
             variants={fadeUp}
           >
-            Inflation means prices rise over time — the same basket of goods costs more each year. Enter your monthly expenses to see how much more they cost today.
+            Inflation means prices rise over time — the same basket of goods costs more each year. Enter your monthly expenses to see what the same things cost in earlier years.
             {inflation && (
               <span className="block text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-                CPI data: {availableYears[0]} – {latestYear}
+                CPI data: {availableYears[0]} to {latestYear}, the last year with full figures for every category
               </span>
             )}
           </motion.p>
@@ -129,17 +134,17 @@ export default function CostOfLivingPage() {
               <div className="calc-answer">
                 <p aria-live="polite">
                   <label>
-                    The same month in{' '}
+                    The same spending in{' '}
                     <select value={comparisonYear} onChange={(e) => setComparisonYear(e.target.value)} className="field inline-block w-auto" aria-label="Comparison year">
                       {availableYears
-                        .filter((y) => y !== latestYear)
+                        .filter((y) => y < latestYear)
                         .map((y) => (
                           <option key={y} value={y}>{y}</option>
                         ))}
                     </select>
                   </label>
                   <strong>₹{formatIndianNumber(result.adjustedTotal)}</strong>
-                  <span>would have bought what costs you ₹{formatIndianNumber(result.currentTotal)} now</span>
+                  <span>would have bought what cost ₹{formatIndianNumber(result.currentTotal)} in {latestYear}</span>
                 </p>
                 <CostShareCard result={result} fromYear={comparisonYear} toYear={latestYear} />
               </div>
@@ -148,8 +153,8 @@ export default function CostOfLivingPage() {
           )}
         </div>
         <p className="source-attribution">
-          Source: CPI (Combined) from MOSPI via World Bank + IMF CPI by COICOP division (db.nomics.world).
-          Categories use division-specific CPI where available; falls back to headline CPI otherwise.
+          Source: CPI by category from IMF (to 2018-19) and MoSPI (from 2019-20); overall CPI from RBI.
+          Where a category has no figure, the overall rate is used.
         </p>
       </div>
     </motion.div>

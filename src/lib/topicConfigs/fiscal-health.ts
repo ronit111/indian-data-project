@@ -69,7 +69,7 @@ export const fiscalHealth: TopicDef = {
         const e = economySummary(bag);
         return e ? `${e.realGDPGrowth}%` : '—';
       },
-      label: 'Real GDP growth',
+      label: 'Real GDP growth, 2024-25',
       sectionId: 'growth-engine',
     },
     {
@@ -94,7 +94,7 @@ export const fiscalHealth: TopicDef = {
         const e = economySummary(bag);
         return e ? `${e.cpiInflation}%` : '—';
       },
-      label: 'CPI inflation',
+      label: 'CPI inflation, 2025-26 average',
       sectionId: 'monetary-lever',
     },
   ],

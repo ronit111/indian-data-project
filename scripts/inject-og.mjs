@@ -217,7 +217,7 @@ const ROUTES = [
   {
     path: '/employment',
     title: 'Employment — 57 Crore Workers | Indian Data Project',
-    description: "Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 57-crore workforce — visualized from PLFS and World Bank data.",
+    description: "Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 62-crore workforce — visualized from PLFS and World Bank data.",
     image: '/og-employment.png',
   },
   {

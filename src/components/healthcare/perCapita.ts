@@ -2,12 +2,12 @@ import type { HealthSpendingData, ForexData } from '../../lib/data/schema.ts';
 
 /**
  * Per-capita health spending in rupees: World Bank USD converted at that year's INR/USD rate.
- * Forex uses fiscal years ("2014-15"), spending uses calendar years ("2014"), so a fiscal
- * pair maps to its starting year. One definition for every place the page quotes it.
+ * Spending is by calendar year, so this uses the calendar-year rate, not the financial-year
+ * one the RBI page charts. One definition for every place the page quotes it.
  */
 export function healthPerCapitaINR(data: HealthSpendingData, forex?: ForexData | null) {
   if (!forex) return null;
-  const rates = new Map(forex.exchangeRate.series.map((pt) => [pt.year.split('-')[0], pt.value]));
+  const rates = new Map(forex.exchangeRateCalendar.series.map((pt) => [pt.year, pt.value]));
   const series = data.healthExpPerCapitaTimeSeries.flatMap((pt) => {
     const rate = rates.get(pt.year);
     return rate ? [{ year: pt.year, value: Math.round(pt.value * rate) }] : [];

@@ -8,6 +8,14 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+# 31 states in this file: 156.1 crore. Technical Group projection for all
+# India in 2022: 137.4 crore.
+POPULATION_NOTE = (
+    "Not a count of people. This is GSDP divided by per-person NSDP, and NSDP is the smaller "
+    "of the two, so it runs about 14% above the official projections. It is used only as a "
+    "weight for the all-state average."
+)
+
 
 def build_gsdp(
     curated_data: list[dict],
@@ -26,7 +34,7 @@ def build_gsdp(
     """
     if not curated_data:
         logger.warning("  gsdp.json: no state data available")
-        return {"year": data_year, "baseYear": base_year, "states": [], "source": "RBI Handbook of Statistics on Indian States"}
+        return {"year": data_year, "baseYear": base_year, "states": [], "populationNote": POPULATION_NOTE, "source": "RBI Handbook of Statistics on Indian States"}
     states = sorted(curated_data, key=lambda s: s["gsdp"], reverse=True)
     logger.info(f"  gsdp.json: {len(states)} states, top = {states[0]['name']}")
 
@@ -34,6 +42,7 @@ def build_gsdp(
         "year": data_year,
         "baseYear": base_year,
         "states": states,
+        "populationNote": POPULATION_NOTE,
         "source": "RBI Handbook of Statistics on Indian States",
     }
 

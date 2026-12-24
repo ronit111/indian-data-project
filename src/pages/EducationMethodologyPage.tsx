@@ -153,13 +153,13 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2022</td><td className="py-2">% of GDP</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2022</td><td className="py-2">% of govt spending</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% GDP)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of GDP</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Education Expenditure (% Govt)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2023</td><td className="py-2">% of govt spending</td></tr>
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
-          The NEP 2020 (National Education Policy) sets a target of 6% of GDP for education spending. India currently spends approximately 4.1%, placing it close to the global average of about 4% but still below OECD averages of 5-6%. The spending series includes both central and state government expenditure on education.
+          The NEP 2020 (National Education Policy) sets a target of 6% of GDP for education spending. India currently spends approximately 4.2% (2023), placing it close to the global average of about 4% but still below OECD averages of 5-6%. The spending series includes both central and state government expenditure on education.
         </p>
       </>
     ),

@@ -42,8 +42,8 @@ export default function EmploymentPage() {
       exit={{ opacity: 0 }}
     >
       <SEOHead
-        title="Employment — 57 Crore Workers | Indian Data Project"
-        description="Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 57-crore workforce — visualized from PLFS and World Bank data."
+        title="Employment — 62 Crore Workers | Indian Data Project"
+        description="Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 62-crore workforce — visualized from PLFS and World Bank data."
         path="/employment"
         image="/og-employment.png"
       />
@@ -55,12 +55,12 @@ export default function EmploymentPage() {
           { value: `${summary.selfEmployedPct}%`, label: 'Self-employed — most are subsistence, not enterprise', sectionId: 'informality' },
           { value: `${summary.youthUnemployment}%`, label: 'Youth unemployment — over 3× the national rate', sectionId: 'youth' },
           { value: `${summary.femaleLfpr}%`, label: 'Female LFPR — still below the global average', sectionId: 'gender-gap' },
-          { value: `${summary.workforceTotal} Cr`, label: 'Workers — but most survive rather than thrive', sectionId: 'participation' },
+          { value: `${summary.workforceTotal} Cr`, label: 'Workers in 2025 — but most survive rather than thrive', sectionId: 'participation' },
         ]}
       />}
 
       <NarrativeBridge
-        text="57 crore Indians work. The economy grows at 7% a year. Unemployment is only 3-4%. Sounds like a success story — until you ask what kind of work those 57 crore people actually do."
+        text="About 62 crore Indians work. The economy grows at 7% a year. Unemployment is only 3-4%. Sounds like a success story — until you ask what kind of work those 62 crore people actually do."
       />
 
       {participation && <ParticipationSection data={participation} />}
@@ -72,7 +72,7 @@ export default function EmploymentPage() {
       {sectoral && <StructuralShiftSection data={sectoral} />}
 
       <NarrativeBridge
-        text="The young bear the heaviest cost. India adds over 1 crore people to the workforce each year. The economy does not create enough quality jobs to absorb them. Youth unemployment runs at over 3 times the overall rate. The demographic dividend becomes a demographic disaster without work."
+        text="The young bear the heaviest cost. India adds over 1 crore people to the workforce each year. The economy does not create enough quality jobs to absorb them. Youth unemployment (ages 15 to 29, PLFS) runs at over 3 times the overall rate. The demographic dividend becomes a demographic disaster without work."
       />
 
       {unemployment && <YouthUnemploymentSection data={unemployment} />}

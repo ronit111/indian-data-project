@@ -30,13 +30,13 @@ export const agricultureFood: TopicDef = {
   },
 
   takeaways: [
-    { value: '~42%', label: 'Workforce in agriculture', sectionId: 'agri-paradox' },
+    { value: '~42%', label: 'Workforce in agriculture (ILO, 2025)', sectionId: 'agri-paradox' },
     { value: '~17%', label: 'Agriculture share of GDP', sectionId: 'agri-paradox' },
-    { value: (bag) => { const e = ecoSummary(bag); return e ? `${e.cpiInflation}%` : '—'; }, label: 'CPI inflation (food-driven)', sectionId: 'food-prices' },
+    { value: (bag) => { const e = ecoSummary(bag); return e ? `${e.cpiInflation}%` : '—'; }, label: 'CPI inflation, 2025-26 average', sectionId: 'food-prices' },
     { value: (bag) => { const e = envSummary(bag); return e ? `${e.forestPct}%` : '—'; }, label: 'Forest cover', sectionId: 'sustainability' },
   ],
 
-  narrativeBridge: 'Agriculture is India\'s employment backbone but its productivity laggard. The sector supports ~42% of the workforce but contributes just 17% of GDP — a productivity gap that keeps rural incomes low. Meanwhile, food prices drive inflation spikes, and water stress threatens future harvests.',
+  narrativeBridge: 'Agriculture is India\'s employment backbone but its productivity laggard. The sector supports ~42% of the workforce (ILO estimate, 2025; 43% in India\'s own PLFS survey) but contributes just 17% of GDP — a productivity gap that keeps rural incomes low. Meanwhile, food prices drive inflation spikes, and water stress threatens future harvests.',
 
   sections: [
     {
@@ -75,8 +75,8 @@ export const agricultureFood: TopicDef = {
           const b = budgetSummary(bag);
           if (!e && !b) return null;
           return [
-            { label: 'CPI Inflation', value: e ? `${e.cpiInflation}%` : '—', accent: 'var(--gold)' },
-            { label: 'GDP Growth', value: e ? `${e.realGDPGrowth}%` : '—', accent: 'var(--cyan)' },
+            { label: 'CPI Inflation, 2025-26', value: e ? `${e.cpiInflation}%` : '—', accent: 'var(--gold)' },
+            { label: 'GDP Growth, 2024-25', value: e ? `${e.realGDPGrowth}%` : '—', accent: 'var(--cyan)' },
             { label: 'Fiscal Deficit', value: b ? `${b.fiscalDeficitPercentGDP}%` : '—', accent: 'var(--saffron)' },
           ];
         },

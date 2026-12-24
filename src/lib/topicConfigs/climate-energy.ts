@@ -57,7 +57,7 @@ export const climateEnergy: TopicDef = {
       id: 'carbon-footprint',
       sectionNumber: 2,
       title: 'Carbon Footprint',
-      annotation: 'India\'s per capita emissions (~1.9 tonnes) are a fraction of the US (14t) or China (8t). But total emissions are rising with industrialization — making the per capita argument harder to sustain over time.',
+      annotation: 'India\'s per capita CO₂ emissions (~2.2 tonnes) are a fraction of the US (13.6) or China (9.3), as of 2024 (World Bank). But total emissions are rising with industrialization — making the per capita argument harder to sustain over time.',
       domains: ['environment', 'economy'],
       sources: ['World Bank', 'Climate Watch'],
       charts: [{

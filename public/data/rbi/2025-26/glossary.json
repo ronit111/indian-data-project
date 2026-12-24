@@ -72,7 +72,7 @@
       "term": "Inflation Targeting",
       "simple": "The RBI's legal mandate to keep CPI inflation at 4%, with a tolerance band of 2-6%.",
       "detail": "Since 2016, the RBI is legally required to target 4% CPI inflation (±2%). If inflation stays above 6% or below 2% for three consecutive quarters, the RBI must explain why to the government. This framework replaced the earlier ad hoc approach and gives markets a clear anchor for expectations. The 4% target reflects a balance between price stability and growth.",
-      "inContext": "CPI inflation was 2.1% (2025-26)",
+      "inContext": "CPI inflation averaged 2.1% in 2025-26 and was 6.17% in November 2026 (provisional)",
       "relatedTerms": [
         "mpc",
         "cpi-inflation"
@@ -83,7 +83,7 @@
       "term": "CPI Inflation",
       "simple": "The rate at which consumer prices are rising — what the RBI watches most closely.",
       "detail": "Consumer Price Index inflation measures the year-on-year change in prices of a household basket (food, fuel, housing, clothing, etc.). The RBI targets CPI because it directly reflects what citizens experience. Food inflation (which has a 36.75% weight in India's CPI on the 2024 base) is the most volatile component and often drives headline numbers.",
-      "inContext": "2.1% (2025-26 average)",
+      "inContext": "2.1% (2025-26 average); 6.17% (November 2026, provisional)",
       "relatedTerms": [
         "inflation-targeting"
       ]
@@ -104,7 +104,7 @@
       "term": "Forex Reserves",
       "simple": "India's war chest of foreign currencies and gold, held by the RBI.",
       "detail": "Foreign exchange reserves include foreign currency assets (mainly US dollars, euros, pounds), gold, SDRs (IMF's special drawing rights), and India's reserve position at the IMF. The RBI uses these reserves to stabilize the rupee during volatile periods. Larger reserves provide a bigger buffer against external shocks like oil price spikes or capital flight.",
-      "inContext": "$643 billion (FY2024-25, RBI Handbook / World Bank)",
+      "inContext": "$691 billion (end of March 2026, RBI)",
       "relatedTerms": [
         "exchange-rate"
       ]

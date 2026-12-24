@@ -39,8 +39,8 @@ const SECTIONS = [
               >
                 World Bank Open Data API
               </a>{' '}
-              — Historical time series for money supply, credit, forex reserves, exchange rate,
-              inflation, and interest rates (no authentication required, JSON format)
+              — Historical time series for money supply, credit, forex reserves and
+              interest rates, and inflation up to 2011-12 (no authentication required, JSON format)
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -125,8 +125,8 @@ const SECTIONS = [
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Broad Money (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FM.LBL.BMNY.GD.ZS</td><td className="py-2">% of GDP</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Private Credit (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FD.AST.PRVT.GD.ZS</td><td className="py-2">% of GDP</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Forex Reserves</td><td className="py-2 pr-4 text-xs">RBI, not World Bank</td><td className="py-2">US$ billion</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Exchange Rate</td><td className="py-2 pr-4 font-mono text-xs">PA.NUS.FCRF</td><td className="py-2">INR per USD</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 font-mono text-xs">FP.CPI.TOTL.ZG</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Exchange Rate</td><td className="py-2 pr-4 text-xs">RBI Handbook, Table 133, average for the financial year</td><td className="py-2">INR per USD</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 text-xs">RBI Handbook, Table 236, from 2012-13; World Bank FP.CPI.TOTL.ZG before that; latest month from MoSPI</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Lending Interest Rate</td><td className="py-2 pr-4 font-mono text-xs">FR.INR.LEND</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -140,7 +140,7 @@ const SECTIONS = [
       <p>
         India's fiscal year runs April to March. All year labels use the "2024-25" format denoting
         April 2024 to March 2025. When converting from calendar year sources (World Bank), CY 2024
-        maps to FY 2024-25. Repo rate decisions are shown by their exact date; when plotted on a
+        maps to FY 2024-25. The exchange rate needs no conversion: it is RBI's own April to March average. Repo rate decisions are shown by their exact date; when plotted on a
         fiscal year axis, they are grouped by the fiscal year they fall within.
       </p>
     ),

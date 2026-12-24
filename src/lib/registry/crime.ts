@@ -99,8 +99,8 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'cybercrime',
-  title: 'Cybercrime — NCRB FIRs & I4C Complaints',
-  source: 'NCRB + I4C',
+  title: 'Cybercrime FIRs, NCRB',
+  source: 'NCRB, Crime in India',
   accentColor: ACCENT,
   dataFiles: [`${base}/cybercrime.json`],
   chartType: 'line',
@@ -118,7 +118,7 @@ registerChart({
     return {
       label: 'Cybercrime FIRs',
       value: formatCount(latest.cases),
-      context: `I4C portal received ${formatCount(d.i4cComplaints)} complaints. Under 4% become FIRs.`,
+      context: `Registered in ${latest.year}. Of financial fraud complaints to the national portal in ${d.i4cPeriod}, ${((d.i4cFirs / d.i4cComplaints) * 100).toFixed(0)}% became FIRs.`,
     };
   },
 });

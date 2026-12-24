@@ -141,7 +141,7 @@ _CURATED_MOSPI_FALLBACK: dict[str, list[dict]] = {
         {"period": "2024-25", "value": 7.1},
     ],
     "04": [
-        {"period": "2019-20", "value": 4.2},
+        {"period": "2019-20", "value": 4.5},
         {"period": "2020-21", "value": 3.2},
         {"period": "2021-22", "value": 3.7},
         {"period": "2022-23", "value": 4.3},

@@ -46,8 +46,8 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'economy', title: 'Economic Survey 2025-26',
       about: 'GDP growth, inflation, fiscal health, trade balance, and sectoral analysis from primary sources.',
       figures: [
-        { value: v(economy, (d) => `${d.realGDPGrowth}%`), label: 'GDP growth' },
-        { value: v(economy, (d) => `${d.cpiInflation}%`), label: 'CPI inflation' },
+        { value: v(economy, (d) => `${d.realGDPGrowth}%`), label: 'GDP growth, 2024-25' },
+        { value: v(economy, (d) => `${d.cpiInflation}%`), label: 'CPI inflation, 2025-26' },
         { value: v(economy, (d) => `₹${formatIndianNumber(d.perCapitaGDP)}`), label: 'GDP per person' },
       ],
     },

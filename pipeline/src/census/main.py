@@ -391,8 +391,8 @@ def _build_glossary() -> dict:
                 "id": "urbanization",
                 "term": "Urbanization Rate",
                 "simple": "The percentage of the population living in cities and towns.",
-                "detail": "India is about 35% urban (2024), far below China (65%) or Brazil (87%). But urban India is growing fast: cities added 91 million people between 2001 and 2011. By 2047 (India at 100), projections suggest 50%+ will be urban. Urbanization drives economic growth but also strains infrastructure \u2014 India's cities already face water, housing, and transport challenges.",
-                "inContext": "India: ~35% urban (2024). Goa: 62%. Himachal Pradesh: 10%.",
+                "detail": "India is about 36% urban (2025), far below China (66%) or Brazil (88%). But urban India is growing fast: cities added 91 million people between 2001 and 2011. By 2047 (India at 100), projections suggest 50%+ will be urban. Urbanization drives economic growth but also strains infrastructure \u2014 India's cities already face water, housing, and transport challenges.",
+                "inContext": "India: ~36% urban (World Bank, 2025). Goa: 62%. Himachal Pradesh: 10%.",
                 "relatedTerms": ["population-density", "demographic-dividend"],
             },
             {
