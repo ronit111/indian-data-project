@@ -105,7 +105,7 @@ export default function EconomyExplorePage() {
           style={{ color: 'var(--text-secondary)' }}
           variants={fadeUp}
         >
-          Select a category and indicator to see its full time series. All data from the Economic Survey 2025-26 and World Bank.
+          Select a category and indicator to see its full time series. Data from MoSPI, the RBI, the Union Budget and the World Bank; each chart names its source.
         </motion.p>
 
         {/* Category tabs */}
