@@ -34,7 +34,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {data.funnel.convictionsPer100IpcCases} out of 100. That is the number you should carry with you. For every 100 cases registered under the Indian Penal Code (IPC) in 2023, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
+          For every 100 cases registered under the Indian Penal Code (IPC) in 2023, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
         </p>
         </div>
         <div className="story-body">
@@ -69,6 +69,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
             <HorizontalBarChart
               items={[{ id: 'conviction', label: 'Conviction rate', value: data.funnel.convictionRate, color: 'var(--crimson)' }]}
               target={{ value: 50, label: 'Benchmark 50%', color: 'var(--text-primary)' }}
+              whole
               isVisible={isVisible}
               ariaLabel={`Conviction rate ${data.funnel.convictionRate}% against a benchmark of 50%`}
             />
@@ -78,7 +79,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <div className="fact-row">
           <p><strong>{data.trialDuration.avgYears} yrs</strong><span>Average trial. {data.trialDuration.casesOver10Years}% are pending 10+ years</span></p>
           <p><strong>{data.trialDuration.judgesPerMillion}</strong><span>Judges per million people. Global average: ~50</span></p>
-          <p><strong>{(data.funnel.pendingTrial / 100000).toFixed(1)}L</strong><span>Pending cases. Pendency rate: {data.funnel.pendencyRate}%</span></p>
+          <p><strong>{formatCount(data.funnel.pendingTrial)}</strong><span>Pending cases. Pendency rate: {data.funnel.pendencyRate}%</span></p>
         </div>
 
         <p

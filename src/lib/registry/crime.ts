@@ -37,7 +37,7 @@ registerChart({
     return {
       label: 'Total Crimes 2023',
       value: formatCount(latest.total),
-      context: `Crime rate: ${latest.rate} per lakh population. IPC: ${(latest.ipc / 100000).toFixed(1)}L, SLL: ${(latest.sll / 100000).toFixed(1)}L.`,
+      context: `Crime rate: ${latest.rate} per lakh population. IPC: ${formatCount(latest.ipc)}, SLL: ${formatCount(latest.sll)}.`,
     };
   },
 });
@@ -118,7 +118,7 @@ registerChart({
     return {
       label: 'Cybercrime FIRs',
       value: formatCount(latest.cases),
-      context: `I4C portal received ${(d.i4cComplaints / 100000).toFixed(1)}L complaints. Under 4% become FIRs.`,
+      context: `I4C portal received ${formatCount(d.i4cComplaints)} complaints. Under 4% become FIRs.`,
     };
   },
 });

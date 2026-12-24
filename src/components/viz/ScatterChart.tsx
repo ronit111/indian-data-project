@@ -87,7 +87,7 @@ export function ScatterChart({
             </g>
           ))}
           {xShown.map((i) => (
-            <text key={xTicks[i]} x={x(xTicks[i])} y={innerH + 21} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{xFormat(xTicks[i])}</text>
+            <text key={xTicks[i]} x={Math.min(innerW - 14, x(xTicks[i]))} y={innerH + 21} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{xFormat(xTicks[i])}</text>
           ))}
           <text x={innerW} y={innerH + 44} textAnchor="end" fontSize={TICK} fontFamily={CHART_FONT} fill="var(--text-secondary)">{`${xLabel} →`}</text>
 

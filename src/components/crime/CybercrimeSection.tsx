@@ -21,8 +21,8 @@ function GapVisualization({ complaints, firs }: { complaints: number; firs: numb
       </div>
       <p className="mt-2 text-xl font-bold">Only {share.toFixed(1)}% become FIRs</p>
       <div className="fact-row">
-        <p><strong>{(complaints / 100000).toFixed(1)}L</strong><span>Complaints on the I4C portal, reported online by citizens</span></p>
-        <p><strong>{(firs / 1000).toFixed(1)}K</strong><span>FIRs in NCRB (National Crime Records Bureau) data, formally investigated</span></p>
+        <p><strong>{formatCount(complaints)}</strong><span>Complaints on the I4C portal, reported online by citizens</span></p>
+        <p><strong>{formatCount(firs)}</strong><span>FIRs in NCRB (National Crime Records Bureau) data, formally investigated</span></p>
       </div>
     </div>
   );
