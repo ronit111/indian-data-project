@@ -1,3 +1,4 @@
+import { formatLakhCroreShort } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -57,7 +58,7 @@ export function GSDPSection({ data }: GSDPSectionProps) {
               data={choroData}
               colorScaleType="sequential"
               accentColor="var(--emerald)"
-              formatValue={(v) => `₹${(v / 100000).toFixed(1)}L Cr`}
+              formatValue={formatLakhCroreShort}
               legendLabel="GSDP"
               isVisible={isVisible}
             />
@@ -68,7 +69,7 @@ export function GSDPSection({ data }: GSDPSectionProps) {
               <HorizontalBarChart
                 items={topItems}
                 isVisible={isVisible}
-                formatValue={(v) => `₹${(v / 100000).toFixed(2)}L Cr`}
+                formatValue={formatLakhCroreShort}
                 unit=""
               />
             </div>

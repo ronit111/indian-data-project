@@ -1,16 +1,19 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 
 /**
- * Hook for managing tooltip state in visualizations.
+ * The value shown for whatever the reader points at. A mouse shows it while it is over a mark. A tap
+ * has no "over", so a tapped value stays until the next tap or a scroll.
  */
 export function useTooltip<T = unknown>() {
   const [data, setData] = useState<T | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const scrollingRef = useRef(false);
   const scrollTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const tapped = useRef(false);
 
   const show = useCallback((item: T, e: React.MouseEvent) => {
     if (scrollingRef.current) return;
+    tapped.current = (e.nativeEvent as PointerEvent).pointerType === 'touch';
     setData(item);
     setPosition({ x: e.clientX, y: e.clientY });
   }, []);
@@ -20,9 +23,12 @@ export function useTooltip<T = unknown>() {
     setPosition({ x: e.clientX, y: e.clientY });
   }, []);
 
+  /** The pointer left the mark. After a tap that only means the finger lifted, so the value stays. */
   const hide = useCallback(() => {
-    setData(null);
+    if (!tapped.current) setData(null);
   }, []);
+
+  const clear = useCallback(() => setData(null), []);
 
   // Auto-hide on scroll and prevent re-show while scrolling.
   // SVG hover rects fire onMouseEnter as they pass under the cursor
@@ -36,8 +42,14 @@ export function useTooltip<T = unknown>() {
         scrollingRef.current = false;
       }, 150);
     };
+    // Runs before the tapped mark's own handler, so a tap on another mark still shows that one
+    const tapElsewhere = (e: PointerEvent) => {
+      if (tapped.current && e.pointerType === 'touch') setData(null);
+    };
     window.addEventListener('scroll', dismiss, { passive: true, capture: true });
+    window.addEventListener('pointerdown', tapElsewhere, { capture: true });
     return () => {
+      window.removeEventListener('pointerdown', tapElsewhere, { capture: true });
       window.removeEventListener('scroll', dismiss, { capture: true });
       clearTimeout(scrollTimer.current);
     };
@@ -50,5 +62,6 @@ export function useTooltip<T = unknown>() {
     show,
     move,
     hide,
+    clear,
   };
 }

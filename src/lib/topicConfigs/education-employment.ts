@@ -1,3 +1,4 @@
+import { formatCount } from '../format.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type {
   EducationSummary,
@@ -36,7 +37,7 @@ export const educationEmployment: TopicDef = {
   },
 
   takeaways: [
-    { value: (bag) => { const e = eduSummary(bag); return e ? `${(e.totalStudents / 1e6).toFixed(0)}M` : '—'; }, label: 'Students enrolled', sectionId: 'enrollment-scale' },
+    { value: (bag) => { const e = eduSummary(bag); return e ? formatCount(e.totalStudents) : '—'; }, label: 'Students enrolled', sectionId: 'enrollment-scale' },
     { value: (bag) => { const e = empSummary(bag); return e ? `${e.youthUnemployment}%` : '—'; }, label: 'Youth unemployment', sectionId: 'jobs-gap' },
     { value: (bag) => { const e = eduSummary(bag); return e ? `${e.educationSpendGDP}%` : '—'; }, label: 'Education spend (% GDP)', sectionId: 'investment' },
     { value: (bag) => { const e = empSummary(bag); return e ? `${e.selfEmployedPct}%` : '—'; }, label: 'Self-employed workers', sectionId: 'jobs-gap' },

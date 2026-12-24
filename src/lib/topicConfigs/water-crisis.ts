@@ -1,3 +1,4 @@
+import { formatCount } from '../format.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type { EnvironmentSummary, CensusSummary, WaterData } from '../data/schema.ts';
 
@@ -26,9 +27,9 @@ export const waterCrisis: TopicDef = {
 
   takeaways: [
     { value: '4%', label: 'Share of global freshwater', sectionId: 'water-stress' },
-    { value: (bag) => { const c = censusSummary(bag); return c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—'; }, label: 'Population dependent on it', sectionId: 'water-stress' },
+    { value: (bag) => { const c = censusSummary(bag); return c ? formatCount(c.totalPopulation) : '—'; }, label: 'Population dependent on it', sectionId: 'water-stress' },
     { value: '~80%', label: 'Freshwater used by agriculture', sectionId: 'groundwater-depletion' },
-    { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000}/1K` : '—'; }, label: 'Govt hospital beds per 1,000', sectionId: 'health-link' },
+    { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000} per 1,000` : '—'; }, label: 'Govt hospital beds per 1,000', sectionId: 'health-link' },
   ],
 
   narrativeBridge: 'India\'s water crisis is not just about scarcity — it\'s about distribution, contamination, and governance. Some states are mining groundwater faster than it recharges. Rivers are polluted. Agriculture consumes 80% of freshwater. And climate change is making rainfall more erratic.',
@@ -92,9 +93,9 @@ export const waterCrisis: TopicDef = {
           const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number; outOfPocketPct: number } | undefined;
           if (!c && !e && !h) return null;
           return [
-            { label: 'Population', value: c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—', accent: 'var(--violet)' },
+            { label: 'Population', value: c ? formatCount(c.totalPopulation) : '—', accent: 'var(--violet)' },
             { label: 'Freshwater use', value: '~80% agriculture', accent: 'var(--rose)' },
-            { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} / 1K` : '—', accent: 'var(--rose)' },
+            { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} per 1,000` : '—', accent: 'var(--rose)' },
             { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: 'var(--amber)' },
           ];
         },

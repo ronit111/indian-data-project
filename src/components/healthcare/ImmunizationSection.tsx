@@ -91,6 +91,7 @@ export function ImmunizationSection({ data }: ImmunizationSectionProps) {
             <ChartActionsWrapper registryKey="healthcare/immunization" data={data}>
               <HorizontalBarChart
               items={stateBarItems}
+              whole
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""

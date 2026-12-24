@@ -120,6 +120,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
             <ChartActionsWrapper registryKey="environment/water-stress" data={data}>
               <HorizontalBarChart
                 items={reservoirItems}
+                whole
                 isVisible={isVisible}
                 formatValue={(v) => `${v}%`}
                 unit=""

@@ -1,3 +1,4 @@
+import { formatLakhCroreShort } from '../format.ts';
 import { registerChart } from '../chartRegistry.ts';
 import type { GSDPData, RevenueData, FiscalHealthData } from '../data/schema.ts';
 
@@ -28,7 +29,7 @@ registerChart({
     return {
       label: 'Largest State Economy',
       value: `${top.name}`,
-      context: `GSDP: Rs ${(top.gsdp / 100000).toFixed(1)} lakh crore (FY 2022-23)`,
+      context: `GSDP: ${formatLakhCroreShort(top.gsdp)} (FY 2022-23)`,
     };
   },
 });

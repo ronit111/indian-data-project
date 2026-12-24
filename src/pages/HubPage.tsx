@@ -6,7 +6,7 @@ import {
   loadEmploymentSummary, loadHealthcareSummary, loadEnvironmentSummary, loadElectionsSummary, loadCrimeSummary,
 } from '../lib/dataLoader.ts';
 import { BUDGET_YEAR } from '../lib/budgetYear.ts';
-import { formatIndianNumber } from '../lib/format.ts';
+import { formatIndianNumber, formatCount } from '../lib/format.ts';
 import type {
   BudgetSummary, EconomySummary, RBISummary, StatesSummary, CensusSummary, EducationSummary,
   EmploymentSummary, HealthcareSummary, EnvironmentSummary, ElectionsSummary, CrimeSummary,
@@ -56,7 +56,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       about: 'Repo rate decisions, inflation targeting, money supply, credit growth, and forex reserves.',
       figures: [
         { value: v(rbi, (d) => `${d.repoRate}%`), label: 'repo rate' },
-        { value: v(rbi, (d) => `$${d.forexReservesUSD?.toFixed(0) ?? '—'}B`), label: 'Forex reserves' },
+        { value: v(rbi, (d) => `$${d.forexReservesUSD?.toFixed(0) ?? '—'} billion`), label: 'Forex reserves' },
         { value: v(rbi, (d) => `${d.broadMoneyGrowth ?? '—'}%`), label: 'M3 growth' },
       ],
     },
@@ -73,7 +73,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'census', title: 'Census & Demographics',
       about: 'Population structure, literacy, health outcomes, urbanization, and vital statistics across 36 states and UTs.',
       figures: [
-        { value: v(census, (d) => `${(d.totalPopulation / 1e9).toFixed(2)}B`), label: 'people' },
+        { value: v(census, (d) => formatCount(d.totalPopulation)), label: 'people' },
         { value: v(census, (d) => `${d.literacyRate}%`), label: 'Literacy rate' },
         { value: v(census, (d) => `${d.sexRatio}`), label: 'Sex ratio' },
       ],
@@ -82,7 +82,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'education', title: 'Education',
       about: 'Enrollment triumphs, quality gaps, the dropout cliff, and spending challenges.',
       figures: [
-        { value: v(education, (d) => `${(d.totalStudents / 1e6).toFixed(0)}M`), label: 'students' },
+        { value: v(education, (d) => formatCount(d.totalStudents)), label: 'students' },
         { value: v(education, (d) => `${d.gerPrimary}%`), label: 'GER primary' },
         { value: v(education, (d) => `${d.educationSpendGDP}% GDP`), label: 'Spending' },
       ],
@@ -127,7 +127,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'crime', title: 'Crime & Safety',
       about: 'One crime recorded every 5 seconds. Courts deliver only ~15 same-year convictions per 100 crimes reported.',
       figures: [
-        { value: v(crime, (d) => `${(d.totalCrimes / 100000).toFixed(1)}L`), label: `crimes recorded in ${crime?.dataYear ?? '2023'}` },
+        { value: v(crime, (d) => formatCount(d.totalCrimes)), label: `crimes recorded in ${crime?.dataYear ?? '2023'}` },
         { value: v(crime, (d) => `${d.convictionRatePct}%`), label: 'Conviction rate' },
         { value: v(crime, (d) => `${Math.round(d.roadDeaths / 365)}`), label: 'Road deaths a day' },
       ],

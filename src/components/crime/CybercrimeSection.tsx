@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -65,7 +66,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {lastYear ? `${(lastYear.cases / 1000).toFixed(0)}K` : '—'} cybercrime FIRs in 2023 — {multiplier ?? '—'}x growth in {data.ncrbTrend.length - 1} years.
+          {lastYear ? formatCount(lastYear.cases) : '—'} cybercrime FIRs in 2023 — {multiplier ?? '—'}x growth in {data.ncrbTrend.length - 1} years.
           The Indian Cyber Crime Coordination Centre (I4C) portal received 22.68 lakh complaints — 26 times the number of FIRs registered.
           Online fraud alone accounts for ~69% of registered cases.
         </p>
@@ -81,7 +82,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
             <LineChart
               series={trendSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(0)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>
@@ -111,7 +112,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
             <HorizontalBarChart
               items={typeItems}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(1)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>

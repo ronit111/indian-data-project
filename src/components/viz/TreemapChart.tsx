@@ -23,8 +23,8 @@ const valueOf = (n: TreemapNode): number => (n.children?.length ? n.children.red
 export function TreemapChart({ root, isVisible, ariaLabel }: TreemapChartProps) {
   const [ref, width] = useChartWidth();
   const [path, setPath] = useState<TreemapNode[]>([]);
-  const [hovered, setHovered] = useState<string | null>(null);
   const tooltip = useTooltip<TreemapNode>();
+  const hovered = tooltip.data?.id ?? null;
   const here = path[path.length - 1] ?? root;
   const H = Math.round(Math.min(560, width * 0.52));
 
@@ -35,7 +35,7 @@ export function TreemapChart({ root, isVisible, ariaLabel }: TreemapChartProps) 
 
   const total = valueOf(root) || 1;
   const share = (n: TreemapNode) => formatPercent(n.percentOfTotal ?? (valueOf(n) / total) * 100);
-  const open = (n: TreemapNode) => { if (n.children?.length) { tooltip.hide(); setHovered(null); setPath((p) => [...p, n]); } };
+  const open = (n: TreemapNode) => { if (n.children?.length) { tooltip.clear(); setPath((p) => [...p, n]); } };
   const ranked = [...(here.children ?? [])].sort((a, b) => valueOf(b) - valueOf(a));
 
   return (
@@ -76,9 +76,9 @@ export function TreemapChart({ root, isVisible, ariaLabel }: TreemapChartProps) 
                 aria-label={canOpen ? `${n.name}: ${formatRsCrore(b.value || 0)}. Open` : undefined}
                 onClick={() => open(n)}
                 onKeyDown={(e) => { if (canOpen && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n); } }}
-                onPointerEnter={(e) => { setHovered(n.id); tooltip.show(n, e); }}
+                onPointerEnter={(e) => tooltip.show(n, e)}
                 onPointerMove={tooltip.move}
-                onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+                onPointerLeave={tooltip.hide}
                 style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${i * 25}ms` }}
               >
                 <rect x={b.x0} y={b.y0} width={w} height={h} rx={2} fill="var(--saffron)" fillOpacity={hovered === n.id ? 0.42 : 0.26} style={{ transition: 'fill-opacity 150ms ease' }} />

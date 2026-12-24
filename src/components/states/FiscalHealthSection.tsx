@@ -48,7 +48,7 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Each dot is a state. The FRBM (Fiscal Responsibility and Budget Management) Act caps state borrowing at 3% of GSDP — that vertical line. States to the right ignore it. States high up carry crushing debt loads: Punjab at {punjabDebt}% debt-to-GSDP spends more on interest payments than on schools or hospitals. That crowding-out creates a doom loop: high debt → high interest → less public investment → slower growth → more borrowing.
+          Each dot is a state. The FRBM (Fiscal Responsibility and Budget Management) Act caps state borrowing at 3% of GSDP — that vertical line. States to the right ignore it. States high up carry crushing debt loads: Punjab at {punjabDebt}% debt-to-GSDP spends more on interest payments than on schools or hospitals. Money that goes to interest cannot go to roads, schools or hospitals, and slower growth then makes the debt harder to repay.
         </p>
         </div>
         <div className="story-body">

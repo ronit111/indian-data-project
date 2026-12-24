@@ -86,12 +86,41 @@ export function periodFormatter(periods: string[]): (p: string) => string {
   };
 }
 
+/**
+ * Where each period sits on a real time scale, in years. Takes "2011", a fiscal "2011-12", a month
+ * "2011-12" or a full date, and reads them the way periodFormatter labels them.
+ */
+export function periodTimes(periods: string[]): number[] {
+  const label = periodFormatter(periods);
+  return periods.map((p) => {
+    const [y, m, d] = p.split('-').map(Number);
+    if (d) return y + (m - 1) / 12 + (d - 1) / 365;
+    if (!m) return y;
+    // A fiscal year starts in April, so beside calendar years it sits a quarter later
+    return label(p) === p ? y + 0.25 : y + (m - 1) / 12;
+  });
+}
+
+/** Steps between readings that are well above the usual one: years with nothing measured. */
+export function gapsAfter(times: number[]): boolean[] {
+  const steps = times.slice(1).map((t, i) => t - times[i]);
+  const usual = [...steps].sort((a, b) => a - b)[Math.floor(steps.length / 2)] ?? 0;
+  return steps.map((s) => s > usual * 1.5);
+}
+
 /** Which labels to draw so they never touch. The first and last are always kept. */
 export function pickTicks(labels: string[], xs: number[], size = TICK, gap = 14): number[] {
   const n = labels.length;
   if (n < 2) return labels.map((_, i) => i);
   const half = labels.map((l) => textWidth(l, size) / 2);
   const clear = (a: number, b: number) => xs[b] - half[b] - (xs[a] + half[a]) >= gap;
+  const steps = xs.slice(1).map((v, i) => v - xs[i]);
+  if (Math.max(...steps) > Math.min(...steps) * 1.2) {
+    // Unevenly spaced readings: take each one that has room, left to right
+    const picked = [0];
+    for (let i = 1; i < n - 1; i++) if (clear(picked[picked.length - 1], i) && clear(i, n - 1)) picked.push(i);
+    return clear(picked[picked.length - 1], n - 1) ? [...picked, n - 1] : [n - 1];
+  }
   for (let step = 1; step < n; step++) {
     const picked: number[] = [];
     for (let i = 0; i < n - 1; i += step) picked.push(i);

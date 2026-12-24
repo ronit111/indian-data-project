@@ -4,6 +4,9 @@ import { DotStrip, type DotStripDataPoint } from '../viz/DotStrip.tsx';
 import type { GSDPData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
+/** The three large, poor states the text asks about */
+const NAMED = ['BR', 'UP', 'JH'];
+
 interface GrowthSectionProps {
   data: GSDPData;
 }
@@ -19,6 +22,7 @@ export function GrowthSection({ data }: GrowthSectionProps) {
         id: s.id,
         label: s.name,
         value: s.growthRate,
+        color: NAMED.includes(s.id) ? 'var(--blue)' : undefined,
       }));
   }, [data]);
 
@@ -29,12 +33,13 @@ export function GrowthSection({ data }: GrowthSectionProps) {
     return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
   }, [dots]);
 
-  // Highlight top 5 and bottom 5
-  const highlights = useMemo(() => {
-    const top5 = dots.slice(0, 5).map((d) => d.id);
-    const bot5 = dots.slice(-5).map((d) => d.id);
-    return [...top5, ...bot5];
-  }, [dots]);
+  const highlights = useMemo(() => [...NAMED, ...dots.slice(0, 3).map((d) => d.id), ...dots.slice(-3).map((d) => d.id)], [dots]);
+  const answer = NAMED.flatMap((id) => {
+    const d = dots.find((s) => s.id === id);
+    if (!d) return [];
+    const diff = d.value - median;
+    return [`${d.label} grew ${d.value.toFixed(1)}%, ${Math.abs(diff) < 0.5 ? 'about the same as' : diff > 0 ? 'above' : 'below'} the median`];
+  });
 
   return (
     <section ref={ref} id="growth" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -49,7 +54,7 @@ export function GrowthSection({ data }: GrowthSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Each dot is a state. If the laggards were growing fastest, they'd close the gap — that would be convergence. If they're stuck near or below the median, the gap widens. The critical question: are Bihar, UP, and Jharkhand — home to 40 crore people — above or below the line?
+          Each dot is a state. If the poorest states grow fastest, the gap closes. If they stay near or below the median, it widens. In 2022-23, {answer.join('. ')}. One year is not a trend, and these rates include price rises.
         </p>
         </div>
         <div className="story-body">
@@ -58,7 +63,7 @@ export function GrowthSection({ data }: GrowthSectionProps) {
           <DotStrip
             data={dots}
             formatValue={(v) => `${v.toFixed(1)}%`}
-            valueLabel="Growth Rate"
+            valueLabel="Growth in 2022-23"
             accentColor="var(--emerald)"
             referenceLine={{ value: median, label: `Median ${median.toFixed(1)}%`, color: 'var(--emerald)' }}
             highlightIds={highlights}

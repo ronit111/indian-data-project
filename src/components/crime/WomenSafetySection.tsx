@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -59,7 +60,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? `${(latest.total / 1000).toFixed(0)}K` : '—'} reported cases in 2023 — {perDay ?? '—'} every day.
+          {latest ? formatCount(latest.total) : '—'} reported cases in 2023 — {perDay ?? '—'} every day.
           Cruelty by husband or relatives accounts for nearly 1 in 3 cases.
           The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
         </p>
@@ -75,7 +76,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
             <LineChart
               series={trendSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(0)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>
@@ -90,7 +91,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
             <HorizontalBarChart
               items={typeItems}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(1)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>

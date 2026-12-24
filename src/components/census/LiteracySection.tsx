@@ -1,102 +1,17 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
+import { PairedDots } from '../viz/PairedDots.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import type { LiteracyData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
 const MIN_POINTS = 3;
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface LiteracySectionProps {
   data: LiteracyData;
-}
-
-/**
- * Gender gap butterfly chart — shows male and female literacy side by side
- * for each state, sorted by the gender gap (largest gap at top).
- */
-function GenderGapChart({
-  states,
-  isVisible,
-}: {
-  states: LiteracyData['states'];
-  isVisible: boolean;
-}) {
-  const sorted = useMemo(
-    () => [...states].sort((a, b) => b.genderGap - a.genderGap).slice(0, 15),
-    [states]
-  );
-
-  return (
-    <div className="space-y-1.5">
-      {sorted.map((s, i) => (
-        <motion.div
-          key={s.id}
-          className="flex items-center gap-2"
-          initial={{ opacity: 0, x: -8 }}
-          animate={isVisible ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.4, ease: EASE_OUT_EXPO, delay: 0.2 + i * 0.03 }}
-        >
-          <span
-            className="text-xs font-medium text-right flex-shrink-0"
-            style={{ width: '100px', color: 'var(--text-secondary)' }}
-          >
-            {s.name}
-          </span>
-          <div className="flex-1 flex items-stretch gap-0.5 h-5">
-            {/* Female bar */}
-            <div className="flex-1 flex justify-end">
-              <motion.div
-                className="h-full rounded-l"
-                style={{ background: 'var(--violet-light)' }}
-                initial={{ width: 0 }}
-                animate={isVisible ? { width: `${s.femaleRate}%` } : {}}
-                transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.03 }}
-              />
-            </div>
-            {/* Center divider */}
-            <div className="w-px h-full flex-shrink-0" style={{ background: 'color-mix(in srgb, var(--ink) 20%, transparent)' }} />
-            {/* Male bar */}
-            <div className="flex-1">
-              <motion.div
-                className="h-full rounded-r"
-                style={{ background: 'var(--violet)' }}
-                initial={{ width: 0 }}
-                animate={isVisible ? { width: `${s.maleRate}%` } : {}}
-                transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.03 }}
-              />
-            </div>
-          </div>
-          <span
-            className="text-xs font-mono flex-shrink-0"
-            style={{ width: '58px', whiteSpace: 'nowrap', color: 'var(--saffron)', textAlign: 'right' }}
-          >
-            {s.genderGap.toFixed(0)} pts
-          </span>
-        </motion.div>
-      ))}
-      <div className="flex items-center gap-2 mt-3">
-        <span style={{ width: '100px' }} />
-        <div className="flex-1 flex justify-between text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-sm" style={{ background: 'var(--violet-light)' }} />
-            Female
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-sm" style={{ background: 'var(--violet)' }} />
-            Male
-          </span>
-        </div>
-        <span className="text-xs font-mono" style={{ width: '58px', whiteSpace: 'nowrap', color: 'var(--text-muted)', textAlign: 'right' }}>
-          Gap
-        </span>
-      </div>
-    </div>
-  );
 }
 
 export function LiteracySection({ data }: LiteracySectionProps) {
@@ -108,7 +23,7 @@ export function LiteracySection({ data }: LiteracySectionProps) {
       series.push({ id: 'total', name: 'Total', color: 'var(--violet)', data: data.totalTimeSeries });
     }
     if (data.maleTimeSeries.length >= MIN_POINTS) {
-      series.push({ id: 'male', name: 'Male', color: 'var(--violet)', data: data.maleTimeSeries, dashed: true });
+      series.push({ id: 'male', name: 'Male', color: 'var(--blue)', data: data.maleTimeSeries });
     }
     if (data.femaleTimeSeries.length >= MIN_POINTS) {
       series.push({ id: 'female', name: 'Female', color: 'var(--violet-light)', data: data.femaleTimeSeries });
@@ -162,14 +77,19 @@ export function LiteracySection({ data }: LiteracySectionProps) {
           </div>
         )}
 
-        {/* Gender gap butterfly chart */}
+        {/* Women and men on one scale, joined by the gap */}
         {data.states.length > 0 && (
           <div className="mb-10">
-            <p className="text-xs font-mono mb-4" style={{ color: 'var(--text-muted)' }}>
-              Gender Literacy Gap by State — Census 2011 (percentage points)
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
+              Women’s and men’s literacy by state, 15 widest gaps, Census 2011
             </p>
             <ChartActionsWrapper registryKey="census/literacy" data={data}>
-              <GenderGapChart states={data.states} isVisible={isVisible} />
+              <PairedDots
+                items={[...data.states].sort((a, b) => b.genderGap - a.genderGap).slice(0, 15).map((s) => ({ id: s.id, label: s.name, from: s.femaleRate, to: s.maleRate }))}
+                fromLabel="Women" toLabel="Men" fromColor="var(--violet)" toColor="var(--blue)"
+                formatValue={(v) => `${v.toFixed(0)}%`} gapText={(g) => `${g.toFixed(0)} pts`} isVisible={isVisible}
+                ariaLabel="Women’s and men’s literacy in the 15 states with the widest gaps"
+              />
             </ChartActionsWrapper>
           </div>
         )}

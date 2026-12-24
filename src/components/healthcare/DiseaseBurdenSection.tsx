@@ -20,7 +20,7 @@ export function DiseaseBurdenSection({ data }: DiseaseBurdenSectionProps) {
     if (data.tbIncidenceTimeSeries.length >= MIN_POINTS) {
       series.push({
         id: 'tb',
-        name: 'TB Incidence (per 100K)',
+        name: 'TB Incidence (per lakh)',
         color: 'var(--rose)',
         data: data.tbIncidenceTimeSeries,
       });

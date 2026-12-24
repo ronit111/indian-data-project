@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
-import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
+import { SmallMultiples, type MultipleSeries } from '../viz/SmallMultiples.tsx';
 import type { EnergyData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
@@ -9,22 +9,13 @@ interface EnergyTransitionSectionProps {
   data: EnergyData;
 }
 
-const FUEL_COLORS: Record<string, string> = {
-  coal: 'var(--text-muted)',      // gray
-  gas: 'var(--violet-light)',       // violet
-  nuclear: 'var(--indigo-light)',   // indigo
-  hydro: 'var(--blue)',     // blue
-  solar: 'var(--amber-light)',     // yellow
-  wind: 'var(--teal)',      // teal
-  biomass: 'var(--emerald)',   // green
-  smallHydro: 'var(--cyan)', // cyan
-};
+const FOSSIL = ['coal', 'gas'];
 
 export function EnergyTransitionSection({ data }: EnergyTransitionSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
-  // Build stacked area series from CEA fuel capacity mix
-  const capacitySeries: AreaSeries[] = useMemo(() => {
+  // One small chart per fuel, largest today first
+  const capacitySeries: MultipleSeries[] = useMemo(() => {
     if (data.fuelCapacityMix.length === 0) return [];
 
     const fuels = ['solar', 'wind', 'hydro', 'biomass', 'smallHydro', 'nuclear', 'gas', 'coal'] as const;
@@ -36,12 +27,12 @@ export function EnergyTransitionSection({ data }: EnergyTransitionSectionProps) 
     return fuels.map((fuel) => ({
       id: fuel,
       name: fuelLabels[fuel],
-      color: FUEL_COLORS[fuel],
+      color: FOSSIL.includes(fuel) ? 'var(--warm)' : 'var(--mark)',
       data: data.fuelCapacityMix.map((entry) => ({
         year: entry.year,
         value: entry[fuel],
       })),
-    }));
+    })).sort((a, b) => b.data[b.data.length - 1].value - a.data[a.data.length - 1].value);
   }, [data]);
 
   // Latest year stats
@@ -74,14 +65,16 @@ export function EnergyTransitionSection({ data }: EnergyTransitionSectionProps) 
         {capacitySeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Installed capacity by fuel type (MW), 2015–2024
+              Installed capacity by fuel, in GW, all on one scale
             </p>
             <ChartActionsWrapper registryKey="environment/energy-transition" data={data}>
-              <AreaChart
-                series={capacitySeries}
-                isVisible={isVisible}
-                formatValue={(v) => `${(v / 1000).toFixed(0)} GW`}
-                unit=""
+              <ul className="chart-key">
+                <li><span className="chart-key-box" style={{ background: 'var(--warm)' }} />Fossil fuels</li>
+                <li><span className="chart-key-box" style={{ background: 'var(--mark)' }} />Everything else</li>
+              </ul>
+              <SmallMultiples
+                series={capacitySeries} color="var(--mark)" isVisible={isVisible}
+                formatValue={(v) => `${(v / 1000).toFixed(v < 9950 ? 1 : 0)} GW`} ariaLabel="Installed capacity by fuel"
               />
             </ChartActionsWrapper>
           </div>

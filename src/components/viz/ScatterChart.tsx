@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
@@ -38,7 +38,7 @@ export function ScatterChart({
 }: ScatterChartProps) {
   const [ref, width] = useChartWidth();
   const tooltip = useTooltip<ScatterDataPoint>();
-  const [hovered, setHovered] = useState<string | null>(null);
+  const hovered = tooltip.data?.id ?? null;
   const narrow = width < NARROW;
   const H = narrow ? 380 : 480;
   const top = 34;
@@ -109,9 +109,9 @@ export function ScatterChart({
               key={d.id} cx={x(d.x)} cy={y(d.y)} r={(d.size || 6.5) + (hovered === d.id ? 2 : 0)} fill={d.color || accentColor}
               stroke={hovered === d.id ? 'var(--text-primary)' : 'var(--bg-void)'} strokeWidth={hovered === d.id ? 2 : 1}
               style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${i * 15}ms` }}
-              onPointerEnter={(e) => { setHovered(d.id); tooltip.show(d, e); }}
+              onPointerEnter={(e) => tooltip.show(d, e)}
               onPointerMove={tooltip.move}
-              onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+              onPointerLeave={tooltip.hide}
             />
           ))}
           {names.map((n) => (

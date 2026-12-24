@@ -62,7 +62,7 @@ export default function RBIPage() {
         pills={[
           { value: `${summary.repoRate}%`, label: 'The rate that decides your EMI and FD return', sectionId: 'monetary-policy' },
           { value: `${summary.cpiLatest ?? '—'}%`, label: 'Current inflation — within the 2–6% target?', sectionId: 'inflation-target' },
-          { value: `$${summary.forexReservesUSD ? Math.round(summary.forexReservesUSD) : '—'}B`, label: "India's shield against global shocks", sectionId: 'forex' },
+          { value: `$${summary.forexReservesUSD ? Math.round(summary.forexReservesUSD) : '—'} billion`, label: "India's shield against global shocks", sectionId: 'forex' },
           { value: `${summary.slr}%`, label: 'Of every deposit, banks must hold in govt bonds (SLR)', sectionId: 'liquidity' },
         ]}
       />}

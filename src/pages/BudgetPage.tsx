@@ -116,7 +116,7 @@ export default function BudgetPage() {
 
       {/* Flow — the complete picture */}
       <NarrativeBridge
-        text="The treemap shows categories. But money doesn't sit in categories — it flows. Here's the full river from source to destination."
+        text="Every rupee spent came from somewhere. This is the whole route, from each source of money to each use."
       />
 
       <FlowSection sankey={sankey} statewise={statewise} totalSpending={summary.totalExpenditure} />

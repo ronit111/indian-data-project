@@ -21,6 +21,8 @@ interface HorizontalBarChartProps {
   items: BarItem[];
   /** Target/reference line (e.g. FRBM target) */
   target?: { value: number; label: string; color: string };
+  /** Values are shares of 100: draw each bar inside its full track, so 54% looks like 54% */
+  whole?: boolean;
   isVisible: boolean;
   formatValue?: (v: number) => string;
   unit?: string;
@@ -43,7 +45,7 @@ const LINE_H = 17;
  * bar gets the full width. Labels wrap to a second line and are never cut to fit.
  */
 export function HorizontalBarChart({
-  items, target, isVisible, formatValue = (v) => `${v}`, unit = '%',
+  items, target, whole = false, isVisible, formatValue = (v) => `${v}`, unit = '%',
   showSecondary = false, secondaryLabel, primaryLabel, ariaLabel, onSelect, canSelect = () => true,
 }: HorizontalBarChartProps) {
   const [ref, width] = useChartWidth();
@@ -53,7 +55,7 @@ export function HorizontalBarChart({
 
   const values = items.flatMap((i) => (showSecondary && i.secondaryValue !== undefined ? [i.value, i.secondaryValue] : [i.value]));
   const min = Math.min(0, ...values);
-  const max = Math.max(0, ...values, target?.value ?? 0);
+  const max = whole ? 100 : Math.max(0, ...values, target?.value ?? 0);
   const diverging = min < 0;
 
   const valueW = Math.ceil(Math.max(0, ...values.map((v) => textWidth(show(v), LABEL, 700)))) + 10;
@@ -124,9 +126,10 @@ export function HorizontalBarChart({
                 // A value that would sit across the target mark starts just past it instead
                 const after = x(v) + 7;
                 const tx = target ? x(target.value) : -1;
-                const valueX = after < tx + 7 && after + textWidth(show(v), LABEL, 700) > tx - 4 ? tx + 7 : after;
+                const valueX = whole ? x(100) + 7 : after < tx + 7 && after + textWidth(show(v), LABEL, 700) > tx - 4 ? tx + 7 : after;
                 return (
                   <g key={k}>
+                    {whole && <rect x={zero} y={by} width={x(100) - zero} height={barH} rx={2} fill="var(--chart-grid)" />}
                     <rect
                       x={Math.min(zero, x(v))} y={by} width={w} height={barH} rx={2} fill={colors[k]}
                       style={{

@@ -94,7 +94,7 @@ export default function HealthcarePage() {
       {disease && <DiseaseBurdenSection data={disease} />}
 
       <NarrativeBridge
-        text="Immunization proves the system can deliver. But the national averages hide the sharpest inequality of all. Many of the states with the fewest doctors also lose the most infants. Geography is destiny in Indian healthcare."
+        text="Immunization proves the system can deliver. But the national averages hide the sharpest inequality of all. Many of the states with the fewest doctors also lose the most infants. Where a child is born still decides much of the care they get."
       />
 
       {infrastructure && <DoctorGapSection data={infrastructure} />}

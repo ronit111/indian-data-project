@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
+import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
 import type { ParticipationData } from '../../lib/data/schema.ts';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -24,24 +25,14 @@ export function ParticipationSection({ data }: ParticipationSectionProps) {
         data: data.lfprTotalTimeSeries,
       });
     }
-    if (data.lfprMaleTimeSeries.length >= MIN_POINTS) {
-      series.push({
-        id: 'lfpr-male',
-        name: 'Male',
-        color: 'var(--amber-light)',
-        data: data.lfprMaleTimeSeries,
-      });
-    }
-    if (data.lfprFemaleTimeSeries.length >= MIN_POINTS) {
-      series.push({
-        id: 'lfpr-female',
-        name: 'Female',
-        color: 'var(--saffron)',
-        data: data.lfprFemaleTimeSeries,
-      });
-    }
     return series;
   }, [data]);
+
+  const lowest: BarItem[] = useMemo(() => data.stateLfpr
+    .filter((s) => s.value > 0)
+    .sort((a, b) => a.value - b.value)
+    .slice(0, 15)
+    .map((s) => ({ id: s.id, label: s.name, value: s.value, color: 'var(--amber)' })), [data]);
 
   return (
     <section ref={ref} id="participation" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -64,7 +55,7 @@ export function ParticipationSection({ data }: ParticipationSectionProps) {
         {lfprSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Labour Force Participation Rate (%)
+              People aged 15 and over working or looking for work (%, ILO estimate)
             </p>
             <ChartActionsWrapper registryKey="employment/participation" data={data}>
               <LineChart
@@ -73,6 +64,17 @@ export function ParticipationSection({ data }: ParticipationSectionProps) {
               formatValue={(v) => `${v.toFixed(1)}%`}
               unit=""
             />
+            </ChartActionsWrapper>
+          </div>
+        )}
+
+        {lowest.length > 0 && (
+          <div className="mb-8">
+            <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
+              The 15 states where the fewest people work or look for work (%, PLFS)
+            </p>
+            <ChartActionsWrapper registryKey="employment/participation" data={data} srTable={false}>
+              <HorizontalBarChart items={lowest} whole isVisible={isVisible} formatValue={(v) => `${v.toFixed(1)}%`} unit="" />
             </ChartActionsWrapper>
           </div>
         )}

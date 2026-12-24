@@ -221,7 +221,7 @@ export default function RBIExplorePage() {
                     isVisible={true}
                     formatValue={(v) =>
                       activeIndicator.unit === 'US$ billion'
-                        ? `$${v.toFixed(0)}B`
+                        ? `$${v.toFixed(0)} billion`
                         : v.toFixed(1)
                     }
                     unit={formatUnit(activeIndicator.unit)}

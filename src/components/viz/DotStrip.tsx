@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
@@ -31,7 +31,7 @@ export function DotStrip({
 }: DotStripProps) {
   const [ref, width] = useChartWidth();
   const tooltip = useTooltip<DotStripDataPoint>();
-  const [hovered, setHovered] = useState<string | null>(null);
+  const hovered = tooltip.data?.id ?? null;
   const r = width < NARROW ? 5.5 : 7;
 
   const { x, dots, rise } = useMemo(() => {
@@ -52,24 +52,27 @@ export function DotStrip({
     return { x, dots: placed, rise: Math.max(24, ...placed.map((p) => Math.abs(p.dy) + r)) };
   }, [data, referenceLine, width, r]);
 
-  // Name the ends and any highlighted places, as long as the names don't touch
+  // Name the highlighted places and the ends, on up to three lines so the names don't touch
   const named = useMemo(() => {
-    const order = [dots[dots.length - 1], dots[0], ...dots.filter((p) => highlightIds.includes(p.d.id)).reverse()].filter(Boolean);
-    const taken: [number, number][] = [];
-    const out: { x: number; from: number; dy: number; text: string }[] = [];
+    const order = [...highlightIds.slice(0, 3).map((id) => dots.find((p) => p.d.id === id)), dots[dots.length - 1], dots[0], ...highlightIds.slice(3).map((id) => dots.find((p) => p.d.id === id))].filter((p) => p !== undefined);
+    const taken: [number, number][][] = [[], [], []];
+    const out: { x: number; from: number; dy: number; text: string; row: number }[] = [];
     for (const p of order) {
       const text = p.d.label;
       const w = textWidth(text, TICK, 600);
       const tx = Math.min(Math.max(p.cx, w / 2), width - w / 2);
       const span: [number, number] = [tx - w / 2 - 8, tx + w / 2 + 8];
-      if (out.some((o) => o.text === text) || taken.some(([a, b]) => span[0] < b && span[1] > a)) continue;
-      taken.push(span);
-      out.push({ x: tx, from: p.cx, dy: p.dy, text });
+      if (out.some((o) => o.text === text)) continue;
+      const row = taken.findIndex((spans) => spans.every(([a, b]) => span[0] >= b || span[1] <= a));
+      if (row < 0) continue;
+      taken[row].push(span);
+      out.push({ x: tx, from: p.cx, dy: p.dy, text, row });
     }
     return out;
   }, [dots, highlightIds, width]);
 
-  const top = (referenceLine ? 24 : 4) + 24;
+  const lines = 1 + Math.max(0, ...named.map((n) => n.row));
+  const top = (referenceLine ? 24 : 4) + 6 + 18 * lines;
   const mid = top + rise;
   const axisY = mid + rise + 12;
   const H = axisY + 26;
@@ -92,8 +95,8 @@ export function DotStrip({
         )}
         {named.map((n) => (
           <g key={n.text} style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 500ms ease 500ms' }}>
-            <line x1={n.from} x2={n.from} y1={top - 4} y2={mid + n.dy - r} stroke="var(--text-muted)" />
-            <text x={n.x} y={top - 9} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--bg-void)" strokeWidth={4} paintOrder="stroke">{n.text}</text>
+            <line x1={n.from} x2={n.from} y1={top - 4 - n.row * 18} y2={mid + n.dy - r} stroke="var(--text-muted)" />
+            <text x={n.x} y={top - 9 - n.row * 18} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--bg-void)" strokeWidth={4} paintOrder="stroke">{n.text}</text>
           </g>
         ))}
         {dots.map(({ cx, dy, d }) => (
@@ -101,9 +104,9 @@ export function DotStrip({
             key={d.id} cx={cx} cy={mid + dy} r={hovered === d.id ? r + 2 : r} fill={d.color || accentColor}
             stroke={hovered === d.id ? 'var(--text-primary)' : 'none'} strokeWidth={2}
             style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${(cx / width) * 500}ms` }}
-            onPointerEnter={(e) => { setHovered(d.id); tooltip.show(d, e); }}
+            onPointerEnter={(e) => tooltip.show(d, e)}
             onPointerMove={tooltip.move}
-            onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+            onPointerLeave={tooltip.hide}
           />
         ))}
       </svg>

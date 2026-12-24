@@ -36,13 +36,13 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          Rural vs Urban
+          Unemployment by state
         </h2>
 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {low && high ? `Unemployment varies enormously across states — from ${low.value.toFixed(1)}% in ${low.name} to ${high.value.toFixed(1)}% in ${high.name}. ` : ''}Lower headline rates in rural states often mask massive underemployment in agriculture.
+          {low && high ? `Unemployment runs from ${low.value.toFixed(1)}% in ${low.name} to ${high.value.toFixed(1)}% in ${high.name}. ` : ''}A low rate is not always good news: someone who works a few hours a week on the family farm counts as employed.
         </p>
         </div>
         <div className="story-body">

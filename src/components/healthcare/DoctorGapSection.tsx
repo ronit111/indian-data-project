@@ -47,8 +47,8 @@ export function DoctorGapSection({ data }: DoctorGapSectionProps) {
                 data={choroData}
                 colorScaleType="sequential"
                 accentColor="var(--rose)"
-                formatValue={(v) => `${v.toFixed(1)} per 10K`}
-                legendLabel="Doctors per 10K"
+                formatValue={(v) => `${v.toFixed(1)} per 10,000`}
+                legendLabel="Doctors per 10,000"
                 isVisible={isVisible}
                 nationalAvg={whoTarget}
                 avgLabel="WHO norm"

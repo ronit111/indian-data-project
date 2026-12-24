@@ -84,16 +84,16 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'gender-gap',
-  title: 'Labour Force Participation by State',
-  source: 'PLFS 2025',
+  title: 'Men and Women in the Labour Force',
+  source: 'World Bank (ILO modelled)',
   accentColor: ACCENT,
   dataFiles: [`${base}/participation.json`],
-  chartType: 'horizontal-bar',
+  chartType: 'line',
   toTabular: (data) => {
     const d = data as ParticipationData;
     return {
-      headers: ['State', 'LFPR (%)'],
-      rows: d.stateLfpr.map((s) => [s.name, s.value]),
+      headers: ['Year', 'Men (%)', 'Women (%)'],
+      rows: d.lfprMaleTimeSeries.map((p, i) => [p.year, p.value, d.lfprFemaleTimeSeries[i]?.value ?? '']),
     };
   },
 });

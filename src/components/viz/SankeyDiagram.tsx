@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { SankeyData } from '../../lib/data/schema.ts';
 import { formatRsCrore } from '../../lib/format.ts';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
@@ -47,8 +46,8 @@ function half(rows: Row[], total: number, labelW: number, potH: number, height: 
  */
 export function SankeyDiagram({ data, isVisible, ariaLabel }: SankeyDiagramProps) {
   const [ref, width] = useChartWidth();
-  const [hovered, setHovered] = useState<string | null>(null);
   const tooltip = useTooltip<Row & { side: 'in' | 'out' }>();
+  const hovered = tooltip.data?.id ?? null;
 
   const centre = data.nodes.find((n) => n.group === 'center');
   const nodes = new Map(data.nodes.map((n) => [n.id, n]));
@@ -105,9 +104,9 @@ export function SankeyDiagram({ data, isVisible, ariaLabel }: SankeyDiagramProps
               return (
                 <g
                   key={r.id}
-                  onPointerEnter={(e) => { setHovered(r.id); tooltip.show({ ...r, side }, e); }}
+                  onPointerEnter={(e) => tooltip.show({ ...r, side }, e)}
                   onPointerMove={tooltip.move}
-                  onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+                  onPointerLeave={tooltip.hide}
                   style={{ opacity: !isVisible ? 0 : dim ? 0.35 : 1, transition: `opacity 400ms ease ${hovered ? 0 : i * 30}ms` }}
                 >
                   <path

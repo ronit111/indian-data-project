@@ -120,7 +120,7 @@ const METRIC_DEFS: MetricDef[] = [
   { key: 'lfpr', label: 'LFPR', unit: '%', higherIsBetter: true, domain: 'employment' },
   // Healthcare (from infrastructure.json)
   { key: 'bedsPerLakh', label: 'Hospital Beds', unit: 'per lakh', higherIsBetter: true, domain: 'healthcare' },
-  { key: 'doctorsPer10K', label: 'Doctors', unit: 'per 10K', higherIsBetter: true, domain: 'healthcare' },
+  { key: 'doctorsPer10K', label: 'Doctors', unit: 'per 10,000', higherIsBetter: true, domain: 'healthcare' },
   // Health - NFHS-6 (from health.json, disease.json)
   { key: 'imr', label: 'Infant Mortality (SRS)', unit: 'per 1000', higherIsBetter: false, domain: 'health' },
   { key: 'fullImmunization', label: 'Full Immunization', unit: '%', higherIsBetter: true, domain: 'health' },

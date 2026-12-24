@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -23,7 +24,7 @@ export function PopulationSection({ data }: PopulationSectionProps) {
         color: 'var(--violet)',
         data: data.nationalTimeSeries.map((p) => ({
           year: p.year,
-          value: p.value / 1_000_000_000, // convert to billions
+          value: p.value,
         })),
       });
     }
@@ -44,7 +45,7 @@ export function PopulationSection({ data }: PopulationSectionProps) {
   }, [data]);
 
   const latest = data.nationalTimeSeries[data.nationalTimeSeries.length - 1];
-  const billions = latest ? (latest.value / 1e9).toFixed(2) : '';
+  const people = latest ? formatCount(latest.value) : '';
 
   return (
     <section ref={ref} id="population" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -53,13 +54,13 @@ export function PopulationSection({ data }: PopulationSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          {billions} billion and slowing
+          {people} and slowing
         </h2>
 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India overtook China as the world's most populous country in 2023. But India is not growing fast anymore — the growth rate has halved, from 1.9% in 2000 to under 0.9% today. The real story is not the size of the population. It's the shape: who these {billions} billion people are, and how old they are.
+          India overtook China as the world's most populous country in 2023. But India is not growing fast anymore — the growth rate has halved, from 1.9% in 2000 to under 0.9% today. The real story is not the size of the population. It's the shape: who these {people} people are, and how old they are.
         </p>
         </div>
         <div className="story-body">
@@ -67,13 +68,13 @@ export function PopulationSection({ data }: PopulationSectionProps) {
         {popSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Total Population (billions)
+              Total population
             </p>
             <ChartActionsWrapper registryKey="census/population" data={data}>
               <LineChart
               series={popSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${v.toFixed(2)}B`}
+              formatValue={formatCount}
               unit=""
             />
             </ChartActionsWrapper>

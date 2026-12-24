@@ -1,3 +1,4 @@
+import { formatCount } from '../lib/format.ts';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
@@ -61,8 +62,8 @@ export default function CrimePage() {
       {summary && <KeyTakeaways
         pills={[
           { value: '15 out of 100', label: 'convictions per 100 crimes reported the same year — the pipeline leaks at every stage', sectionId: 'justice-pipeline' },
-          { value: `${(summary.totalCrimes / 100000).toFixed(1)}L`, label: `crimes reported in 2023 — one every 5 seconds`, sectionId: 'crime-overview' },
-          { value: `${(summary.womenCrimes / 1000).toFixed(0)}K`, label: `crimes against women — one case every ${Math.round(31536000 / summary.womenCrimes)} seconds`, sectionId: 'women-safety' },
+          { value: formatCount(summary.totalCrimes), label: `crimes reported in 2023 — one every 5 seconds`, sectionId: 'crime-overview' },
+          { value: formatCount(summary.womenCrimes), label: `crimes against women — one case every ${Math.round(31536000 / summary.womenCrimes)} seconds`, sectionId: 'women-safety' },
           { value: `${Math.round(summary.roadDeaths / 365)}`, label: 'road deaths per day — about six times the number murdered', sectionId: 'road-accidents' },
         ]}
       />}

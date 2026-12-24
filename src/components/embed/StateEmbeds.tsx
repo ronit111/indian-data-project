@@ -2,7 +2,9 @@
  * Sections whose page version shows only the first few states. An embed stands alone, so these
  * draw the same charts with every state that has data. Everything else reuses the page's section.
  */
+import { formatCount, formatLakhCroreShort as lakhCrore } from '../../lib/format.ts';
 import type { ReactNode } from 'react';
+import { PairedDots } from '../viz/PairedDots.tsx';
 import { LineChart } from '../viz/LineChart.tsx';
 import { AreaChart } from '../viz/AreaChart.tsx';
 import { DotStrip } from '../viz/DotStrip.tsx';
@@ -41,10 +43,10 @@ export function GSDPEmbed({ data }: { data: GSDPData }) {
     <>
       <GenericChoropleth
         data={data.states.filter((s) => s.gsdp > 0).map((s) => ({ id: s.id, name: s.name, value: s.gsdp }))}
-        colorScaleType="sequential" accentColor="var(--emerald)" formatValue={(v) => `₹${(v / 100000).toFixed(1)}L Cr`} legendLabel="GSDP" isVisible
+        colorScaleType="sequential" accentColor="var(--emerald)" formatValue={lakhCrore} legendLabel="GSDP" isVisible
       />
       <Panel caption="GSDP by state (₹ lakh crore)">
-        <StateBars states={data.states} value={(s) => s.gsdp} color="var(--emerald)" format={(v) => `₹${(v / 100000).toFixed(2)}L Cr`} />
+        <StateBars states={data.states} value={(s) => s.gsdp} color="var(--emerald)" format={lakhCrore} />
       </Panel>
     </>
   );
@@ -88,19 +90,18 @@ export function LiteracyEmbed({ data }: { data: LiteracyData }) {
         <LineChart
           series={[
             { id: 'total', name: 'Total', color: 'var(--violet)', data: data.totalTimeSeries },
-            { id: 'male', name: 'Male', color: 'var(--violet)', data: data.maleTimeSeries, dashed: true },
+            { id: 'male', name: 'Male', color: 'var(--blue)', data: data.maleTimeSeries },
             { id: 'female', name: 'Female', color: 'var(--violet-light)', data: data.femaleTimeSeries },
           ]}
           isVisible formatValue={percent} unit=""
         />
       </Panel>
-      <Panel caption="Gender Literacy Gap by State — Census 2011, widest gap first">
-        <HorizontalBarChart
-          items={[...states].sort((a, b) => b.genderGap - a.genderGap).map((s) => ({
-            id: s.id, label: s.name, value: s.femaleRate, secondaryValue: s.maleRate,
-            color: 'var(--violet-light)', secondaryColor: 'var(--violet)', annotation: `${s.genderGap.toFixed(0)} pts`,
-          }))}
-          isVisible showSecondary primaryLabel="Female" secondaryLabel="Male" formatValue={percent} unit=""
+      <Panel caption="Women’s and men’s literacy by state, Census 2011, widest gap first">
+        <PairedDots
+          items={[...states].sort((a, b) => b.genderGap - a.genderGap).map((s) => ({ id: s.id, label: s.name, from: s.femaleRate, to: s.maleRate }))}
+          fromLabel="Women" toLabel="Men" fromColor="var(--violet)" toColor="var(--blue)"
+          formatValue={(v) => `${v.toFixed(0)}%`} gapText={(g) => `${g.toFixed(0)} pts`} isVisible
+          ariaLabel="Women’s and men’s literacy by state, widest gap first"
         />
       </Panel>
       <Panel caption="Overall Literacy Rate by State — Census 2011">
@@ -155,9 +156,20 @@ export function TeacherEmbed({ data }: { data: QualityData }) {
 
 export function LfprEmbed({ data }: { data: ParticipationData }) {
   return (
-    <Panel caption="State-Level LFPR (%), lowest first">
-      <StateBars states={data.stateLfpr} value={(s) => s.value} color="var(--amber)" format={percent} lowestFirst />
-    </Panel>
+    <>
+      <Panel caption="Men and women in the labour force (% of those aged 15 and over, ILO estimate)">
+        <LineChart
+          series={[
+            { id: 'men', name: 'Men', color: 'var(--blue)', data: data.lfprMaleTimeSeries },
+            { id: 'women', name: 'Women', color: 'var(--rose)', data: data.lfprFemaleTimeSeries },
+          ]}
+          isVisible formatValue={percent} unit=""
+        />
+      </Panel>
+      <Panel caption="Everyone in the labour force, by state (%, PLFS), lowest first">
+        <StateBars states={data.stateLfpr} value={(s) => s.value} color="var(--amber)" format={percent} lowestFirst />
+      </Panel>
+    </>
   );
 }
 
@@ -217,7 +229,7 @@ export function RoadAccidentsEmbed({ data }: { data: RoadAccidentData }) {
             { id: 'killed', name: 'Killed', color: 'var(--crimson)', data: data.nationalTrend.map((t) => ({ year: t.year, value: t.killed })) },
             { id: 'injured', name: 'Injured', color: 'var(--crimson-light)', data: data.nationalTrend.map((t) => ({ year: t.year, value: t.injured })) },
           ]}
-          isVisible formatValue={(v) => `${(v / 1000).toFixed(0)}K`} unit=""
+          isVisible formatValue={formatCount} unit=""
         />
       </Panel>
       <Panel caption="What causes fatal accidents">

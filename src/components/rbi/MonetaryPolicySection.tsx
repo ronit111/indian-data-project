@@ -29,8 +29,13 @@ export function MonetaryPolicySection({ data }: MonetaryPolicySectionProps) {
       const fy = toFiscalYear(d.date);
       if (!fyMap.has(fy)) fyMap.set(fy, d.rate);
     }
-    const repoSeries = Array.from(fyMap, ([year, value]) => ({ year, value }))
-      .sort((a, b) => a.year.localeCompare(b.year));
+    // A rate stays in force until the next decision, so a year without one keeps the last rate
+    const decided = Array.from(fyMap, ([year, value]) => ({ year, value })).sort((a, b) => a.year.localeCompare(b.year));
+    const repoSeries = decided.flatMap((d, i) => {
+      const from = Number(d.year.slice(0, 4));
+      const until = i + 1 < decided.length ? Number(decided[i + 1].year.slice(0, 4)) : from + 1;
+      return Array.from({ length: until - from }, (_, k) => ({ year: `${from + k}-${String((from + k + 1) % 100).padStart(2, '0')}`, value: d.value }));
+    });
 
     const result: LineSeries[] = [
       {
@@ -67,11 +72,14 @@ export function MonetaryPolicySection({ data }: MonetaryPolicySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The repo rate is the wholesale price of money: when RBI lends to banks at 6%, banks lend to you at 9–10%. When RBI cuts to 5%, your loan gets cheaper — but your savings earn less. The CRR (Cash Reserve Ratio — how much of your deposit stays locked with RBI instead of being lent out) is the secondary lever. Annotated below: the 2019–20 easing cycle, the COVID emergency cut to 4%, the 2022–23 tightening to fight inflation, the 2025 cuts, and the 2026 rises.
+          The repo rate is the wholesale price of money: when RBI lends to banks at 6%, banks lend to you at 9–10%. When RBI cuts to 5%, your loan gets cheaper — but your savings earn less. The CRR (Cash Reserve Ratio — how much of your deposit stays locked with RBI instead of being lent out) is the secondary lever. The chart shows five turns: the cuts of 2019–20, the COVID emergency cut to 4%, the rises of 2022–23 to fight inflation, the 2025 cuts, and the 2026 rises.
         </p>
         </div>
         <div className="story-body">
 
+        <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
+          Rate in force at the end of each financial year; the latest year is to date
+        </p>
         <ChartActionsWrapper registryKey="rbi/monetary-policy" data={data}>
           <LineChart
           series={series}

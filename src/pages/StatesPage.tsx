@@ -65,7 +65,7 @@ export default function StatesPage() {
         pills={[
           { value: `₹${formatIndianNumber(summary.averagePerCapita)}`, label: `Average income per person${gap ? ` — but Goa’s is about ${gap}x Bihar’s` : ''}`, sectionId: 'percapita' },
           { value: summary.growthRange, label: 'Growth gap: slowest to fastest state', sectionId: 'growth' },
-          { value: `₹${summary.topGsdpValue}L Cr`, label: 'Maharashtra alone — more than most nations', sectionId: 'gsdp' },
+          { value: `₹${summary.topGsdpValue} lakh crore`, label: 'Maharashtra alone — more than most nations', sectionId: 'gsdp' },
           { value: `${summary.totalStatesAndUTs}`, label: 'Economies sharing one Constitution', sectionId: 'fiscal-health' },
         ]}
       />}

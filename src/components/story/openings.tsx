@@ -8,7 +8,7 @@ import type {
   MonetaryPolicyData, RBISummary, StatesSummary,
 } from '../../lib/data/schema.ts';
 import { shareOut } from '../../lib/hemicycle.ts';
-import { formatIndianNumber } from '../../lib/format.ts';
+import { formatIndianNumber, formatCount } from '../../lib/format.ts';
 import { SourceChain } from '../ui/SourceChain.tsx';
 import { StoryOpening } from './StoryOpening.tsx';
 import { AirSamples, Chamber, Classroom, Columns, Crowd, DotGrid, Steps } from './marks.tsx';
@@ -75,7 +75,7 @@ export function StatesOpening({ summary, gsdp }: { summary: StatesSummary; gsdp:
   return (
     <StoryOpening
       domain="states" title="India's Federal Mosaic" year={summary.year}
-      figure={summary.nationalGsdpTotal ? `₹${summary.nationalGsdpTotal}L Cr` : '—'} figureKey="summary.nationalGsdpTotal"
+      figure={summary.nationalGsdpTotal ? `₹${summary.nationalGsdpTotal} lakh crore` : '—'} figureKey="summary.nationalGsdpTotal"
       caption="combined state GDP" lede="One Constitution. 36 wildly unequal economies."
       facts={[`${summary.topGsdpState} leads`, `Growth ${summary.growthRange}`]}
     >
@@ -96,7 +96,7 @@ export function CensusOpening({ summary, demographics }: { summary: CensusSummar
   return (
     <StoryOpening
       domain="census" title="Census & Demographics" year={summary.year}
-      figure={`${(summary.totalPopulation / 1_000_000_000).toFixed(2)}B`} figureKey="summary.totalPopulation"
+      figure={formatCount(summary.totalPopulation)} figureKey="summary.totalPopulation"
       caption="people call India home"
       lede="The world's most populous nation. And the demographic window for converting that scale into prosperity is open — but not for long."
       facts={[`Growth ${summary.populationGrowthRate.toFixed(1)}%`, `Literacy ${summary.literacyRate.toFixed(0)}%`, `Sex ratio ${summary.sexRatio} per 1,000 males`]}
@@ -120,7 +120,7 @@ export function EducationOpening({ summary }: { summary: EducationSummary }) {
   return (
     <StoryOpening
       domain="education" title="Education" year={summary.year}
-      figure={`${Math.round(summary.totalStudents / 1_000_000).toLocaleString('en-IN')}M`} figureKey="summary.totalStudents"
+      figure={formatCount(summary.totalStudents)} figureKey="summary.totalStudents"
       caption="students enrolled across India" lede="The world's largest school system. One classroom at a time."
       facts={[`Primary GER (Gross Enrolment Ratio) ${summary.gerPrimary.toFixed(0)}%`, `Pupil-Teacher Ratio ${pupils}`, `${summary.educationSpendGDP.toFixed(1)}% GDP`]}
     >
@@ -218,7 +218,7 @@ export function CrimeOpening({ summary, overview }: { summary: CrimeSummary; ove
   return (
     <StoryOpening
       domain="crime" title="Crime & Safety" year={summary.year}
-      figure={`${(summary.totalCrimes / 100000).toFixed(1)}L`} figureKey="summary.totalCrimes"
+      figure={formatCount(summary.totalCrimes)} figureKey="summary.totalCrimes"
       caption="crimes recorded in 2023 — roughly one every 5 seconds"
       lede="For every 100 crimes reported in 2023, courts delivered 15 convictions that same year. This is that story."
       facts={[`Rate ${summary.crimeRate} per lakh people`, `Conviction ${summary.convictionRatePct}%`, `${Math.round(summary.roadDeaths / 365)} road deaths a day`]}
