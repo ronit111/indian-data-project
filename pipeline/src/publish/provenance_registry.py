@@ -527,11 +527,41 @@ def environment_figures(files: dict[str, dict]) -> dict[str, dict]:
             [WB_API(), doc("WHO Global Air Quality Database",
                            "World Health Organization",
                            "https://www.who.int/data/gho/data/themes/air-pollution"),
-             curation("Curated at the 2021 vintage", published)],
+             curation("Latest point of the World Bank series", published)],
             [Check("Air-quality file carries no fabricated AQI tables",
                    lambda f: f["air-quality.json"]["stateAQI"] == []
                    and f["air-quality.json"]["cityAQI"] == [])],
-            basis="About 10× the WHO guideline of 5 µg/m³.")
+            basis="Nearly 11× the WHO guideline of 5 µg/m³.")
+
+    def _mix(f: dict) -> dict:
+        return f["energy.json"]["fuelCapacityMix"][-1]
+
+    _figure(figures, files, "summary.renewablesPct", "Renewable share of installed capacity", "%",
+            s["renewablesPct"],
+            [doc("All India Installed Capacity, 31 March 2026", "Central Electricity Authority",
+                 "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/MAR/capacity1-2026-03.pdf"),
+             curation("Transcribed from the All India total row and the renewable break-up", published)],
+            [Check("Fuels add up to CEA's printed grand total in every year",
+                   lambda f: all(abs(sum(v for k, v in y.items() if k not in ("year", "total"))
+                                     - y["total"]) < 0.1
+                                 for y in f["energy.json"]["fuelCapacityMix"])),
+             Check("Share recomputes from the published table",
+                   lambda f: abs(sum(_mix(f)[k] for k in ("hydro", "smallHydro", "solar", "wind", "biomass"))
+                                 / _mix(f)["total"] * 100 - f["summary.json"]["renewablesPct"]) < 0.06)],
+            basis="Large hydro included. Capacity, not electricity generated.")
+    national = files["water.json"]["groundwaterNational"]
+    _figure(figures, files, "groundwaterNational.stagePct", "Stage of groundwater extraction, India", "%",
+            national["stagePct"],
+            [doc("National Compilation on Dynamic Ground Water Resources of India, 2025",
+                 "Central Ground Water Board", "https://cgwb.gov.in/cgwbpnm/download/1741"),
+             curation("Transcribed from Annexure I, page 143", published)],
+            [Check("Extraction over extractable water gives the printed stage",
+                   lambda f: abs(f["water.json"]["groundwaterNational"]["extractionBCM"]
+                                 / f["water.json"]["groundwaterNational"]["extractableBCM"] * 100
+                                 - f["water.json"]["groundwaterNational"]["stagePct"]) < 0.05),
+             Check("All 36 states and union territories are present",
+                   lambda f: len(f["water.json"]["groundwaterStage"]) == 36)],
+            basis="Water drawn as a share of what can safely be drawn in a year.")
     return figures
 
 
@@ -552,6 +582,6 @@ DOMAIN_REGISTRIES: dict[str, tuple[list[str], Callable]] = {
                     "sectoral.json"], employment_figures),
     "healthcare": (["summary.json", "spending.json", "infrastructure.json", "disease.json"],
                    healthcare_figures),
-    "environment": (["summary.json", "forest.json", "air-quality.json"],
+    "environment": (["summary.json", "forest.json", "air-quality.json", "energy.json", "water.json"],
                     environment_figures),
 }

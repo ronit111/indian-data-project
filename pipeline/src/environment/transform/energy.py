@@ -30,6 +30,8 @@ def build_energy(
             "wind": entry["wind"],
             "biomass": entry["biomass"],
             "smallHydro": entry["smallHydro"],
+            "diesel": entry["diesel"],
+            "total": entry["total"],
         }
         for entry in cea_mix
     ]

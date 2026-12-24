@@ -967,6 +967,8 @@ export interface FuelCapacityEntry {
   wind: number;
   biomass: number;
   smallHydro: number;
+  diesel: number;
+  total: number;
 }
 
 export interface EnergyData {
@@ -985,6 +987,8 @@ export interface EnergyData {
 export interface ReservoirEntry {
   region: string;
   storagePct: number;
+  lastYearPct: number;
+  normalPct: number;
   reservoirCount: number;
   capacityBCM: number;
 }
@@ -998,7 +1002,19 @@ export interface StateGroundwaterEntry {
 
 export interface WaterData {
   year: string;
+  reservoirAsOn: string;
+  reservoirAllIndia: { storagePct: number; lastYearPct: number; normalPct: number; capacityBCM: number };
   reservoirStorage: ReservoirEntry[];
+  groundwaterYear: string;
+  groundwaterNational: {
+    stagePct: number;
+    rechargeBCM: number;
+    extractableBCM: number;
+    extractionBCM: number;
+    irrigationBCM: number;
+    units: number;
+    overExploitedUnits: number;
+  };
   groundwaterStage: StateGroundwaterEntry[];
   source: string;
 }

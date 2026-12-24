@@ -57,12 +57,11 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
-| `REPO_RATE_DECISIONS` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI MPC Statements (rbi.org.in) | Changes of rate or stance, Jan 2014 to Dec 2026 (holds omitted) | Bi-monthly: after each MPC meeting (~6x/year) |
-| `LAST_MEETING_REVIEWED`, `MPC_MEETING_SCHEDULE` | `pipeline/src/rbi/transform/monetary_policy.py` | [RBI meeting schedule 2026-27](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422) | Checked to Dec 4, 2026; dates to Feb 5, 2027 | After every MPC meeting, holds included. The freshness monitor fails until it is done |
+| `REPO_RATE_DECISIONS` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI MPC Statements (rbi.org.in) | Changes of rate or stance, Jan 2014 to Dec 2026 (holds omitted) | History only. New decisions are read from the RBI website by `sources/rbi_policy.py` |
+| `LAST_MEETING_REVIEWED`, `MPC_MEETING_SCHEDULE` | `pipeline/src/rbi/transform/monetary_policy.py` | [RBI meeting schedule 2026-27](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422) | Checked by hand to Dec 4, 2026; dates to Feb 5, 2027 | Reviewed meetings move forward automatically. Add the 2027-28 dates when RBI publishes them, about March |
 | `M3_GROWTH` | `pipeline/src/common/rbi_money.py` | RBI Handbook Table 231; 2025-26 from the [Monetary Policy Report, April 2026](https://rbi.org.in/scripts/PublicationsView.aspx?Id=23800) | To 15 March 2026 | Annual |
-| `CPI_LATEST_MONTH` | `pipeline/src/common/rbi_cpi.py` | [MoSPI CPI press release](https://mospi.gov.in/) | November 2026 (provisional) | Monthly, about the 12th; also the November 2026 text in `questions.json`, `llms.txt`, `index.html`, the RBI and economy glossaries and `topicConfigs/inflation-cost.ts` |
+| `CPI_LATEST_MONTH` | `pipeline/src/common/rbi_cpi.py` | [MoSPI CPI press release](https://mospi.gov.in/) | November 2026 (provisional) | Starting point only: `mospi_cpi_month.py` reads newer months from MoSPI |
 | `EXCHANGE_FY_AVERAGE` | `pipeline/src/common/rbi_exchange.py` | [RBI Handbook Table 133](https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23958), financial-year average | 2000-01 to 2025-26 | Annual (Handbook, about August) |
-| `CURRENT_RATES` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Current Rates page | As of Dec 4, 2026 | After any MPC rate change |
 | `CRR_HISTORY` | `pipeline/src/rbi/transform/monetary_policy.py` | RBI Handbook of Statistics, Table 45 | 12-year series (2014-2026) | After CRR changes (infrequent) |
 
 ### States Domain
@@ -96,8 +95,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 
 | Constant | File | Source | Data Vintage | Update Trigger |
 |----------|------|--------|-------------|----------------|
-| PLFS Quarterly | `pipeline/src/employment/sources/curated.py` | PLFS Quarterly Bulletin, Oct-Dec 2025 | Q3 2025-26 | Quarterly: PLFS bulletin (~3 month lag) |
-| `PLFS_STATE_DATA` | `pipeline/src/employment/sources/curated.py` | PLFS Annual Report 2025 (Tables 15.0/18.0, 15+) | 2025 | Annual: PLFS annual report (typically Aug) |
+| `PLFS_STATE_DATA` | `pipeline/src/employment/sources/curated.py` | PLFS Annual Report 2025 (Tables 15.0/18.0, 15+) | 2025 | Fallback only: `mospi_plfs.py` reads the same figures live from MoSPI. All 180 matched on 25 Dec 2026. Change the year in `employment/main.py` when the next annual report is out |
 | `SECTORAL_EMPLOYMENT` | `pipeline/src/employment/sources/curated.py` | PLFS Annual Report 2025 (KLEMS dropped 2026-06) | 2025 | Annual |
 | `NATIONAL_TOTALS` | `pipeline/src/employment/sources/curated.py` | PLFS 2025 annual report and press note (workers: 61.6 crore, January to December 2025) | 2025 | Annual |
 
@@ -107,6 +105,15 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 |----------|------|--------|-------------|----------------|
 | State beds, doctors, facilities | `pipeline/src/healthcare/sources/health_dynamics.py` | Health Dynamics of India 2024-25 (health ministry) | 31 March 2025 | Annual. Columns must add up to the printed totals (`tests/test_health_facilities.py`) |
 | `IMMUNIZATION_STATES` | `pipeline/src/healthcare/sources/curated.py` | NFHS-6 State Factsheets (2023-24) | 2023-24 | NFHS-7 |
+
+### Environment Domain
+
+| Constant | File | Source | Data Vintage | Update Trigger |
+|----------|------|--------|-------------|----------------|
+| `CEA_ENERGY_MIX` | `pipeline/src/environment/sources/curated.py` | CEA All India Installed Capacity, March sheets, [npp.gov.in](https://npp.gov.in/public-reports/cea/monthly/installcap/2026/MAR/capacity1-2026-03.pdf) | 31 March 2018 to 2026 | Annual, about May. Coal must include lignite. Fuels must add up to the printed total (`tests/test_environment_curated.py`) |
+| `CGWB_GROUNDWATER_STATES`, `CGWB_NATIONAL` | same file | [National Compilation on Dynamic Ground Water Resources 2025](https://cgwb.gov.in/cgwbpnm/download/1741), Annexure I | 2025 | Annual. The 2026 report was not out on 23 Dec 2026 |
+| `CWC_RESERVOIR_STORAGE`, `CWC_ALL_INDIA`, `CWC_BULLETIN_DATE` | same file | [CWC bulletin](https://rsms.cwc.gov.in/admin/storage/bulletins/bulletin-24-12-2026-136.pdf) | 24 Dec 2026 | Weekly source; the page prints the date |
+| `FSI_FOREST_STATES` | same file | India State of Forest Report 2023 | 2023 | Next ISFR |
 
 ---
 

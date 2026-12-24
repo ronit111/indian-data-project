@@ -37,9 +37,7 @@ export function EnergyTransitionSection({ data }: EnergyTransitionSectionProps) 
 
   // Latest year stats
   const latest = data.fuelCapacityMix[data.fuelCapacityMix.length - 1];
-  const totalCapacity = latest
-    ? latest.coal + latest.gas + latest.nuclear + latest.hydro + latest.solar + latest.wind + latest.biomass + latest.smallHydro
-    : 0;
+  const totalCapacity = latest?.total ?? 0;
   const solarPct = latest && totalCapacity > 0 ? ((latest.solar / totalCapacity) * 100).toFixed(1) : '—';
 
   return (
@@ -55,9 +53,9 @@ export function EnergyTransitionSection({ data }: EnergyTransitionSectionProps) 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Solar capacity exploded from 3.7 GW to 81.8 GW in nine years (2015-2024) — a 22x increase. But coal hasn't shrunk. India is adding clean energy on top of fossil fuels, not replacing them.{' '}
-          {latest && <span className="font-mono" style={{ color: 'var(--teal)' }}>Solar is now {solarPct}% of <em>installed capacity</em> — but coal still generates over 70% of actual electricity.</span>}{' '}
-          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Headline shares (renewables 43.4%, coal 47.7%) use CEA's full-report total, which includes ~7 GW of categories not broken out in this chart; shares computed from the chart alone differ by under 1 percentage point.</span>
+          Solar capacity grew from 21.7 GW in March 2018 to 150.3 GW in March 2026, about seven times as much. But coal hasn't shrunk: it grew from 197 GW to 229 GW. India is adding clean energy on top of fossil fuels, not replacing them.{' '}
+          {latest && <span className="font-mono" style={{ color: 'var(--teal)' }}>Solar is now {solarPct}% of <em>installed capacity</em> — but coal still generated 72% of actual electricity in 2024.</span>}{' '}
+          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Figures are for 31 March each year. Coal includes lignite. Shares are of the full total, which also counts 0.6 GW of diesel not drawn here.</span>
         </p>
         </div>
         <div className="story-body">

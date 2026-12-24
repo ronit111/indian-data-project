@@ -5,14 +5,11 @@ Sources:
   - PLFS (Periodic Labour Force Survey) Annual Report 2023-24
     Ministry of Statistics & Programme Implementation (MoSPI)
     https://mospi.gov.in/publication/annual-report-plfs-2023-24
-  - PLFS Quarterly Bulletin Oct-Dec 2025
-    https://mospi.gov.in/publication/plfs-quarterly-bulletin
   - PLFS Annual Report 2025, Statement 8 (broad-industry employment shares)
     https://mospi.gov.in/publication/annual-report-plfs
 
 Data notes:
   - PLFS uses "Usual Status" (principal + subsidiary) for annual estimates.
-  - Quarterly estimates use "Current Weekly Status" (CWS) for urban areas.
   - LFPR = Labour Force Participation Rate (employed + seeking work as % of 15+ population).
   - WPR = Worker Population Ratio (employed as % of 15+ population).
   - Self-employed includes own-account workers + unpaid family workers.
@@ -24,22 +21,6 @@ Data notes:
 IMPORTANT: Every number must be cross-checked against primary source documents.
 This file is manually curated.
 """
-
-# ── PLFS Quarterly Bulletin Oct-Dec 2025 (Latest) ─────────────────
-# Source: PLFS Quarterly Bulletin, Oct-Dec 2025
-# Current Weekly Status (CWS) estimates for 15+ population
-PLFS_QUARTERLY_2025 = {
-    "quarter": "Oct-Dec 2025",
-    "unemploymentTotal": 5.0,             # Estimated all-India CWS (rural 4.0 + urban 6.7, weighted ~60:40)
-    "unemploymentRural": 4.0,             # PLFS Oct-Dec 2025 CWS (was 4.4 in Jul-Sep 2025)
-    "unemploymentUrban": 6.7,             # PLFS Oct-Dec 2025 CWS (was 6.9 in Jul-Sep 2025)
-    "lfprTotal": 55.8,                    # PLFS Oct-Dec 2025 CWS
-    "lfprRural": 58.4,                    # PLFS Oct-Dec 2025 CWS (was 57.2 in Jul-Sep 2025)
-    "lfprUrban": 51.4,                    # PLFS Oct-Dec 2025 CWS (broadly steady)
-    "lfprMale": 75.8,                     # PLFS Oct-Dec 2025 CWS (NOTE: annual usual status 2023-24 = 78.8%)
-    "lfprFemale": 34.9,                   # PLFS Oct-Dec 2025 CWS (was 33.7 in Jul-Sep 2025)
-    "wprTotal": 53.1,                     # PLFS Oct-Dec 2025 CWS (was 52.2 in Jul-Sep 2025)
-}
 
 # ── PLFS State-Level Data (Annual Report 2025) ────────────────────
 # Refreshed 2026-06 to PLFS Annual Report 2025 (survey period Jan–Dec 2025),
@@ -106,7 +87,7 @@ SECTORAL_EMPLOYMENT = [
 ]
 
 # ── National headline numbers ──────────────────────────────────────
-# Source: PLFS Annual Report 2025 (Jan–Dec 2025) + Quarterly Bulletin Oct-Dec 2025
+# Source: PLFS Annual Report 2025 (Jan–Dec 2025)
 # Annual figures refreshed 2026-06; each cross-verified between the MOSPI PLFS API
 # (year=2025) and the printed PLFS 2025 report (Statements 1, 2 & 7).
 NATIONAL_TOTALS = {

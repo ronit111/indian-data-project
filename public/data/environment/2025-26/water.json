@@ -1,218 +1,281 @@
 {
   "year": "2025-26",
+  "reservoirAsOn": "2026-12-24",
+  "reservoirAllIndia": {
+    "storagePct": 53.8,
+    "lastYearPct": 80.6,
+    "normalPct": 69.8,
+    "capacityBCM": 184.762
+  },
   "reservoirStorage": [
     {
       "region": "North",
-      "storagePct": 47,
-      "reservoirCount": 15,
-      "capacityBCM": 19.66
+      "storagePct": 41.8,
+      "lastYearPct": 75.0,
+      "normalPct": 60.6,
+      "reservoirCount": 11,
+      "capacityBCM": 19.836
     },
     {
       "region": "East",
-      "storagePct": 39,
-      "reservoirCount": 23,
-      "capacityBCM": 21.38
+      "storagePct": 72.0,
+      "lastYearPct": 75.9,
+      "normalPct": 72.5,
+      "reservoirCount": 31,
+      "capacityBCM": 21.853
     },
     {
       "region": "West",
-      "storagePct": 51,
-      "reservoirCount": 36,
-      "capacityBCM": 37.13
+      "storagePct": 59.0,
+      "lastYearPct": 88.8,
+      "normalPct": 75.3,
+      "reservoirCount": 58,
+      "capacityBCM": 38.606
     },
     {
       "region": "Central",
-      "storagePct": 43,
-      "reservoirCount": 26,
-      "capacityBCM": 48.3
+      "storagePct": 69.4,
+      "lastYearPct": 82.7,
+      "normalPct": 72.1,
+      "reservoirCount": 28,
+      "capacityBCM": 48.588
     },
     {
       "region": "South",
-      "storagePct": 56,
+      "storagePct": 33.7,
+      "lastYearPct": 76.9,
+      "normalPct": 66.1,
       "reservoirCount": 50,
-      "capacityBCM": 53.33
+      "capacityBCM": 55.879
     }
   ],
+  "groundwaterYear": "2025",
+  "groundwaterNational": {
+    "stagePct": 60.63,
+    "rechargeBCM": 448.52,
+    "extractableBCM": 407.75,
+    "extractionBCM": 247.22,
+    "irrigationBCM": 215.1,
+    "units": 6762,
+    "overExploitedUnits": 730
+  },
   "groundwaterStage": [
     {
-      "id": "DL",
-      "name": "Delhi",
-      "stagePct": 137,
+      "id": "PB",
+      "name": "Punjab",
+      "stagePct": 156.4,
       "stage": "Over-Exploited"
     },
     {
       "id": "RJ",
       "name": "Rajasthan",
-      "stagePct": 140,
+      "stagePct": 147.1,
       "stage": "Over-Exploited"
     },
     {
       "id": "HR",
       "name": "Haryana",
-      "stagePct": 137,
+      "stagePct": 136.8,
       "stage": "Over-Exploited"
     },
     {
-      "id": "PB",
-      "name": "Punjab",
-      "stagePct": 165,
-      "stage": "Over-Exploited"
+      "id": "DL",
+      "name": "Delhi",
+      "stagePct": 92.1,
+      "stage": "Critical"
+    },
+    {
+      "id": "PY",
+      "name": "Puducherry",
+      "stagePct": 76.0,
+      "stage": "Semi-Critical"
     },
     {
       "id": "TN",
       "name": "Tamil Nadu",
-      "stagePct": 77,
+      "stagePct": 73.5,
       "stage": "Semi-Critical"
     },
     {
       "id": "UP",
       "name": "Uttar Pradesh",
-      "stagePct": 74,
-      "stage": "Semi-Critical"
+      "stagePct": 70.0,
+      "stage": "Safe"
+    },
+    {
+      "id": "CH",
+      "name": "Chandigarh",
+      "stagePct": 67.0,
+      "stage": "Safe"
     },
     {
       "id": "KA",
       "name": "Karnataka",
-      "stagePct": 73,
-      "stage": "Semi-Critical"
-    },
-    {
-      "id": "GJ",
-      "name": "Gujarat",
-      "stagePct": 69,
+      "stagePct": 66.5,
       "stage": "Safe"
     },
     {
       "id": "MP",
       "name": "Madhya Pradesh",
-      "stagePct": 56,
+      "stagePct": 59.3,
       "stage": "Safe"
     },
     {
-      "id": "MH",
-      "name": "Maharashtra",
-      "stagePct": 54,
+      "id": "LD",
+      "name": "Lakshadweep",
+      "stagePct": 57.8,
       "stage": "Safe"
     },
     {
-      "id": "AP",
-      "name": "Andhra Pradesh",
-      "stagePct": 51,
-      "stage": "Safe"
-    },
-    {
-      "id": "TS",
-      "name": "Telangana",
-      "stagePct": 48,
-      "stage": "Safe"
-    },
-    {
-      "id": "WB",
-      "name": "West Bengal",
-      "stagePct": 44,
-      "stage": "Safe"
-    },
-    {
-      "id": "BR",
-      "name": "Bihar",
-      "stagePct": 42,
-      "stage": "Safe"
-    },
-    {
-      "id": "OD",
-      "name": "Odisha",
-      "stagePct": 35,
-      "stage": "Safe"
-    },
-    {
-      "id": "JH",
-      "name": "Jharkhand",
-      "stagePct": 32,
-      "stage": "Safe"
-    },
-    {
-      "id": "CG",
-      "name": "Chhattisgarh",
-      "stagePct": 28,
-      "stage": "Safe"
-    },
-    {
-      "id": "AS",
-      "name": "Assam",
-      "stagePct": 22,
-      "stage": "Safe"
-    },
-    {
-      "id": "KL",
-      "name": "Kerala",
-      "stagePct": 47,
+      "id": "GJ",
+      "name": "Gujarat",
+      "stagePct": 56.0,
       "stage": "Safe"
     },
     {
       "id": "UK",
       "name": "Uttarakhand",
-      "stagePct": 38,
+      "stagePct": 53.9,
+      "stage": "Safe"
+    },
+    {
+      "id": "MH",
+      "name": "Maharashtra",
+      "stagePct": 51.8,
+      "stage": "Safe"
+    },
+    {
+      "id": "KL",
+      "name": "Kerala",
+      "stagePct": 50.0,
+      "stage": "Safe"
+    },
+    {
+      "id": "OD",
+      "name": "Odisha",
+      "stagePct": 48.8,
+      "stage": "Safe"
+    },
+    {
+      "id": "CG",
+      "name": "Chhattisgarh",
+      "stagePct": 48.2,
+      "stage": "Safe"
+    },
+    {
+      "id": "TS",
+      "name": "Telangana",
+      "stagePct": 46.7,
+      "stage": "Safe"
+    },
+    {
+      "id": "BR",
+      "name": "Bihar",
+      "stagePct": 46.2,
+      "stage": "Safe"
+    },
+    {
+      "id": "WB",
+      "name": "West Bengal",
+      "stagePct": 45.2,
+      "stage": "Safe"
+    },
+    {
+      "id": "DN",
+      "name": "Dadra & Nagar Haveli and Daman & Diu",
+      "stagePct": 40.5,
       "stage": "Safe"
     },
     {
       "id": "HP",
       "name": "Himachal Pradesh",
-      "stagePct": 24,
+      "stagePct": 38.5,
+      "stage": "Safe"
+    },
+    {
+      "id": "JH",
+      "name": "Jharkhand",
+      "stagePct": 32.9,
+      "stage": "Safe"
+    },
+    {
+      "id": "AP",
+      "name": "Andhra Pradesh",
+      "stagePct": 31.5,
+      "stage": "Safe"
+    },
+    {
+      "id": "LA",
+      "name": "Ladakh",
+      "stagePct": 30.9,
       "stage": "Safe"
     },
     {
       "id": "JK",
       "name": "Jammu & Kashmir",
-      "stagePct": 19,
+      "stagePct": 24.7,
       "stage": "Safe"
     },
     {
       "id": "GA",
       "name": "Goa",
-      "stagePct": 26,
+      "stagePct": 23.3,
       "stage": "Safe"
     },
     {
-      "id": "SK",
-      "name": "Sikkim",
-      "stagePct": 8,
-      "stage": "Safe"
-    },
-    {
-      "id": "NL",
-      "name": "Nagaland",
-      "stagePct": 6,
-      "stage": "Safe"
-    },
-    {
-      "id": "MZ",
-      "name": "Mizoram",
-      "stagePct": 5,
-      "stage": "Safe"
-    },
-    {
-      "id": "ML",
-      "name": "Meghalaya",
-      "stagePct": 4,
-      "stage": "Safe"
-    },
-    {
-      "id": "MN",
-      "name": "Manipur",
-      "stagePct": 3,
-      "stage": "Safe"
-    },
-    {
-      "id": "AR",
-      "name": "Arunachal Pradesh",
-      "stagePct": 2,
+      "id": "AS",
+      "name": "Assam",
+      "stagePct": 14.4,
       "stage": "Safe"
     },
     {
       "id": "TR",
       "name": "Tripura",
-      "stagePct": 15,
+      "stagePct": 10.1,
+      "stage": "Safe"
+    },
+    {
+      "id": "MN",
+      "name": "Manipur",
+      "stagePct": 9.1,
+      "stage": "Safe"
+    },
+    {
+      "id": "SK",
+      "name": "Sikkim",
+      "stagePct": 5.9,
+      "stage": "Safe"
+    },
+    {
+      "id": "ML",
+      "name": "Meghalaya",
+      "stagePct": 5.2,
+      "stage": "Safe"
+    },
+    {
+      "id": "NL",
+      "name": "Nagaland",
+      "stagePct": 4.7,
+      "stage": "Safe"
+    },
+    {
+      "id": "MZ",
+      "name": "Mizoram",
+      "stagePct": 4.0,
+      "stage": "Safe"
+    },
+    {
+      "id": "AN",
+      "name": "Andaman & Nicobar",
+      "stagePct": 2.3,
+      "stage": "Safe"
+    },
+    {
+      "id": "AR",
+      "name": "Arunachal Pradesh",
+      "stagePct": 0.4,
       "stage": "Safe"
     }
   ],
-  "source": "CWC Reservoir Bulletin + CGWB Assessment 2023"
+  "source": "CWC Reservoir Storage Bulletin (2026-12-24) + CGWB Dynamic Ground Water Resources 2025"
 }

@@ -176,7 +176,7 @@ export function EnvironmentOpening({ summary }: { summary: EnvironmentSummary })
     <StoryOpening
       domain="environment" title="Environment" year={summary.year}
       figure={summary.pm25.toFixed(1)} figureKey="summary.pm25"
-      caption={`micrograms per m³ of PM2.5 — tiny lung-damaging particles, ${Math.floor(summary.pm25 / WHO_PM25)}× the WHO safe limit`}
+      caption={`micrograms per m³ of PM2.5 — tiny lung-damaging particles, more than ${Math.floor(summary.pm25 / WHO_PM25)}× the WHO safe limit`}
       lede="Air, forests, energy, water — India's environmental balance sheet."
       facts={[`Forest ${summary.forestPct.toFixed(1)}%`, `Renewables ${summary.renewablesPct.toFixed(1)}% (capacity)`, `CO₂ ${summary.co2PerCapita.toFixed(1)} tonnes/person`]}
     >

@@ -38,7 +38,7 @@ const SECTIONS = [
               <a href="https://fsi.nic.in/isfr-2023" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--teal)' }}>
                 fsi.nic.in
               </a>{' '}
-              — India State of Forest Report by Forest Survey of India. Satellite-based assessment of forest cover (km²), percentage of geographic area, and change from ISFR 2021 for all states/UTs.
+              — India State of Forest Report by Forest Survey of India. Satellite-based assessment of forest cover (km²), percentage of geographic area, and change from ISFR 2021 for 28 states, Delhi and Jammu & Kashmir.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -66,7 +66,7 @@ const SECTIONS = [
               <a href="https://cgwb.gov.in/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--teal)' }}>
                 cgwb.gov.in
               </a>{' '}
-              — Central Ground Water Board Dynamic Assessment 2023 (state-wise groundwater development stage).
+              — Central Ground Water Board Dynamic Assessment 2025 (state-wise groundwater development stage).
             </span>
           </li>
         </ul>
@@ -108,7 +108,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Renewable capacity share</strong> — CEA Installed Capacity Reports. Share of installed grid capacity including large hydro (43.4%, March 2024). Generation share is lower — solar/wind capacity factors run 15–25%.</span>
+            <span><strong>Renewable capacity share</strong> — CEA Installed Capacity Reports. Share of installed grid capacity including large hydro (51.6%, 31 March 2026). Coal includes lignite in every year. In 2025 CEA took about 4.4 GW of long-idle gas plants and 2 GW of idle coal plants off its list, which is why gas falls. The older CEA sheets for 2015 to 2017 are no longer online, so the series starts in 2018. Generation share is lower — solar/wind capacity factors run 15–25%.</span>
           </li>
         </ul>
       </>
@@ -125,11 +125,11 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Groundwater Stage (%)</strong> — CGWB Dynamic Assessment. Ratio of annual extraction to annual recharge. Safe (&lt;70%), Semi-Critical (70-90%), Critical (90-100%), Over-Exploited (&gt;100%).</span>
+            <span><strong>Groundwater Stage (%)</strong> — CGWB Dynamic Assessment. Groundwater drawn in a year as a share of what can safely be drawn (recharge minus natural outflow). Safe (up to 70%), Semi-Critical (70-90%), Critical (90-100%), Over-Exploited (&gt;100%).</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Reservoir Storage (%)</strong> — CWC weekly bulletin. Live storage as % of Full Reservoir Level (FRL) for 150 major reservoirs across 5 regions.</span>
+            <span><strong>Reservoir Storage (%)</strong> — CWC weekly bulletin. Live storage as % of Full Reservoir Level (FRL) for 178 major reservoirs across 5 regions, from the bulletin of 24 December 2026.</span>
           </li>
         </ul>
       </>
@@ -142,7 +142,7 @@ const SECTIONS = [
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>World Bank data has ~1-2 year lag. PM2.5 latest: 2023. Forest cover latest: 2023 (ISFR). Capacity mix latest: 2024 (CEA); World Bank energy series lag 1-2 years.</span>
+            <span>World Bank data has ~1-2 year lag. PM2.5 latest: 2023. Forest cover latest: 2023 (ISFR). Capacity mix latest: March 2026 (CEA); World Bank energy series lag 1-2 years.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -171,7 +171,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>CWC reservoir data is a snapshot — storage varies weekly with monsoon patterns. The values shown represent a mid-year snapshot.</span>
+            <span>CWC reservoir data is a snapshot — storage varies weekly with monsoon patterns. The page gives the date of the bulletin, with the same week a year earlier and the ten-year average.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -179,7 +179,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Groundwater assessment covers major states. Smaller UTs (Lakshadweep, Andaman & Nicobar) may be excluded from CGWB data.</span>
+            <span>A state average hides local shortage: 730 of 6,762 blocks are over-exploited, many of them in states classed as safe overall.</span>
           </li>
         </ul>
       </>

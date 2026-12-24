@@ -41,6 +41,10 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
     }));
   }, [data]);
 
+  const asOn = new Date(`${data.reservoirAsOn}T00:00:00Z`)
+    .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const reservoirCount = data.reservoirStorage.reduce((sum, r) => sum + r.reservoirCount, 0);
+
   // Stage summary counts
   const stageCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -63,7 +67,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India is the world's largest groundwater user. Punjab extracts 165% of what naturally recharges — meaning the water table drops every year. According to NITI Aayog, 21 major cities may run dry by 2030.
+          India is the world's largest groundwater user. Punjab pumps out 156% of the water that can safely be drawn in a year, so its store keeps shrinking. Across India, 730 of 6,762 blocks take out more than nature puts back.
         </p>
         </div>
         <div className="story-body">
@@ -71,14 +75,14 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Solutions exist. Rajasthan's community johads (traditional earthen dams for rainwater harvesting) have recharged groundwater across thousands of villages. Chennai made rooftop rainwater harvesting mandatory after its 2019 crisis. Several states have expanded drip irrigation to cut agricultural water use. The challenge is scaling what works.
+          Solutions exist. In Alwar, Rajasthan, villages revived johads (small earthen dams that hold rainwater) and brought wells back. Tamil Nadu made rooftop rainwater harvesting compulsory in the early 2000s. Several states have expanded drip irrigation to cut agricultural water use. The challenge is scaling what works.
         </p>
 
         {/* Groundwater stage summary pills */}
         <div
           className="mb-8 flex flex-wrap gap-x-6 gap-y-2"
         >
-          {(['Over-Exploited', 'Semi-Critical', 'Safe'] as const).map((stage) => (
+          {(['Over-Exploited', 'Critical', 'Semi-Critical', 'Safe'] as const).map((stage) => (
             stageCounts[stage] ? (
               <div
                 key={stage}
@@ -98,7 +102,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
           {/* Categorical choropleth */}
           <div>
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Groundwater development stage
+              Groundwater drawn in a year, as % of what can safely be drawn ({data.groundwaterYear})
             </p>
             <ChartActionsWrapper registryKey="environment/water-stress" data={data}>
               <GenericChoropleth
@@ -106,7 +110,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
                 colorScaleType="categorical"
                 colorMap={STAGE_COLORS}
                 formatValue={(v) => `${v}%`}
-                legendLabel="Extraction/Recharge"
+                legendLabel="Groundwater drawn"
                 isVisible={isVisible}
               />
             </ChartActionsWrapper>
@@ -115,7 +119,10 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
           {/* Reservoir storage */}
           <div>
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Major reservoir storage by region (% of capacity)
+              Major reservoir storage by region, % of capacity, {asOn}
+            </p>
+            <p className="text-sm mb-4 max-w-xl" style={{ color: 'var(--text-secondary)' }}>
+              All {reservoirCount} reservoirs together were {data.reservoirAllIndia.storagePct}% full. A year earlier they were {data.reservoirAllIndia.lastYearPct}% full. The ten-year average for that week is {data.reservoirAllIndia.normalPct}%.
             </p>
             <ChartActionsWrapper registryKey="environment/water-stress" data={data}>
               <HorizontalBarChart

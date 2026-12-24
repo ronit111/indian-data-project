@@ -33,14 +33,14 @@ export const climateEnergy: TopicDef = {
     { value: (bag) => { const e = envSummary(bag); return e ? `${e.coalPct}%` : '—'; }, label: 'Coal dependence', sectionId: 'energy-mix' },
   ],
 
-  narrativeBridge: 'India committed to net-zero by 2070 and 500 GW non-fossil capacity by 2030. Solar capacity has grown nearly 22x in nine years, but coal still generates over 70% of electricity. The transition is real but the timeline is tight.',
+  narrativeBridge: 'India committed to net-zero by 2070 and 500 GW non-fossil capacity by 2030. Solar capacity has grown about seven times in eight years, but coal still generates over 70% of electricity. The transition is real but the timeline is tight.',
 
   sections: [
     {
       id: 'energy-mix',
       sectionNumber: 1,
       title: 'The Energy Mix',
-      annotation: 'Renewables (including hydro) now exceed 43% of installed capacity — but capacity is not generation. Coal plants run at higher utilisation, so coal still produces 70%+ of actual electricity. The transition looks further along than it is.',
+      annotation: 'Renewables (including hydro) now exceed half of installed capacity — but capacity is not generation. Coal plants run at higher utilisation, so coal still produces 70%+ of actual electricity. The transition looks further along than it is.',
       domains: ['environment'],
       sources: ['CEA', 'World Bank'],
       charts: [{

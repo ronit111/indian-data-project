@@ -43,7 +43,7 @@ export const waterCrisis: TopicDef = {
       domains: ['environment', 'census'],
       sources: ['CWC', 'CGWB'],
       charts: [{
-        chartType: 'horizontal-bar', chartTitle: 'Groundwater Stage by State (Most Stressed)', unit: '%', accent: 'var(--cyan)',
+        chartType: 'horizontal-bar', chartTitle: 'Groundwater drawn, % of what can safely be drawn in a year', unit: '%', accent: 'var(--cyan)',
         extractData: (bag) => {
           const d = water(bag);
           if (!d?.groundwaterStage?.length) return null;
@@ -57,7 +57,7 @@ export const waterCrisis: TopicDef = {
       id: 'groundwater-depletion',
       sectionNumber: 2,
       title: 'Groundwater Depletion',
-      annotation: 'India is the world\'s largest user of groundwater, extracting more than the US and China combined. Punjab, Haryana, and Rajasthan have stage percentages above 100% — they\'re mining fossil water that won\'t recharge in our lifetimes.',
+      annotation: 'India is the world\'s largest user of groundwater, extracting more than the US and China combined. Punjab, Rajasthan and Haryana draw more each year than can safely be drawn, so their stores keep shrinking.',
       domains: ['environment'],
       sources: ['CGWB', 'CWC'],
       charts: [{
@@ -66,12 +66,15 @@ export const waterCrisis: TopicDef = {
           const d = water(bag);
           if (!d?.groundwaterStage?.length) return null;
           // The Central Ground Water Board's own classes, so every state is in exactly one
-          const count = (from: number, to: number) => d.groundwaterStage.filter((s) => s.stagePct > from && s.stagePct <= to).length;
+          const count = (from: number, to: number) => {
+            const n = d.groundwaterStage.filter((s) => s.stagePct > from && s.stagePct <= to).length;
+            return `${n} ${n === 1 ? 'state or UT' : 'states and UTs'}`;
+          };
           return [
-            { label: 'Over-exploited: more than 100% of the yearly recharge pumped out', value: `${count(100, Infinity)} states` },
-            { label: 'Critical: 90–100%', value: `${count(90, 100)} states` },
-            { label: 'Semi-critical: 70–90%', value: `${count(70, 90)} states` },
-            { label: 'Safe: up to 70%', value: `${count(-1, 70)} states` },
+            { label: 'Over-exploited: more than 100% of what can safely be drawn', value: count(100, Infinity) },
+            { label: 'Critical: 90–100%', value: count(90, 100) },
+            { label: 'Semi-critical: 70–90%', value: count(70, 90) },
+            { label: 'Safe: up to 70%', value: count(-1, 70) },
           ];
         },
       }],

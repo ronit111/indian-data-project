@@ -268,7 +268,7 @@ const ROUTES = [
   // ── Environment ─────────────────────────────────────────────────
   {
     path: '/environment',
-    title: 'Environment — 53 \u03BCg/m\u00B3 PM2.5 | Indian Data Project',
+    title: 'Environment — 54 \u03BCg/m\u00B3 PM2.5 | Indian Data Project',
     description: "India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, CPCB, FSI, CEA, and CGWB data.",
     image: '/og-environment.png',
   },

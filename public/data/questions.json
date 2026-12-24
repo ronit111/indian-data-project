@@ -859,7 +859,7 @@
     "id": "env-renewable-energy",
     "domain": "environment",
     "question": "How much of India's electricity comes from renewables?",
-    "answer": "Renewable sources (including hydro) now make up about 43% of India's installed electricity capacity, led by solar and wind.",
+    "answer": "Renewable sources (including hydro) made up about 52% of India's installed electricity capacity in March 2026, led by solar and wind.",
     "sectionId": "energy-transition",
     "route": "/environment#energy-transition"
   },
@@ -867,7 +867,7 @@
     "id": "env-coal-dependency",
     "domain": "environment",
     "question": "Is India still dependent on coal?",
-    "answer": "Coal is about 48% of installed capacity but still generated roughly three-quarters of India's electricity in 2023. Its capacity share is declining as solar grows.",
+    "answer": "Coal is about 43% of installed capacity (March 2026) but still generated 72% of India's electricity in 2024. Its capacity share is declining as solar grows.",
     "sectionId": "energy-transition",
     "route": "/environment#energy-transition"
   },
@@ -875,7 +875,7 @@
     "id": "env-solar-growth",
     "domain": "environment",
     "question": "How fast is India's solar capacity growing?",
-    "answer": "Solar capacity has grown from 3,744 MW in 2015 to about 82,000 MW in 2024 — a 22x increase.",
+    "answer": "Solar capacity grew from 21,651 MW in March 2018 to 150,261 MW in March 2026, about seven times as much.",
     "sectionId": "energy-transition",
     "route": "/environment#energy-transition"
   },
@@ -891,7 +891,7 @@
     "id": "env-water-crisis",
     "domain": "environment",
     "question": "Is India running out of groundwater?",
-    "answer": "Several states extract more groundwater than is recharged annually, making them over-exploited.",
+    "answer": "Three states, Punjab, Rajasthan and Haryana, draw more groundwater in a year than can safely be drawn.",
     "sectionId": "water-stress",
     "route": "/environment#water-stress"
   },
@@ -899,7 +899,7 @@
     "id": "env-groundwater-state",
     "domain": "environment",
     "question": "Which states have the worst groundwater crisis?",
-    "answer": "Punjab, Haryana, Rajasthan, and Delhi are among states where groundwater is over-exploited.",
+    "answer": "Punjab, Rajasthan and Haryana are over-exploited (2025 assessment). Delhi, at 92%, is critical.",
     "sectionId": "water-stress",
     "route": "/environment#water-stress"
   },
@@ -907,7 +907,7 @@
     "id": "env-reservoir-levels",
     "domain": "environment",
     "question": "How full are India's reservoirs?",
-    "answer": "Reservoir storage varies seasonally with monsoon — CWC tracks 150 major reservoirs across 5 regions.",
+    "answer": "Reservoir storage varies seasonally with monsoon — CWC tracks 178 major reservoirs across 5 regions.",
     "sectionId": "water-stress",
     "route": "/environment#water-stress"
   },
