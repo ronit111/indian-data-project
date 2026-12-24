@@ -237,8 +237,12 @@ def _build_indicators(
     by_year = {}
     for d in sorted(REPO_RATE_DECISIONS, key=lambda x: x["date"]):
         y, m = int(d["date"][:4]), int(d["date"][5:7])
-        by_year[calendar_to_fiscal(y if m >= 4 else y - 1)] = d["rate"]
-    repo_yearly = [{"year": fy, "value": rate} for fy, rate in by_year.items()]
+        by_year[y if m >= 4 else y - 1] = d["rate"]
+    repo_yearly = []
+    for y in range(min(by_year), max(by_year) + 1):
+        # A year with no change keeps the rate in force
+        rate = by_year.get(y, repo_yearly[-1]["value"] if repo_yearly else None)
+        repo_yearly.append({"year": calendar_to_fiscal(y), "value": rate})
 
     indicators.append({
         "id": "repo_rate",
