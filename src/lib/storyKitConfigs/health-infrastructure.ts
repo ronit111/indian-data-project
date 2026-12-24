@@ -3,13 +3,13 @@ import type { StoryKitDef } from '../multiplierTypes.ts';
 export const HEALTH_INFRASTRUCTURE: StoryKitDef = {
   id: 'health-infrastructure',
   title: "India's Health Infrastructure",
-  subtitle: "COVID exposed the gaps. Three years later, how does India's health system measure up — in beds, doctors, spending, and immunization?",
+  subtitle: "COVID exposed the gaps. How does India's health system measure up — in doctors, nurses, spending, and immunization?",
   accent: 'var(--rose)',
-  narrativeContext: `India has 0.75 government beds per 1,000 people and about 10 registered doctors per 10,000, against 18 for the world. A 2018 study in BMJ Open estimated that out-of-pocket spending pushed about 55 million people into poverty in 2011-12. National DPT and measles coverage is above 90%, and there are more doctors per person each year. This kit assembles the infrastructure, spending, and outcome data you need for any health system story.`,
+  narrativeContext: `India has 0.75 government beds per 1,000 people and about 10 registered doctors per 10,000, against 18 for the world. A 2018 study in BMJ Open estimated that out-of-pocket spending pushed about 55 million people into poverty in 2011-12. National DPT and measles coverage is above 90%, and the number of doctors per person has risen since 2000. This kit assembles the infrastructure, spending, and outcome data you need for any health system story.`,
   charts: [
     {
       registryKey: 'healthcare/infrastructure',
-      caption: 'Hospital beds and physicians per 1,000 population. Both are low by world standards, and government beds are spread very unevenly across states.',
+      caption: 'Doctors, nurses and midwives per 1,000 people, and government beds per lakh people by state. Doctors are scarce by world standards, and government beds are spread very unevenly across states.',
     },
     {
       registryKey: 'healthcare/spending',

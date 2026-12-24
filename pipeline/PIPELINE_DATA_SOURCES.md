@@ -43,7 +43,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | `_GDP_PUBLISHED`, `_GVA_PUBLISHED` | `pipeline/src/economy/sources/mospi_nas.py` | MoSPI National Accounts Statistics 2026, 31 August 2026 (used only when the NAS API is down) | 2022-23 to 2025-26 | Each MoSPI annual GDP release |
 | `_OLD_BASE_GROWTH` | `pipeline/src/economy/sources/mospi_nas.py` | MoSPI NAS API, 2011-12 base (used only when the API is down) | To 2022-23 | Replace when MoSPI publishes a back series on the 2022-23 base |
 | Summary hardcodes | `pipeline/src/economy/main.py` | Economic Survey + NSO estimates | FY 2025-26 | Annual: Economic Survey (late Jan) |
-| `_IMF_BASELINE` | `pipeline/src/economy/transform/inflation.py` | IMF CPI via DBnomics (db.nomics.world/IMF/CPI) | FY 2014-15 to 2018-19 | Static (historical, won't change) |
+| `_MOSPI_HISTORY` | `pipeline/src/economy/transform/inflation.py` | MoSPI CPI API (api.mospi.gov.in), 12-month average of yearly rates | FY 2014-15 to 2018-19 | Static (historical, won't change) |
 | `_CURATED_MOSPI_FALLBACK` | `pipeline/src/economy/transform/inflation.py` | MOSPI eSankhyiki API (verified 2026-03-01) | FY 2019-20 to 2024-25 | Only if MOSPI API goes down; replaced by live API data when available |
 | Fiscal deficit series | `pipeline/src/economy/transform/fiscal.py` | Union Budget + CGA reports | 7-year series | Annual: Union Budget (Feb 1) |
 
@@ -120,9 +120,9 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 ## Data Integrity Practices
 
 - **NFHS-5 lesson**: Original AI-assisted curation had 57 wrong values (field misalignment). Now verified against machine-readable reference CSV (github.com/pratapvardhan/NFHS-5, CC-BY-4.0). Always cross-check against machine-readable sources, not just PDFs.
-- **Census literacy**: Use Census 2011 national figure (74.04%) directly. Do not compute weighted average of state literacy using total population (literacy is defined for age 7+, not total population).
+- **Census literacy**: Use the final Census 2011 national figure (72.98%, Primary Census Abstract) directly. 74.04% was the provisional figure. Do not compute weighted average of state literacy using total population (literacy is defined for age 7+, not total population).
 - **World Bank lag**: ~1 year behind national releases. Always supplement with curated government data for the latest year.
-- **CPI three-tier strategy**: IMF baseline (2014-19, static) + MOSPI API (2019+, live) + curated fallback (hardcoded, used only if MOSPI API is down). The pipeline auto-selects the best available source. A year counts only if January to March are present, so 2025-26 has no category figures: the 2012-base index stopped in December 2025.
+- **CPI by category**: stored MoSPI history (2014-19) + MoSPI API (2019+, live) + curated fallback (hardcoded, used only if MOSPI API is down). The pipeline auto-selects the best available source. A year counts only if January to March are present, so 2025-26 has no category figures: the 2012-base index stopped in December 2025.
 
 ---
 

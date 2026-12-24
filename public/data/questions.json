@@ -643,7 +643,7 @@
     "id": "employment-women",
     "domain": "employment",
     "question": "Why don't more Indian women work?",
-    "answer": "40.0% of women are in the workforce, against 79.1% of men — social norms and safety are major barriers.",
+    "answer": "40.0% of women aged 15 and over are working or looking for work, against 79.1% of men — social norms and safety are major barriers.",
     "sectionId": "gender-gap",
     "route": "/employment#gender-gap"
   },
@@ -994,7 +994,7 @@
   {
     "id": "elections-highest-turnout",
     "domain": "elections",
-    "question": "Which state had the highest voter turnout in 2024?",
+    "question": "Which state or union territory had the highest voter turnout in 2024?",
     "answer": "Lakshadweep was highest at 85.0%, followed by Sikkim at 83.3%. Bihar was lowest at 56.3%.",
     "sectionId": "turnout",
     "route": "/elections#turnout"
@@ -1275,7 +1275,7 @@
     "id": "census-sex-ratio-why",
     "domain": "census",
     "question": "What is India's sex ratio and why does it matter?",
-    "answer": "India has about 943 females per 1,000 males. Researchers link the gap to son preference and sex-selective abortion, which has been illegal since 1994.",
+    "answer": "India has about 943 females per 1,000 males. Researchers link the gap to son preference and sex-selective abortion. A 1994 law banned testing for a baby's sex before birth.",
     "sectionId": "demographics",
     "route": "/census#demographics"
   },

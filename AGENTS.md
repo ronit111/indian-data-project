@@ -64,7 +64,7 @@ Hub loads only `summary.json` per domain. Story pages load full datasets via dom
 
 Curated data (NFHS-5, Census 2011, MPC decisions, etc.) requires human updates when publications drop. Freshness monitor creates GitHub issues for stale data. See `pipeline/PIPELINE_DATA_SOURCES.md` for the full catalog of 30+ curated data constants.
 
-**CPI sourcing** (3-tier): MOSPI eSankhyiki API (primary, live) → IMF/DBnomics (historical baseline 2014-19) → curated fallback. Category-specific COICOP CPI where available (Food, Housing, Health, Transport, Education).
+**CPI sourcing** (3-tier): MOSPI eSankhyiki API (primary, live) → stored MoSPI history (2014-19) → curated fallback. Category-specific COICOP CPI where available (Food, Housing, Health, Transport, Education).
 
 ## Design Identity
 

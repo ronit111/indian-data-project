@@ -37,7 +37,7 @@ export function JusticeSection({ data, summary }: JusticeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          For every 100 IPC/BNS cases registered in {year}, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage. Among trials that finish, {data.funnel.convictionRate}% end in a conviction. {data.trialDuration.completedOver1YearPct}% of the trials completed in {year} took more than a year, and {data.trialDuration.completedOver3YearsPct}% took more than three. Of the cases still waiting, {data.trialDuration.pendingOver3YearsPct}% have been pending for over three years.
+          For every 100 IPC/BNS cases registered in {year}, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage. Among trials that finish, {data.funnel.convictionRate}% end in a conviction. {data.trialDuration.completedOver1YearPct}% of all trials completed in {year}, including those under special and local laws, took more than a year, and {data.trialDuration.completedOver3YearsPct}% took more than three. Of the IPC/BNS cases still waiting, {data.trialDuration.pendingOver3YearsPct}% have been pending for over three years.
         </p>
         </div>
         <div className="story-body">

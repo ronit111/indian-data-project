@@ -33,9 +33,9 @@ export const CLASS10_CIVICS_CRIME: LessonPlanDef = {
     },
     {
       registryKey: 'crime/justice',
-      teachingNote: 'The justice funnel is the key visual. Show the two stages side by side: police filed 25.4 lakh chargesheets in 2024, while courts completed 15.8 lakh trials (8.5 lakh convictions) and 1.66 crore cases stayed pending. More than half the trials completed that year took over a year. Connect to the textbook concept of "rule of law" — if the system is slow and under-resourced, does the rule of law function in practice?',
+      teachingNote: 'The justice funnel is the key visual. Show the two stages side by side: police filed 25.4 lakh chargesheets in 2024, while courts completed 15.8 lakh trials (8.5 lakh convictions) and 1.66 crore cases stayed pending. Counting trials under special and local laws too, more than half of those completed that year took over a year. Connect to the textbook concept of "rule of law" — if the system is slow and under-resourced, does the rule of law function in practice?',
       discussionQuestions: [
-        'About one in four trials completed in 2024 took more than three years. What does that mean for victims and the accused?',
+        'About one in four trials completed in 2024, under all laws, took more than three years. What does that mean for victims and the accused?',
         'India has about 22 judges per million people. The Law Commission recommended 50. What are the consequences of this gap?',
       ],
     },

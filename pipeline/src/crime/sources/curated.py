@@ -401,7 +401,7 @@ JUSTICE_PIPELINE = {
     "pendingTrial": 16644622,               # cases pending trial at year end (Table 18A.1)
     "pendencyRate": 90.3,                   # % pending of total cases at courts
 
-    "source": "NCRB Crime in India 2024, Tables 17A.1 and 18A.1 (disposal of IPC/BNS cases by police and courts)",
+    "source": "NCRB Crime in India 2024, Tables 17A.1 and 18A.1 (disposal of IPC/BNS cases by police and courts), 18A.5 (trial length, all laws) and 18A.7 (age of pending IPC/BNS cases); judges per million: Ministry of Law and Justice, Rajya Sabha question 704, 5 February 2026",
 }
 
 # How long trials take and how old the pending cases are, 2024

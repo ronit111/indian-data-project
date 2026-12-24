@@ -67,7 +67,7 @@ export function WaterStressSection({ data }: WaterStressSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India is the world's largest groundwater user. Punjab pumps out 156% of the water that can safely be drawn in a year, so its store keeps shrinking. Across India, 730 of 6,762 blocks take out more than nature puts back.
+          India is the world's largest groundwater user. Punjab pumps out 156% of the water that can safely be drawn in a year, so its store keeps shrinking. Across India, 730 of 6,762 blocks take out more than can safely be drawn.
         </p>
         </div>
         <div className="story-body">

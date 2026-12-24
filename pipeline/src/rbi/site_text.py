@@ -39,7 +39,7 @@ def answers(summary: dict, policy: dict) -> dict[str, str]:
     when = _long_date(changed["date"])
     return {
         "economy-prices-rising":
-            f"Food prices were {cpi['food']:.2f}% higher in {cpi['month']} than a year earlier, "
+            f"Food prices were {abs(cpi['food']):.2f}% {'higher' if cpi['food'] >= 0 else 'lower'} in {cpi['month']} than a year earlier, "
             f"against {cpi['value']:.2f}% for all consumer prices ({note}).",
         "economy-inflation-control":
             f"{verdict} CPI inflation was {cpi['value']:.2f}% in {cpi['month']} ({note}), "

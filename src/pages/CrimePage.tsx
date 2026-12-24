@@ -61,7 +61,7 @@ export default function CrimePage() {
       />}
 
       <NarrativeBridge
-        text="Those are only the crimes that were reported. Then comes the wait for a verdict. More than half the trials completed in 2024 took over a year, and 1.66 crore cases were still pending when it ended."
+        text="Those are only the crimes that were reported. Then comes the wait for a verdict. More than half of all trials completed in 2024 took over a year. When the year ended, 1.66 crore IPC/BNS cases were still pending."
       />
 
       {overview && <CrimeOverviewSection data={overview} />}

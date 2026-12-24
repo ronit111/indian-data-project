@@ -82,7 +82,7 @@ export const regionalInequality: TopicDef = {
       id: 'urban-rural-access',
       sectionNumber: 3,
       title: 'Within States: The City-Village Gap',
-      annotation: 'The gap between states is only half the story. A rural primary health centre is meant to serve 30,000 people. In rural Jharkhand one serves about 93,000, and in rural Bihar about 67,000. The national average is about 35,000.',
+      annotation: 'The gap between states is only half the story. A rural primary health centre is meant to serve 30,000 people, or 20,000 in hilly and tribal areas. In rural Jharkhand one serves about 93,000, and in rural Bihar about 67,000. The national average is about 35,000.',
       domains: ['census', 'healthcare'],
       sources: ['Health Dynamics of India 2024-25', 'Census 2011'],
       charts: [{
