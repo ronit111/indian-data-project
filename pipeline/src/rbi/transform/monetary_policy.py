@@ -7,8 +7,8 @@ published at: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
 CRR/SLR/SDF/MSF rates are from RBI's current rates page:
 https://www.rbi.org.in/Scripts/BS_NSDPDisplay.aspx
 
-This module uses NO World Bank data — it is entirely curated from
-primary RBI publications. Updated ~6 times per year after MPC meetings.
+This module uses NO World Bank data. The history below is curated from primary RBI
+publications; new decisions are read from the RBI website on every run.
 """
 
 import logging
@@ -85,9 +85,9 @@ REPO_RATE_DECISIONS = [
 
 
 # ── Meetings checked ─────────────────────────────────────────────────────
-# After every MPC meeting set this to its last day, even when the rate is held:
-# holds are not added to REPO_RATE_DECISIONS, so this is the only record that
-# someone looked. The freshness monitor fails while a scheduled meeting is later.
+# The decisions above are complete up to this date, holds included. Later ones are
+# read from the RBI website by sources/rbi_policy.py and kept in the published file.
+# The freshness monitor fails while a scheduled meeting is later than the last one read.
 LAST_MEETING_REVIEWED = "2026-12-04"
 
 # Last day of each scheduled meeting, 2026-27. Add the next year's dates when the
@@ -97,19 +97,6 @@ MPC_MEETING_SCHEDULE = [
     "2026-10-07", "2026-12-04", "2027-02-05",
 ]
 MPC_SCHEDULE_SOURCE = "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422"
-
-
-# ── Current policy rates ─────────────────────────────────────────────────
-# Source: RBI Monetary Policy Report, April 2026 + RBI Current Rates page.
-# As of the April 8, 2026 MPC decision (repo held at 5.25%; neutral stance).
-CURRENT_RATES = {
-    "repo_rate": 6.00,         # Raised 25bps on Oct 7 and 50bps on Dec 4, 2026
-    "sdf_rate": 5.75,          # Standing Deposit Facility (repo - 25bps)
-    "msf_rate": 6.25,          # Marginal Standing Facility (repo + 25bps)
-    "bank_rate": 6.25,         # Same as MSF
-    "crr": 3.00,               # Cash Reserve Ratio (cut 100bps to 3.0%, staggered Sep-Nov 2025)
-    "slr": 18.00,              # Statutory Liquidity Ratio
-}
 
 
 # ── CRR history (fiscal year end values) ─────────────────────────────────
@@ -133,15 +120,32 @@ CRR_HISTORY = [
 ]
 
 
-def build_monetary_policy(survey_year: str) -> dict:
+def published_decisions(published: dict | None) -> tuple[list[dict], str]:
+    """The history above plus any later decision already published, oldest first."""
+    decisions = sorted(REPO_RATE_DECISIONS, key=lambda d: d["date"])
+    if not published:
+        return decisions, LAST_MEETING_REVIEWED
+    later = [d for d in published["decisions"] if d["date"] > LAST_MEETING_REVIEWED]
+    return (decisions + sorted(later, key=lambda d: d["date"]),
+            max(LAST_MEETING_REVIEWED, published["lastMeetingReviewed"]))
+
+
+def crr_history(crr: float, reviewed: str) -> list[dict]:
+    """CRR by financial year, with the year in progress set to the rate in force."""
+    year, month = int(reviewed[:4]), int(reviewed[5:7])
+    current = calendar_to_fiscal(year if month >= 4 else year - 1)
+    return [r for r in CRR_HISTORY if r["year"] < current] + [{"year": current, "value": crr}]
+
+
+def build_monetary_policy(survey_year: str, decisions: list[dict], reviewed: str, crr: float) -> dict:
     """
-    Build monetary-policy.json from curated RBI MPC decision data.
+    Build monetary-policy.json from RBI rate decisions.
 
     Returns the full repo rate decision history, current stance, and
     CRR history for charting the policy rate trajectory.
     """
     # Sort decisions newest-first for the JSON (frontend shows newest first)
-    decisions_sorted = sorted(REPO_RATE_DECISIONS, key=lambda d: d["date"], reverse=True)
+    decisions_sorted = sorted(decisions, key=lambda d: d["date"], reverse=True)
 
     current = decisions_sorted[0]
 
@@ -155,9 +159,9 @@ def build_monetary_policy(survey_year: str) -> dict:
         "currentRate": current["rate"],
         "currentStance": current["stance"],
         "decisions": decisions_sorted,
-        "lastMeetingReviewed": LAST_MEETING_REVIEWED,
+        "lastMeetingReviewed": reviewed,
         "meetingSchedule": MPC_MEETING_SCHEDULE,
         "meetingScheduleSource": MPC_SCHEDULE_SOURCE,
-        "crrHistory": CRR_HISTORY,
+        "crrHistory": crr_history(crr, reviewed),
         "source": "RBI Monetary Policy Statements — https://www.rbi.org.in",
     }

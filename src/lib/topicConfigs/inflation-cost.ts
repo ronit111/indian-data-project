@@ -52,7 +52,7 @@ export const inflationCost: TopicDef = {
       return e ? `${e.cpiInflation}%` : '—';
     },
     label: 'CPI inflation, 2025-26 average',
-    context: 'It was 6.17% in November 2026 (MoSPI, provisional). The RBI targets 4% ± 2%. Above 6% triggers policy action.',
+    context: 'The RBI targets 4% ± 2%. Above 6% triggers policy action.',
   },
 
   takeaways: [
@@ -71,6 +71,14 @@ export const inflationCost: TopicDef = {
       },
       label: 'RBI repo rate',
       sectionId: 'rbi-response',
+    },
+    {
+      value: (bag) => {
+        const r = rbiSummary(bag);
+        return r ? `${r.cpiMonth.value.toFixed(1)}%` : '—';
+      },
+      label: 'CPI inflation, latest month (MoSPI)',
+      sectionId: 'price-trajectory',
     },
     {
       value: '4 ± 2%',
@@ -98,7 +106,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 1,
       title: 'The Price Trajectory',
       annotation:
-        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. It has since climbed again, to 6.17% in November 2026 (provisional). Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
+        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. By November 2026 it was back up to 6.17% (provisional). Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
       domains: ['economy'],
       sources: ['MOSPI (CPI)', 'World Bank'],
       charts: [

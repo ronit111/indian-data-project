@@ -440,7 +440,7 @@ export interface StateGSDPEntry {
   gsdpConstant: number | null; // Rs crore, constant prices (2011-12 base)
   growthRate: number;         // % annual growth
   perCapitaNsdp: number;      // Rs (Per Capita NSDP from RBI Table 19)
-  population: number;         // lakhs
+  population: number;         // lakhs, official projection for the data year
 }
 
 export interface StateGSDPHistoryPoint {

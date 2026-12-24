@@ -194,8 +194,8 @@ def rbi_figures(files: dict[str, dict]) -> dict[str, dict]:
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.repoRate", "Policy repo rate", "%",
             s["repoRate"],
-            [mps, curation("Curated from each MPC statement; primary-confirmed "
-                           "against the RBI Monetary Policy Report, April 2026",
+            [mps, curation("Read from each Governor's Statement and matched to the "
+                           "rate shown on the RBI homepage",
                            published)],
             [Check("Equals the newest decision in the published MPC history",
                    lambda f: f["monetary-policy.json"]["decisions"][0]["rate"]

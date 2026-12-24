@@ -31,7 +31,8 @@ from src.states.sources.curated import (
 from src.states.sources.rbi_handbook_states import (
     fetch_handbook_gsdp,
 )
-from src.states.transform.gsdp import build_gsdp
+from src.states.sources.population import weighted_per_capita
+from src.states.transform.gsdp import add_population, build_gsdp
 from src.states.transform.revenue import build_revenue
 from src.states.transform.fiscal_health import build_fiscal_health, fiscal_ratios
 from src.states.validate.schemas import (
@@ -76,6 +77,8 @@ def run_states_pipeline():
         data_year = DATA_YEAR
         base_year = BASE_YEAR
         logger.info(f"  Using curated GSDP fallback: {len(gsdp_source)} entries")
+
+    gsdp_source = add_population(gsdp_source, data_year)
 
     fiscal_source = fiscal_ratios(STATE_FISCAL_DATA, gsdp_source)
 
@@ -150,8 +153,7 @@ def _build_summary(gsdp_data: list[dict]) -> dict:
     valid_states = [s for s in gsdp_data if s["gsdp"] > 0]
     growth_rates = [s["growthRate"] for s in valid_states if s["growthRate"] > 0]
     total_gsdp = sum(s["gsdp"] for s in valid_states)
-    total_population = sum(s["population"] for s in valid_states)
-    avg_per_capita = round(total_gsdp * 100 / total_population) if total_population > 0 else 0
+    avg_per_capita = round(weighted_per_capita(valid_states))
 
     return {
         "year": SURVEY_YEAR,

@@ -6,15 +6,32 @@ Source: RBI Handbook of Statistics on Indian States
 
 import logging
 
+from src.states.sources.population import population_lakh
+
 logger = logging.getLogger(__name__)
 
-# 31 states in this file: 156.1 crore. Technical Group projection for all
-# India in 2022: 137.4 crore.
 POPULATION_NOTE = (
-    "Not a count of people. This is GSDP divided by per-person NSDP, and NSDP is the smaller "
-    "of the two, so it runs about 14% above the official projections. It is used only as a "
-    "weight for the all-state average."
+    "Lakh people on 1 October of the data year, from the official Technical Group on Population "
+    "Projections (July 2020). Used as the weight for the all-state average."
 )
+
+
+def add_population(gsdp_data: list[dict], fiscal_year: str) -> list[dict]:
+    """
+    Attach the official population to each state.
+
+    GSDP over per-person NSDP is always somewhat above the population, because NSDP
+    leaves out depreciation. A ratio outside 1.05 to 1.30 means a wrong figure.
+    """
+    out = []
+    for s in gsdp_data:
+        people = population_lakh(s["id"], fiscal_year)
+        if s["perCapitaNsdp"] > 0:
+            ratio = s["gsdp"] * 100 / s["perCapitaNsdp"] / people
+            if not 1.05 <= ratio <= 1.30:
+                raise ValueError(f"{s['name']}: GSDP, income per person and population disagree ({ratio:.2f})")
+        out.append({**s, "population": people})
+    return out
 
 
 def build_gsdp(

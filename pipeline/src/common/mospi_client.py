@@ -1,7 +1,7 @@
 """
 Shared MOSPI eSankhyiki API client for all MOSPI data endpoints.
 
-Supports 7 endpoints: CPI, NAS, PLFS, WPI, IIP, Energy, ASI.
+Supports 7 datasets: CPI (old and 2024 base), NAS, PLFS, WPI, IIP, Energy, ASI.
 All use the same response format and pagination scheme.
 
 No authentication required (verified Feb 2026). All endpoints return
@@ -91,6 +91,7 @@ def _record_failure() -> None:
 # ── Endpoint paths ──────────────────────────────────────────────────
 ENDPOINTS = {
     "cpi": "/api/cpi/getCPIIndex",
+    "cpi_2024": "/api/cpi/getCPIData",
     "cpi_item": "/api/cpi/getItemIndex",
     "nas": "/api/nas/getNASData",
     "plfs": "/api/plfs/getData",

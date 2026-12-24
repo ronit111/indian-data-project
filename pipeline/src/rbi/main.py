@@ -9,9 +9,11 @@ Stages:
 
 Data sources:
   - World Bank Development Indicators (monetary, credit, external)
-  - Curated RBI MPC decisions (repo rate history, CRR, SLR)
+  - RBI website (rate decisions, repo rate, CRR, SLR)
+  - MoSPI (latest month of consumer price inflation)
 """
 
+import json
 import logging
 import sys
 from datetime import date
@@ -26,12 +28,14 @@ from src.rbi.sources.rbi_handbook_economy import (
 )
 from src.rbi.transform.monetary_policy import (
     build_monetary_policy,
-    CURRENT_RATES,
-    REPO_RATE_DECISIONS,
+    published_decisions,
 )
+from src.rbi.sources.rbi_policy import read_policy
+from src.rbi.site_text import update_site_text
 from src.rbi.transform.liquidity import build_liquidity
 from src.rbi.transform.credit import build_credit
 from src.common.rbi_money import M3_LATEST_AS_OF, M3_SOURCE, m3_growth_series
+from src.common.mospi_cpi_month import latest_month
 from src.common.rbi_cpi import CPI_LATEST_MONTH, CPI_SOURCE, cpi_series
 from src.common.rbi_exchange import EXCHANGE_SOURCE, exchange_series
 from src.common.rbi_reserves import RESERVES_SOURCE, reserves_series
@@ -46,7 +50,7 @@ from src.rbi.validate.schemas import (
     RBISummary,
     TimeSeriesPoint,
 )
-from src.publish.writer import publish_all
+from src.publish.writer import PROJECT_ROOT, publish_all
 
 logging.basicConfig(
     level=logging.INFO,
@@ -98,8 +102,14 @@ def run_rbi_pipeline():
     logger.info("Stage 2: TRANSFORM")
 
     # 2a. Monetary Policy (curated RBI data, no WB dependency)
-    monetary_data = build_monetary_policy(SURVEY_YEAR)
+    # A run that cannot confirm the rate stops here, and the site keeps what it has
+    policy = read_policy(*published_decisions(_published("monetary-policy")))
+    monetary_data = build_monetary_policy(
+        SURVEY_YEAR, policy["decisions"], policy["reviewed"], policy["rates"]["crr"])
     logger.info(f"  monetary-policy.json: {len(monetary_data['decisions'])} decisions")
+
+    cpi_month = latest_month([m for m in (CPI_LATEST_MONTH, _published("summary").get("cpiMonth")) if m])
+    logger.info(f"  Latest inflation month: {cpi_month['month']}, {cpi_month['value']}%")
 
     # 2b. Liquidity (World Bank broad money indicators)
     liquidity_data = build_liquidity(
@@ -124,7 +134,7 @@ def run_rbi_pipeline():
     )
 
     # 2e. Summary (hub page card — latest values from all sources)
-    summary_data = _build_summary(wb_data, monetary_data, liquidity_data, forex_data)
+    summary_data = _build_summary(wb_data, monetary_data, liquidity_data, forex_data, policy["rates"], cpi_month)
     logger.info("  summary.json: built from RBI + World Bank data")
 
     # 2f. Indicators (comprehensive collection for explorer page)
@@ -178,6 +188,7 @@ def run_rbi_pipeline():
     # JSONs just published; a failing check aborts the run (fail-closed).
     from src.publish.provenance import publish_provenance
     publish_provenance("rbi", SURVEY_YEAR)
+    update_site_text(summary_data, monetary_data)
     logger.info(f"Published {len(paths)} files")
 
     logger.info("=" * 60)
@@ -185,11 +196,18 @@ def run_rbi_pipeline():
     logger.info("=" * 60)
 
 
+def _published(name: str) -> dict:
+    path = PROJECT_ROOT / "public" / "data" / "rbi" / SURVEY_YEAR / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def _build_summary(
     wb_data: dict,
     monetary_data: dict,
     liquidity_data: dict,
     forex_data: dict,
+    rates: dict,
+    cpi_month: dict,
 ) -> dict:
     """
     Build summary.json — a compact snapshot for the hub page card.
@@ -211,11 +229,11 @@ def _build_summary(
         "repoRate": monetary_data["currentRate"],
         "repoRateDate": monetary_data["decisions"][0]["date"],  # newest first
         "stance": monetary_data["currentStance"],
-        "crr": CURRENT_RATES["crr"],
-        "slr": CURRENT_RATES["slr"],
+        "crr": rates["crr"],
+        "slr": rates["slr"],
         "cpiLatest": cpi_year["headline"],
         "cpiLatestYear": cpi_year["year"],
-        "cpiMonth": CPI_LATEST_MONTH,
+        "cpiMonth": cpi_month,
         "forexReservesUSD": reserves_latest,
         "broadMoneyGrowth": bm_latest,
         "broadMoneyGrowthAsOf": M3_LATEST_AS_OF,
@@ -238,7 +256,7 @@ def _build_indicators(
     # ── Monetary category: repo rate series from curated decisions ──
     # Last rate set in each financial year (April to March), as the chart shows
     by_year = {}
-    for d in sorted(REPO_RATE_DECISIONS, key=lambda x: x["date"]):
+    for d in sorted(monetary_data["decisions"], key=lambda x: x["date"]):
         y, m = int(d["date"][:4]), int(d["date"][5:7])
         by_year[y if m >= 4 else y - 1] = d["rate"]
     repo_yearly = []

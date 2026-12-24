@@ -198,7 +198,7 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            <strong>Per capita values are NSDP, not GSDP.</strong> RBI Table 19 reports Net State Domestic Product per capita. NSDP = GSDP minus depreciation of capital assets. The derived population figures (GSDP / per-capita-NSDP) are approximate and inflate true population by ~14%.
+            <strong>Per capita values are NSDP, not GSDP.</strong> RBI Table 19 reports Net State Domestic Product per capita. NSDP = GSDP minus depreciation of capital assets. The all-state average weights each state by its official projected population on 1 October 2022 (Technical Group on Population Projections, July 2020).
           </span>
         </li>
         <li className="flex gap-3 items-start">

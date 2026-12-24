@@ -19,11 +19,10 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
   }, [data]);
 
   const nationalAvg = useMemo(() => {
-    // Weighted average: sum(GSDP) / sum(population) * 100 (GSDP in crore, population in lakhs)
     const valid = data.states.filter((s) => s.perCapitaNsdp > 0 && s.population > 0);
-    const totalGsdp = valid.reduce((sum, s) => sum + s.gsdp, 0);
+    const totalIncome = valid.reduce((sum, s) => sum + s.perCapitaNsdp * s.population, 0);
     const totalPop = valid.reduce((sum, s) => sum + s.population, 0);
-    return totalPop > 0 ? (totalGsdp * 100) / totalPop : 0;
+    return totalPop > 0 ? totalIncome / totalPop : 0;
   }, [data]);
 
   const income = (id: string) => data.states.find((s) => s.id === id)?.perCapitaNsdp ?? 0;

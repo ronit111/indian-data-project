@@ -154,7 +154,7 @@ This is an independent civic project built by one person, not affiliated with or
 - Per capita GDP: Rs 2,35,929 (2025-26)
 
 ### RBI Data (2025-26)
-- Repo rate: 6.00% (calibrated tightening, as of December 4, 2026)
+- Repo rate: 6.00% (calibrated tightening, as of 4 December 2026)
 - CRR: 3.00%, SLR: 18.00%
 - CPI inflation: 6.17% (November 2026, provisional, MoSPI); 2.1% average for 2025-26 (RBI)
 - Forex reserves: $691 billion (end of March 2026, RBI)

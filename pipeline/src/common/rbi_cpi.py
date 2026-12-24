@@ -46,8 +46,8 @@ CPI_COMBINED = {
 
 
 # The latest single month, for anything that says "now". The figures above are
-# year averages and must not be called current. Update after each MoSPI release
-# (about the 12th of the month); the month is always shown beside the number.
+# year averages and must not be called current. mospi_cpi_month.py reads newer months
+# from MoSPI on every run; this one is the starting point if it cannot be reached.
 CPI_LATEST_MONTH = {
     "month": "November 2026",
     "value": 6.17,       # all-India CPI (Combined), base 2024=100, year on year

@@ -115,7 +115,7 @@
     "id": "economy-prices-rising",
     "domain": "economy",
     "question": "Why are prices going up?",
-    "answer": "Food. Food prices were 9.04% higher in November 2026 than a year earlier, against 6.17% for all consumer prices (MoSPI, provisional).",
+    "answer": "Food prices were 9.04% higher in November 2026 than a year earlier, against 6.17% for all consumer prices (MoSPI, provisional).",
     "sectionId": "inflation",
     "route": "/economy#inflation"
   },
@@ -299,7 +299,7 @@
     "id": "rbi-fd-rates",
     "domain": "rbi",
     "question": "Will my FD interest rate go up or down?",
-    "answer": "FD rates follow repo rate trends — with the neutral stance, rates are stabilizing.",
+    "answer": "FD rates tend to follow the repo rate, with a lag. The RBI last raised it on 4 December 2026, to 6.00%.",
     "sectionId": "monetary-policy",
     "route": "/rbi#monetary-policy"
   },
