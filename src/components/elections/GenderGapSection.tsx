@@ -26,11 +26,10 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
       },
       {
         id: 'target',
-        name: '33% Reservation Target',
+        name: 'Reserved by the 2023 law',
+        absent: 'before the law',
         color: 'var(--indigo-light)',
-        dashed: true,
         data: [
-          { year: data.trend[0].year, value: 33 },
           { year: data.trend[data.trend.length - 1].year, value: 33 },
         ],
       },
@@ -54,14 +53,14 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Half the voters. {latest.womenMPs} out of {latest.totalSeats} MPs — just {latest.pct}%. The line on this chart is nearly flat across 67 years of elections. The highest was {peak.pct}% in {peak.year}. The 33% reservation law passed in 2023 after 27 years of failed attempts — but it won't take effect until after delimitation and a new Census, conditions that may not be met for a decade. The dashed line at 33% sits {gap.toFixed(1)} percentage points above where India actually is. That distance is not a gap. It is a structural failure.
+          Half the voters. {latest.womenMPs} out of {latest.totalSeats} MPs — just {latest.pct}%. In {data.trend[0].year} it was {data.trend[0].pct}%. The highest was {peak.pct}% in {peak.year}. The 33% reservation law passed in 2023 after 27 years of failed attempts — but it won't take effect until after delimitation and a new Census, conditions that may not be met for a decade. The 33% mark sits {gap.toFixed(1)} percentage points above where India actually is. That distance is not a gap. It is a structural failure.
         </p>
         </div>
         <div className="story-body">
 
         <div className="mb-8">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Women MPs (% of total), 1957–2024 — dashed line = 33% reservation target
+            Women MPs (% of total), 1957–2024, and the 33% the 2023 law reserves (not yet in force)
           </p>
           <ChartActionsWrapper registryKey="elections/gender-gap" data={data}>
             <LineChart

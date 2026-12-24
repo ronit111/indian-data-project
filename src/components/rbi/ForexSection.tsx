@@ -49,7 +49,7 @@ export function ForexSection({ data }: ForexSectionProps) {
           series={areaSeries}
           isVisible={isVisible}
           formatValue={(v) => `$${v.toFixed(0)}`}
-          unit="US$ billion"
+          unit="billion"
         />
         </ChartActionsWrapper>
 

@@ -94,10 +94,10 @@ export function VitalStatsSection({ data }: VitalStatsSectionProps) {
               formatValue={(v) => v.toFixed(2)}
               unit="children"
             />
-            </ChartActionsWrapper>
             <p className="text-xs mt-2" style={{ color: 'var(--text-muted)' }}>
               Dashed line = replacement level (2.1)
             </p>
+            </ChartActionsWrapper>
           </div>
         )}
 

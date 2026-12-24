@@ -1,3 +1,4 @@
+import { formatLakhCroreShort, formatCount } from '../format.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type { StatesSummary, GSDPData, EnrollmentData, CensusSummary, HealthcareSummary } from '../data/schema.ts';
 import { METRIC_DEFS } from '../stateReportEngine.ts';
@@ -23,7 +24,7 @@ export const regionalInequality: TopicDef = {
   heroStat: {
     value: (bag) => {
       const s = statesSummary(bag);
-      return s ? `₹${(s.averagePerCapita / 1000).toFixed(0)}K` : '—';
+      return s ? `₹${formatCount(s.averagePerCapita)}` : '—';
     },
     label: 'Average Per Capita NSDP',
     context: 'The average hides a nearly 10x gap between richest and poorest states',
@@ -31,7 +32,7 @@ export const regionalInequality: TopicDef = {
 
   takeaways: [
     { value: (bag) => { const s = statesSummary(bag); return s ? `${s.statesWithData}` : '—'; }, label: 'States with data', sectionId: 'income-divide' },
-    { value: (bag) => { const s = statesSummary(bag); return s?.topGsdpState ? `₹${(s.topGsdpValue / 100000).toFixed(1)}L Cr` : '—'; }, label: `Top state GSDP`, sectionId: 'income-divide' },
+    { value: (bag) => { const s = statesSummary(bag); return s?.topGsdpState ? formatLakhCroreShort(s.topGsdpValue) : '—'; }, label: `Top state GSDP`, sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s ? s.growthRange : '—'; }, label: 'GSDP growth range', sectionId: 'income-divide' },
     { value: '7.6x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
   ],
@@ -118,7 +119,7 @@ export const regionalInequality: TopicDef = {
           return [
             { label: 'States with Data', value: `${s.statesWithData}`, accent: 'var(--violet)' },
             { label: 'Top State', value: s.topGsdpState, accent: 'var(--emerald)' },
-            { label: 'Avg Per Capita', value: `₹${(s.averagePerCapita / 1000).toFixed(0)}K`, accent: 'var(--saffron)' },
+            { label: 'Avg Per Capita', value: `₹${formatCount(s.averagePerCapita)}`, accent: 'var(--saffron)' },
             { label: 'Growth Range', value: s.growthRange, accent: 'var(--cyan)' },
           ];
         },

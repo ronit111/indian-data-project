@@ -79,9 +79,9 @@ export function GenericChoropleth({
   codeFor = (n) => TOPO_NAME_TO_STATE_CODE[n], noDataLabel = 'No data', extraRows, ariaLabel,
 }: GenericChoroplethProps) {
   const [topo, setTopo] = useState<TopoData | null>(cachedTopo);
-  const [hovered, setHovered] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const tooltip = useTooltip<{ name: string; d?: ChoroplethDataPoint }>();
+  const hovered = tooltip.data?.name ?? null;
   const hatch = `no-data-${useId().replace(/[^a-z0-9]/gi, '')}`;
 
   useEffect(() => { if (!topo) loadTopo().then(setTopo); }, [topo]);
@@ -135,9 +135,9 @@ export function GenericChoropleth({
                 return (
                   <path
                     key={name} d={d} fill={point ? colorOf(point) : `url(#${hatch})`} stroke="var(--map-line)" strokeWidth={0.8} strokeLinejoin="round" pointerEvents="all"
-                    onPointerEnter={(e) => { setHovered(name); tooltip.show({ name, d: point }, e); }}
+                    onPointerEnter={(e) => tooltip.show({ name, d: point }, e)}
                     onPointerMove={tooltip.move}
-                    onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+                    onPointerLeave={tooltip.hide}
                   />
                 );
               })}

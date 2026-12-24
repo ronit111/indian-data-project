@@ -1,3 +1,5 @@
+import { ALL_STATE_CODES } from '../../lib/stateMapping.ts';
+import { usePersonalizationStore } from '../../store/personalizationStore.ts';
 import { BUDGET_YEAR } from '../../lib/budgetYear.ts';
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -11,7 +13,7 @@ import { loadGlossary, loadQuestions } from '../../lib/dataLoader.ts';
 import type { GlossaryTerm, CitizenQuestion } from '../../lib/data/schema.ts';
 
 interface SearchItem {
-  type: 'ministry' | 'scheme' | 'page' | 'term' | 'question';
+  type: 'state' | 'ministry' | 'scheme' | 'page' | 'term' | 'question';
   id: string;
   name: string;
   subtitle: string;
@@ -43,6 +45,7 @@ export function SearchOverlay() {
   const year = useBudgetStore((s) => s.selectedYear);
   const { expenditure, schemes } = useBudgetData(year);
   const navigate = useNavigate();
+  const setState = usePersonalizationStore((s) => s.setState);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogPanelRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
@@ -112,6 +115,9 @@ export function SearchOverlay() {
         });
       }
     }
+    for (const [id, name] of Object.entries(ALL_STATE_CODES)) {
+      items.push({ type: 'state', id, name, subtitle: `Report card: ranked on ${METRIC_DEFS.length} metrics`, route: `/states/your-state?state=${id}` });
+    }
     // Pages
     items.push(
       { type: 'page', id: 'topics', name: 'Cross-Domain Topics', subtitle: '11 topics weaving data across domains', route: '/topics' },
@@ -128,7 +134,7 @@ export function SearchOverlay() {
       { type: 'page', id: 'topic-water', name: 'Water Crisis', subtitle: 'Groundwater stress, quality deficit, urban challenge', route: '/topics/water-crisis' },
       { type: 'page', id: 'home', name: 'Home', subtitle: 'Data domain portal and stories', route: '/' },
       { type: 'page', id: 'budget', name: 'Budget Story', subtitle: `Union Budget ${BUDGET_YEAR} visual narrative`, route: '/budget' },
-      { type: 'page', id: 'budget-explore', name: 'Budget Explorer', subtitle: 'Sortable table of all ministries', route: '/budget/explore' },
+      { type: 'page', id: 'budget-explore', name: 'Budget Explorer', subtitle: 'Sortable table of the main heads of spending', route: '/budget/explore' },
       { type: 'page', id: 'calculator', name: 'Tax Calculator', subtitle: 'Find where your taxes go', route: '/budget/calculator' },
       { type: 'page', id: 'budget-methodology', name: 'Budget Methodology', subtitle: 'Budget data sources and notes', route: '/budget/methodology' },
       { type: 'page', id: 'budget-glossary', name: 'Budget Glossary', subtitle: 'Budget terms in plain language', route: '/budget/glossary' },
@@ -208,6 +214,13 @@ export function SearchOverlay() {
     },
     [searchItems, fuse]
   );
+
+  const open = (item: SearchItem) => {
+    // The report card may already be on screen, so set the state as well as the address
+    if (item.type === 'state') setState(item.id);
+    navigate(item.route);
+    setSearchOpen(false);
+  };
 
   // Keyboard shortcut
   useEffect(() => {
@@ -309,11 +322,10 @@ export function SearchOverlay() {
                 setActiveIndex((prev) => (prev > 0 ? prev - 1 : results.length - 1));
               } else if (e.key === 'Enter' && activeIndex >= 0 && results[activeIndex]) {
                 e.preventDefault();
-                navigate(results[activeIndex].route);
-                setSearchOpen(false);
+                open(results[activeIndex]);
               }
             }}
-            placeholder="Ask a question, or search ministries, schemes, terms..."
+            placeholder="Ask a question, or search states, schemes, terms..."
             className="w-full px-3 py-4 bg-transparent border-none outline-none text-lg"
             style={{ color: 'var(--text-primary)' }}
             role="combobox"
@@ -348,8 +360,7 @@ export function SearchOverlay() {
                   if (isActive && el) el.scrollIntoView({ block: 'nearest' });
                 }}
                 onClick={() => {
-                  navigate(item.route);
-                  setSearchOpen(false);
+                  open(item);
                 }}
                 onMouseEnter={() => setActiveIndex(idx)}
                 className="w-full text-left px-3 py-2.5 rounded-lg transition-colors flex items-start gap-3 cursor-pointer bg-transparent border-none"

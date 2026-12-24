@@ -103,6 +103,12 @@ Square, or 4px on controls. Circles are for things being counted.
 
 - **Opening** (`src/components/story`): the number, then its marks. Counts come from the data at runtime.
 - **Charts** (`src/components/viz`): drawn in real pixels from the measured width. Labels sit on the data. Wrap each in `ChartActionsWrapper` so it can be downloaded, linked and embedded.
+- **Time** (`TimeChart`): the axis is true to time, so a missing decade looks like one. A dotted line crosses years with no figure and a note says so.
+- **Many series**: three or four coloured lines at most. Past that, use `SmallMultiples` on one shared scale.
+- **Two groups in many places**: `PairedDots`, with the gap written out.
+- **Shares of a whole** (`HorizontalBarChart whole`): draw the full 0 to 100 track, so 54% looks like 54%.
+- **Reading a value** (`useReading`, `useTooltip`): a mouse reads by pointing, a finger by tapping and the value stays, a keyboard by arrow keys. On phones the value sits above the chart, never under the finger.
+- **Embeds**: only maps, scatters and flow diagrams are fitted to the frame. Everything else keeps its size.
 - **Counted marks**: one size within a scene, so counts compare. The budget's coins are drawn large for the whole rupee, then shrink once to fit the rows; every row scene shares one size.
 - **Facts** (`.fact-row`): a figure with one line under it.
 - **Share images** (`src/lib/cardStyle.ts`): take the story's own colours.
@@ -112,7 +118,9 @@ Square, or 4px on controls. Circles are for things being counted.
 
 - Do state how a figure was rounded, and name anything too small to draw.
 - Do say plainly when there is no figure for a place, and hatch it on the map.
-- Do write "₹", lakh and crore.
+- Do write "₹", lakh and crore, through `formatCount` and `formatLakhCroreShort`. `npm run lint` checks it.
+- Do put the year beside a figure, and use one source per measure. Where two sources disagree, name both.
+- Don't colour bars by a cut-off the reader cannot see.
 - Don't add numbered section labels, cards in grids, pills, glows, gradients or coloured side stripes.
 - Don't shrink a chart to fit a phone. Lay it out again.
 - Don't add a figure that is not in the data files.

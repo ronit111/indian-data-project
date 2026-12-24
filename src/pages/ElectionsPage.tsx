@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
 import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
@@ -29,16 +30,7 @@ export default function ElectionsPage() {
 
   if (error) {
     return (
-      <div className="page-x py-24 text-center">
-        <p style={{ color: 'var(--text-secondary)' }}>Failed to load elections data.</p>
-        <button
-          className="mt-4 px-4 py-2 rounded-lg text-sm"
-          style={{ background: 'var(--bg-raised)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-          onClick={() => window.location.reload()}
-        >
-          Refresh
-        </button>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 
@@ -73,7 +65,7 @@ export default function ElectionsPage() {
       {turnout && <TurnoutSection data={turnout} />}
 
       <NarrativeBridge
-        text="Those 64 crore people chose. India's political map has been redrawn three times in 67 years — Congress dominance, coalition fragmentation, then BJP's ascent. 2024 was the first turn: BJP fell below majority for the first time in a decade."
+        text="Those 64 crore people chose. India's political map has been redrawn three times in 67 years — Congress dominance, coalition fragmentation, then BJP's ascent."
       />
 
       {results && <PartyLandscapeSection data={results} />}

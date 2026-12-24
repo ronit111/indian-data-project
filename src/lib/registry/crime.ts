@@ -1,3 +1,4 @@
+import { formatCount } from '../format.ts';
 import { registerChart } from '../chartRegistry.ts';
 import type {
   CrimeOverviewData,
@@ -35,8 +36,8 @@ registerChart({
     if (!latest) return null;
     return {
       label: 'Total Crimes 2023',
-      value: `${(latest.total / 100000).toFixed(1)}L`,
-      context: `Crime rate: ${latest.rate} per lakh population. IPC: ${(latest.ipc / 100000).toFixed(1)}L, SLL: ${(latest.sll / 100000).toFixed(1)}L.`,
+      value: formatCount(latest.total),
+      context: `Crime rate: ${latest.rate} per lakh population. IPC: ${formatCount(latest.ipc)}, SLL: ${formatCount(latest.sll)}.`,
     };
   },
 });
@@ -62,7 +63,7 @@ registerChart({
     if (!latest) return null;
     return {
       label: 'Crimes Against Women',
-      value: `${(latest.total / 1000).toFixed(0)}K`,
+      value: formatCount(latest.total),
       context: `Rate: ${latest.rate} per lakh women. ${Math.round(latest.total / 365)} cases reported every day.`,
     };
   },
@@ -89,7 +90,7 @@ registerChart({
     if (!latest) return null;
     return {
       label: 'Road Deaths 2023',
-      value: `${(latest.killed / 1000).toFixed(1)}K`,
+      value: formatCount(latest.killed),
       context: `${Math.round(latest.killed / 365)} deaths per day. Over-speeding causes 68% of accidents.`,
     };
   },
@@ -116,7 +117,7 @@ registerChart({
     if (!latest) return null;
     return {
       label: 'Cybercrime FIRs',
-      value: `${(latest.cases / 1000).toFixed(1)}K`,
+      value: formatCount(latest.cases),
       context: `Registered in ${latest.year}. Of financial fraud complaints to the national portal in ${d.i4cPeriod}, ${((d.i4cFirs / d.i4cComplaints) * 100).toFixed(0)}% became FIRs.`,
     };
   },

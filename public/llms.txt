@@ -426,7 +426,7 @@ Supports both Old and New tax regimes for tax year 2026-27:
 - Standard deduction: Rs 75,000 (New) / Rs 50,000 (Old)
 - Old Regime deductions: Section 80C (Rs 1.5L cap), 80D health insurance (Rs 25K self + Rs 25K parents), 80CCD(1B) NPS (Rs 50K), Section 24(b) home loan interest (Rs 2L), HRA exemption, 80TTA savings interest (Rs 10K)
 - Quick presets: "Salaried basics", "With home loan", "Max deductions"
-- Section 87A rebate applied
+- Rebate under section 156 (formerly 87A) applied, with marginal relief on surcharge
 - Surcharge slabs for high incomes, capped at 25% in the New regime
 - 4% Health and Education Cess
 

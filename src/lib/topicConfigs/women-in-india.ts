@@ -206,7 +206,7 @@ export const womenInIndia: TopicDef = {
       charts: [
         {
           chartType: 'line',
-          chartTitle: 'Literacy Rate: Male vs Female',
+          chartTitle: 'Literacy, men and women (World Bank). Treat the 2023 jump with care.',
           unit: '%',
           accent: 'var(--blue)',
           extractData: (bag) => {
@@ -284,20 +284,20 @@ export const womenInIndia: TopicDef = {
       sources: ['NCRB "Crime in India" 2023'],
       charts: [
         {
-          chartType: 'line',
-          chartTitle: 'Crimes Against Women: National Trend',
-          unit: 'cases',
+          chartType: 'area',
+          chartTitle: 'Reported crimes per lakh women',
+          unit: '',
           accent: 'var(--crimson)',
           extractData: (bag) => {
             const d = womenSafety(bag);
             if (!d?.nationalTrend?.length || d.nationalTrend.length < 3) return null;
             return [
               {
-                name: 'Total Cases',
+                name: 'Cases per lakh women',
                 color: 'var(--crimson)',
                 data: d.nationalTrend.map((p) => ({
                   label: p.year,
-                  value: p.total,
+                  value: p.rate,
                 })),
               },
             ];
@@ -305,8 +305,9 @@ export const womenInIndia: TopicDef = {
         },
         {
           chartType: 'horizontal-bar',
-          chartTitle: 'Crime Types Against Women (2023)',
+          chartTitle: 'Share of reported crimes against women, by type (2023)',
           unit: '%',
+          whole: true,
           accent: 'var(--crimson)',
           extractData: (bag) => {
             const d = womenSafety(bag);

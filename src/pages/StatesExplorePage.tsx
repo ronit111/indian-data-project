@@ -1,9 +1,11 @@
+import { formatLakhCroreShort } from '../lib/format.ts';
 import { IndicatorSelect } from '../components/ui/IndicatorSelect.tsx';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useStatesStore } from '../store/statesStore.ts';
 import { useStatesData } from '../hooks/useStatesData.ts';
 import { useUrlState } from '../hooks/useUrlState.ts';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SegmentedControl } from '../components/ui/SegmentedControl.tsx';
 import { HorizontalBarChart, type BarItem } from '../components/viz/HorizontalBarChart.tsx';
@@ -45,7 +47,8 @@ const fadeUp = {
 function formatIndicatorValue(value: number, unit: string): string {
   if (unit === '%' || unit === '% of GSDP') return `${value.toFixed(1)}%`;
   if (unit === 'Rs/person') return `₹${Math.round(value).toLocaleString('en-IN')}`;
-  if (unit === '₹crore') return `₹${Math.round(value).toLocaleString('en-IN')} Cr`;
+  if (unit === 'Rs crore') return formatLakhCroreShort(value);
+  if (unit === 'Rs') return `₹${Math.round(value).toLocaleString('en-IN')}`;
   return value.toLocaleString('en-IN');
 }
 
@@ -148,24 +151,7 @@ export default function StatesExplorePage() {
           </div>
         )}
 
-        {error && (
-          <div
-            className="py-12 px-8 text-center rounded-xl max-w-md mx-auto"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-base font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
-              Failed to load data
-            </p>
-            <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>{error}</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--emerald)', color: 'var(--bg-void)', border: 'none' }}
-            >
-              Retry
-            </button>
-          </div>
-        )}
+        {error && <LoadError />}
 
         {indicators && (
           <div className="flex flex-col md:flex-row gap-6">
@@ -216,7 +202,7 @@ export default function StatesExplorePage() {
                       {activeIndicator.name}
                     </h2>
                     <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                      {activeIndicator.states.filter((s) => s.value > 0).length} states &middot; Unit: {activeIndicator.unit}
+                      {activeIndicator.states.filter((s) => s.value > 0).length} states and union territories
                     </p>
                   </div>
 

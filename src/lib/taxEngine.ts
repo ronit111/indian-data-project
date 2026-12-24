@@ -8,6 +8,8 @@ export interface TaxBreakdown {
   slabwiseTax: { slab: TaxSlab; taxOnSlab: number }[];
   baseTax: number;
   surcharge: number;
+  /** Amount taken off the surcharge just past a threshold. */
+  surchargeRelief: number;
   cess: number;
   totalTax: number;
   effectiveRate: number;
@@ -36,21 +38,32 @@ function computeSlabTax(
   return { slabwiseTax, baseTax };
 }
 
+/**
+ * Surcharge, less marginal relief: going past a threshold by ₹X may not raise
+ * tax plus surcharge by more than ₹X over the amount due at the threshold.
+ * Cess gets no relief. (Finance Bill 2026 memorandum, Part A.)
+ */
 function computeSurcharge(
   taxableIncome: number,
-  baseTax: number,
+  tax: number,
   surchargeSlabs: TaxSlab[],
-  maxRate: number
-): number {
-  let rate = 0;
-  for (const slab of surchargeSlabs) {
-    const upper = slab.to ?? Infinity;
-    if (taxableIncome >= slab.from && taxableIncome <= upper) {
-      rate = Math.min(slab.rate, maxRate);
-      break;
-    }
-  }
-  return baseTax * (rate / 100);
+  regime: TaxRegime
+): { surcharge: number; relief: number } {
+  const rateOf = (slab?: TaxSlab) =>
+    slab ? Math.min(slab.rate, regime.surchargeMaxRate) / 100 : 0;
+
+  // Boundaries use the same +1 encoding as the income slabs.
+  const index = surchargeSlabs.filter((slab) => taxableIncome > slab.from - 1).length - 1;
+  if (index === -1) return { surcharge: 0, relief: 0 };
+
+  const threshold = surchargeSlabs[index].from - 1;
+  const full = tax * rateOf(surchargeSlabs[index]);
+  const taxAtThreshold =
+    computeSlabTax(threshold, regime).baseTax * (1 + rateOf(surchargeSlabs[index - 1]));
+  const ceiling = taxAtThreshold + (taxableIncome - threshold);
+  const relief = Math.max(0, tax + full - ceiling);
+
+  return { surcharge: full - relief, relief };
 }
 
 export function calculateTax(
@@ -68,7 +81,8 @@ export function calculateTax(
 
   const { slabwiseTax, baseTax } = computeSlabTax(taxableIncome, regime);
 
-  // Rebate under Section 87A + marginal relief
+  // Rebate under section 156 (87A in the old Act). Only the New regime tapers it
+  // with marginal relief; in the Old regime it stops at the limit.
   let rebateApplied = false;
   let taxAfterRebate: number;
 
@@ -77,6 +91,8 @@ export function calculateTax(
       // Full rebate: income within threshold
       rebateApplied = true;
       taxAfterRebate = 0;
+    } else if (regimeType === 'old') {
+      taxAfterRebate = baseTax;
     } else {
       // Marginal relief: tax cannot exceed income above rebate limit
       const excess = taxableIncome - regime.rebateLimit;
@@ -91,8 +107,8 @@ export function calculateTax(
     taxAfterRebate = baseTax;
   }
 
-  const surchargeMaxRate = regime.surchargeMaxRate;
-  const surcharge = computeSurcharge(taxableIncome, taxAfterRebate, slabsData.surchargeSlabs, surchargeMaxRate);
+  const { surcharge, relief: surchargeRelief } = computeSurcharge(
+    taxableIncome, taxAfterRebate, slabsData.surchargeSlabs, regime);
   const taxPlusSurcharge = taxAfterRebate + surcharge;
   const cess = taxPlusSurcharge * (slabsData.cess / 100);
   const totalTax = Math.round(taxPlusSurcharge + cess);
@@ -107,6 +123,7 @@ export function calculateTax(
     slabwiseTax,
     baseTax,
     surcharge,
+    surchargeRelief,
     cess,
     totalTax,
     effectiveRate,

@@ -16,7 +16,7 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
     return [...data.stateUnemployment]
       .filter((s) => s.value > 0)
       .sort((a, b) => b.value - a.value)
-      .slice(0, 15)
+      .filter((_, i, all) => i < 14 || i === all.length - 1)
       .map((s) => ({
         id: s.id,
         label: s.name,
@@ -36,13 +36,13 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          Rural vs Urban
+          Unemployment by state
         </h2>
 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {low && high ? `Unemployment varies enormously across states — from ${low.value.toFixed(1)}% in ${low.name} to ${high.value.toFixed(1)}% in ${high.name}. ` : ''}Lower headline rates in rural states often mask massive underemployment in agriculture.
+          {low && high ? `Unemployment runs from ${low.value.toFixed(1)}% in ${low.name} to ${high.value.toFixed(1)}% in ${high.name}. ` : ''}A low rate is not always good news: someone who works a few hours a week on the family farm counts as employed.
         </p>
         </div>
         <div className="story-body">
@@ -50,7 +50,7 @@ export function RuralUrbanSection({ data }: RuralUrbanSectionProps) {
         {barItems.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              State Unemployment Rate (%, highest 15)
+              State Unemployment Rate (%): the 14 highest, and the lowest
             </p>
             <ChartActionsWrapper registryKey="employment/rural-urban" data={data}>
               <HorizontalBarChart

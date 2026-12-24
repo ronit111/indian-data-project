@@ -28,7 +28,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
       id: `c-${mp.rank}`,
       label: `${mp.name} (${mp.party})`,
       value: mp.cases,
-      color: 'var(--negative)',
+      color: 'var(--text-secondary)',
     }));
   }, [data]);
 

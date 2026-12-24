@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react';
-import { scaleLinear, scalePoint } from 'd3-scale';
+import { useMemo } from 'react';
+import { scaleLinear } from 'd3-scale';
 import { area as d3Area, line as d3Line } from 'd3-shape';
-import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
-import { useTooltip } from '../../hooks/useTooltip.ts';
+import { ChartReading, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
+import { useReading } from '../../hooks/useReading.ts';
 import { useChartWidth } from '../../hooks/useChartWidth.ts';
 import {
   CHART_FONT, LABEL, NARROW, TABULAR, TICK,
-  periodFormatter, pickTicks, spreadLabels, textWidth, withUnit, wrapText,
+  gapsAfter, periodFormatter, periodTimes, pickTicks, spreadLabels, textWidth, withUnit, wrapText,
 } from '../../lib/chartText.ts';
 
 export interface TimeSeries {
@@ -20,11 +20,24 @@ export interface TimeSeries {
   /** Read against its own scale on the right */
   rightAxis?: boolean;
   unit?: string;
+  /** What the key says for a year this series does not cover */
+  absent?: string;
+}
+
+export interface TimeBand {
+  lower: number;
+  upper: number;
+  color: string;
+  label: string;
+  /** First period the band applied to. Earlier years stay clear, so nobody is judged by a rule not yet made. */
+  from?: string;
+  /** The aim inside the band, drawn as a thin line */
+  aim?: number;
 }
 
 interface TimeChartProps {
   series: TimeSeries[];
-  band?: { lower: number; upper: number; color: string; label: string };
+  band?: TimeBand;
   referenceLine?: number;
   /** Height on a wide screen. Phones get a height that suits their width. */
   height?: number;
@@ -53,8 +66,6 @@ export function TimeChart({
   series, band, referenceLine, height, isVisible, formatValue = (v) => `${v}`, unit = '%', caption: ownCaption, ariaLabel,
 }: TimeChartProps) {
   const [ref, width] = useChartWidth();
-  const tooltip = useTooltip<{ year: string }>();
-  const [active, setActive] = useState<number | null>(null);
   const narrow = width < NARROW;
   const H = narrow ? Math.round(Math.max(250, Math.min(300, width * 0.78))) : height ?? Math.round(Math.min(440, width * 0.44));
 
@@ -106,8 +117,10 @@ export function TimeChart({
   const yTicks = yScale.ticks(narrow ? 4 : 5);
   const y2Ticks = y2Scale?.ticks(4) ?? [];
   const rightUnit = right[0] ? seriesUnit(right[0]) : '';
-  const tickText = (t: number) => `${formatValue(t)}${tickUnit}`;
-  const tick2Text = (t: number) => `${formatValue(t)}${rightUnit === '%' ? '%' : ''}`;
+  // Round axis values drop the decimals the readings need: 80%, not 80.0%
+  const plain = (text: string, all: number[]) => (all.every(Number.isInteger) ? text.replace(/(\d)\.0+(?!\d)/, '$1') : text);
+  const tickText = (t: number) => `${plain(formatValue(t), yTicks)}${tickUnit}`;
+  const tick2Text = (t: number) => `${plain(formatValue(t), y2Ticks)}${rightUnit === '%' ? '%' : ''}`;
 
   const marginL = Math.ceil(Math.max(...yTicks.map((t) => textWidth(tickText(t), TICK)))) + 10;
   const axis2W = y2Ticks.length ? Math.ceil(Math.max(...y2Ticks.map((t) => textWidth(tick2Text(t), TICK)))) + 10 : 0;
@@ -116,48 +129,86 @@ export function TimeChart({
   const marginR = y2Scale ? axis2W : endLabels ? Math.ceil(Math.max(0, ...blocks.map((b) => b.w))) + 14 : 10;
   const innerW = Math.max(60, width - marginL - marginR);
 
-  const x = scalePoint<string>().domain(years).range([0, innerW]).padding(years.length > 1 ? 0.15 : 0.5);
-  const xs = years.map((y) => x(y) ?? 0);
+  // A true time scale: two readings five years apart sit five times as far apart as two a year apart
+  const times = periodTimes(years);
+  const span = times[times.length - 1] - times[0];
+  const inset = years.length > 1 ? (innerW * 0.15) / (years.length - 0.7) : 0;
+  const xs = times.map((t) => (span ? inset + ((t - times[0]) / span) * (innerW - 2 * inset) : innerW / 2));
+  const xOf = new Map(years.map((y, i) => [y, xs[i]]));
+  const x = (year: string) => xOf.get(year) ?? 0;
   const labels = years.map(period);
   const xTicks = pickTicks(labels, xs);
+  const bandAt = band?.from ? years.findIndex((y) => y >= band.from!) : 0;
+  const bandX = bandAt > 0 ? xs[bandAt] : 0;
+  // The band's name takes the first spot no line runs through: under the band, over it, inside its foot, or the top corner
+  const bandText = band && (() => {
+    const w = textWidth(band.label, TICK);
+    const spots = [yScale(band.lower) + 17, yScale(band.upper) - 6, yScale(band.lower) - 6]
+      .filter((y) => y > TICK && y < innerH)
+      .flatMap((y) => [bandX + 6, innerW - w - 6].filter((at) => at >= 0 && at + w <= innerW).map((at) => ({ x: at, y })));
+    spots.push({ x: Math.max(0, innerW - w - 6), y: TICK + 2 });
+    const crossed = (spot: { x: number; y: number }) => left.some((s) => s.data.slice(1).some((d, i) => {
+      const [x1, y1, x2, y2] = [x(s.data[i].year), yScale(s.data[i].value), x(d.year), yScale(d.value)];
+      return Array.from({ length: 9 }, (_, k) => k / 8).some((t) => {
+        const [px, py] = [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
+        return px > spot.x - 4 && px < spot.x + w + 4 && py > spot.y - TICK - 2 && py < spot.y + 5;
+      });
+    }));
+    return spots.find((spot) => !crossed(spot)) ?? spots[0];
+  })();
   const scaleFor = (s: TimeSeries) => (s.rightAxis && y2Scale ? y2Scale : yScale);
   const placed = endLabels
     ? spreadLabels(blocks.map((b) => scaleFor(b.s)(b.last.value)), blocks.map((b) => b.h), -10, innerH + 8)
     : [];
 
   // Dots mark each reading only where readings are far enough apart to tell apart
-  const showDots = innerW / Math.max(1, years.length) > 34;
+  const uneven = gapsAfter(times).some(Boolean);
+  const showDots = innerW / Math.max(1, years.length) > (uneven ? 16 : 34);
+  const dot = innerW / Math.max(1, years.length) > 34 ? 3.5 : 2.5;
+  const bridged = series.some((s) => gapsAfter(s.data.map((d) => times[years.indexOf(d.year)])).some(Boolean));
   const key = series.length > 1 && !(endLabels && showNames);
 
-  const point = (e: React.PointerEvent<SVGRectElement>) => {
-    const px = e.clientX - e.currentTarget.getBoundingClientRect().left;
-    let best = 0;
-    xs.forEach((v, i) => { if (Math.abs(v - px) < Math.abs(xs[best] - px)) best = i; });
-    setActive(best);
-    tooltip.show({ year: years[best] }, e);
-  };
-  const activeYear = tooltip.visible && active !== null ? years[active] : null;
+  const readingAt = (year: string) => series.flatMap((s) => {
+    const d = s.data.find((v) => v.year === year);
+    return d ? [{ s, value: withUnit(formatValue(d.value), seriesUnit(s)) }] : [];
+  });
+  const reading = useReading(xs, (i) => `${labels[i]}: ${readingAt(years[i]).map((r) => (series.length > 1 ? `${r.s.name} ${r.value}` : r.value)).join(', ')}`);
+  const activeYear = reading.active === null ? null : years[reading.active];
+  // On a phone the values sit in fixed lines above the chart, where a finger can't cover them
+  // It opens on the latest year with the most lines measured
+  const counts = years.map((y) => readingAt(y).length);
+  const readYear = activeYear ?? years[counts.lastIndexOf(Math.max(...counts))];
+  const read = new Map(readYear === undefined ? [] : readingAt(readYear).map((r) => [r.s.id, r.value]));
   const fade = (delay = 0) => ({ opacity: isVisible ? 1 : 0, transition: `opacity 500ms ease ${delay}ms` });
 
   return (
     <div ref={ref} className="w-full">
+      {narrow && years.length > 1 && (
+        <p className="chart-reading">
+          <strong>{period(readYear)}</strong>
+          {series.length === 1 && <strong>{read.get(series[0].id)}</strong>}
+          {activeYear === null && <span>Tap the chart for any year</span>}
+        </p>
+      )}
       {key && (
         <ul className="chart-key">
           {blocks.map(({ s, value }) => (
             <li key={s.id}>
               <span className="chart-key-line" style={{ borderTopColor: s.color, borderTopStyle: s.dashed ? 'dashed' : 'solid' }} />
               {s.name}
-              {!endLabels && <strong>{value}</strong>}
+              {narrow ? <strong>{read.get(s.id) ?? s.absent ?? 'no figure'}</strong> : !endLabels && <strong>{value}</strong>}
             </li>
           ))}
         </ul>
       )}
+      <div className="chart-plot">
       <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel}>
         {caption && <text x={0} y={14} fontSize={TICK} fontFamily={CHART_FONT} fill="var(--text-muted)">{caption}</text>}
         <g transform={`translate(${marginL}, ${top})`}>
           {band && (
             <g style={fade(200)}>
-              <rect x={0} width={innerW} y={yScale(band.upper)} height={yScale(band.lower) - yScale(band.upper)} fill={band.color} fillOpacity={0.14} />
+              <rect x={bandX} width={innerW - bandX} y={yScale(band.upper)} height={yScale(band.lower) - yScale(band.upper)} fill={band.color} fillOpacity={0.14} />
+              {band.aim !== undefined && <line x1={bandX} x2={innerW} y1={yScale(band.aim)} y2={yScale(band.aim)} stroke={band.color} />}
             </g>
           )}
           {yTicks.map((t) => (
@@ -181,8 +232,14 @@ export function TimeChart({
 
           {series.map((s, si) => {
             const y = scaleFor(s);
-            const pos = (d: { year: string }) => x(d.year) ?? 0;
-            const path = d3Line<{ year: string; value: number }>().x(pos).y((d) => y(d.value))(s.data) ?? '';
+            const pos = (d: { year: string }) => x(d.year);
+            const line = d3Line<{ year: string; value: number }>().x(pos).y((d) => y(d.value));
+            // Solid between neighbouring readings, dotted across years nobody measured
+            const gaps = gapsAfter(s.data.map((d) => times[years.indexOf(d.year)]));
+            const runs: (typeof s.data)[] = [[]];
+            s.data.forEach((d, i) => { runs[runs.length - 1].push(d); if (gaps[i]) runs.push([]); });
+            const path = runs.filter((r) => r.length > 1).map((r) => line(r)).join('');
+            const bridges = gaps.flatMap((g, i) => (g ? [line([s.data[i], s.data[i + 1]])] : [])).join('');
             const shade = s.fill ? d3Area<{ year: string; value: number }>().x(pos).y0(y(0)).y1((d) => y(d.value))(s.data) ?? '' : '';
             return (
               <g key={s.id}>
@@ -196,15 +253,16 @@ export function TimeChart({
                         style: { transition: `stroke-dashoffset 1100ms var(--ease-out-quart) ${si * 120}ms` },
                       })}
                 />
-                {showDots && s.data.map((d) => (
-                  <circle key={d.year} cx={pos(d)} cy={y(d.value)} r={3.5} fill={s.color} style={fade(500 + si * 120)} />
+                {bridges && <path d={bridges} fill="none" stroke={s.color} strokeWidth={2} strokeLinecap="round" strokeDasharray="0.1 6" style={fade(500 + si * 120)} />}
+                {(showDots ? s.data : runs.filter((r) => r.length === 1).flat()).map((d) => (
+                  <circle key={d.year} cx={pos(d)} cy={y(d.value)} r={dot} fill={s.color} style={fade(500 + si * 120)} />
                 ))}
               </g>
             );
           })}
 
-          {band && (
-            <text x={6} y={yScale(band.upper) - 6} fontSize={TICK} fontFamily={CHART_FONT} fill={band.color} stroke="var(--ground)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" style={fade(200)}>{band.label}</text>
+          {band && bandText && (
+            <text x={bandText.x} y={bandText.y} fontSize={TICK} fontFamily={CHART_FONT} fill={band.color} stroke="var(--ground)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" style={fade(200)}>{band.label}</text>
           )}
 
           {endLabels && blocks.map((b, i) => {
@@ -230,26 +288,23 @@ export function TimeChart({
               })}
             </g>
           )}
-          <rect
-            x={0} y={0} width={innerW} height={innerH} fill="transparent"
-            style={{ cursor: 'crosshair', touchAction: 'pan-y' }}
-            onPointerMove={point} onPointerDown={point} onPointerLeave={tooltip.hide}
-          />
         </g>
       </svg>
+      {years.length > 1 && (
+        <div
+          {...reading.slider} className="chart-slider" aria-label={`${ariaLabel}. Values by year`}
+          style={{ left: marginL, top, width: innerW, height: innerH }}
+        />
+      )}
+      {!narrow && activeYear !== null && (
+        <ChartReading x={marginL + x(activeYear)} y={top + Math.min(...series.flatMap((s) => s.data.filter((d) => d.year === activeYear).map((d) => scaleFor(s)(d.value))))} width={width}>
+          <TooltipTitle>{period(activeYear)}</TooltipTitle>
+          {readingAt(activeYear).map((r) => <TooltipRow key={r.s.id} label={r.s.name} value={r.value} />)}
+        </ChartReading>
+      )}
+      </div>
+      {bridged && <p className="chart-note">Dotted line: no figure for the years in between.</p>}
 
-      <Tooltip
-        content={tooltip.data && (
-          <>
-            <TooltipTitle>{period(tooltip.data.year)}</TooltipTitle>
-            {series.map((s) => {
-              const d = s.data.find((v) => v.year === tooltip.data!.year);
-              return d && <TooltipRow key={s.id} label={s.name} value={withUnit(formatValue(d.value), seriesUnit(s))} />;
-            })}
-          </>
-        )}
-        visible={tooltip.visible} x={tooltip.position.x} y={tooltip.position.y}
-      />
     </div>
   );
 }

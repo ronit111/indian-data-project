@@ -55,7 +55,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          This is the punchline. When you divide by population, the hierarchy reshuffles — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is about {gap}x. What a person in Goa produces in one month takes a person in Bihar about {gap} months. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
+          Divide by population and the order changes — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is about {gap}x. What a person in Goa produces in one month takes a person in Bihar about {gap} months. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
         </p>
         </div>
         <div className="story-body">
@@ -90,7 +90,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
           className="text-annotation mt-10 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          The mosaic is beautiful in theory. For the 13 crore people in Bihar — last on this measure — it is the daily texture of constraint. Links to the Fiscal Federalism and Regional Inequality topics explore how redistribution works, and where it falls short.
+          Bihar, with about 13 crore people, comes last on this measure. Central transfers move money from richer states to poorer ones, and the gap remains.
         </p>
 
         <p className="source-attribution">

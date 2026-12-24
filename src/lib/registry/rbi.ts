@@ -111,7 +111,7 @@ registerChart({
     if (!latest) return null;
     return {
       label: 'Forex Reserves',
-      value: `$${latest.value.toFixed(0)}B`,
+      value: `$${latest.value.toFixed(0)} billion`,
       context: `India's foreign exchange reserves as of ${latest.year}`,
     };
   },

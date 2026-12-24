@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useHealthcareStore } from '../store/healthcareStore.ts';
 import { useHealthcareData } from '../hooks/useHealthcareData.ts';
 import { useUrlState } from '../hooks/useUrlState.ts';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SegmentedControl } from '../components/ui/SegmentedControl.tsx';
 import { HorizontalBarChart, type BarItem } from '../components/viz/HorizontalBarChart.tsx';
@@ -154,24 +155,7 @@ export default function HealthcareExplorePage() {
           </div>
         )}
 
-        {error && (
-          <div
-            className="py-12 px-8 text-center rounded-xl max-w-md mx-auto"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <p className="text-base font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
-              Failed to load data
-            </p>
-            <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>{error}</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer"
-              style={{ background: 'var(--rose)', color: 'var(--bg-void)', border: 'none' }}
-            >
-              Retry
-            </button>
-          </div>
-        )}
+        {error && <LoadError />}
 
         {indicators && (
           <div className="flex flex-col md:flex-row gap-6">

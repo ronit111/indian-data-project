@@ -36,7 +36,7 @@ export function QualitySection({ data }: QualitySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          In rural India, 27% of children in Class 3 can read a Class 2 textbook. In government schools it is 23%, the highest since the survey began, but still about 1 in 4. That is the finding of ASER 2024, a rural household survey. The enrollment numbers are real — nearly every child is in school. But being in school and learning to read are not the same thing. The system has solved the access problem and stumbled on the outcome. The map below makes the state variation visceral: some states are below 15%, others above 40%. These are children in the same grade, in the same country.
+          In rural India, 27% of children in Class 3 can read a Class 2 textbook. In government schools it is 23%, the highest since the survey began, but still about 1 in 4. That is the finding of ASER 2024, a rural household survey. The enrollment numbers are real — nearly every child is in school. But being in school and learning to read are not the same thing. The map below makes the state variation visceral: some states are below 15%, others above 40%. These are children in the same grade, in the same country.
         </p>
         </div>
         <div className="story-body">

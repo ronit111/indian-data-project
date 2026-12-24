@@ -1,5 +1,5 @@
 import type { TimeSeriesPoint } from '../../lib/data/schema.ts';
-import { TimeChart } from './TimeChart.tsx';
+import { TimeChart, type TimeBand } from './TimeChart.tsx';
 
 export interface LineSeries {
   id: string;
@@ -7,12 +7,14 @@ export interface LineSeries {
   color: string;
   data: TimeSeriesPoint[];
   dashed?: boolean;
+  /** What the key says for a year this series does not cover */
+  absent?: string;
 }
 
 interface LineChartProps {
   series: LineSeries[];
   /** Horizontal band overlay (e.g. RBI target range) */
-  band?: { lower: number; upper: number; color: string; label: string };
+  band?: TimeBand;
   /** Reference line (e.g. 0% baseline) */
   referenceLine?: number;
   height?: number;

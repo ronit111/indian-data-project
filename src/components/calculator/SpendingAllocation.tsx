@@ -16,6 +16,7 @@ export function SpendingAllocation({ totalTax, shares }: SpendingAllocationProps
   );
   const largest = Math.max(...rows.map((s) => s.percentOfExpenditure));
   return (
+    <>
     <ul className="share-rows">
       {rows.map((share) => (
         <li key={share.id}>
@@ -26,5 +27,7 @@ export function SpendingAllocation({ totalTax, shares }: SpendingAllocationProps
         </li>
       ))}
     </ul>
+    <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>The percentages are rounded, so the rows can add up to a little more or less than your tax.</p>
+    </>
   );
 }

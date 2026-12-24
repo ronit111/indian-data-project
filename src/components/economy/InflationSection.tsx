@@ -58,7 +58,7 @@ export function InflationSection({ inflation }: InflationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices swing far more than the overall index, and they pulled it down to {latest.cpiHeadline}% in {latest.period}, near the bottom of the band.
+          The RBI targets CPI (Consumer Price Index) inflation between 2-6%. Food prices swing far more than the overall index. Overall inflation averaged {latest.cpiHeadline}% in {latest.period}, near the bottom of the band.
         </p>
         </div>
         <div className="story-body">
@@ -70,7 +70,8 @@ export function InflationSection({ inflation }: InflationSectionProps) {
               lower: inflation.targetBand.lower,
               upper: inflation.targetBand.upper,
               color: 'var(--cyan)',
-              label: 'RBI target (2-6%)',
+              label: 'RBI target 2–6%, since 2016',
+              from: '2016-17',
             }}
             isVisible={isVisible}
             formatValue={(v) => v.toFixed(1)}

@@ -130,7 +130,7 @@ registerChart({
   toTabular: (data) => {
     const d = data as InfrastructureData;
     return {
-      headers: ['State', 'Beds per Lakh', 'Doctors per 10K', 'PHCs', 'CHCs'],
+      headers: ['State', 'Beds per Lakh', 'Doctors per 10,000', 'PHCs', 'CHCs'],
       rows: d.stateInfrastructure.map((s) => [s.name, s.bedsPerLakh, s.doctorsPer10K, s.phcs, s.chcs]),
     };
   },

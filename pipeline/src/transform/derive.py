@@ -65,4 +65,4 @@ SCHEME_CONTEXT = {
 def human_context(ministry_id: str, amount: float, population: int) -> str:
     """Per-person, per-day cost of a ministry, with what the money is for."""
     daily = per_capita_daily(amount, population)
-    return f"Rs {daily:.2f} per person per day for {MINISTRY_CONTEXT[ministry_id]}"
+    return f"₹{daily:.2f} per person per day for {MINISTRY_CONTEXT[ministry_id]}"

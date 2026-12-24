@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useBudgetStore } from '../store/budgetStore.ts';
 import { useBudgetData } from '../hooks/useBudgetData.ts';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { RupeeStory } from '../components/budget/RupeeStory.tsx';
 import { TrendsSection } from '../components/budget/TrendsSection.tsx';
@@ -37,27 +38,7 @@ export default function BudgetPage() {
 
   if (error || !summary || !receipts || !expenditure || !treemap || !sankey || !statewise) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center max-w-md">
-          <p className="text-composition mb-4" style={{ color: 'var(--text-primary)' }}>
-            Failed to load budget data
-          </p>
-          <p className="text-annotation mb-6">
-            {error || 'Try refreshing the page.'}
-          </p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 rounded-lg text-sm font-medium cursor-pointer"
-            style={{
-              background: 'var(--saffron)',
-              color: 'var(--bg-void)',
-              border: 'none',
-            }}
-          >
-            Refresh
-          </button>
-        </div>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 
@@ -116,7 +97,7 @@ export default function BudgetPage() {
 
       {/* Flow — the complete picture */}
       <NarrativeBridge
-        text="The treemap shows categories. But money doesn't sit in categories — it flows. Here's the full river from source to destination."
+        text="Every rupee spent came from somewhere. This is the whole route, from each source of money to each use."
       />
 
       <FlowSection sankey={sankey} statewise={statewise} totalSpending={summary.totalExpenditure} />

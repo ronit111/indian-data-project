@@ -14,7 +14,8 @@ export interface Band {
 
 /** The budget comes first and larger: the year's spending as one rupee, a dot for each paisa. */
 export function BudgetFeature({ band, summary }: { band: Band; summary: BudgetSummary | null }) {
-  const borrowed = summary ? Math.round((summary.fiscalDeficit / summary.totalExpenditure) * 100) : 0;
+  // Before the figures arrive the dots are laid out but hidden, so nothing below them moves. The split is then a placeholder.
+  const borrowed = summary ? Math.round((summary.fiscalDeficit / summary.totalExpenditure) * 100) : 50;
   const [, ...rest] = band.figures;
   return (
     <Link to="/budget" id="budget" data-story="budget" className="band band-feature">
@@ -27,18 +28,16 @@ export function BudgetFeature({ band, summary }: { band: Band; summary: BudgetSu
           {rest.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value ?? '…'}</dd></div>)}
         </dl>
       </div>
-      {summary && (
-        <div className="band-art">
-          <p className="opening-ask">Each rupee of it, in paise</p>
-          <DotGrid
-            groups={[
-              { label: 'paise earned', count: 100 - borrowed, kind: 'solid' },
-              { label: 'paise borrowed', count: borrowed, kind: 'ring' },
-            ]}
-            label={`Of every rupee the government spends, ${100 - borrowed} paise is earned and ${borrowed} paise is borrowed.`}
-          />
-        </div>
-      )}
+      <div key={summary ? 'ready' : 'waiting'} className="band-art" style={summary ? undefined : { visibility: 'hidden' }}>
+        <p className="opening-ask">Each rupee of it, in paise</p>
+        <DotGrid
+          groups={[
+            { label: 'paise earned', count: 100 - borrowed, kind: 'solid' },
+            { label: 'paise borrowed', count: borrowed, kind: 'ring' },
+          ]}
+          label={`Of every rupee the government spends, ${100 - borrowed} paise is earned and ${borrowed} paise is borrowed.`}
+        />
+      </div>
     </Link>
   );
 }

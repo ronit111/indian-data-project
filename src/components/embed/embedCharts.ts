@@ -68,7 +68,7 @@ export const EMBED_CHARTS: Record<string, EmbedChart> = {
   'employment/participation': chart(() => import('../employment/ParticipationSection.tsx'), 'ParticipationSection', { data: 'employment/participation' }),
   'employment/structural': chart(() => import('../employment/StructuralShiftSection.tsx'), 'StructuralShiftSection', { data: 'employment/sectoral' }),
   'employment/youth': chart(() => import('../employment/YouthUnemploymentSection.tsx'), 'YouthUnemploymentSection', { data: 'employment/unemployment' }),
-  'employment/gender-gap': chart(states, 'LfprEmbed', { data: 'employment/participation' }, 'Labour Force Participation by State'),
+  'employment/gender-gap': chart(() => import('../employment/GenderGapSection.tsx'), 'GenderGapSection', { data: 'employment/participation' }),
   'employment/informality': chart(() => import('../employment/InformalitySection.tsx'), 'InformalitySection', { data: 'employment/sectoral' }, 'Employment by Sector'),
   'employment/rural-urban': chart(states, 'UnemploymentEmbed', { data: 'employment/unemployment' }, 'Unemployment by State'),
 

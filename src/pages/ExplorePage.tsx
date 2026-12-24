@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useBudgetStore } from '../store/budgetStore.ts';
 import { useBudgetData } from '../hooks/useBudgetData.ts';
 import { useUrlState } from '../hooks/useUrlState.ts';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { DataTable } from '../components/explore/DataTable.tsx';
 import { SkeletonText } from '../components/ui/Skeleton.tsx';
@@ -39,7 +40,7 @@ export default function ExplorePage() {
     >
       <SEOHead
         title="Budget Data Explorer — Ministry-wise Spending | Indian Data Project"
-        description={`Explore India's Union Budget ${BUDGET_YEAR} ministry by ministry. Sortable data table with scheme-level detail for all government expenditure. Export to CSV.`}
+        description={`Explore India's Union Budget ${BUDGET_YEAR} ministry by ministry. Sortable data table with scheme-level detail for the main heads of spending. Export to CSV.`}
         path="/budget/explore"
         image="/og-budget.png"
         jsonLd={{
@@ -78,7 +79,7 @@ export default function ExplorePage() {
           style={{ color: 'var(--text-secondary)' }}
           variants={fadeUp}
         >
-          Every ministry, every major scheme. Click headers to sort. Expand rows. Export to CSV.
+          The main heads of spending, and what everything else adds up to. Open a row to see its major schemes, or download the table.
         </motion.p>
       </motion.div>
 
@@ -87,7 +88,7 @@ export default function ExplorePage() {
         {expenditure && (
           <div className="fact-row">
             <p><strong>{formatLakhCrore(expenditure.total)}</strong><span>Total</span></p>
-            <p><strong>{expenditure.ministries.length}</strong><span>Expenditure heads</span></p>
+            <p><strong>{expenditure.ministries.length}</strong><span>Main heads listed</span></p>
             <p><strong>{expenditure.year}</strong><span>Year</span></p>
           </div>
         )}
@@ -97,31 +98,7 @@ export default function ExplorePage() {
       <div className="page-x pb-16">
         {loading && <SkeletonText lines={8} className="mt-4" />}
 
-        {error && (
-          <div
-            className="py-12 px-8 text-center rounded-xl max-w-md mx-auto"
-            style={{ background: 'var(--bg-raised)', border: 'var(--border-subtle)' }}
-          >
-            <div className="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ background: 'var(--saffron-dim)' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-            </div>
-            <p className="text-base font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
-              Failed to load data
-            </p>
-            <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>
-              {error}
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-all"
-              style={{ background: 'var(--saffron)', color: 'var(--bg-void)', border: 'none' }}
-            >
-              Try Again
-            </button>
-          </div>
-        )}
+        {error && <LoadError />}
 
         {expenditure && <DataTable data={expenditure} />}
         {expenditure && expenditure.ministries.length === 0 && (

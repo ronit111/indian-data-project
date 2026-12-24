@@ -1,3 +1,4 @@
+import { formatCount } from '../format.ts';
 import type { TopicDef, TopicDataBag } from '../topicConfig.ts';
 import type { EnvironmentSummary, CensusSummary, WaterData } from '../data/schema.ts';
 
@@ -21,14 +22,14 @@ export const waterCrisis: TopicDef = {
   heroStat: {
     value: '4%',
     label: 'Share of Global Freshwater',
-    context: 'India has 18% of the world\'s population but only 4% of its freshwater resources',
+    context: 'About one in six people on Earth live here',
   },
 
   takeaways: [
     { value: '4%', label: 'Share of global freshwater', sectionId: 'water-stress' },
-    { value: (bag) => { const c = censusSummary(bag); return c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—'; }, label: 'Population dependent on it', sectionId: 'water-stress' },
+    { value: (bag) => { const c = censusSummary(bag); return c ? formatCount(c.totalPopulation) : '—'; }, label: 'Population dependent on it', sectionId: 'water-stress' },
     { value: '~80%', label: 'Freshwater used by agriculture', sectionId: 'groundwater-depletion' },
-    { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000}/1K` : '—'; }, label: 'Govt hospital beds per 1,000', sectionId: 'health-link' },
+    { value: (bag) => { const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number } | undefined; return h ? `${h.hospitalBedsPer1000} per 1,000` : '—'; }, label: 'Govt hospital beds per 1,000', sectionId: 'health-link' },
   ],
 
   narrativeBridge: 'India\'s water crisis is not just about scarcity — it\'s about distribution, contamination, and governance. Some states are mining groundwater faster than it recharges. Rivers are polluted. Agriculture consumes 80% of freshwater. And climate change is making rainfall more erratic.',
@@ -37,7 +38,7 @@ export const waterCrisis: TopicDef = {
     {
       id: 'water-stress',
       sectionNumber: 1,
-      title: 'Water Stress Map',
+      title: 'Water stress by state',
       annotation: 'India is classified as "water-stressed" — per capita availability has dropped from 5,177 cubic meters in 1951 to below 1,500 today. By 2030, demand is projected to outstrip supply in many basins.',
       domains: ['environment', 'census'],
       sources: ['CWC', 'CGWB'],
@@ -64,14 +65,13 @@ export const waterCrisis: TopicDef = {
         extractData: (bag) => {
           const d = water(bag);
           if (!d?.groundwaterStage?.length) return null;
-          const critical = d.groundwaterStage.filter(s => s.stagePct > 100).length;
-          const overExploited = d.groundwaterStage.filter(s => s.stagePct > 70).length;
-          const safe = d.groundwaterStage.filter(s => s.stagePct < 40).length;
+          // The Central Ground Water Board's own classes, so every state is in exactly one
+          const count = (from: number, to: number) => d.groundwaterStage.filter((s) => s.stagePct > from && s.stagePct <= to).length;
           return [
-            { label: 'Over-Exploited', value: `${critical} states`, accent: 'var(--crimson-light)' },
-            { label: 'Stressed (>70%)', value: `${overExploited} states`, accent: 'var(--saffron)' },
-            { label: 'Safe (<40%)', value: `${safe} states`, accent: 'var(--emerald)' },
-            { label: 'Total Tracked', value: `${d.groundwaterStage.length}`, accent: 'var(--cyan)' },
+            { label: 'Over-exploited: more than 100% of the yearly recharge pumped out', value: `${count(100, Infinity)} states` },
+            { label: 'Critical: 90–100%', value: `${count(90, 100)} states` },
+            { label: 'Semi-critical: 70–90%', value: `${count(70, 90)} states` },
+            { label: 'Safe: up to 70%', value: `${count(-1, 70)} states` },
           ];
         },
       }],
@@ -81,7 +81,7 @@ export const waterCrisis: TopicDef = {
       id: 'health-link',
       sectionNumber: 3,
       title: 'Water & Health',
-      annotation: 'Contaminated water causes waterborne diseases that kill an estimated 400,000 Indians annually. Access to clean drinking water has improved under Jal Jeevan Mission, but sanitation and water quality in rural areas remain challenges.',
+      annotation: 'Contaminated water causes waterborne diseases that kill an estimated 4 lakh Indians annually. Access to clean drinking water has improved under Jal Jeevan Mission, but sanitation and water quality in rural areas remain challenges.',
       domains: ['healthcare', 'census'],
       sources: ['WHO', 'NFHS-6 (2023-24)', 'Census 2011'],
       charts: [{
@@ -92,9 +92,9 @@ export const waterCrisis: TopicDef = {
           const h = bag['healthcare/summary'] as { hospitalBedsPer1000: number; outOfPocketPct: number } | undefined;
           if (!c && !e && !h) return null;
           return [
-            { label: 'Population', value: c ? `${(c.totalPopulation / 1e9).toFixed(2)}B` : '—', accent: 'var(--violet)' },
+            { label: 'Population', value: c ? formatCount(c.totalPopulation) : '—', accent: 'var(--violet)' },
             { label: 'Freshwater use', value: '~80% agriculture', accent: 'var(--rose)' },
-            { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} / 1K` : '—', accent: 'var(--rose)' },
+            { label: 'Govt Hospital Beds', value: h ? `${h.hospitalBedsPer1000} per 1,000` : '—', accent: 'var(--rose)' },
             { label: 'Out-of-Pocket', value: h ? `${h.outOfPocketPct}%` : '—', accent: 'var(--amber)' },
           ];
         },

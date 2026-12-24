@@ -29,7 +29,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
   const receiptsSeries: LineSeries = {
     id: 'receipts',
     name: 'Total Receipts',
-    color: 'var(--gold)',
+    color: 'var(--cyan)',
     data: trends.series.map((d) => ({
       year: d.year,
       value: Math.round(d.receipts / 100000 * 100) / 100,
@@ -40,23 +40,21 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
   const deficitSeries: LineSeries = {
     id: 'fiscal-deficit-pct',
     name: 'Fiscal Deficit (% of GDP)',
-    color: 'var(--cyan)',
+    color: 'var(--rose)',
     data: trends.series.map((d) => ({
       year: d.year,
       value: d.fiscalDeficitPctGDP,
     })),
-    dashed: true,
   };
 
   const revenueDeficitSeries: LineSeries = {
     id: 'revenue-deficit-pct',
     name: 'Revenue Deficit (% of GDP)',
-    color: 'var(--violet-light)',
+    color: 'var(--violet)',
     data: trends.series.map((d) => ({
       year: d.year,
       value: d.revenueDeficitPctGDP,
     })),
-    dashed: true,
   };
 
   // Growth stat: expenditure multiplied over the period
@@ -107,7 +105,7 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
             series={[expenditureSeries, receiptsSeries]}
             isVisible={isVisible}
             formatValue={(v) => `${v.toFixed(0)}`}
-            unit="L Cr"
+            unit="lakh crore"
           />
           </ChartActionsWrapper>
         </div>
@@ -134,11 +132,11 @@ export function TrendsSection({ trends }: TrendsSectionProps) {
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"
         >
           <StatPill label="Spending growth" value={`${growthMultiple}x`} color="var(--saffron)" />
-          <StatPill label="COVID peak deficit" value={`${covidDeficit}%`} color="var(--cyan)" />
+          <StatPill label="COVID peak deficit" value={`${covidDeficit}%`} color="var(--rose)" />
           <StatPill
             label={`FY ${trends.year} target`}
             value={`${trends.series[trends.series.length - 1]?.fiscalDeficitPctGDP}%`}
-            color="var(--gold)"
+            color="var(--rose)"
           />
         </div>
 

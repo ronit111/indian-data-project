@@ -20,7 +20,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
     if (data.forestPctTimeSeries.length < MIN_POINTS) return [];
     return [{
       id: 'forest_pct',
-      name: 'Forest Cover (% of land area)',
+      name: 'Forest area (% of land area)',
       color: 'var(--teal)',
       data: data.forestPctTimeSeries,
     }];
@@ -60,6 +60,9 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
       }));
   }, [data]);
 
+  // One scale for both lists, so a bar's length means the same in each
+  const largest = Math.max(0, ...topGainers.map((s) => s.value), ...topLosers.map((s) => s.value));
+
   return (
     <section ref={ref} id="forest-cover" className="composition">
       <div className="story-section">
@@ -81,7 +84,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
         {forestSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Forest cover as % of land area
+              Forest area as % of land area, World Bank
             </p>
             <ChartActionsWrapper registryKey="environment/forest-cover" data={data}>
               <LineChart
@@ -90,6 +93,10 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                 formatValue={(v) => `${v.toFixed(1)}%`}
                 unit=""
               />
+              <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
+                This line reads higher than the Forest Survey&rsquo;s 21.76% mainly because it divides by land area alone.
+                The survey divides by India&rsquo;s whole area, rivers and lakes included.
+              </p>
             </ChartActionsWrapper>
           </div>
         )}
@@ -106,7 +113,7 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                   colorScaleType="diverging"
                   divergingLow="var(--negative)"
                   divergingHigh="var(--positive)"
-                  formatValue={(v) => (v > 0 ? `+${v.toFixed(0)} km²` : `${v.toFixed(0)} km²`)}
+                  formatValue={(v) => (Math.round(v) === 0 ? '0 km²' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(0)} km²`)}
                   legendLabel="Change km²"
                   isVisible={isVisible}
                 />
@@ -118,8 +125,9 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                       </p>
                       <HorizontalBarChart
                         items={topGainers}
+                        scaleMax={largest}
                         isVisible={isVisible}
-                        formatValue={(v) => `+${v} km²`}
+                        formatValue={(v) => `+${v.toFixed(0)} km²`}
                         unit=""
                       />
                     </div>
@@ -131,8 +139,9 @@ export function ForestCoverSection({ data }: ForestCoverSectionProps) {
                       </p>
                       <HorizontalBarChart
                         items={topLosers}
+                        scaleMax={largest}
                         isVisible={isVisible}
-                        formatValue={(v) => `−${v} km²`}
+                        formatValue={(v) => `−${v.toFixed(0)} km²`}
                         unit=""
                       />
                     </div>

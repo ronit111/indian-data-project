@@ -66,7 +66,7 @@ export default function FindYourSharePage() {
     >
       <SEOHead
         title={`Income Tax Calculator FY ${BUDGET_YEAR} — Where Your Tax Rupees Go`}
-        description={`Calculate your income tax under Old and New regimes for FY ${BUDGET_YEAR}. See exactly how your tax money is allocated across Defence, Education, Health, and other ministries.`}
+        description={`Calculate your income tax under Old and New regimes for FY ${BUDGET_YEAR}. See how your tax money is allocated across Defence, Education, Health, and other ministries.`}
         path="/budget/calculator"
         image="/og-budget.png"
       />
@@ -91,7 +91,7 @@ export default function FindYourSharePage() {
             style={{ color: 'var(--text-secondary)' }}
             variants={fadeUp}
           >
-            Enter your annual income. See exactly how much tax you pay and where those rupees go.
+            Enter your annual income. See how much tax you pay and where those rupees go.
           </motion.p>
         </div>
       </motion.div>

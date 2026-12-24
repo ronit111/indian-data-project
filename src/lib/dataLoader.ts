@@ -77,9 +77,17 @@ import type {
 
 const cache = new Map<string, unknown>();
 
+/** A dropped connection or a server hiccup gets one quiet second try. */
+async function fetchTwice(path: string): Promise<Response> {
+  const first = await fetch(path).catch(() => null);
+  if (first && first.status < 500) return first;
+  await new Promise((done) => setTimeout(done, 800));
+  return fetch(path);
+}
+
 async function fetchJson<T>(path: string): Promise<T> {
   if (cache.has(path)) return cache.get(path) as T;
-  const res = await fetch(path);
+  const res = await fetchTwice(path);
   if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);
   const data = await res.json();
   cache.set(path, data);

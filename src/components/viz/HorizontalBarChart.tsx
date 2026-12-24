@@ -21,6 +21,10 @@ interface HorizontalBarChartProps {
   items: BarItem[];
   /** Target/reference line (e.g. FRBM target) */
   target?: { value: number; label: string; color: string };
+  /** Values are shares of 100: draw each bar inside its full track, so 54% looks like 54% */
+  whole?: boolean;
+  /** Longest value on the scale, when two charts side by side must share one */
+  scaleMax?: number;
   isVisible: boolean;
   formatValue?: (v: number) => string;
   unit?: string;
@@ -43,7 +47,7 @@ const LINE_H = 17;
  * bar gets the full width. Labels wrap to a second line and are never cut to fit.
  */
 export function HorizontalBarChart({
-  items, target, isVisible, formatValue = (v) => `${v}`, unit = '%',
+  items, target, whole = false, scaleMax = 0, isVisible, formatValue = (v) => `${v}`, unit = '%',
   showSecondary = false, secondaryLabel, primaryLabel, ariaLabel, onSelect, canSelect = () => true,
 }: HorizontalBarChartProps) {
   const [ref, width] = useChartWidth();
@@ -53,7 +57,7 @@ export function HorizontalBarChart({
 
   const values = items.flatMap((i) => (showSecondary && i.secondaryValue !== undefined ? [i.value, i.secondaryValue] : [i.value]));
   const min = Math.min(0, ...values);
-  const max = Math.max(0, ...values, target?.value ?? 0);
+  const max = whole ? 100 : Math.max(0, scaleMax, ...values, target?.value ?? 0);
   const diverging = min < 0;
 
   const valueW = Math.ceil(Math.max(0, ...values.map((v) => textWidth(show(v), LABEL, 700)))) + 10;
@@ -124,9 +128,10 @@ export function HorizontalBarChart({
                 // A value that would sit across the target mark starts just past it instead
                 const after = x(v) + 7;
                 const tx = target ? x(target.value) : -1;
-                const valueX = after < tx + 7 && after + textWidth(show(v), LABEL, 700) > tx - 4 ? tx + 7 : after;
+                const valueX = whole ? x(100) + 7 : after < tx + 7 && after + textWidth(show(v), LABEL, 700) > tx - 4 ? tx + 7 : after;
                 return (
                   <g key={k}>
+                    {whole && <rect x={zero} y={by} width={x(100) - zero} height={barH} rx={2} fill="var(--chart-grid)" />}
                     <rect
                       x={Math.min(zero, x(v))} y={by} width={w} height={barH} rx={2} fill={colors[k]}
                       style={{
@@ -159,7 +164,8 @@ export function HorizontalBarChart({
             <g pointerEvents="none">
               {rows.map(({ item, barsH, head, h }, i) => {
                 const y1 = narrow ? tops[i] + head : tops[i] + (h - barsH) / 2;
-                return <line key={item.id} x1={tx} x2={tx} y1={i === 0 && !narrow ? 20 : y1 - 4} y2={y1 + barsH + 4} stroke={target.color} strokeWidth={2} />;
+                const at = { x1: tx, x2: tx, y1: i === 0 && !narrow ? 20 : y1 - 4, y2: y1 + barsH + 4 };
+                return <g key={item.id}><line {...at} stroke="var(--ground)" strokeWidth={6} /><line {...at} stroke={target.color} strokeWidth={2} /></g>;
               })}
               <text x={Math.min(Math.max(tx, half), width - half)} y={13} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill={target.color}>{target.label}</text>
             </g>

@@ -1,8 +1,9 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
-import { DotStrip } from '../viz/DotStrip.tsx';
+import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 import type { CrimeOverviewData } from '../../lib/data/schema.ts';
@@ -15,6 +16,12 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
   const trendSeries: LineSeries[] = useMemo(() => [
+    {
+      id: 'total',
+      name: 'All crimes',
+      color: 'var(--text-primary)',
+      data: data.nationalTrend.map((t) => ({ year: t.year, value: t.total })),
+    },
     {
       id: 'ipc',
       name: 'IPC Crimes',
@@ -29,7 +36,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
     },
   ], [data]);
 
-  const dotStripItems = useMemo(() =>
+  const typeItems = useMemo(() =>
     data.ipcComposition
       .filter((c) => c.id !== 'other-ipc')
       .map((c) => ({
@@ -37,7 +44,8 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         label: c.name,
         value: c.cases,
         color: 'var(--crimson)',
-      })),
+      }))
+      .sort((a, b) => b.value - a.value),
   [data]);
 
   const choroData: ChoroplethDataPoint[] = useMemo(() =>
@@ -67,8 +75,8 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? `${(latest.total / 100000).toFixed(1)} lakh` : '—'} cognizable crimes in {latest?.year ?? '—'} — up {growth}% since {data.nationalTrend[0]?.year ?? '2014'}. Cognizable means crimes where police must register an FIR (First Information Report).
-          {covidSpike && <> The 2020 spike to {(covidSpike.total / 100000).toFixed(1)}L reflects COVID-era enforcement — mass registrations under lockdown and disaster-management provisions — not a surge in conventional crime.</>}
+          {latest ? formatCount(latest.total) : '—'} cognizable crimes in {latest?.year ?? '—'} — up {growth}% since {data.nationalTrend[0]?.year ?? '2014'}. Cognizable means crimes where police must register an FIR (First Information Report).
+          {covidSpike && <> The 2020 spike to {formatCount(covidSpike.total)} reflects COVID-era enforcement — mass registrations under lockdown and disaster-management provisions — not a surge in conventional crime.</>}
           {' '}IPC (Indian Penal Code) crimes cover everyday offences (theft, assault, murder, fraud). SLL (Special & Local Laws) cover specific acts like drug offences and cybercrime. IPC makes up {latest ? Math.round(latest.ipc / latest.total * 100) : 61}% of the total. Note: IPC was replaced by BNS (Bharatiya Nyaya Sanhita) in July 2024; this data uses the IPC-era classification.
         </p>
         </div>
@@ -77,30 +85,25 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         {/* Trend chart */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Total cognizable crimes, 2014–2023 (IPC vs SLL)
+            Cognizable crimes, 2014–2023: all, and the two kinds that make them up
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
             <LineChart
               series={trendSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 100000).toFixed(1)}L`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>
         </div>
 
-        {/* IPC Composition — DotStrip */}
+        {/* IPC composition, largest first */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            IPC crime composition — what types dominate
+            Cases registered under the IPC by type, largest first
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
-            <DotStrip
-              data={dotStripItems}
-              isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(0)}K`}
-              accentColor="var(--crimson)"
-            />
+            <HorizontalBarChart items={typeItems} isVisible={isVisible} formatValue={formatCount} unit="" />
           </ChartActionsWrapper>
         </div>
 

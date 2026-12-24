@@ -22,11 +22,6 @@ on:
     - cron: '0 6 10 10 *'   # Oct 10 — post-Oct MPC
     - cron: '0 6 10 12 *'   # Dec 10 — post-Dec MPC
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-download and re-process all data'
-        type: boolean
-        default: false
 
 permissions:
   contents: write

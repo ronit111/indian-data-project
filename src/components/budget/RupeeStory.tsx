@@ -143,7 +143,7 @@ export function RupeeStory({ summary, receipts, treemap }: RupeeStoryProps) {
       <div className="rupee-grid">
         <div className="rupee-stage">
           <div className="rupee-canvas" ref={stageRef}>
-            <ChartActionsWrapper registryKey={chart.key} data={chart.data} srTable={false}>
+            <ChartActionsWrapper registryKey={chart.key} data={chart.data} srTable={false} phoneShare={false}>
               <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="rupee-svg">
                 {scene.points.map((p, i) => {
                   const hollow = showDebt && i >= earnedPaise;

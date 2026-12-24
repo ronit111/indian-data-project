@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -33,7 +34,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {data.funnel.convictionsPer100IpcCases} out of 100. That is the number you should carry with you. For every 100 cases registered under the Indian Penal Code (IPC) in 2023, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
+          For every 100 cases registered under the Indian Penal Code (IPC) in 2023, courts delivered {data.funnel.convictionsPer100IpcCases} convictions that same year — most of them closing cases filed years earlier. The funnel narrows at every stage: investigation backlogs, low chargesheet rates, and trials averaging {data.trialDuration.avgYears} years. Even among cases that reach trial, the conviction rate is just {data.funnel.convictionRate}%. For most victims, filing a complaint leads to years of waiting and, statistically, no outcome. {data.trialDuration.casesOver5Years}% of cases have been pending for over 5 years.
         </p>
         </div>
         <div className="story-body">
@@ -49,12 +50,12 @@ export function JusticeSection({ data }: JusticeSectionProps) {
               isVisible={isVisible}
               unit=""
               ariaLabel="Justice pipeline: from investigation to conviction"
-              formatValue={(v) => `${(v / 100000).toFixed(1)}L`}
+              formatValue={formatCount}
             />
           </ChartActionsWrapper>
           <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
             Stages 1–3 are police disposals during 2023; stages 4–5 are court disposals the same
-            year, drawn largely from the {(data.funnel.pendingAtStart / 1e7).toFixed(2)} crore cases already waiting for trial when
+            year, drawn largely from the {formatCount(data.funnel.pendingAtStart)} cases already waiting for trial when
             the year began. A same-year
             cross-section of the system — not one batch of cases tracked end to end.
           </p>
@@ -63,14 +64,14 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         {/* Conviction rate bullet */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Conviction rate — India vs reasonable benchmark
+            Of 100 trials completed in 2023, how many ended in a conviction
           </p>
           <ChartActionsWrapper registryKey="crime/justice" data={data}>
             <HorizontalBarChart
               items={[{ id: 'conviction', label: 'Conviction rate', value: data.funnel.convictionRate, color: 'var(--crimson)' }]}
-              target={{ value: 50, label: 'Benchmark 50%', color: 'var(--text-primary)' }}
+              whole
               isVisible={isVisible}
-              ariaLabel={`Conviction rate ${data.funnel.convictionRate}% against a benchmark of 50%`}
+              ariaLabel={`Conviction rate ${data.funnel.convictionRate}%`}
             />
           </ChartActionsWrapper>
         </div>
@@ -78,13 +79,13 @@ export function JusticeSection({ data }: JusticeSectionProps) {
         <div className="fact-row">
           <p><strong>{data.trialDuration.avgYears} yrs</strong><span>Average trial. {data.trialDuration.casesOver10Years}% are pending 10+ years</span></p>
           <p><strong>{data.trialDuration.judgesPerMillion}</strong><span>Judges per million people. Global average: ~50</span></p>
-          <p><strong>{(data.funnel.pendingTrial / 100000).toFixed(1)}L</strong><span>Pending cases. Pendency rate: {data.funnel.pendencyRate}%</span></p>
+          <p><strong>{formatCount(data.funnel.pendingTrial)}</strong><span>Pending cases. Pendency rate: {data.funnel.pendencyRate}%</span></p>
         </div>
 
         <p
           className="text-annotation mt-8 max-w-xl"
         >
-          Conviction rates in the UK and Japan exceed 70%. India is expanding fast-track courts, e-FIRs, and virtual hearings — but with just {data.trialDuration.judgesPerMillion} judges per million citizens (global average: ~50), the system needs fundamental expansion, not efficiency tweaks.
+          Conviction rates in the UK and Japan exceed 70%. India is expanding fast-track courts, e-FIRs, and virtual hearings.
         </p>
 
         <p

@@ -22,7 +22,7 @@ export function StoryOpening({ domain, title, figure, figureKey, year, caption, 
     <section className="opening">
       <div className="opening-copy">
         <h1>{title}</h1>
-        <p className="opening-number" data-long={figure.length > 7 || undefined}>
+        <p className="opening-number" data-long={figure.length > 7 || undefined} data-wrap={figure.length > 12 || undefined}>
           {figureKey
             ? <SourceChain domain={domain} year={year} figureKey={figureKey} placement="bottom">{figure}</SourceChain>
             : <span className="opening-value">{figure}</span>}

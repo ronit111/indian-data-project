@@ -2,14 +2,9 @@ name: Budget Data Pipeline
 
 on:
   schedule:
-    # Daily at 6 AM UTC (11:30 AM IST): check CKAN APIs for updates
+    # Daily at 6 AM UTC (11:30 AM IST): rebuild from the hand-entered budget files
     - cron: '0 6 * * *'
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-download and re-process all data'
-        type: boolean
-        default: false
   repository_dispatch:
     types: [source-updated]
 
@@ -37,9 +32,6 @@ jobs:
           pip install -r requirements.lock && pip install -e . --no-deps
 
       - name: Run data pipeline
-        env:
-          DATAGOVINDIA_API_KEY: ${{ secrets.DATAGOVINDIA_API_KEY }}
-          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
         run: |
           cd pipeline
           python src/main.py

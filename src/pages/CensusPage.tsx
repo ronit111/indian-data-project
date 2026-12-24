@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
 import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
@@ -30,16 +31,7 @@ export default function CensusPage() {
 
   if (error) {
     return (
-      <div className="page-x py-24 text-center">
-        <p style={{ color: 'var(--text-secondary)' }}>Failed to load census data.</p>
-        <button
-          className="mt-4 px-4 py-2 rounded-lg text-sm"
-          style={{ background: 'var(--bg-raised)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-          onClick={() => window.location.reload()}
-        >
-          Refresh
-        </button>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 
@@ -66,7 +58,7 @@ export default function CensusPage() {
         pills={[
           { value: '68 of 100', label: 'Indians are working-age — the dividend window peaks around 2035', sectionId: 'age' },
           { value: String(summary.sexRatio), label: `Females per 1,000 males — ${1000 - summary.sexRatio} are "missing"`, sectionId: 'health' },
-          { value: '1 in 4', label: "Indians who can't read or write", sectionId: 'literacy' },
+          { value: '1 in 4', label: "Indians aged 7 and over couldn't read or write at the 2011 Census", sectionId: 'literacy' },
           { value: `${summary.populationGrowthRate}%`, label: 'Population growth — less than half the 2000 rate', sectionId: 'population' },
         ]}
       />}
@@ -78,7 +70,7 @@ export default function CensusPage() {
       {population && <PopulationSection data={population} />}
 
       <NarrativeBridge
-        text={`The growth is slowing. But who are these ${summary ? `${(summary.totalPopulation / 1e9).toFixed(2)} billion ` : ''}people? That's where the story gets interesting — and urgent.`}
+        text={`The growth is slowing. But who are these ${summary ? `${Math.round(summary.totalPopulation / 1e7)} crore ` : ''}people? That's where the story gets interesting — and urgent.`}
       />
 
       {demographics && <AgeDemographicsSection data={demographics} />}

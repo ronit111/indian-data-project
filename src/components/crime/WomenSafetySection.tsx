@@ -1,8 +1,9 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
 import { CrossDomainLink } from '../ui/CrossDomainLink.tsx';
-import { LineChart, type LineSeries } from '../viz/LineChart.tsx';
+import { AreaChart, type AreaSeries } from '../viz/AreaChart.tsx';
 import { HorizontalBarChart, type BarItem } from '../viz/HorizontalBarChart.tsx';
 import { GenericChoropleth, type ChoroplethDataPoint } from '../viz/GenericChoropleth.tsx';
 import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
@@ -15,12 +16,12 @@ interface WomenSafetySectionProps {
 export function WomenSafetySection({ data }: WomenSafetySectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
-  const trendSeries: LineSeries[] = useMemo(() => [
+  const trendSeries: AreaSeries[] = useMemo(() => [
     {
       id: 'total',
-      name: 'Total Cases',
+      name: 'Cases per lakh women',
       color: 'var(--crimson)',
-      data: data.nationalTrend.map((t) => ({ year: t.year, value: t.total })),
+      data: data.nationalTrend.map((t) => ({ year: t.year, value: t.rate })),
     },
   ], [data]);
 
@@ -29,7 +30,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
       id: ct.id,
       label: ct.name,
       value: ct.cases,
-      color: ct.id === 'cruelty' ? 'var(--crimson)' : 'var(--crimson-light)',
+      color: 'var(--crimson)',
     })),
   [data]);
 
@@ -59,7 +60,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? `${(latest.total / 1000).toFixed(0)}K` : '—'} reported cases in 2023 — {perDay ?? '—'} every day.
+          {latest ? formatCount(latest.total) : '—'} reported cases in 2023 — {perDay?.toLocaleString('en-IN') ?? '—'} every day.
           Cruelty by husband or relatives accounts for nearly 1 in 3 cases.
           The rate climbed from 56 to 66 per lakh women in 9 years — rising awareness or rising violence, likely both.
         </p>
@@ -69,13 +70,13 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
         {/* National trend */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Crimes against women (total cases), 2014–2023
+            Reported crimes per lakh women, 2014–2023
           </p>
           <ChartActionsWrapper registryKey="crime/crimes-against-women" data={data}>
-            <LineChart
+            <AreaChart
               series={trendSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(0)}K`}
+              formatValue={(v) => v.toFixed(1)}
               unit=""
             />
           </ChartActionsWrapper>
@@ -90,7 +91,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
             <HorizontalBarChart
               items={typeItems}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(1)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>

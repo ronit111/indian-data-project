@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
 import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
@@ -30,16 +31,7 @@ export default function EducationPage() {
 
   if (error) {
     return (
-      <div className="page-x py-24 text-center">
-        <p style={{ color: 'var(--text-secondary)' }}>Failed to load education data.</p>
-        <button
-          className="mt-4 px-4 py-2 rounded-lg text-sm"
-          style={{ background: 'var(--bg-raised)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-          onClick={() => window.location.reload()}
-        >
-          Refresh
-        </button>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 
@@ -64,7 +56,7 @@ export default function EducationPage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: `${(summary.totalStudents / 10000000).toFixed(1)} Cr`, label: "Students — India solved the access problem", sectionId: 'enrollment' },
+          { value: `${(summary.totalStudents / 10000000).toFixed(1)} Cr`, label: "Students enrolled in school", sectionId: 'enrollment' },
           { value: '1 in 4', label: 'Rural Class 3 children who can read a Class 2 textbook (27%, ASER 2024)', sectionId: 'quality' },
           { value: `${summary.ptrNational}:1`, label: 'Students per teacher — a root cause', sectionId: 'teacher' },
           { value: `${summary.educationSpendGDP}% of GDP`, label: 'Spent on education — vs 6% target in NEP 2020', sectionId: 'spending' },
@@ -72,7 +64,7 @@ export default function EducationPage() {
       />}
 
       <NarrativeBridge
-        text="India runs the largest school system on Earth. 247 million students. Primary enrollment near-universal. By any access metric, it's a success story."
+        text="India runs the largest school system on Earth. 24.7 crore students. Primary enrollment near-universal. By any access metric, it's a success story."
       />
 
       {enrollment && <EnrollmentSection data={enrollment} />}
@@ -98,7 +90,7 @@ export default function EducationPage() {
       {quality && <TeacherSection data={quality} ptrNational={summary?.ptrNational} />}
 
       <NarrativeBridge
-        text={`Teachers need support. Schools need infrastructure. Both need money.${summary ? ` India spends ${summary.educationSpendGDP}% of GDP on education.` : ''} The NEP 2020 target is 6%. That gap funds everything upstream: larger classes, fewer trained teachers, crumbling buildings.`}
+        text={`Teachers need support. Schools need infrastructure. Both need money.${summary ? ` India spends ${summary.educationSpendGDP}% of GDP on education.` : ''} The NEP 2020 target is 6%. The gap shows up as larger classes, fewer trained teachers and crumbling buildings.`}
       />
 
       {spending && <SpendingSection data={spending} />}

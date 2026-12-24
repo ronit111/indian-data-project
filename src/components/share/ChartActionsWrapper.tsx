@@ -18,6 +18,8 @@ interface ChartActionsWrapperProps {
   data: unknown;
   /** Set false when the page already renders this chart's data table itself */
   srTable?: boolean;
+  /** False where the chart fills a fixed stage and a line under it would land on the drawing */
+  phoneShare?: boolean;
   children: ReactNode;
 }
 
@@ -42,13 +44,11 @@ function scheduleSrTableElection(registryKey: string) {
   });
 }
 
-export function ChartActionsWrapper({ registryKey, data, srTable = true, children }: ChartActionsWrapperProps) {
+export function ChartActionsWrapper({ registryKey, data, srTable = true, phoneShare = true, children }: ChartActionsWrapperProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [hovered, setHovered] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [showMobileActions, setShowMobileActions] = useState(false);
-  const hideTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const instanceId = useRef<symbol | null>(null);
   if (instanceId.current === null) instanceId.current = Symbol(registryKey);
   const [ownsTable, setOwnsTable] = useState(false);
@@ -70,24 +70,11 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
     };
   }, [registryKey, srTable]);
 
-  const handleMobileTap = useCallback(() => {
+  const handleMobileShare = useCallback(() => {
     if (!svgRef.current && containerRef.current) {
       svgRef.current = containerRef.current.querySelector('svg');
     }
-    setShowMobileActions(true);
-    clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setShowMobileActions(false), 3000);
-  }, []);
-
-  const handleMobileShare = useCallback(() => {
-    clearTimeout(hideTimer.current);
-    setShowMobileActions(false);
     setSheetOpen(true);
-  }, []);
-
-  // Cleanup timer on unmount
-  useEffect(() => {
-    return () => clearTimeout(hideTimer.current);
   }, []);
 
   const entry = getChartEntry(registryKey);
@@ -143,7 +130,6 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
       className="relative group"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
-      onTouchStart={handleMobileTap}
     >
       {children}
 
@@ -200,26 +186,22 @@ export function ChartActionsWrapper({ registryKey, data, srTable = true, childre
         <ChartActions entry={entry} data={data} svgRef={svgRef} />
       </div>
 
-      {/* Mobile: share button (appears on touch, auto-hides after 3s) */}
-      {showMobileActions && (
+      {/* Phones: a quiet line of its own under the chart, so it never covers a mark, a source or a link */}
+      {phoneShare && <div className="md:hidden flex justify-end -mr-3">
         <button
           onClick={handleMobileShare}
-          className="absolute top-2 right-2 z-10 md:hidden p-3 rounded-lg cursor-pointer"
-          style={{
-            background: 'color-mix(in srgb, var(--bg-void) 85%, transparent)',
-            backdropFilter: 'blur(8px)',
-            border: '1px solid color-mix(in srgb, var(--ink) 12%, transparent)',
-            color: 'var(--text-muted)',
-          }}
-          aria-label="Share chart"
+          className="flex items-center gap-2 p-3 text-xs cursor-pointer"
+          style={{ color: 'var(--text-muted)' }}
+          aria-label={`Share chart: ${entry.title}`}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 8v5a1 1 0 001 1h6a1 1 0 001-1V8" />
             <path d="M8 2v8" />
             <path d="M5 5l3-3 3 3" />
           </svg>
+          Share
         </button>
-      )}
+      </div>}
 
       {/* Mobile bottom sheet */}
       {sheetOpen && (

@@ -1,3 +1,4 @@
+import { formatLakhCroreShort } from '../format.ts';
 import { BUDGET_YEAR } from '../budgetYear.ts';
 import { registerChart } from '../chartRegistry.ts';
 import type {
@@ -34,7 +35,7 @@ registerChart({
     const d = data as ReceiptsData;
     return {
       label: 'Total Government Receipts',
-      value: `Rs ${(d.total / 100000).toFixed(1)} lakh crore`,
+      value: formatLakhCroreShort(d.total),
       context: `Union Budget ${d.year} total receipts`,
     };
   },

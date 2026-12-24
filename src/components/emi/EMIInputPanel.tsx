@@ -1,6 +1,6 @@
 import { useEMICalculatorStore, LOAN_RANGES } from '../../store/emiCalculatorStore.ts';
 import { SegmentedControl } from '../ui/SegmentedControl.tsx';
-import { formatIndianNumber } from '../../lib/format.ts';
+import { formatCount } from '../../lib/format.ts';
 import type { LoanType } from '../../lib/emiEngine.ts';
 
 const LOAN_OPTIONS: { value: LoanType; label: string }[] = [
@@ -10,9 +10,7 @@ const LOAN_OPTIONS: { value: LoanType; label: string }[] = [
 ];
 
 function formatAmountShort(amount: number): string {
-  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
-  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;
-  return `₹${formatIndianNumber(amount)}`;
+  return `₹${formatCount(amount)}`;
 }
 
 interface EMIInputPanelProps {

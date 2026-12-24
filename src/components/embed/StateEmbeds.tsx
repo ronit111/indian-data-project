@@ -2,7 +2,10 @@
  * Sections whose page version shows only the first few states. An embed stands alone, so these
  * draw the same charts with every state that has data. Everything else reuses the page's section.
  */
+import { formatCount, formatLakhCroreShort as lakhCrore } from '../../lib/format.ts';
+import { literacySpikeNote } from '../../lib/literacyNote.ts';
 import type { ReactNode } from 'react';
+import { PairedDots } from '../viz/PairedDots.tsx';
 import { LineChart } from '../viz/LineChart.tsx';
 import { AreaChart } from '../viz/AreaChart.tsx';
 import { DotStrip } from '../viz/DotStrip.tsx';
@@ -10,7 +13,7 @@ import { GenericChoropleth } from '../viz/GenericChoropleth.tsx';
 import { HorizontalBarChart } from '../viz/HorizontalBarChart.tsx';
 import type {
   CrimeIndicatorsData, DiseaseData, EnrollmentData, GSDPData, InfrastructureData, LiteracyData,
-  ParticipationData, QualityData, RevenueData, RoadAccidentData, UnemploymentData,
+  QualityData, RevenueData, RoadAccidentData, UnemploymentData,
 } from '../../lib/data/schema.ts';
 
 function Panel({ caption, children }: { caption: string; children: ReactNode }) {
@@ -41,10 +44,10 @@ export function GSDPEmbed({ data }: { data: GSDPData }) {
     <>
       <GenericChoropleth
         data={data.states.filter((s) => s.gsdp > 0).map((s) => ({ id: s.id, name: s.name, value: s.gsdp }))}
-        colorScaleType="sequential" accentColor="var(--emerald)" formatValue={(v) => `₹${(v / 100000).toFixed(1)}L Cr`} legendLabel="GSDP" isVisible
+        colorScaleType="sequential" accentColor="var(--emerald)" formatValue={lakhCrore} legendLabel="GSDP" isVisible
       />
       <Panel caption="GSDP by state (₹ lakh crore)">
-        <StateBars states={data.states} value={(s) => s.gsdp} color="var(--emerald)" format={(v) => `₹${(v / 100000).toFixed(2)}L Cr`} />
+        <StateBars states={data.states} value={(s) => s.gsdp} color="var(--emerald)" format={lakhCrore} />
       </Panel>
     </>
   );
@@ -88,19 +91,19 @@ export function LiteracyEmbed({ data }: { data: LiteracyData }) {
         <LineChart
           series={[
             { id: 'total', name: 'Total', color: 'var(--violet)', data: data.totalTimeSeries },
-            { id: 'male', name: 'Male', color: 'var(--violet)', data: data.maleTimeSeries, dashed: true },
+            { id: 'male', name: 'Male', color: 'var(--blue)', data: data.maleTimeSeries },
             { id: 'female', name: 'Female', color: 'var(--violet-light)', data: data.femaleTimeSeries },
           ]}
           isVisible formatValue={percent} unit=""
         />
+        {literacySpikeNote(data) && <p className="chart-note">{literacySpikeNote(data)}</p>}
       </Panel>
-      <Panel caption="Gender Literacy Gap by State — Census 2011, widest gap first">
-        <HorizontalBarChart
-          items={[...states].sort((a, b) => b.genderGap - a.genderGap).map((s) => ({
-            id: s.id, label: s.name, value: s.femaleRate, secondaryValue: s.maleRate,
-            color: 'var(--violet-light)', secondaryColor: 'var(--violet)', annotation: `${s.genderGap.toFixed(0)} pts`,
-          }))}
-          isVisible showSecondary primaryLabel="Female" secondaryLabel="Male" formatValue={percent} unit=""
+      <Panel caption="Women’s and men’s literacy by state, Census 2011, widest gap first. Gaps are worked out before rounding.">
+        <PairedDots
+          items={[...states].sort((a, b) => b.genderGap - a.genderGap).map((s) => ({ id: s.id, label: s.name, from: s.femaleRate, to: s.maleRate }))}
+          fromLabel="Women" toLabel="Men" fromColor="var(--violet)" toColor="var(--blue)"
+          formatValue={percent} gapText={(g) => `${g.toFixed(1)} pts`} isVisible
+          ariaLabel="Women’s and men’s literacy by state, widest gap first"
         />
       </Panel>
       <Panel caption="Overall Literacy Rate by State — Census 2011">
@@ -150,14 +153,6 @@ export function TeacherEmbed({ data }: { data: QualityData }) {
         <StateBars states={data.stateInfrastructure} value={(s) => s.ptr} color="var(--blue)" format={(v) => v.toFixed(0)} />
       </Panel>
     </>
-  );
-}
-
-export function LfprEmbed({ data }: { data: ParticipationData }) {
-  return (
-    <Panel caption="State-Level LFPR (%), lowest first">
-      <StateBars states={data.stateLfpr} value={(s) => s.value} color="var(--amber)" format={percent} lowestFirst />
-    </Panel>
   );
 }
 
@@ -217,18 +212,18 @@ export function RoadAccidentsEmbed({ data }: { data: RoadAccidentData }) {
             { id: 'killed', name: 'Killed', color: 'var(--crimson)', data: data.nationalTrend.map((t) => ({ year: t.year, value: t.killed })) },
             { id: 'injured', name: 'Injured', color: 'var(--crimson-light)', data: data.nationalTrend.map((t) => ({ year: t.year, value: t.injured })) },
           ]}
-          isVisible formatValue={(v) => `${(v / 1000).toFixed(0)}K`} unit=""
+          isVisible formatValue={formatCount} unit=""
         />
       </Panel>
       <Panel caption="What causes fatal accidents">
         <HorizontalBarChart
           items={[...data.causes].sort((a, b) => b.pct - a.pct).map((c) => ({ id: c.id, label: c.name, value: c.pct, color: 'var(--crimson)' }))}
-          isVisible formatValue={(v) => `${v}%`} unit=""
+          whole isVisible formatValue={(v) => `${v}%`} unit=""
         />
       </Panel>
       <Panel caption="State fatality rates per lakh population">
         <DotStrip
-          data={data.stateFatalities.map((s) => ({ id: s.id, label: s.name, value: s.rate, color: s.rate > 17 ? 'var(--crimson)' : 'var(--crimson-light)' }))}
+          data={data.stateFatalities.map((s) => ({ id: s.id, label: s.name, value: s.rate, color: 'var(--crimson)' }))}
           isVisible formatValue={(v) => v.toFixed(1)} accentColor="var(--crimson)"
         />
       </Panel>

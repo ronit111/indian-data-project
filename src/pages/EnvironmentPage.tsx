@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
 import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
@@ -29,16 +30,7 @@ export default function EnvironmentPage() {
 
   if (error) {
     return (
-      <div className="page-x py-24 text-center">
-        <p style={{ color: 'var(--text-secondary)' }}>Failed to load environment data.</p>
-        <button
-          className="mt-4 px-4 py-2 rounded-lg text-sm"
-          style={{ background: 'var(--bg-raised)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-          onClick={() => window.location.reload()}
-        >
-          Refresh
-        </button>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 
@@ -79,7 +71,7 @@ export default function EnvironmentPage() {
       {forest && <ForestCoverSection data={forest} />}
 
       <NarrativeBridge
-        text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity 22× in a decade. But coal has not shrunk. India is adding clean on top of dirty."
+        text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity grew 22 times in nine years. But coal has not shrunk. India is adding clean on top of dirty."
       />
 
       {energy && <EnergyTransitionSection data={energy} />}

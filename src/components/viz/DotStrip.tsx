@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { Tooltip, TooltipTitle, TooltipRow } from '../ui/Tooltip.tsx';
 import { useTooltip } from '../../hooks/useTooltip.ts';
@@ -31,7 +31,7 @@ export function DotStrip({
 }: DotStripProps) {
   const [ref, width] = useChartWidth();
   const tooltip = useTooltip<DotStripDataPoint>();
-  const [hovered, setHovered] = useState<string | null>(null);
+  const hovered = tooltip.data?.id ?? null;
   const r = width < NARROW ? 5.5 : 7;
 
   const { x, dots, rise } = useMemo(() => {
@@ -52,24 +52,45 @@ export function DotStrip({
     return { x, dots: placed, rise: Math.max(24, ...placed.map((p) => Math.abs(p.dy) + r)) };
   }, [data, referenceLine, width, r]);
 
-  // Name the ends and any highlighted places, as long as the names don't touch
+  // Name the highlighted places and the ends, on up to three lines so the names don't touch
   const named = useMemo(() => {
-    const order = [dots[dots.length - 1], dots[0], ...dots.filter((p) => highlightIds.includes(p.d.id)).reverse()].filter(Boolean);
-    const taken: [number, number][] = [];
-    const out: { x: number; from: number; dy: number; text: string }[] = [];
-    for (const p of order) {
-      const text = p.d.label;
-      const w = textWidth(text, TICK, 600);
-      const tx = Math.min(Math.max(p.cx, w / 2), width - w / 2);
-      const span: [number, number] = [tx - w / 2 - 8, tx + w / 2 + 8];
-      if (out.some((o) => o.text === text) || taken.some(([a, b]) => span[0] < b && span[1] > a)) continue;
-      taken.push(span);
-      out.push({ x: tx, from: p.cx, dy: p.dy, text });
+    const order = [...highlightIds.slice(0, 3).map((id) => dots.find((p) => p.d.id === id)), dots[dots.length - 1], dots[0], ...(width < NARROW ? [] : highlightIds.slice(3)).map((id) => dots.find((p) => p.d.id === id))].filter((p) => p !== undefined);
+    const places = order.filter((p, i) => order.findIndex((o) => o.d.id === p.d.id) === i);
+    // A name sits over its dot, or to one side of its line. It may not touch another name, another
+    // name's line on the way down, or the reference line. Try every arrangement, and leave out a name only when it fits in none.
+    const refX = referenceLine ? x(referenceLine.value) : null;
+    const spots = places.map((p) => {
+      const w = textWidth(p.d.label, TICK, 600);
+      const starts = [p.cx - w / 2, p.cx - w, p.cx - 1, ...(refX === null ? [] : [refX + 5, refX - 5 - w])];
+      return [0, 1, 2].flatMap((row) => starts
+        .map((at) => Math.min(Math.max(at, 0), width - w))
+        .filter((a) => a <= p.cx + 14 && a + w >= p.cx - 14 && (refX === null || refX < a - 4 || refX > a + w + 4))
+        .map((a) => ({ x: a + w / 2, a, b: a + w, from: p.cx, dy: p.dy, text: p.d.label, row })));
+    });
+    type Spot = (typeof spots)[number][number];
+    const clash = (m: Spot, n: Spot) => m.row === n.row
+      ? m.a < n.b + 10 && n.a < m.b + 10
+      : m.row > n.row ? m.from > n.a - 2 && m.from < n.b + 2 : n.from > m.a - 2 && n.from < m.b + 2;
+    const fit = (list: Spot[][], done: Spot[]): Spot[] | null => {
+      if (done.length === list.length) return done;
+      for (const s of list[done.length]) {
+        if (done.some((d) => clash(d, s))) continue;
+        const all = fit(list, [...done, s]);
+        if (all) return all;
+      }
+      return null;
+    };
+    let kept: Spot[][] = [];
+    let out: Spot[] = [];
+    for (const s of spots) {
+      const all = fit([...kept, s], []);
+      if (all) { kept = [...kept, s]; out = all; }
     }
     return out;
-  }, [dots, highlightIds, width]);
+  }, [dots, highlightIds, width, referenceLine, x]);
 
-  const top = (referenceLine ? 24 : 4) + 24;
+  const lines = 1 + Math.max(0, ...named.map((n) => n.row));
+  const top = (referenceLine ? 24 : 4) + 6 + 18 * lines;
   const mid = top + rise;
   const axisY = mid + rise + 12;
   const H = axisY + 26;
@@ -82,7 +103,7 @@ export function DotStrip({
       <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `One dot per place: ${valueLabel}`}>
         <line x1={0} x2={width} y1={axisY} y2={axisY} stroke="var(--chart-grid)" />
         {shown.map((i) => (
-          <text key={ticks[i]} x={x(ticks[i])} y={axisY + 19} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{formatValue(ticks[i])}</text>
+          <text key={ticks[i]} x={Math.max(18, Math.min(width - 18, x(ticks[i])))} y={axisY + 19} textAnchor="middle" fontSize={TICK} fontFamily={CHART_FONT} style={TABULAR} fill="var(--text-muted)">{formatValue(ticks[i])}</text>
         ))}
         {referenceLine && (
           <g>
@@ -92,8 +113,8 @@ export function DotStrip({
         )}
         {named.map((n) => (
           <g key={n.text} style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 500ms ease 500ms' }}>
-            <line x1={n.from} x2={n.from} y1={top - 4} y2={mid + n.dy - r} stroke="var(--text-muted)" />
-            <text x={n.x} y={top - 9} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--bg-void)" strokeWidth={4} paintOrder="stroke">{n.text}</text>
+            <line x1={n.from} x2={n.from} y1={top - 4 - n.row * 18} y2={mid + n.dy - r} stroke="var(--text-muted)" />
+            <text x={n.x} y={top - 9 - n.row * 18} textAnchor="middle" fontSize={TICK} fontWeight={600} fontFamily={CHART_FONT} fill="var(--text-primary)" stroke="var(--ground)" strokeWidth={6} strokeLinejoin="round" paintOrder="stroke">{n.text}</text>
           </g>
         ))}
         {dots.map(({ cx, dy, d }) => (
@@ -101,9 +122,9 @@ export function DotStrip({
             key={d.id} cx={cx} cy={mid + dy} r={hovered === d.id ? r + 2 : r} fill={d.color || accentColor}
             stroke={hovered === d.id ? 'var(--text-primary)' : 'none'} strokeWidth={2}
             style={{ opacity: isVisible ? 1 : 0, transition: `opacity 400ms ease ${(cx / width) * 500}ms` }}
-            onPointerEnter={(e) => { setHovered(d.id); tooltip.show(d, e); }}
+            onPointerEnter={(e) => tooltip.show(d, e)}
             onPointerMove={tooltip.move}
-            onPointerLeave={() => { setHovered(null); tooltip.hide(); }}
+            onPointerLeave={tooltip.hide}
           />
         ))}
       </svg>

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollingDown } from '../../hooks/useScrollingDown.ts';
 
 /**
- * Subtle back-to-top button that appears after scrolling down.
+ * Subtle back-to-top button that appears when scrolling back up, so it never sits on a chart being read.
  * Positioned bottom-left on desktop, above the mobile nav on mobile.
  * On-brand: dark surface, muted icon, no chrome.
  */
@@ -31,8 +31,8 @@ export function BackToTop() {
 
   return (
     <AnimatePresence>
-      {visible && (
-        <div className={`hidden md:block fixed right-6 bottom-6 z-40 ${reading ? 'away-on-phones' : ''}`}>
+      {visible && !reading && (
+        <div className="hidden md:block fixed right-6 bottom-6 z-40">
         <motion.button
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

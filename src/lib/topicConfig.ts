@@ -118,6 +118,8 @@ export interface TopicChartDef {
   chartType: ChartType | 'stat-row';
   chartTitle: string;
   unit?: string;
+  /** Bars are shares of 100, so draw each against its full track */
+  whole?: boolean;
   accent?: string;
   /** Extracts chart-ready data from the bag. Returns null if data is unavailable. */
   extractData: (bag: TopicDataBag) => unknown | null;

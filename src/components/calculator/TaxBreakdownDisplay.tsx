@@ -27,8 +27,8 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
         >
           <p className="text-sm" style={{ color: 'var(--positive)' }}>
             {breakdown.totalTax === 0
-              ? 'Section 87A rebate applied. No tax payable.'
-              : `Marginal relief applied. Tax capped at ₹${formatIndianNumber(breakdown.totalTax)} (income above rebate threshold).`}
+              ? 'Rebate applied (section 156, formerly 87A). No tax payable.'
+              : `Marginal relief applied. Tax before cess is held to the amount you earn above the rebate limit.`}
           </p>
         </motion.div>
       )}
@@ -83,7 +83,7 @@ export function TaxBreakdownDisplay({ breakdown }: TaxBreakdownDisplayProps) {
           {breakdown.surcharge > 0 && (
             <motion.div variants={rowFade}>
               <SlabRow
-                label="Surcharge"
+                label={breakdown.surchargeRelief > 0 ? 'Surcharge, after marginal relief' : 'Surcharge'}
                 value={`₹${formatIndianNumber(Math.round(breakdown.surcharge))}`}
               />
             </motion.div>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { LoadError } from '../components/ui/LoadError.tsx';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { SkeletonChart } from '../components/ui/Skeleton.tsx';
 import { KeyTakeaways } from '../components/ui/KeyTakeaways.tsx';
@@ -30,16 +31,7 @@ export default function RBIPage() {
 
   if (error) {
     return (
-      <div className="page-x py-24 text-center">
-        <p style={{ color: 'var(--text-secondary)' }}>Failed to load RBI data.</p>
-        <button
-          className="mt-4 px-4 py-2 rounded-lg text-sm"
-          style={{ background: 'var(--bg-raised)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-          onClick={() => window.location.reload()}
-        >
-          Refresh
-        </button>
-      </div>
+      <div className="page-x py-24"><LoadError /></div>
     );
   }
 
@@ -62,7 +54,7 @@ export default function RBIPage() {
         pills={[
           { value: `${summary.repoRate}%`, label: 'The rate that decides your EMI and FD return', sectionId: 'monetary-policy' },
           { value: `${summary.cpiMonth.value.toFixed(1)}%`, label: `Inflation in ${summary.cpiMonth.month}, ${summary.cpiMonth.value > 6 ? 'above' : summary.cpiMonth.value < 2 ? 'below' : 'within'} the 2–6% target range`, sectionId: 'inflation-target' },
-          { value: `$${summary.forexReservesUSD ? Math.round(summary.forexReservesUSD) : '—'}B`, label: "India's shield against global shocks", sectionId: 'forex' },
+          { value: `$${summary.forexReservesUSD ? Math.round(summary.forexReservesUSD) : '—'} billion`, label: "India's shield against global shocks", sectionId: 'forex' },
           { value: `${summary.slr}%`, label: 'Of every deposit, banks must hold in govt bonds (SLR)', sectionId: 'liquidity' },
         ]}
       />}
@@ -97,7 +89,7 @@ export default function RBIPage() {
 
       {/* 05 The war chest — forex reserves as insurance */}
       <NarrativeBridge
-        text="Domestic credit runs on domestic policy. But India trades with the world and the world can turn hostile. In 1991, India ran out of foreign currency and had to pledge its gold to the Bank of England. That humiliation built the institutional reflex that now stockpiles over $600 billion in reserves as a shield."
+        text="Domestic credit runs on domestic policy. But India trades with the world, and the world can turn hostile. Over $600 billion in reserves now stands as a shield."
       />
 
       {forex && <ForexSection data={forex} />}

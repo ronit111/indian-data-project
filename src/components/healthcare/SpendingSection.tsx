@@ -119,7 +119,7 @@ export function SpendingSection({ data, forex }: SpendingSectionProps) {
             <p
               className="text-annotation mb-10 max-w-xl"
             >
-              {`India spends ₹${perCapitaINR.latest.value.toLocaleString('en-IN')} per citizen per year on health (public + private combined). That's less per day than what most Indians spend on a cup of chai.`}
+              {`India spends ₹${perCapitaINR.latest.value.toLocaleString('en-IN')} per citizen per year on health (public + private combined). That is about ₹${Math.round(perCapitaINR.latest.value / 365)} a day.`}
             </p>
 
             {perCapitaSeries.length > 0 && (

@@ -16,11 +16,6 @@ on:
     # Jul 15 — pre-release reminder / mid-year check
     - cron: '0 6 15 7 *'
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-process all data'
-        type: boolean
-        default: false
 
 permissions:
   contents: write

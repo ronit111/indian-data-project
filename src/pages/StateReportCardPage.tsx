@@ -31,6 +31,8 @@ import {
 } from '../lib/dataLoader.ts';
 import { StateSelector } from '../components/personalization/StateSelector.tsx';
 import { ReportCardGrid } from '../components/report-card/ReportCardGrid.tsx';
+import { useUrlState } from '../hooks/useUrlState.ts';
+import { ALL_STATE_CODES } from '../lib/stateMapping.ts';
 import { SEOHead } from '../components/seo/SEOHead.tsx';
 import { ReportShareCard } from '../components/report-card/ReportShareCard.tsx';
 import { SkeletonChart, SkeletonText } from '../components/ui/Skeleton.tsx';
@@ -46,7 +48,9 @@ const fadeUp = {
 };
 
 export default function StateReportCardPage() {
-  const { selectedStateId, setState } = usePersonalizationStore();
+  const { selectedStateId: stateId, setState } = usePersonalizationStore();
+  // ?state=BR makes a card something you can send to a person
+  useUrlState({ state: { get: () => stateId, set: (id) => { if (id.toUpperCase() in ALL_STATE_CODES) setState(id.toUpperCase()); } } });
   const [allData, setAllData] = useState<AllDomainData>({});
   const [loading, setLoading] = useState(true);
 
@@ -91,11 +95,9 @@ export default function StateReportCardPage() {
     });
   }, []);
 
-  // Default to Maharashtra if no state selected
-  const stateId = selectedStateId ?? 'MH';
 
   const report = useMemo(
-    () => buildReportCard(stateId, allData),
+    () => (stateId ? buildReportCard(stateId, allData) : null),
     [stateId, allData]
   );
 
@@ -121,8 +123,8 @@ export default function StateReportCardPage() {
       className="min-h-screen"
     >
       <SEOHead
-        title={`${report.state.name} — State Report Card`}
-        description={`How does ${report.state.name} compare to other states? See rankings across economy, budget, education, healthcare, environment, elections, and more.`}
+        title={report ? `${report.state.name} — State Report Card` : 'State Report Card'}
+        description={`How does ${report ? report.state.name : 'your state'} compare to other states? See rankings across economy, budget, education, healthcare, environment, elections, and more.`}
         path="/states/your-state"
         image="/og-state-report-card.png"
       />
@@ -151,20 +153,22 @@ export default function StateReportCardPage() {
           </motion.p>
         </div>
 
-        {/* State selector */}
-        <motion.div
+        {/* State selector, once there is a card to change; the list below does the first pick */}
+        {stateId && <motion.div
           className="mb-8"
           variants={fadeUp}
         >
           <StateSelector
             value={stateId}
-            onChange={(id) => setState(id)}
+            onChange={setState}
             size="lg"
             showLabel
           />
-        </motion.div>
+        </motion.div>}
       </motion.div>
 
+      {report ? (
+        <>
       {/* State name hero */}
       <motion.div
         key={stateId}
@@ -202,6 +206,14 @@ export default function StateReportCardPage() {
           Union Budget {BUDGET_YEAR} (Share of Central Taxes), FSI + CGWB (Environment), ECI (Elections).
         </p>
       </div>
+        </>
+      ) : (
+        <ul className="page-x page-work state-list">
+          {Object.entries(ALL_STATE_CODES).sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => (
+            <li key={id}><button type="button" onClick={() => setState(id)}>{name}</button></li>
+          ))}
+        </ul>
+      )}
     </motion.div>
   );
 }

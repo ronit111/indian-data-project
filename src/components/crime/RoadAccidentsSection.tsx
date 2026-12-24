@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -45,7 +46,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
       id: s.id,
       label: s.name,
       value: s.rate,
-      color: s.rate > 17 ? 'var(--crimson)' : 'var(--crimson-light)',
+      color: 'var(--crimson)',
     })),
   [data]);
 
@@ -65,7 +66,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? `${(latest.killed / 1000).toFixed(1)}K` : '—'} dead on Indian roads in 2023 — {perDay ?? '—'} every day.
+          {latest ? `${formatCount(latest.killed)} people` : '—'} died on Indian roads in 2023 — {perDay ?? '—'} every day.
           India has 1% of the world's vehicles but 11% of global road deaths.
           Over-speeding alone causes 68% of accidents.
         </p>
@@ -81,7 +82,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
             <AreaChart
               series={areaSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(0)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>
@@ -95,6 +96,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
             <HorizontalBarChart
               items={causesBars.map((b) => ({ ...b, color: 'var(--crimson)' }))}
+              whole
               isVisible={isVisible}
               formatValue={(v) => `${v}%`}
               unit=""
@@ -112,6 +114,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
               data={fatalityDots}
               isVisible={isVisible}
               formatValue={(v) => `${v.toFixed(1)}`}
+              valueLabel="Deaths per lakh people"
               accentColor="var(--crimson)"
             />
           </ChartActionsWrapper>

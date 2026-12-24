@@ -17,11 +17,6 @@ on:
     - cron: '0 6 15 7 *'    # Jul 15 — mid-year check
     - cron: '0 6 15 10 *'   # Oct 15 — Q3 check
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-download and re-process all data'
-        type: boolean
-        default: false
 
 permissions:
   contents: write

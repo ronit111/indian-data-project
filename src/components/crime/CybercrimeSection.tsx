@@ -1,3 +1,4 @@
+import { formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -20,8 +21,8 @@ function GapVisualization({ complaints, firs }: { complaints: number; firs: numb
       </div>
       <p className="mt-2 text-xl font-bold">{share.toFixed(1)}% became FIRs</p>
       <div className="fact-row">
-        <p><strong>{(complaints / 100000).toFixed(1)}L</strong><span>Financial fraud complaints on the national portal</span></p>
-        <p><strong>{(firs / 100000).toFixed(1)}L</strong><span>FIRs registered from them</span></p>
+        <p><strong>{formatCount(complaints)}</strong><span>Financial fraud complaints on the national portal</span></p>
+        <p><strong>{formatCount(firs)}</strong><span>FIRs registered from them</span></p>
       </div>
     </div>
   );
@@ -44,7 +45,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
       id: ct.id,
       label: ct.name,
       value: ct.cases,
-      color: ct.id === 'fraud' ? 'var(--crimson)' : 'var(--crimson-light)',
+      color: 'var(--crimson)',
     })),
   [data]);
 
@@ -65,8 +66,8 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {lastYear ? `${(lastYear.cases / 1000).toFixed(0)}K` : '—'} cybercrime FIRs in 2023, {multiplier ?? '—'}x the number {data.ncrbTrend.length - 1} years earlier.
-          Over {data.i4cPeriod}, citizens filed {(data.i4cComplaints / 100000).toFixed(1)} lakh financial fraud complaints on the national portal, and police registered FIRs for {((data.i4cFirs / data.i4cComplaints) * 100).toFixed(0)} in every 100.
+          {lastYear ? formatCount(lastYear.cases) : '—'} cybercrime FIRs in 2023, {multiplier ?? '—'}x the number {data.ncrbTrend.length - 1} years earlier.
+          Over {data.i4cPeriod}, citizens filed {formatCount(data.i4cComplaints)} financial fraud complaints on the national portal, and police registered FIRs for {((data.i4cFirs / data.i4cComplaints) * 100).toFixed(0)} in every 100.
           Online fraud alone accounts for ~69% of registered cases.
         </p>
         </div>
@@ -81,7 +82,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
             <LineChart
               series={trendSeries}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(0)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>
@@ -111,7 +112,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
             <HorizontalBarChart
               items={typeItems}
               isVisible={isVisible}
-              formatValue={(v) => `${(v / 1000).toFixed(1)}K`}
+              formatValue={formatCount}
               unit=""
             />
           </ChartActionsWrapper>
