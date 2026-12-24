@@ -122,7 +122,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Cybercrime: NCRB FIR data from 2017-2023. I4C portal data for 2022 complaints and financial losses.</span>
+            <span>Cybercrime: NCRB FIR data from 2017-2023. National portal financial fraud complaints, losses and FIRs for 2021-2025, from the Ministry of Home Affairs reply to Lok Sabha question 251 (21 July 2026).</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -155,7 +155,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Cybercrime gap</strong> — The 26x gap between I4C complaints (22.68L) and NCRB FIRs (86.4K) means formal crime data severely understates cybercrime. Most online fraud victims file portal complaints but few become investigated FIRs.</span>
+            <span><strong>Cybercrime gap</strong> — From 2021 to 2025 citizens filed more than 65.89 lakh financial fraud complaints on the national portal, and more than 1.96 lakh FIRs were registered, about 3%. Both numbers come from one Ministry of Home Affairs reply and cover the same years. They are not comparable with NCRB’s yearly count, which covers every kind of cybercrime.</span>
           </li>
         </ul>
       </>

@@ -24,6 +24,15 @@ class SeriesWithMeta(BaseModel):
 
 # ─── RBI Summary ─────────────────────────────────────────────────────────
 
+class CPIMonth(BaseModel):
+    month: str
+    value: float
+    food: float
+    provisional: bool
+    source: str
+    sourceUrl: str
+
+
 class RBISummary(BaseModel):
     year: str
     repoRate: float
@@ -32,6 +41,8 @@ class RBISummary(BaseModel):
     crr: float
     slr: float
     cpiLatest: float | None = None
+    cpiLatestYear: str
+    cpiMonth: CPIMonth
     forexReservesUSD: float | None = None
     broadMoneyGrowth: float | None = None
     broadMoneyGrowthAsOf: str
@@ -88,7 +99,8 @@ class CreditData(BaseModel):
 class ForexData(BaseModel):
     year: str
     reservesUSD: SeriesWithMeta
-    exchangeRate: SeriesWithMeta
+    exchangeRate: SeriesWithMeta          # financial-year averages
+    exchangeRateCalendar: SeriesWithMeta  # calendar-year averages
 
 
 # ─── Indicators (Explorer) ──────────────────────────────────────────────

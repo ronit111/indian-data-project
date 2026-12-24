@@ -121,7 +121,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'exchange-rate',
   title: 'Exchange Rate (INR/USD)',
-  source: 'World Bank, RBI',
+  source: 'RBI Handbook of Statistics',
   accentColor: ACCENT,
   dataFiles: [`${base}/forex.json`],
   chartType: 'line',

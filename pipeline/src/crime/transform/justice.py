@@ -30,6 +30,7 @@ def build_justice(
         # Both sides are IPC cases in the same year. Most convictions close older cases.
         "convictionsPer100IpcCases": round(pipeline["convicted"] / ipc_cases_registered * 100),
         "pendingInvestigation": pipeline["pendingInvestigation"],
+        "pendingAtStart": pipeline["pendingAtStart"],
         "pendingTrial": pipeline["pendingTrial"],
         "pendencyRate": pipeline["pendencyRate"],
     }

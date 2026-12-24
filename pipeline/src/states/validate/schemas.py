@@ -15,7 +15,7 @@ class StateGSDPEntry(BaseModel):
     gsdpConstant: float | None = None  # Rs crore, constant prices (2011-12 base)
     growthRate: float      # % annual growth
     perCapitaNsdp: float   # Rs (Per Capita NSDP from RBI Table 19)
-    population: float      # lakhs
+    population: float      # lakhs, implied; see populationNote
 
 
 class StateGSDPHistoryPoint(BaseModel):
@@ -32,6 +32,7 @@ class GSDPData(BaseModel):
     baseYear: str          # e.g. "2011-12"
     states: list[StateGSDPEntry]
     gsdpHistory: list[StateGSDPHistory] | None = None
+    populationNote: str
     source: str
 
 

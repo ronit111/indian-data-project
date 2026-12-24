@@ -54,7 +54,8 @@ export function JusticeSection({ data }: JusticeSectionProps) {
           </ChartActionsWrapper>
           <p className="mt-3 text-xs max-w-xl" style={{ color: 'var(--text-muted)' }}>
             Stages 1–3 are police disposals during 2023; stages 4–5 are court disposals the same
-            year, drawn largely from the 1.8 crore cases already pending trial. A same-year
+            year, drawn largely from the {(data.funnel.pendingAtStart / 1e7).toFixed(2)} crore cases already waiting for trial when
+            the year began. A same-year
             cross-section of the system — not one batch of cases tracked end to end.
           </p>
         </div>
@@ -90,7 +91,7 @@ export function JusticeSection({ data }: JusticeSectionProps) {
           className="text-annotation mt-6 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          62 lakh crimes. 4.48 lakh against women. 1.73 lakh dead on roads. 22 lakh cybercrime complaints. 155 police per lakh people. {data.funnel.convictionsPer100IpcCases} convictions for every 100 IPC cases registered in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
+          62 lakh crimes. 4.48 lakh against women. 1.73 lakh dead on roads. 86,420 cybercrime cases. 155 police per lakh people. {data.funnel.convictionsPer100IpcCases} convictions for every 100 IPC cases registered in the same year. These numbers are not an indictment of Indian society — they are a measure of the gap between the problem and the response. The data makes the gap visible. Visibility is the first step toward closing it.
         </p>
 
         <RelatedTopics sectionId="justice-pipeline" domain="crime" />

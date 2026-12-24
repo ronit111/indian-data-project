@@ -114,6 +114,6 @@ NATIONAL_TOTALS = {
     "lfpr": 59.3,                   # PLFS 2025, usual status (ps+ss), 15+
     "youthUnemployment": 9.9,       # PLFS 2025, usual status (ps+ss), 15-29 age group
     "femaleLfpr": 40.0,             # PLFS 2025, usual status (ps+ss), 15+ female (rural+urban)
-    "workforceTotal": 57.4,         # crores (PLFS Oct-Dec 2025 quarterly)
+    "workforceTotal": 61.6,         # crore workers aged 15+, usual status, Jan-Dec 2025 average (PLFS 2025 press note)
     "selfEmployedPct": 56.2,        # PLFS 2025, Statement 7 (all self-employed, ps+ss, rural+urban, person)
 }

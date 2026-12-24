@@ -298,15 +298,23 @@ CYBERCRIME_TYPES = [
     {"id": "other-cyber", "name": "Other Motives", "cases": 19369, "pct": 22.4},
 ]
 
-# I4C complaint portal context (NOT FIR counts)
-# Source: I4C annual report / cybercrime.gov.in. Complaint figure retained at
-# the 2022 portal total (latest verified); compared against 2023 NCRB FIRs.
+# I4C complaint portal context (NOT the NCRB count above)
+# Source: Ministry of Home Affairs, Lok Sabha Unstarred Question 251, answered
+# 21 July 2026: "from the year 2021 to 2025, the total number of financial frauds
+# complaints on NCRP are more than 6589201, the total amount reported is more than
+# Rs 55050 Crores ... and the number of FIRs registered is more than 195760."
+# Complaints, loss and FIRs are one set over one period, so they can be compared.
+# The earlier 22.68 lakh was dated 2022; press reports of another reply give it as
+# the 2024 total (2022: 10,29,026). That reply no longer opens, so it is not used.
 I4C_CONTEXT = {
-    "complaints2022": 2268000,  # 22.68 lakh complaints registered on portal (2022, latest verified)
-    "financialLossCrore": 2290,  # Rs 2,290 crore — NCRP reported financial loss (2022)
-    "note": "I4C complaints are citizen-reported via portal. NCRB counts FIR-registered cases. "
-            "The gap (22.68L complaints vs 86,420 cyber FIRs in 2023) reflects underregistration "
-            "of cybercrime as FIRs.",
+    "period": "2021–2025",
+    "complaints": 6589201,
+    "firs": 195760,
+    "financialLossCrore": 55050,
+    "note": "Financial fraud only, reported by citizens to the national portal (cybercrime.gov.in) "
+            "and helpline 1930. NCRB counts FIRs for every kind of cybercrime, one year at a time, "
+            "so the two should not be compared.",
+    "sourceUrl": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU251_hTDkTd.pdf",
 }
 
 
@@ -377,6 +385,7 @@ JUSTICE_PIPELINE = {
     "chargesheetFiled": 2753235,            # cases chargesheeted (= cases sent for trial)
     "chargesheetRate": 72.7,                # chargesheeted / disposed by police
 
+    "pendingAtStart": 15237694,            # cases pending trial from the previous year (Table 18A.1)
     "totalCasesForTrial": 17990929,         # Table 18A.1: 1,52,37,694 pending + 27,53,235 new
     "casesTrialCompleted": 1678367,         # cases in which trials were completed
     "convicted": 907028,                    # CASES convicted (Table 18A.1)

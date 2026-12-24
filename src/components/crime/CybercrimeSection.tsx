@@ -15,13 +15,13 @@ function GapVisualization({ complaints, firs }: { complaints: number; firs: numb
 
   return (
     <div className="my-6">
-      <div className="split-bar" role="img" aria-label={`${share.toFixed(1)}% of complaints become FIRs`}>
+      <div className="split-bar" role="img" aria-label={`${share.toFixed(1)}% of complaints became FIRs`}>
         <i style={{ width: `${share}%` }} />
       </div>
-      <p className="mt-2 text-xl font-bold">Only {share.toFixed(1)}% become FIRs</p>
+      <p className="mt-2 text-xl font-bold">{share.toFixed(1)}% became FIRs</p>
       <div className="fact-row">
-        <p><strong>{(complaints / 100000).toFixed(1)}L</strong><span>Complaints on the I4C portal, reported online by citizens</span></p>
-        <p><strong>{(firs / 1000).toFixed(1)}K</strong><span>FIRs in NCRB (National Crime Records Bureau) data, formally investigated</span></p>
+        <p><strong>{(complaints / 100000).toFixed(1)}L</strong><span>Financial fraud complaints on the national portal</span></p>
+        <p><strong>{(firs / 100000).toFixed(1)}L</strong><span>FIRs registered from them</span></p>
       </div>
     </div>
   );
@@ -65,8 +65,8 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {lastYear ? `${(lastYear.cases / 1000).toFixed(0)}K` : '—'} cybercrime FIRs in 2023 — {multiplier ?? '—'}x growth in {data.ncrbTrend.length - 1} years.
-          The Indian Cyber Crime Coordination Centre (I4C) portal received 22.68 lakh complaints — 26 times the number of FIRs registered.
+          {lastYear ? `${(lastYear.cases / 1000).toFixed(0)}K` : '—'} cybercrime FIRs in 2023, {multiplier ?? '—'}x the number {data.ncrbTrend.length - 1} years earlier.
+          Over {data.i4cPeriod}, citizens filed {(data.i4cComplaints / 100000).toFixed(1)} lakh financial fraud complaints on the national portal, and police registered FIRs for {((data.i4cFirs / data.i4cComplaints) * 100).toFixed(0)} in every 100.
           Online fraud alone accounts for ~69% of registered cases.
         </p>
         </div>
@@ -89,17 +89,17 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
 
         {/* The gap visualization */}
         <p className="text-xs font-mono mb-1" style={{ color: 'var(--text-muted)' }}>
-          The reporting gap — complaints vs formal FIRs
+          Financial fraud complaints and FIRs, {data.i4cPeriod}
         </p>
         <GapVisualization
           complaints={data.i4cComplaints}
-          firs={lastYear?.cases ?? 0}
+          firs={data.i4cFirs}
         />
         <p
           className="text-xs mb-8 italic max-w-lg"
           style={{ color: 'var(--text-muted)' }}
         >
-          Financial loss via I4C: ₹{data.i4cFinancialLossCrore.toLocaleString('en-IN')} Cr (2022). {data.i4cNote}
+          Losses reported: over ₹{data.i4cFinancialLossCrore.toLocaleString('en-IN')} crore, {data.i4cPeriod}. {data.i4cNote}
         </p>
 
         {/* Crime types */}

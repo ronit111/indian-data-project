@@ -6,6 +6,15 @@
   "crr": 3.0,
   "slr": 18.0,
   "cpiLatest": 2.1,
+  "cpiLatestYear": "2025-26",
+  "cpiMonth": {
+    "month": "November 2026",
+    "value": 6.17,
+    "food": 9.04,
+    "provisional": true,
+    "source": "MoSPI press release, 14 December 2026",
+    "sourceUrl": "https://mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"
+  },
   "forexReservesUSD": 691.11,
   "broadMoneyGrowth": 10.7,
   "broadMoneyGrowthAsOf": "2026-03-15",

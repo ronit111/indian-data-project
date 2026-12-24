@@ -51,8 +51,8 @@ export const inflationCost: TopicDef = {
       const e = economySummary(bag);
       return e ? `${e.cpiInflation}%` : '—';
     },
-    label: 'CPI Inflation',
-    context: 'The RBI targets 4% ± 2%. Above 6% triggers policy action.',
+    label: 'CPI inflation, 2025-26 average',
+    context: 'It was 6.17% in November 2026 (MoSPI, provisional). The RBI targets 4% ± 2%. Above 6% triggers policy action.',
   },
 
   takeaways: [
@@ -61,7 +61,7 @@ export const inflationCost: TopicDef = {
         const e = economySummary(bag);
         return e ? `${e.cpiInflation}%` : '—';
       },
-      label: 'Headline CPI inflation',
+      label: 'Headline CPI inflation, 2025-26 average',
       sectionId: 'price-trajectory',
     },
     {
@@ -98,7 +98,7 @@ export const inflationCost: TopicDef = {
       sectionNumber: 1,
       title: 'The Price Trajectory',
       annotation:
-        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
+        'India\'s CPI inflation averaged 6.7% in 2022-23, with monthly peaks above 7% in mid-2022, then eased to 2.1% in 2025-26. It has since climbed again, to 6.17% in November 2026 (provisional). Food inflation remains volatile — vegetables and pulses can swing 10-20% in a season.',
       domains: ['economy'],
       sources: ['MOSPI (CPI)', 'World Bank'],
       charts: [
@@ -220,7 +220,7 @@ export const inflationCost: TopicDef = {
                 accent: 'var(--saffron)',
               },
               {
-                label: 'CPI Inflation',
+                label: 'CPI Inflation, 2025-26',
                 value: e ? `${e.cpiInflation}%` : '—',
                 accent: 'var(--gold)',
               },

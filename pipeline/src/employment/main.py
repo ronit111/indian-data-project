@@ -301,8 +301,8 @@ def _build_glossary() -> dict:
                 "id": "structural-transformation",
                 "term": "Structural Transformation",
                 "simple": "The long-term shift of workers from agriculture to manufacturing and services as an economy develops.",
-                "detail": "In 1991, agriculture employed 65% of Indians. Today it's ~42% — but it still produces only ~17% of GDP. This means agricultural productivity is far below manufacturing or services. The 'transformation' is workers moving to higher-productivity sectors. India's unique pattern: workers are moving directly from agriculture to services (skipping manufacturing). This 'premature de-industrialization' worries economists because manufacturing historically creates more stable, higher-paying jobs.",
-                "inContext": "Agriculture: 42% of workers but 17% of GDP. Services: ~33% of workers, 49% of GDP.",
+                "detail": "In 1991, agriculture employed 65% of Indians. On ILO estimates it is now ~42% (43% in PLFS 2025) — but it still produces only ~17% of GDP. This means agricultural productivity is far below manufacturing or services. The 'transformation' is workers moving to higher-productivity sectors. India's unique pattern: workers are moving directly from agriculture to services (skipping manufacturing). This 'premature de-industrialization' worries economists because manufacturing historically creates more stable, higher-paying jobs.",
+                "inContext": "Agriculture: 42% of workers (ILO, 2025) but 17% of GDP. Services: ~33% of workers, 49% of GDP.",
                 "relatedTerms": ["informal-sector", "disguised-unemployment"],
             },
             {

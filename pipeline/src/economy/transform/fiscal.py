@@ -22,6 +22,10 @@ def build_fiscal(survey_year: str) -> dict:
 
     Note: FY2025-26 is the Revised Estimate (Budget at a Glance 2026-27).
     Earlier years are actuals and match budget/2026-27/trends.json.
+
+    These are the ratios the Budget printed, on the GDP known at the time. RBI's
+    Handbook (Table 237) divides by later GDP and gets 6.46 for 2022-23 and 5.49
+    (revenue 2.54) for 2023-24, where the Budget has 6.4, 5.6 and 2.6.
     """
     series = [
         {

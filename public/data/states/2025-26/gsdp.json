@@ -327,6 +327,7 @@
       "population": 0
     }
   ],
+  "populationNote": "Not a count of people. This is GSDP divided by per-person NSDP, and NSDP is the smaller of the two, so it runs about 14% above the official projections. It is used only as a weight for the all-state average.",
   "source": "RBI Handbook of Statistics on Indian States",
   "gsdpHistory": [
     {

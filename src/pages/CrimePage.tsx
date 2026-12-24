@@ -86,7 +86,7 @@ export default function CrimePage() {
       {roadAccidents && <RoadAccidentsSection data={roadAccidents} />}
 
       <NarrativeBridge
-        text="While roads kill in the physical world, a new frontier of crime is exploding in the digital one. Cybercrime FIRs nearly quadrupled in six years. But of 22.68 lakh complaints filed online, under 4% became FIRs. The digital economy grew faster than digital policing."
+        text="While roads kill in the physical world, a new frontier of crime is exploding in the digital one. Cybercrime FIRs nearly quadrupled in six years. But of 65.9 lakh online fraud complaints filed from 2021 to 2025, only 3% became FIRs. The digital economy grew faster than digital policing."
       />
 
       {cybercrime && <CybercrimeSection data={cybercrime} />}

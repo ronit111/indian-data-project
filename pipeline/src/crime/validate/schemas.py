@@ -164,9 +164,12 @@ class CybercrimeData(BaseModel):
     year: str
     ncrbTrend: list[CybercrimeTrend]
     crimeTypes: list[CybercrimeType]
+    i4cPeriod: str
     i4cComplaints: int
+    i4cFirs: int
     i4cFinancialLossCrore: int
     i4cNote: str
+    i4cSourceUrl: str
     source: str
 
 
@@ -208,6 +211,7 @@ class JusticeFunnel(BaseModel):
     ipcCasesRegistered: int
     convictionsPer100IpcCases: int
     pendingInvestigation: int
+    pendingAtStart: int
     pendingTrial: int
     pendencyRate: float
 

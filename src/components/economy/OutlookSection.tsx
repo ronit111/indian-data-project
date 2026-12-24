@@ -46,7 +46,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         <p
           className="text-annotation mb-10 max-w-xl"
         >
-          Growth is fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 64% of Indians in rural areas, the ~42% of workers still in agriculture, and a working-age population that grows by about 1.2 crore a year (ages 15 to 64, World Bank, 2025). These are the four numbers that set the challenge.
+          Growth is fast by global standards. But the question isn't whether India grows. It's whether growth reaches the 64% of Indians in rural areas, the ~42% of workers still in agriculture (ILO, 2025), and a working-age population that grows by about 1.2 crore a year (ages 15 to 64, World Bank, 2025). These are the four numbers that set the challenge.
         </p>
         </div>
         <div className="story-body">

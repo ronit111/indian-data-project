@@ -174,7 +174,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.68pp (2011), down from 21.59pp (2001).
+              <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.68pp (2011), down from 21.59pp (2001). These are Census figures for ages 7 and over. The literacy story also uses World Bank figures for ages 15 and over, where the 2001 gap was 26 points.
             </span>
           </li>
           <li className="flex gap-3 items-start">

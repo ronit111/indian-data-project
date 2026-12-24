@@ -64,7 +64,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'fiscal',
   title: 'Fiscal Position',
-  source: 'World Bank, NSO',
+  source: 'Union Budget, Budget at a Glance',
   accentColor: ACCENT,
   dataFiles: [`${base}/fiscal.json`],
   chartType: 'line',

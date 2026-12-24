@@ -356,7 +356,11 @@ export interface RBISummary {
   stance: string;
   crr: number;
   slr: number;
+  /** Average for the financial year in cpiLatestYear, not the current rate */
   cpiLatest: number | null;
+  cpiLatestYear: string;
+  /** The latest single month */
+  cpiMonth: { month: string; value: number; food: number; provisional: boolean; source: string; sourceUrl: string };
   forexReservesUSD: number | null;
   broadMoneyGrowth: number | null;
   broadMoneyGrowthAsOf: string;
@@ -407,7 +411,10 @@ export interface CreditData {
 export interface ForexData {
   year: string;
   reservesUSD: RBITimeSeries;
+  /** Financial-year averages (RBI) */
   exchangeRate: RBITimeSeries;
+  /** Calendar-year averages (World Bank), to convert calendar-year dollar figures */
+  exchangeRateCalendar: RBITimeSeries;
 }
 
 export interface RBIIndicator {
@@ -452,6 +459,7 @@ export interface GSDPData {
   baseYear: string;
   states: StateGSDPEntry[];
   gsdpHistory?: StateGSDPHistory[];
+  populationNote: string;
   source: string;
 }
 
@@ -1296,8 +1304,11 @@ export interface CybercrimeData {
   year: string;
   ncrbTrend: CybercrimeTrend[];
   crimeTypes: CybercrimeType[];
+  i4cPeriod: string;
   i4cComplaints: number;
+  i4cFirs: number;
   i4cFinancialLossCrore: number;
+  i4cSourceUrl: string;
   i4cNote: string;
   source: string;
 }
@@ -1336,6 +1347,7 @@ export interface JusticeFunnel {
   ipcCasesRegistered: number;
   convictionsPer100IpcCases: number;
   pendingInvestigation: number;
+  pendingAtStart: number;
   pendingTrial: number;
   pendencyRate: number;
 }

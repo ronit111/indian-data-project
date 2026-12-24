@@ -5,7 +5,7 @@ export const CRIME_SAFETY: StoryKitDef = {
   title: "Crime & Safety: India's Justice Gap",
   subtitle: "From FIR to conviction — 62 lakh crimes, 54% conviction rate, and a police force 21% understaffed.",
   accent: 'var(--crimson)',
-  narrativeContext: `India recorded 62.4 lakh cognizable crimes in 2023 — one every 5 seconds. But the real story isn't the crime rate — it's what happens after. Only 72.7% of cases get a chargesheet. Of those that reach trial, just 54.0% end in conviction. Average trial duration: 3.5 years. Meanwhile, roads kill 474 people daily — about six times as many as are murdered — and cybercrime FIRs nearly quadrupled between 2017 and 2023, while under 4% of online complaints become FIRs. This kit gives journalists the data foundation to tell the justice gap story.`,
+  narrativeContext: `India recorded 62.4 lakh cognizable crimes in 2023 — one every 5 seconds. But the real story isn't the crime rate — it's what happens after. Only 72.7% of cases get a chargesheet. Of those that reach trial, just 54.0% end in conviction. Average trial duration: 3.5 years. Meanwhile, roads kill 474 people daily — about six times as many as are murdered — and cybercrime FIRs nearly quadrupled between 2017 and 2023, while about 3% of online fraud complaints filed from 2021 to 2025 became FIRs. This kit gives journalists the data foundation to tell the justice gap story.`,
   charts: [
     {
       registryKey: 'crime/overview',
@@ -32,7 +32,7 @@ export const CRIME_SAFETY: StoryKitDef = {
     "The 3.5-year wait: how India's pendency crisis means justice delayed is justice denied — profile a specific state's court backlog.",
     "Kerala paradox: the state with the highest crime rate also has the highest HDI. Better policing means more FIRs, not more crime.",
     "Roads vs violence: road accidents kill more Indians than murder, kidnapping, and robbery combined. Why isn't this treated as a public safety crisis?",
-    "The cybercrime reporting gap: 22.68 lakh complaints on I4C portal but only 86,420 FIRs filed. Where do the other 96% of cases go?",
+    "The cybercrime reporting gap: 65.9 lakh online fraud complaints from 2021 to 2025, but only 1.96 lakh FIRs. What happened to the other 97%?",
     "Women in policing: at 12.3%, India's female police representation is among the lowest globally. Does it affect reporting of crimes against women?",
   ],
   dataSources: ['NCRB "Crime in India" 2023', 'MoRTH Road Accidents in India 2023', 'BPRD Data on Police Organisations (as on 01.01.2023)', 'I4C Cybercrime Portal', 'World Bank'],

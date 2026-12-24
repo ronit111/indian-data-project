@@ -200,8 +200,16 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
+            Deficit shares are the ones printed in the Union Budget. RBI&apos;s Handbook (Table 237) puts the
+            fiscal deficit at 6.5% of GDP for 2022-23 and 5.5% for 2023-24, against 6.4% and 5.6% here.
+          </span>
+        </li>
+        <li className="flex gap-3 items-start">
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
+          <span>
             Food inflation is shown from 2012-13 to 2024-25. There is no single full-year food figure for
-            2025-26, because the index changed base in January 2026.
+            2025-26, because the index changed base in January 2026. The cost of living calculator stops at 2024-25 for the
+            same reason.
           </span>
         </li>
         <li className="flex gap-3 items-start">

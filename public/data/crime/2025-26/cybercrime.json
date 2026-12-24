@@ -63,8 +63,11 @@
       "pct": 22.4
     }
   ],
-  "i4cComplaints": 2268000,
-  "i4cFinancialLossCrore": 2290,
-  "i4cNote": "I4C complaints are citizen-reported via portal. NCRB counts FIR-registered cases. The gap (22.68L complaints vs 86,420 cyber FIRs in 2023) reflects underregistration of cybercrime as FIRs.",
-  "source": "NCRB Crime in India 2023 + I4C / cybercrime.gov.in"
+  "i4cPeriod": "2021–2025",
+  "i4cComplaints": 6589201,
+  "i4cFirs": 195760,
+  "i4cFinancialLossCrore": 55050,
+  "i4cNote": "Financial fraud only, reported by citizens to the national portal (cybercrime.gov.in) and helpline 1930. NCRB counts FIRs for every kind of cybercrime, one year at a time, so the two should not be compared.",
+  "i4cSourceUrl": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU251_hTDkTd.pdf",
+  "source": "NCRB Crime in India 2023; Ministry of Home Affairs reply to Lok Sabha question 251, 21 July 2026 (portal complaints)"
 }
