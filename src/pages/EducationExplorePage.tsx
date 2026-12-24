@@ -103,7 +103,7 @@ export default function EducationExplorePage() {
     >
       <SEOHead
         title="Explore Education Data — Indian Data Project"
-        description="Browse and compare state-wise enrollment, learning outcomes, school infrastructure, and education spending indicators across all Indian states."
+        description="Browse and compare state-wise enrollment, learning outcomes, school infrastructure, and education spending indicators for 32 states and union territories."
         path="/education/explore"
         image="/og-education.png"
       />

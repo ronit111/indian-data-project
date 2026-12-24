@@ -64,7 +64,7 @@ jobs:
           git add public/data/environment/
           git commit -m "data: update Environment data $(date +%Y-%m-%d)
 
-          Automated pipeline run. Sources: MOSPI Energy API + World Bank API + curated ISFR/CEA/CWC/CGWB data.
+          Automated pipeline run. Sources: World Bank API + curated ISFR/CEA/CWC/CGWB data.
           Triggered by: ${{ github.event_name }}"
           git push
 

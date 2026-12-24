@@ -2,13 +2,13 @@
 Environment Data Pipeline — main entry point.
 
 Stages:
-  1. FETCH   — MOSPI Energy API + World Bank API + curated FSI/CEA/CWC/CGWB data
+  1. FETCH   — World Bank API + curated FSI/CEA/CWC/CGWB data
   2. TRANSFORM — Build output schemas from raw data
   3. VALIDATE — Pydantic model checks
   4. PUBLISH — Write JSON to public/data/environment/
 
 Data source priority:
-  - Energy supply: MOSPI Energy API (primary) → curated CEA data (fallback)
+  - Power capacity: curated CEA sheets
   - Air quality: World Bank PM2.5 annual-mean series only (curated CPCB
     annual-AQI tables were removed as untraceable — see sources/curated.py)
   - Forest: World Bank + curated ISFR
@@ -28,7 +28,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.environment.sources.world_bank import fetch_multiple
-from src.environment.sources.mospi_energy import fetch_energy_supply
 from src.environment.sources.curated import (
     CPCB_AQI_STATES,
     CPCB_AQI_CITIES,
@@ -73,20 +72,12 @@ def run_environment_pipeline():
     # ── Stage 1: FETCH ──────────────────────────────────────────────
     logger.info("Stage 1: FETCH")
 
-    # 1a. MOSPI Energy API (primary for energy supply data)
-    logger.info("  Fetching MOSPI Energy API...")
-    mospi_energy = fetch_energy_supply()
-    if mospi_energy:
-        logger.info(f"  MOSPI Energy: {len(mospi_energy)} commodities (primary)")
-    else:
-        logger.info("  MOSPI Energy: unavailable, using curated CEA data")
-
-    # 1b. World Bank
+    # 1a. World Bank
     logger.info("  Fetching 11 indicators from World Bank API...")
     wb_data = fetch_multiple()
     logger.info(f"  World Bank: {sum(len(v) for v in wb_data.values())} total data points")
 
-    # 1c. Curated sources
+    # 1b. Curated sources
     logger.info(f"  Curated: {len(CPCB_AQI_STATES)} CPCB state AQI entries")
     logger.info(f"  Curated: {len(CPCB_AQI_CITIES)} CPCB city AQI entries")
     logger.info(f"  Curated: {len(FSI_FOREST_STATES)} FSI state forest entries")
@@ -99,7 +90,7 @@ def run_environment_pipeline():
 
     air_quality_data = build_air_quality(wb_data, CPCB_AQI_STATES, CPCB_AQI_CITIES, SURVEY_YEAR)
     forest_data = build_forest(wb_data, FSI_FOREST_STATES, SURVEY_YEAR)
-    energy_data = build_energy(wb_data, CEA_ENERGY_MIX, SURVEY_YEAR, mospi_energy=mospi_energy)
+    energy_data = build_energy(wb_data, CEA_ENERGY_MIX, SURVEY_YEAR)
     water_data = build_water(
         CWC_RESERVOIR_STORAGE, CWC_ALL_INDIA, CWC_BULLETIN_DATE,
         CGWB_GROUNDWATER_STATES, CGWB_NATIONAL, SURVEY_YEAR,

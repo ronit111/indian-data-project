@@ -47,7 +47,7 @@ export function UrbanizationSection({ data }: UrbanizationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          About {urbanNow?.toFixed(0)}% of Indians live in cities — lower than the global average of about 58%. Rural India remains the majority. But the urban share keeps rising: by 2036, projections suggest 39% urban, with mega-cities like Delhi and Mumbai growing faster than many countries.
+          About {urbanNow?.toFixed(0)}% of Indians live in cities — lower than the global average of about 58%. Rural India remains the majority. But the urban share keeps rising: by 2036, projections suggest 39% urban.
         </p>
         </div>
         <div className="story-body">

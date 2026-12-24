@@ -12,11 +12,11 @@ Sources:
 
 Data notes:
   - UDISE+ 2024-25 is the latest available school census data.
-  - National totals: 14.72 lakh schools, 98.08 lakh teachers, 24.80 crore students (Pre-Primary to HS).
+  - National totals: 14.71 lakh schools, 1.01 crore teachers, 24.69 crore students (Pre-Primary to HS).
   - State GER figures are from UDISE+ and may differ from World Bank's gross enrollment
     ratios (which use UN population estimates as denominator).
   - ASER 2024 covers rural India only (ages 3-16). Learning outcome percentages are
-    for children enrolled in government/private schools in surveyed villages.
+    for children enrolled in government schools in surveyed villages.
   - Dropout rates are calculated from UDISE+ transition rates between stages.
   - Infrastructure percentages (computers, internet, toilets) are from UDISE+ school-level data.
 

@@ -121,7 +121,7 @@ export function AgeDemographicsSection({ data }: AgeDemographicsSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Economists call it the "demographic dividend" — a period when the working-age share of the population is at its peak, and the dependency burden is lowest. India is in that window now: about 68 of every 100 Indians are between 15 and 64. But this is a countdown, not a celebration. The working-age share peaks around 2035 and then the elderly share starts climbing — permanently. The states that fail to educate, employ, and keep healthy their working-age population over the next decade will miss the window entirely.
+          Economists call it the "demographic dividend" — a period when the working-age share of the population is at its peak, and the dependency burden is lowest. India is in that window now: about 68 of every 100 Indians are between 15 and 64. But this is a countdown, not a celebration. The working-age share is projected to peak around 2034 and then fall slowly as the elderly share climbs. The states that fail to educate, employ, and keep healthy their working-age population over the next decade will get far less from it.
         </p>
         </div>
         <div className="story-body">

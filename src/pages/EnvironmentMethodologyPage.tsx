@@ -44,15 +44,11 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--teal)' }}>Tier 2 — CEA + MOSPI Energy API</strong> (capacity + supply, automated + curated).{' '}
-              <a href="https://cea.nic.in/installed-capacity-report/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--teal)' }}>
-                cea.nic.in
+              <strong style={{ color: 'var(--teal)' }}>Tier 2 — CEA</strong> (power capacity, curated).{' '}
+              <a href="https://npp.gov.in/publishedReports" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--teal)' }}>
+                npp.gov.in
               </a>{' '}
-              — CEA installed capacity by fuel type (curated).{' '}
-              <a href="https://api.mospi.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--teal)' }}>
-                MOSPI Energy API
-              </a>{' '}
-              — Energy supply balance by commodity in KToE (automated via eSankhyiki API).
+              — Central Electricity Authority, installed capacity by fuel on 31 March each year, from its monthly sheets on the National Power Portal.
             </span>
           </li>
           <li className="flex gap-3 items-start">

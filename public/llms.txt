@@ -173,7 +173,7 @@ This is an independent civic project built by one person, not affiliated with or
 ### Census & Demographics
 - Total population: ~1.46 billion (2025 estimate)
 - Population growth rate: ~0.9% (decelerating from 1.9% in 2001)
-- Literacy rate: 74.04% (Census 2011; male 82.14%, female 65.46%)
+- Literacy rate: 72.98% (Census 2011, final; male 80.88%, female 64.63%)
 - Sex ratio: 943 females per 1000 males (Census 2011)
 - Total fertility rate: 1.96 (World Bank 2024, below replacement level of 2.1)
 - Infant mortality rate: 24 per 1000 live births (SRS 2024, the official figure; the trend series is the UN modelled estimate, 23.3 for 2024)

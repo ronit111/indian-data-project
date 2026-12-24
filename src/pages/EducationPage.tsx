@@ -58,7 +58,7 @@ export default function EducationPage() {
         pills={[
           { value: `${(summary.totalStudents / 10000000).toFixed(1)} Cr`, label: "Students enrolled in school", sectionId: 'enrollment' },
           { value: '1 in 4', label: 'Rural Class 3 children who can read a Class 2 textbook (27%, ASER 2024)', sectionId: 'quality' },
-          { value: `${summary.ptrNational}:1`, label: 'Students per teacher — a root cause', sectionId: 'teacher' },
+          { value: `${summary.ptrNational}:1`, label: 'Students per teacher (national average)', sectionId: 'teacher' },
           { value: `${summary.educationSpendGDP}% of GDP`, label: 'Spent on education — vs 6% target in NEP 2020', sectionId: 'spending' },
         ]}
       />}
@@ -84,13 +84,13 @@ export default function EducationPage() {
       {quality && <QualitySection data={quality} />}
 
       <NarrativeBridge
-        text={`The teacher at the front of the classroom matters more than any policy document.${ptrLow && ptrHigh ? ` The national average pupil-teacher ratio masks extremes: ${ptrLow.ptr} students per teacher in ${ptrLow.name}, ${ptrHigh.ptr} in ${ptrHigh.name}.` : ''}`}
+        text={`Who is at the front of the classroom?${ptrLow && ptrHigh ? ` The national average pupil-teacher ratio masks extremes: ${ptrLow.ptr} students per teacher in ${ptrLow.name}, ${ptrHigh.ptr} in ${ptrHigh.name}.` : ''}`}
       />
 
       {quality && <TeacherSection data={quality} ptrNational={summary?.ptrNational} />}
 
       <NarrativeBridge
-        text={`Teachers need support. Schools need infrastructure. Both need money.${summary ? ` India spends ${summary.educationSpendGDP}% of GDP on education.` : ''} The NEP 2020 target is 6%. The gap shows up as larger classes, fewer trained teachers and crumbling buildings.`}
+        text={`Teachers need support. Schools need infrastructure. Both need money.${summary ? ` India spends ${summary.educationSpendGDP}% of GDP on education.` : ''} The NEP 2020 target is 6%.`}
       />
 
       {spending && <SpendingSection data={spending} />}

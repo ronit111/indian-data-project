@@ -56,15 +56,15 @@ export default function CensusPage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: '68 of 100', label: 'Indians are working-age — the dividend window peaks around 2035', sectionId: 'age' },
-          { value: String(summary.sexRatio), label: `Females per 1,000 males — ${1000 - summary.sexRatio} are "missing"`, sectionId: 'health' },
+          { value: '68 of 100', label: 'Indians are working-age — projected to peak around 2034', sectionId: 'age' },
+          { value: String(summary.sexRatio), label: `Females per 1,000 males — ${1000 - summary.sexRatio} fewer than men`, sectionId: 'health' },
           { value: '1 in 4', label: "Indians aged 7 and over couldn't read or write at the 2011 Census", sectionId: 'literacy' },
           { value: `${summary.populationGrowthRate}%`, label: 'Population growth — less than half the 2000 rate', sectionId: 'population' },
         ]}
       />}
 
       <NarrativeBridge
-        text="For every 100 Indians, 68 are of working age. That ratio peaks around 2035 — then it starts falling, permanently. What India does in the next decade decides the next century."
+        text="For every 100 Indians, 68 are of working age. That share is projected to peak around 2034, then fall slowly. The next decade is when India has the most working hands for every child and older person."
       />
 
       {population && <PopulationSection data={population} />}
@@ -94,7 +94,7 @@ export default function CensusPage() {
       {literacy && <LiteracySection data={literacy} />}
 
       <NarrativeBridge
-        text={`And where these literate, healthy, working-age Indians live matters enormously. Urban areas create most formal-sector jobs.${summary ? ` India is ${summary.urbanizationRate.toFixed(0)}% urban — far below the global average of about 58%.` : ''}`}
+        text={`And where these literate, healthy, working-age Indians live matters enormously.${summary ? ` India is ${summary.urbanizationRate.toFixed(0)}% urban — far below the global average of about 58%.` : ''}`}
       />
 
       {demographics && <UrbanizationSection data={demographics} />}

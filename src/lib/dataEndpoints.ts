@@ -622,8 +622,8 @@ export const DATA_ENDPOINTS: DataEndpoint[] = [
     description:
       'Energy and emissions mix covering renewables, coal electricity, per-capita energy use, and GHG series.',
     schema: 'EnergyData',
-    source: 'MOSPI Energy API + World Bank + CEA Installed Capacity Reports',
-    sourceUrl: 'https://api.mospi.gov.in',
+    source: 'World Bank + CEA Installed Capacity Reports',
+    sourceUrl: 'https://npp.gov.in',
   },
   {
     domain: 'environment',

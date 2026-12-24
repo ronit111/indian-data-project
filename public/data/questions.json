@@ -427,7 +427,7 @@
     "id": "census-literacy",
     "domain": "census",
     "question": "What is the literacy rate in India?",
-    "answer": "India's literacy rate is 74% as of Census 2011, with wide state-level variation.",
+    "answer": "India's literacy rate is 73% as of Census 2011, with wide state-level variation.",
     "sectionId": "literacy",
     "route": "/census#literacy"
   },
@@ -451,7 +451,7 @@
     "id": "census-urban-rural",
     "domain": "census",
     "question": "How many people live in cities vs villages?",
-    "answer": "35.7% of India is urban — urbanization is accelerating every decade.",
+    "answer": "35.7% of India is urban — up from about 28% in 2000.",
     "sectionId": "urbanization",
     "route": "/census#urbanization"
   },
@@ -507,7 +507,7 @@
     "id": "census-worst-sex-ratio",
     "domain": "census",
     "question": "Which state has the worst sex ratio?",
-    "answer": "Haryana and Punjab have historically low sex ratios, though improving recently.",
+    "answer": "Among states, Haryana had the lowest at the 2011 Census: 879 women for every 1,000 men. Jammu & Kashmir (889), Sikkim (890) and Punjab (895) came next.",
     "sectionId": "population",
     "route": "/census#population"
   },
@@ -539,7 +539,7 @@
     "id": "education-dropout",
     "domain": "education",
     "question": "How many kids drop out of school?",
-    "answer": "Dropout rates spike at secondary level, especially for girls in rural areas.",
+    "answer": "Dropout jumps to 11.5% at secondary level (0.3% in primary). It is higher for boys (13.3%) than for girls (9.6%), UDISE+ 2024-25.",
     "sectionId": "dropout",
     "route": "/education#dropout"
   },
@@ -547,7 +547,7 @@
     "id": "education-gender",
     "domain": "education",
     "question": "Do girls get equal access to education?",
-    "answer": "Gender parity has improved in enrollment but gaps persist in higher education.",
+    "answer": "In enrolment, yes: girls now match or lead boys in secondary school, and women slightly outnumber men in higher education relative to their population.",
     "sectionId": "gender",
     "route": "/education#gender"
   },
@@ -563,7 +563,7 @@
     "id": "education-teachers",
     "domain": "education",
     "question": "Are there enough teachers in government schools?",
-    "answer": "Pupil-teacher ratios vary widely — many rural schools are severely understaffed.",
+    "answer": "Pupil-teacher ratios vary widely, and 1,04,125 schools had only one teacher in 2024-25 (UDISE+).",
     "sectionId": "teacher",
     "route": "/education#teacher"
   },
@@ -571,7 +571,7 @@
     "id": "education-why-dropout",
     "domain": "education",
     "question": "Why do children drop out after class 8?",
-    "answer": "Economic pressure, early marriage, and lack of secondary schools drive dropout.",
+    "answer": "UDISE+ counts how many leave, not why. Reasons often given are money pressure, distance to a secondary school and early marriage.",
     "sectionId": "dropout",
     "route": "/education#dropout"
   },
@@ -1243,7 +1243,7 @@
     "id": "education-spend-per-student",
     "domain": "education",
     "question": "How much does India spend on education per student?",
-    "answer": "India spends about 4.2% of GDP on education — below the 6% recommended by the NEP. Per-student spending varies hugely across states.",
+    "answer": "India spends about 4.2% of GDP on education — below the 6% recommended by the NEP.",
     "sectionId": "spending",
     "route": "/education#spending"
   },
@@ -1275,7 +1275,7 @@
     "id": "census-sex-ratio-why",
     "domain": "census",
     "question": "What is India's sex ratio and why does it matter?",
-    "answer": "India has about 943 females per 1,000 males. The gap reflects decades of son preference, sex-selective practices, and unequal access to healthcare.",
+    "answer": "India has about 943 females per 1,000 males. Researchers link the gap to son preference and sex-selective abortion, which has been illegal since 1994.",
     "sectionId": "demographics",
     "route": "/census#demographics"
   },

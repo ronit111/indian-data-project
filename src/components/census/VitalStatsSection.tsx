@@ -58,7 +58,7 @@ export function VitalStatsSection({ data }: VitalStatsSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's fertility rate dropped below the replacement level of 2.1 children per woman in 2020. Birth rates have fallen 40% over two decades while life expectancy has climbed past 72 years. The country is aging slowly but surely.
+          India's fertility rate dropped below the replacement level of 2.1 children per woman in 2020. Birth rates have fallen by more than a third over two decades while life expectancy has climbed past 72 years. The country is aging slowly but surely.
         </p>
         </div>
         <div className="story-body">

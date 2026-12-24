@@ -32,7 +32,7 @@ import logging
 from typing import Any
 
 from src.common.mospi_client import fetch
-from src.employment.sources.curated import NATIONAL_TOTALS
+from src.employment.sources.curated import NATIONAL_TOTALS, PLFS_STATE_DATA
 
 logger = logging.getLogger(__name__)
 
@@ -152,7 +152,9 @@ def fetch_state_employment(year: str) -> list[dict[str, Any]] | None:
         {"id": code, "name": state, **{m: tables[m][state] for m in _STATE_METRICS}}
         for state, code in _STATE_TO_RTO.items()
     ]
-    result.sort(key=lambda s: s["id"])
+    # Same order as the curated table, so a run that changes nothing writes nothing new
+    order = [s["id"] for s in PLFS_STATE_DATA]
+    result.sort(key=lambda s: order.index(s["id"]))
     logger.info(f"  PLFS state data: {len(result)} states for {year}")
     return result
 

@@ -109,7 +109,7 @@ export function LiteracyEmbed({ data }: { data: LiteracyData }) {
       <Panel caption="Overall Literacy Rate by State — Census 2011">
         <GenericChoropleth
           data={states.map((s) => ({ id: s.id, name: s.name, value: s.overallRate }))}
-          colorScaleType="sequential" accentColor="var(--violet)" formatValue={percent} legendLabel="Literacy Rate" nationalAvg={74.04} isVisible
+          colorScaleType="sequential" accentColor="var(--violet)" formatValue={percent} legendLabel="Literacy Rate" nationalAvg={72.98} isVisible
         />
       </Panel>
     </>

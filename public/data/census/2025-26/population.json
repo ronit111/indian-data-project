@@ -227,8 +227,8 @@
       "name": "Maharashtra",
       "population": 129584000,
       "density": 365,
-      "urbanPercent": 45.23,
-      "ruralPercent": 54.77,
+      "urbanPercent": 45.22,
+      "ruralPercent": 54.78,
       "decadalGrowth": 15.99
     },
     {
@@ -236,8 +236,8 @@
       "name": "Bihar",
       "population": 132850000,
       "density": 1106,
-      "urbanPercent": 11.3,
-      "ruralPercent": 88.7,
+      "urbanPercent": 11.29,
+      "ruralPercent": 88.71,
       "decadalGrowth": 25.42
     },
     {
@@ -245,8 +245,8 @@
       "name": "West Bengal",
       "population": 100631000,
       "density": 1028,
-      "urbanPercent": 31.89,
-      "ruralPercent": 68.11,
+      "urbanPercent": 31.87,
+      "ruralPercent": 68.13,
       "decadalGrowth": 13.84
     },
     {
@@ -263,8 +263,8 @@
       "name": "Tamil Nadu",
       "population": 77582000,
       "density": 555,
-      "urbanPercent": 48.45,
-      "ruralPercent": 51.55,
+      "urbanPercent": 48.4,
+      "ruralPercent": 51.6,
       "decadalGrowth": 15.61
     },
     {
@@ -272,8 +272,8 @@
       "name": "Rajasthan",
       "population": 83879000,
       "density": 200,
-      "urbanPercent": 24.89,
-      "ruralPercent": 75.11,
+      "urbanPercent": 24.87,
+      "ruralPercent": 75.13,
       "decadalGrowth": 21.31
     },
     {
@@ -281,8 +281,8 @@
       "name": "Karnataka",
       "population": 69074000,
       "density": 319,
-      "urbanPercent": 38.57,
-      "ruralPercent": 61.43,
+      "urbanPercent": 38.67,
+      "ruralPercent": 61.33,
       "decadalGrowth": 15.6
     },
     {
@@ -290,8 +290,8 @@
       "name": "Gujarat",
       "population": 74343000,
       "density": 308,
-      "urbanPercent": 42.58,
-      "ruralPercent": 57.42,
+      "urbanPercent": 42.6,
+      "ruralPercent": 57.4,
       "decadalGrowth": 19.28
     },
     {
@@ -299,26 +299,26 @@
       "name": "Andhra Pradesh",
       "population": 53740000,
       "density": 308,
-      "urbanPercent": 29.47,
-      "ruralPercent": 70.53,
-      "decadalGrowth": 11.1
+      "urbanPercent": 29.58,
+      "ruralPercent": 70.42,
+      "decadalGrowth": 9.21
     },
     {
       "id": "OD",
       "name": "Odisha",
       "population": 44699000,
       "density": 270,
-      "urbanPercent": 16.68,
-      "ruralPercent": 83.32,
+      "urbanPercent": 16.69,
+      "ruralPercent": 83.31,
       "decadalGrowth": 14.05
     },
     {
       "id": "TS",
       "name": "Telangana",
       "population": 38665000,
-      "density": 312,
-      "urbanPercent": 38.89,
-      "ruralPercent": 61.11,
+      "density": 306,
+      "urbanPercent": 38.67,
+      "ruralPercent": 61.33,
       "decadalGrowth": 13.58
     },
     {
@@ -326,8 +326,8 @@
       "name": "Kerala",
       "population": 36239000,
       "density": 860,
-      "urbanPercent": 47.72,
-      "ruralPercent": 52.28,
+      "urbanPercent": 47.7,
+      "ruralPercent": 52.3,
       "decadalGrowth": 4.91
     },
     {
@@ -344,8 +344,8 @@
       "name": "Assam",
       "population": 36815000,
       "density": 398,
-      "urbanPercent": 14.08,
-      "ruralPercent": 85.92,
+      "urbanPercent": 14.1,
+      "ruralPercent": 85.9,
       "decadalGrowth": 17.07
     },
     {
@@ -353,8 +353,8 @@
       "name": "Punjab",
       "population": 31370000,
       "density": 551,
-      "urbanPercent": 37.49,
-      "ruralPercent": 62.51,
+      "urbanPercent": 37.48,
+      "ruralPercent": 62.52,
       "decadalGrowth": 13.89
     },
     {
@@ -371,17 +371,17 @@
       "name": "Haryana",
       "population": 31409000,
       "density": 573,
-      "urbanPercent": 34.79,
-      "ruralPercent": 65.21,
+      "urbanPercent": 34.88,
+      "ruralPercent": 65.12,
       "decadalGrowth": 19.9
     },
     {
       "id": "JK",
       "name": "Jammu & Kashmir",
       "population": 14233000,
-      "density": 56,
-      "urbanPercent": 27.21,
-      "ruralPercent": 72.79,
+      "density": 124,
+      "urbanPercent": 27.38,
+      "ruralPercent": 72.62,
       "decadalGrowth": 23.64
     },
     {
@@ -389,8 +389,8 @@
       "name": "Uttarakhand",
       "population": 12028000,
       "density": 189,
-      "urbanPercent": 30.55,
-      "ruralPercent": 69.45,
+      "urbanPercent": 30.23,
+      "ruralPercent": 69.77,
       "decadalGrowth": 18.81
     },
     {
@@ -398,8 +398,8 @@
       "name": "Himachal Pradesh",
       "population": 7588000,
       "density": 123,
-      "urbanPercent": 10.04,
-      "ruralPercent": 89.96,
+      "urbanPercent": 10.03,
+      "ruralPercent": 89.97,
       "decadalGrowth": 12.94
     },
     {
@@ -407,8 +407,8 @@
       "name": "Tripura",
       "population": 4268000,
       "density": 350,
-      "urbanPercent": 26.18,
-      "ruralPercent": 73.82,
+      "urbanPercent": 26.17,
+      "ruralPercent": 73.83,
       "decadalGrowth": 14.84
     },
     {
@@ -416,8 +416,8 @@
       "name": "Meghalaya",
       "population": 3447000,
       "density": 132,
-      "urbanPercent": 20.08,
-      "ruralPercent": 79.92,
+      "urbanPercent": 20.07,
+      "ruralPercent": 79.93,
       "decadalGrowth": 27.95
     },
     {
@@ -425,17 +425,17 @@
       "name": "Manipur",
       "population": 3318000,
       "density": 128,
-      "urbanPercent": 32.45,
-      "ruralPercent": 67.55,
-      "decadalGrowth": 18.65
+      "urbanPercent": 29.21,
+      "ruralPercent": 70.79,
+      "decadalGrowth": 24.5
     },
     {
       "id": "NL",
       "name": "Nagaland",
       "population": 2299000,
       "density": 119,
-      "urbanPercent": 28.97,
-      "ruralPercent": 71.03,
+      "urbanPercent": 28.86,
+      "ruralPercent": 71.14,
       "decadalGrowth": -0.58
     },
     {
@@ -452,8 +452,8 @@
       "name": "Arunachal Pradesh",
       "population": 1608000,
       "density": 17,
-      "urbanPercent": 22.67,
-      "ruralPercent": 77.33,
+      "urbanPercent": 22.94,
+      "ruralPercent": 77.06,
       "decadalGrowth": 26.03
     },
     {
@@ -470,8 +470,8 @@
       "name": "Sikkim",
       "population": 709000,
       "density": 86,
-      "urbanPercent": 24.97,
-      "ruralPercent": 75.03,
+      "urbanPercent": 25.15,
+      "ruralPercent": 74.85,
       "decadalGrowth": 12.89
     },
     {
@@ -487,9 +487,9 @@
       "id": "PY",
       "name": "Puducherry",
       "population": 1771000,
-      "density": 2598,
-      "urbanPercent": 68.31,
-      "ruralPercent": 31.69,
+      "density": 2547,
+      "urbanPercent": 68.33,
+      "ruralPercent": 31.67,
       "decadalGrowth": 28.08
     },
     {
@@ -523,16 +523,16 @@
       "id": "DD",
       "name": "Daman & Diu",
       "population": 734000,
-      "density": 2169,
-      "urbanPercent": 75.16,
-      "ruralPercent": 24.84,
+      "density": 2191,
+      "urbanPercent": 75.17,
+      "ruralPercent": 24.83,
       "decadalGrowth": 53.76
     },
     {
       "id": "LD",
       "name": "Lakshadweep",
       "population": 70000,
-      "density": 2013,
+      "density": 2149,
       "urbanPercent": 78.07,
       "ruralPercent": 21.93,
       "decadalGrowth": 6.3

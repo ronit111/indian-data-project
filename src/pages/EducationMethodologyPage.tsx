@@ -119,11 +119,11 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2017</td><td className="py-2">students/teacher</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Primary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2025</td><td className="py-2">students/teacher</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PTR Secondary (national)</td><td className="py-2 pr-4 text-xs">World Bank</td><td className="py-2 pr-4 text-xs">2000–2018</td><td className="py-2">students/teacher</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">State PTR</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">students/teacher</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Read Std II Text (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Do Subtraction (Std III)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Read Std II Text (Std III, rural government schools)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Can Do Subtraction (Std III, rural government schools)</td><td className="py-2 pr-4 text-xs">ASER 2024</td><td className="py-2 pr-4 text-xs">2024</td><td className="py-2">%</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Schools with Computers</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Schools with Internet</td><td className="py-2 pr-4 text-xs">UDISE+</td><td className="py-2 pr-4 text-xs">2024-25</td><td className="py-2">%</td></tr>
             </tbody>
@@ -159,7 +159,7 @@ const SECTIONS = [
           </table>
         </div>
         <p className="mt-3 text-xs" style={{ color: 'var(--text-muted)' }}>
-          The NEP 2020 (National Education Policy) sets a target of 6% of GDP for education spending. India currently spends approximately 4.2% (2023), placing it close to the global average of about 4% but still below OECD averages of 5-6%. The spending series includes both central and state government expenditure on education.
+          The NEP 2020 (National Education Policy) sets a target of 6% of GDP for education spending. India currently spends approximately 4.2% (2023), placing it close to the global average of about 4% but still below the OECD average of 5.0%. The spending series includes both central and state government expenditure on education.
         </p>
       </>
     ),
@@ -189,7 +189,7 @@ const SECTIONS = [
           </table>
         </div>
         <p className="mt-4 text-sm" style={{ color: 'var(--text-muted)' }}>
-          World Bank education data typically has a 1-2 year lag. UDISE+ publishes the report card each September for the previous academic year. ASER publishes results in January following the survey year. Each chart and indicator explicitly notes its data source.
+          World Bank education data typically has a 1-2 year lag. UDISE+ publishes its report about four to six months after the school year ends. ASER publishes results in January following the survey year. Each chart and indicator explicitly notes its data source.
         </p>
       </>
     ),
@@ -208,13 +208,13 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>ASER covers rural India only.</strong> The Annual Status of Education Report surveys rural households. Urban learning outcomes are not captured. Since urban schools generally perform better, ASER figures may underestimate national averages. ASER 2023 included an urban module for the first time, but state-level urban data is limited.
+              <strong>ASER covers rural India only.</strong> The Annual Status of Education Report surveys rural households. Urban learning outcomes are not captured. Since urban schools generally perform better, ASER figures may underestimate national averages.
             </span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>UDISE+ is self-reported by schools.</strong> Schools submit their own data to UDISE+. While cross-checks exist, there are known issues with inflation of enrollment numbers and underreporting of dropout rates, particularly in states where school funding is tied to enrollment counts.
+              <strong>UDISE+ is self-reported by schools.</strong> Schools submit their own data to UDISE+. Errors in what a school enters carry through to the totals.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -226,7 +226,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Spending data is aggregate.</strong> Education expenditure includes all levels (primary through tertiary) and both central and state government spending. It does not break down private household spending on education, which in India is substantial (estimated 2-3% of GDP additionally).
+              <strong>Spending data is aggregate.</strong> Education expenditure includes all levels (primary through tertiary) and both central and state government spending. It does not break down private household spending on education.
             </span>
           </li>
           <li className="flex gap-3 items-start">

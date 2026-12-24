@@ -143,7 +143,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 | Crime | ~0% | All data (annual, NCRB publication) | `crime-pipeline.yml` (semi-annual) |
 
 **Additional automated sources**:
-- **MOSPI eSankhyiki APIs** (no auth): NAS GDP/GVA, PLFS employment, WPI inflation, Energy balance
+- **MOSPI eSankhyiki APIs** (no auth): NAS GDP/GVA, PLFS employment, WPI inflation
 - **RBI Handbook XLSX scraper**: Auto-downloads Tables 19-24 (states GSDP), 62 (interest rates), 164 (fiscal deficit)
 - **Shared MOSPI client**: `pipeline/src/common/mospi_client.py` — paginated fetcher with retry logic for all 7 MOSPI endpoints
 

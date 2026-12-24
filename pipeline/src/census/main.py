@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.census.sources.world_bank import fetch_multiple
 from src.census.sources.curated import (
+    CENSUS_2011_LITERACY,
     CENSUS_2011_STATES,
     NPC_2026_PROJECTIONS,
     NFHS6_STATE_HEALTH,
@@ -146,12 +147,8 @@ def _build_summary(wb_data: dict, npc_states: list[dict]) -> dict:
     urban_ts = wb_data.get("urban_pct", [])
     latest_urban = urban_ts[-1]["value"] if urban_ts else 35.87
 
-    # Literacy: Census 2011 national figure (age 7+).
-    # A weighted average of state entries gives 72.82% — lower than the official
-    # 74.04% because weighting by total population (not age 7+ population)
-    # under-counts literate adults in high-fertility states. Use the authoritative
-    # Census 2011 national figure directly.
-    weighted_literacy = 74.04
+    # Literacy: the national Census 2011 figure, not an average of the states
+    weighted_literacy = CENSUS_2011_LITERACY["total"]
 
     # Sex ratio: national weighted average from Census 2011
     census_pop = sum(s["population"] for s in CENSUS_2011_STATES)
@@ -311,8 +308,8 @@ def _build_glossary() -> dict:
                 "id": "census",
                 "term": "Census",
                 "simple": "A complete count of every person living in India, conducted once every 10 years.",
-                "detail": "The Census of India is the largest peacetime administrative exercise in the world. It records not just headcount but age, gender, literacy, occupation, housing, religion, language, and migration status for every individual. The last completed census was in 2011. Census 2021 was postponed due to COVID-19; Census 2027 follows (houselisting scheduled from April 2026, enumeration from February 2027).",
-                "inContext": "Census 2011 counted 1.21 billion people across 640,000+ villages and 8,000+ towns",
+                "detail": "The Census of India counts every person in the country. It records not just headcount but age, gender, literacy, occupation, housing, religion, language, and migration status for every individual. The last completed census was in 2011. Census 2021 was postponed due to COVID-19; Census 2027 follows (houselisting scheduled from April 2026, enumeration from February 2027).",
+                "inContext": "Census 2011 counted 1.21 billion people across 640,000+ villages and 7,933 towns",
                 "relatedTerms": ["population-density", "decadal-growth", "sex-ratio"],
             },
             {
@@ -343,7 +340,7 @@ def _build_glossary() -> dict:
                 "id": "total-fertility-rate",
                 "term": "Total Fertility Rate (TFR)",
                 "simple": "The average number of children a woman would have in her lifetime at current birth rates.",
-                "detail": "TFR of 2.1 is called 'replacement level' \u2014 the rate at which a population exactly replaces itself. India's TFR held below replacement at 2.0 nationally (NFHS-6, 2023-24). Bihar remains highest at 2.7 (down from 3.0 in NFHS-5); West Bengal, Punjab, Assam, Delhi and Goa are among the lowest at 1.6. Below-replacement fertility means India's population will eventually stabilize and then decline, though population momentum means growth continues for decades after TFR drops below 2.1.",
+                "detail": "TFR of 2.1 is called 'replacement level' \u2014 the rate at which a population exactly replaces itself. India's TFR held below replacement at 2.0 nationally (NFHS-6, 2023-24). Bihar remains highest at 2.7 (down from 3.0 in NFHS-5); Sikkim (1.0) and Arunachal Pradesh (1.5) are the lowest among states. Below-replacement fertility means India's population will eventually stabilize and then decline, though population momentum means growth continues for decades after TFR drops below 2.1.",
                 "inContext": "India's TFR: 2.0 (NFHS-6). Below replacement level (2.1).",
                 "relatedTerms": ["infant-mortality-rate", "demographic-dividend", "sex-ratio"],
             },
@@ -367,7 +364,7 @@ def _build_glossary() -> dict:
                 "id": "maternal-mortality-ratio",
                 "term": "Maternal Mortality Ratio (MMR)",
                 "simple": "The number of women who die from pregnancy-related causes per 100,000 live births.",
-                "detail": "MMR measures maternal deaths during pregnancy, childbirth, or within 42 days after delivery. India's MMR has declined from 362 in 2000 to 80 in 2023 (World Bank estimates). The government target is below 70 by 2030 (SDG target). Kerala has among the lowest MMRs in the developing world; Assam and UP among the highest.",
+                "detail": "MMR measures maternal deaths during pregnancy, childbirth, or within 42 days after delivery. India's MMR has declined from 362 in 2000 to 80 in 2023 (World Bank estimates). India's own survey, the SRS, puts it at 88 for 2021-23. The government target is below 70 by 2030 (SDG target). In the SRS, Kerala and Andhra Pradesh are lowest at 30; Odisha (153), Chhattisgarh (146), Madhya Pradesh (142) and Uttar Pradesh (141) are highest.",
                 "inContext": "India MMR: 80 per 100,000 live births (World Bank, 2023), down from 362 in 2000",
                 "relatedTerms": ["infant-mortality-rate", "total-fertility-rate"],
             },
@@ -375,8 +372,8 @@ def _build_glossary() -> dict:
                 "id": "demographic-dividend",
                 "term": "Demographic Dividend",
                 "simple": "The economic boost a country gets when its working-age population (15-64) is much larger than its dependent population (children + elderly).",
-                "detail": "India is in the middle of its demographic dividend window. About 68% of Indians are working-age (2024), with the dependency ratio at a historic low. This window opened around 2005-2010 and closes around 2035-2040. Countries like South Korea, China, and Thailand converted their dividend into rapid economic growth through education and job creation. India's challenge: creating enough quality jobs before the window closes and the elderly population grows.",
-                "inContext": "India's working-age share: ~68%. Window closes ~2040.",
+                "detail": "India is in the middle of its demographic dividend window. About 68% of Indians are working-age (2024), with the dependency ratio at a historic low. UN projections show the working-age share peaking around 2034 at about 69%, then falling slowly. India's challenge: creating enough quality jobs before the elderly population grows.",
+                "inContext": "India's working-age share: ~68%. Projected to peak around 2034.",
                 "relatedTerms": ["dependency-ratio", "total-fertility-rate", "urbanization"],
             },
             {
@@ -391,7 +388,7 @@ def _build_glossary() -> dict:
                 "id": "urbanization",
                 "term": "Urbanization Rate",
                 "simple": "The percentage of the population living in cities and towns.",
-                "detail": "India is about 36% urban (2025), far below China (66%) or Brazil (88%). But urban India is growing fast: cities added 91 million people between 2001 and 2011. By 2047 (India at 100), projections suggest 50%+ will be urban. Urbanization drives economic growth but also strains infrastructure \u2014 India's cities already face water, housing, and transport challenges.",
+                "detail": "India is about 36% urban (2025), far below China (66%) or Brazil (88%). But urban India is growing fast: cities added 91 million people between 2001 and 2011. The government's projections put it at about 39% by 2036. Urbanization drives economic growth but also strains infrastructure \u2014 India's cities already face water, housing, and transport challenges.",
                 "inContext": "India: ~36% urban (World Bank, 2025). Goa: 62%. Himachal Pradesh: 10%.",
                 "relatedTerms": ["population-density", "demographic-dividend"],
             },
@@ -399,15 +396,15 @@ def _build_glossary() -> dict:
                 "id": "literacy-rate",
                 "term": "Literacy Rate",
                 "simple": "The percentage of people aged 7 and above who can read and write in any language.",
-                "detail": "India's definition counts anyone aged 7+ who can read and write with understanding. The national rate was 74% in Census 2011, up from 65% in 2001. The gender gap (male 82% vs female 65%) has narrowed but remains significant. Kerala leads at 94%; Bihar trails at 62%. Literacy is a census measure \u2014 it doesn't capture quality of education, only basic reading/writing ability.",
-                "inContext": "National: 74% (Census 2011). Male: 82%. Female: 65%. Kerala: 94%. Bihar: 62%.",
+                "detail": "India's definition counts anyone aged 7+ who can read and write with understanding. The national rate was 73% in Census 2011, up from 65% in 2001. The gender gap (male 81% vs female 65%) has narrowed but remains significant. Kerala leads at 94%; Bihar trails at 62%. Literacy is a census measure \u2014 it doesn't capture quality of education, only basic reading/writing ability.",
+                "inContext": "National: 73% (Census 2011). Male: 81%. Female: 65%. Kerala: 94%. Bihar: 62%.",
                 "relatedTerms": ["census", "sex-ratio"],
             },
             {
                 "id": "stunting",
                 "term": "Stunting",
                 "simple": "When a child under 5 is too short for their age due to chronic malnutrition.",
-                "detail": "Stunting (low height-for-age) is a marker of chronic undernutrition, repeated infections, and poor living conditions in early life. It affects brain development and lifelong earning potential. India's stunting rate fell to 29.3% nationally in NFHS-6 (2023-24), down from 35.5% in NFHS-5 (2019-21). That's still tens of millions of stunted children \u2014 among the most of any country.",
+                "detail": "Stunting (low height-for-age) is a marker of chronic undernutrition, repeated infections, and poor living conditions in early life. It affects brain development and lifelong earning potential. India's stunting rate fell to 29.3% nationally in NFHS-6 (2023-24), down from 35.5% in NFHS-5 (2019-21). That is still tens of millions of stunted children.",
                 "inContext": "29.3% of Indian children under 5 are stunted (NFHS-6). Down from 35.5% in NFHS-5.",
                 "relatedTerms": ["under-5-mortality", "infant-mortality-rate"],
             },
