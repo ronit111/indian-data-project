@@ -11,7 +11,7 @@ const censusSummary = (bag: TopicDataBag) => bag['census/summary'] as CensusSumm
 export const regionalInequality: TopicDef = {
   id: 'regional-inequality',
   title: 'Regional Inequality',
-  subtitle: 'Delhi\'s per capita income is nearly 8x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
+  subtitle: 'Delhi\'s per capita income is about 7x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
   accent: 'var(--violet)',
   contributingDomains: ['states', 'budget', 'census', 'education', 'healthcare'],
   requiredData: [
@@ -27,14 +27,14 @@ export const regionalInequality: TopicDef = {
       return s ? `₹${formatCount(s.averagePerCapita)}` : '—';
     },
     label: 'Average Per Capita NSDP',
-    context: 'The average hides a nearly 10x gap between richest and poorest states',
+    context: 'The average hides a gap of about 9x between richest and poorest states',
   },
 
   takeaways: [
     { value: (bag) => { const s = statesSummary(bag); return s ? `${s.statesWithData}` : '—'; }, label: 'States with data', sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s?.topGsdpState ? formatLakhCroreShort(s.topGsdpValue) : '—'; }, label: `Top state GSDP`, sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s ? s.growthRange : '—'; }, label: 'GSDP growth range', sectionId: 'income-divide' },
-    { value: '7.6x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
+    { value: '7.4x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
   ],
 
   narrativeBridge: 'India is not one economy — it is many. A child born in Kerala has a fundamentally different life trajectory than one born in Bihar. Per capita income, education access, healthcare infrastructure, and the city-village divide within each state all compound to make "India\'s average" a fiction that obscures more than it reveals.',
@@ -44,7 +44,7 @@ export const regionalInequality: TopicDef = {
       id: 'income-divide',
       sectionNumber: 1,
       title: 'The Income Divide',
-      annotation: 'Per capita NSDP ranges from ₹54,637 in Bihar to ₹5.33 lakh in Goa, with Delhi at ₹4.17 lakh. Southern and western states cluster near the top; Bihar, UP, and Jharkhand lag.',
+      annotation: 'Per capita NSDP in 2023-24 ranged from ₹62,204 in Bihar to ₹5.85 lakh in Sikkim, with Delhi at ₹4.58 lakh. Southern and western states cluster near the top; Bihar, UP, and Jharkhand lag.',
       domains: ['states'],
       sources: ['RBI Handbook'],
       charts: [{
@@ -108,7 +108,7 @@ export const regionalInequality: TopicDef = {
       id: 'transfer-mechanism',
       sectionNumber: 4,
       title: 'Fiscal Transfers',
-      annotation: 'The Finance Commission is the primary mechanism for redistribution — poorer states receive more per capita from the central budget. But the mechanism is slow and formulaic. Money flows, but the administrative capacity to spend it well does not automatically follow.',
+      annotation: 'The Finance Commission is the primary mechanism for redistribution — poorer states receive more per capita from the central budget.',
       domains: ['budget', 'states'],
       sources: ['Union Budget', 'Finance Commission'],
       charts: [{

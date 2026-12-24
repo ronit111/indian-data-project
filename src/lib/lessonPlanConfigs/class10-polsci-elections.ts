@@ -33,7 +33,7 @@ export const CLASS10_POLSCI_ELECTIONS: LessonPlanDef = {
     },
     {
       registryKey: 'elections/gender-gap',
-      teachingNote: 'Only ~14% of Lok Sabha MPs are women. Connect to the Gender, Religion and Caste chapter. The Women\'s Reservation Bill (2023) reserves 33% seats but awaits delimitation. Ask students what they think about reservation.',
+      teachingNote: 'Only ~14% of Lok Sabha MPs are women. Connect to the Gender, Religion and Caste chapter. The Women\'s Reservation Act (2023) reserves 33% seats but awaits delimitation. Ask students what they think about reservation.',
       discussionQuestions: [
         'Why are there so few women in the Lok Sabha?',
         'Do you think reservation for women in parliament is a good idea? Argue both sides.',

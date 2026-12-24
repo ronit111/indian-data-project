@@ -26,7 +26,8 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
   }, [data]);
 
   const income = (id: string) => data.states.find((s) => s.id === id)?.perCapitaNsdp ?? 0;
-  const gap = Math.round(income('GA') / income('BR'));
+  const top = [...data.states].sort((a, b) => b.perCapitaNsdp - a.perCapitaNsdp)[0];
+  const gap = Math.round(top.perCapitaNsdp / income('BR'));
 
   const topItems: BarItem[] = useMemo(() => {
     return data.states
@@ -54,7 +55,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Divide by population and the order changes — Delhi and Telangana leap ahead, while Uttar Pradesh, a political powerhouse, sits near the bottom. The Goa-Bihar gap is about {gap}x. What a person in Goa produces in one month takes a person in Bihar about {gap} months. Same country, different reality. The Constitution promises equality of opportunity. The data shows that the single biggest determinant of your economic life is which state you were born in.
+          Divide by population and the order changes — Sikkim, Goa and Delhi lead, while Uttar Pradesh, the most populous state, sits near the bottom. Income per person in {top.name} is about {gap} times Bihar’s.
         </p>
         </div>
         <div className="story-body">
@@ -93,7 +94,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
         </p>
 
         <p className="source-attribution">
-          Source: {data.source} (FY 2022-23)
+          Source: {data.source} (FY {data.perCapitaYear})
         </p>
         </div>
       </div>

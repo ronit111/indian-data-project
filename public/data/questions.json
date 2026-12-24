@@ -363,7 +363,7 @@
     "id": "states-per-capita",
     "domain": "states",
     "question": "What is per capita income in my state?",
-    "answer": "Average per capita NSDP is ₹1.75 lakh, but varies widely across states.",
+    "answer": "The average is ₹1.95 lakh a year (2023-24), from ₹62,204 in Bihar to ₹5.85 lakh in Sikkim.",
     "sectionId": "percapita",
     "route": "/states#percapita"
   },
@@ -371,7 +371,7 @@
     "id": "states-rich-poor-gap",
     "domain": "states",
     "question": "Why are some states so much richer than others?",
-    "answer": "Industrialization, services growth, and governance drive massive per capita differences.",
+    "answer": "Income per person ranges about ninefold, from Bihar to Sikkim. Compare every state's income, growth and revenue.",
     "sectionId": "percapita",
     "route": "/states#percapita"
   },
@@ -379,7 +379,7 @@
     "id": "states-bihar-income",
     "domain": "states",
     "question": "Does Bihar really have the lowest per capita income?",
-    "answer": "Bihar and UP rank among the lowest in per capita NSDP — see the full state ranking.",
+    "answer": "Yes. Bihar is lowest at ₹62,204 a year (2023-24), followed by Uttar Pradesh at ₹98,048.",
     "sectionId": "percapita",
     "route": "/states#percapita"
   },
@@ -411,7 +411,7 @@
     "id": "states-south-north",
     "domain": "states",
     "question": "Why do southern states complain about tax redistribution?",
-    "answer": "High-income states contribute more tax but receive less per capita from central transfers.",
+    "answer": "The Finance Commission formula gives poorer states more per person, so richer states receive less per person.",
     "sectionId": "revenue",
     "route": "/states#revenue"
   },
@@ -923,7 +923,7 @@
     "id": "elections-turnout",
     "domain": "elections",
     "question": "What was the voter turnout in the 2024 election?",
-    "answer": "65.8% of 96.88 crore eligible voters turned out for the 2024 Lok Sabha elections.",
+    "answer": "66.1% of about 98 crore registered voters turned out for the 2024 Lok Sabha election.",
     "sectionId": "turnout",
     "route": "/elections#turnout"
   },
@@ -939,7 +939,7 @@
     "id": "elections-bjp-seats",
     "domain": "elections",
     "question": "How many seats did BJP win in 2024?",
-    "answer": "BJP won 240 seats with 36.6% vote share — down from 303 seats in 2019.",
+    "answer": "BJP won 240 seats with 36.9% of valid votes — down from 303 seats in 2019.",
     "sectionId": "lok-sabha-2024",
     "route": "/elections#lok-sabha-2024"
   },
@@ -971,7 +971,7 @@
     "id": "elections-reservation-when",
     "domain": "elections",
     "question": "When will women get 33% reservation in Parliament?",
-    "answer": "The Nari Shakti Vandan Adhiniyam was passed in 2023, but requires delimitation + census to take effect.",
+    "answer": "The law was passed in 2023 and takes effect once constituencies are redrawn. A December 2026 amendment removed the wait for a new census.",
     "sectionId": "gender-gap",
     "route": "/elections#gender-gap"
   },
@@ -987,7 +987,7 @@
     "id": "elections-nota",
     "domain": "elections",
     "question": "What is NOTA and how many people use it?",
-    "answer": "NOTA (None of the Above) lets voters reject all candidates — it was introduced in 2013.",
+    "answer": "NOTA (None of the Above) lets voters reject all candidates. It was introduced in 2013 and got 63.7 lakh votes in 2024, about 1%.",
     "sectionId": "turnout",
     "route": "/elections#turnout"
   },
@@ -995,7 +995,7 @@
     "id": "elections-highest-turnout",
     "domain": "elections",
     "question": "Which state had the highest voter turnout in 2024?",
-    "answer": "Turnout varies widely by state — some northeast states consistently exceed 80%.",
+    "answer": "Lakshadweep was highest at 85.0%, followed by Sikkim at 83.3%. Bihar was lowest at 56.3%.",
     "sectionId": "turnout",
     "route": "/elections#turnout"
   },
@@ -1019,7 +1019,7 @@
     "id": "elections-mp-education",
     "domain": "elections",
     "question": "What is the education level of Indian MPs?",
-    "answer": "About 37% of MPs are post-graduates, 39% graduates, and 24% have below-graduate education.",
+    "answer": "About 32% of MPs are post-graduates or above, 45% are graduates, and 23% studied below graduate level.",
     "sectionId": "money-muscle",
     "route": "/elections#money-muscle"
   },
@@ -1179,7 +1179,7 @@
     "id": "states-frbm-meaning",
     "domain": "states",
     "question": "What is FRBM and why does it matter?",
-    "answer": "The FRBM Act caps state borrowing at 3% of GSDP. States that breach this limit are spending future generations' money.",
+    "answer": "It sets limits on government borrowing. State fiscal laws generally target a deficit of 3% of GSDP; 16 of 31 were above that in 2022-23.",
     "sectionId": "fiscal-health",
     "route": "/states#fiscal-health"
   },
@@ -1267,7 +1267,7 @@
     "id": "elections-party-count",
     "domain": "elections",
     "question": "How many political parties are there in India?",
-    "answer": "Over 2,700 parties are registered with the Election Commission. Only 6 have national party status; most are regional or state-level.",
+    "answer": "743 parties contested the 2024 Lok Sabha election. Six have national party status.",
     "sectionId": "party-landscape",
     "route": "/elections#party-landscape"
   },
@@ -1283,7 +1283,7 @@
     "id": "states-richest-state",
     "domain": "states",
     "question": "Which is the richest state in India?",
-    "answer": "Maharashtra has the largest economy by GSDP (₹36.4 lakh crore). But per person, Goa is the richest — size vs. prosperity are different things.",
+    "answer": "Maharashtra has the largest economy by GSDP (₹36.4 lakh crore). Per person, Sikkim is the richest (₹5.85 lakh in 2023-24).",
     "sectionId": "gsdp",
     "route": "/states#gsdp"
   }

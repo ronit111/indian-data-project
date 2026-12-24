@@ -51,7 +51,7 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Congress dominated for 30 years, winning 75% of seats in 1957. The system fractured after 1977 — coalitions ruled for 25 years. Then BJP's 2014 wave restored single-party dominance.
+          Congress dominated for 30 years, winning 75% of seats in 1957. Its hold broke in 1977 and again in 1989, and no party won a majority on its own between 1989 and 2009. In 2014 the BJP did.
           In 2024, the INDIA alliance pushed BJP below majority for the first time in a decade.
         </p>
         </div>
@@ -86,8 +86,8 @@ export function PartyLandscapeSection({ data }: PartyLandscapeSectionProps) {
 
         {/* Era callouts */}
         <div className="fact-row">
-          <p><strong>Congress Era</strong><span>1957–1984. Single-party dominance. INC averaged 325 seats across 7 elections.</span></p>
-          <p><strong>Coalition Era</strong><span>1989–2009. No single party crossed 240 seats. Regional parties held the balance.</span></p>
+          <p><strong>Congress Era</strong><span>1957–1984. Single-party dominance. INC averaged 327 seats across 7 elections.</span></p>
+          <p><strong>Coalition Era</strong><span>1989–2009. No party won a majority on its own. Regional parties held the balance.</span></p>
           <p><strong>BJP Era</strong><span>2014–2024. BJP won 282 (2014), 303 (2019), and 240 (2024).</span></p>
         </div>
 

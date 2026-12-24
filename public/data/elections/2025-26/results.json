@@ -39,14 +39,14 @@
         {
           "year": "1980",
           "seats": 353,
-          "totalSeats": 542,
-          "pct": 65.1
+          "totalSeats": 529,
+          "pct": 66.7
         },
         {
           "year": "1984",
-          "seats": 404,
-          "totalSeats": 542,
-          "pct": 74.5
+          "seats": 414,
+          "totalSeats": 541,
+          "pct": 76.5
         },
         {
           "year": "1989",
@@ -56,9 +56,9 @@
         },
         {
           "year": "1991",
-          "seats": 232,
-          "totalSeats": 521,
-          "pct": 44.5
+          "seats": 244,
+          "totalSeats": 534,
+          "pct": 45.7
         },
         {
           "year": "1996",
@@ -148,13 +148,13 @@
         {
           "year": "1980",
           "seats": 0,
-          "totalSeats": 542,
+          "totalSeats": 529,
           "pct": 0.0
         },
         {
           "year": "1984",
           "seats": 2,
-          "totalSeats": 542,
+          "totalSeats": 541,
           "pct": 0.4
         },
         {
@@ -166,8 +166,8 @@
         {
           "year": "1991",
           "seats": 120,
-          "totalSeats": 521,
-          "pct": 23.0
+          "totalSeats": 534,
+          "pct": 22.5
         },
         {
           "year": "1996",
@@ -232,69 +232,69 @@
         },
         {
           "year": "1962",
-          "seats": 29,
+          "seats": 33,
           "totalSeats": 494,
-          "pct": 5.9
+          "pct": 6.7
         },
         {
           "year": "1967",
-          "seats": 42,
+          "seats": 44,
           "totalSeats": 520,
-          "pct": 8.1
-        },
-        {
-          "year": "1971",
-          "seats": 48,
-          "totalSeats": 518,
-          "pct": 9.3
-        },
-        {
-          "year": "1977",
-          "seats": 29,
-          "totalSeats": 542,
-          "pct": 5.4
-        },
-        {
-          "year": "1980",
-          "seats": 47,
-          "totalSeats": 542,
-          "pct": 8.7
-        },
-        {
-          "year": "1984",
-          "seats": 28,
-          "totalSeats": 542,
-          "pct": 5.2
-        },
-        {
-          "year": "1989",
-          "seats": 45,
-          "totalSeats": 529,
           "pct": 8.5
         },
         {
+          "year": "1971",
+          "seats": 53,
+          "totalSeats": 518,
+          "pct": 10.2
+        },
+        {
+          "year": "1977",
+          "seats": 36,
+          "totalSeats": 542,
+          "pct": 6.6
+        },
+        {
+          "year": "1980",
+          "seats": 54,
+          "totalSeats": 529,
+          "pct": 10.2
+        },
+        {
+          "year": "1984",
+          "seats": 33,
+          "totalSeats": 541,
+          "pct": 6.1
+        },
+        {
+          "year": "1989",
+          "seats": 52,
+          "totalSeats": 529,
+          "pct": 9.8
+        },
+        {
           "year": "1991",
-          "seats": 49,
-          "totalSeats": 521,
-          "pct": 9.4
+          "seats": 56,
+          "totalSeats": 534,
+          "pct": 10.5
         },
         {
           "year": "1996",
-          "seats": 44,
+          "seats": 52,
           "totalSeats": 543,
-          "pct": 8.1
+          "pct": 9.6
         },
         {
           "year": "1998",
-          "seats": 38,
+          "seats": 48,
           "totalSeats": 543,
-          "pct": 7.0
+          "pct": 8.8
         },
         {
           "year": "1999",
-          "seats": 42,
+          "seats": 43,
           "totalSeats": 543,
-          "pct": 7.7
+          "pct": 7.9
         },
         {
           "year": "2004",
@@ -310,21 +310,21 @@
         },
         {
           "year": "2014",
-          "seats": 12,
+          "seats": 11,
           "totalSeats": 543,
-          "pct": 2.2
+          "pct": 2.0
         },
         {
           "year": "2019",
-          "seats": 5,
-          "totalSeats": 543,
-          "pct": 0.9
-        },
-        {
-          "year": "2024",
           "seats": 6,
           "totalSeats": 543,
           "pct": 1.1
+        },
+        {
+          "year": "2024",
+          "seats": 9,
+          "totalSeats": 543,
+          "pct": 1.7
         }
       ]
     },
@@ -365,14 +365,14 @@
         },
         {
           "year": "1980",
-          "seats": 41,
-          "totalSeats": 542,
-          "pct": 7.6
+          "seats": 72,
+          "totalSeats": 529,
+          "pct": 13.6
         },
         {
           "year": "1984",
           "seats": 10,
-          "totalSeats": 542,
+          "totalSeats": 541,
           "pct": 1.8
         },
         {
@@ -383,9 +383,9 @@
         },
         {
           "year": "1991",
-          "seats": 59,
-          "totalSeats": 521,
-          "pct": 11.3
+          "seats": 65,
+          "totalSeats": 534,
+          "pct": 12.2
         },
         {
           "year": "1996",
@@ -395,45 +395,45 @@
         },
         {
           "year": "1998",
-          "seats": 6,
+          "seats": 28,
           "totalSeats": 543,
-          "pct": 1.1
+          "pct": 5.2
         },
         {
           "year": "1999",
-          "seats": 22,
+          "seats": 34,
           "totalSeats": 543,
-          "pct": 4.1
+          "pct": 6.3
         },
         {
           "year": "2004",
-          "seats": 8,
+          "seats": 35,
           "totalSeats": 543,
-          "pct": 1.5
+          "pct": 6.4
         },
         {
           "year": "2009",
-          "seats": 20,
+          "seats": 27,
           "totalSeats": 543,
-          "pct": 3.7
+          "pct": 5.0
         },
         {
           "year": "2014",
-          "seats": 4,
+          "seats": 10,
           "totalSeats": 543,
-          "pct": 0.7
+          "pct": 1.8
         },
         {
           "year": "2019",
-          "seats": 16,
+          "seats": 17,
           "totalSeats": 543,
-          "pct": 2.9
+          "pct": 3.1
         },
         {
           "year": "2024",
-          "seats": 12,
+          "seats": 18,
           "totalSeats": 543,
-          "pct": 2.2
+          "pct": 3.3
         }
       ]
     },
@@ -475,13 +475,13 @@
         {
           "year": "1980",
           "seats": 0,
-          "totalSeats": 542,
+          "totalSeats": 529,
           "pct": 0.0
         },
         {
           "year": "1984",
           "seats": 0,
-          "totalSeats": 542,
+          "totalSeats": 541,
           "pct": 0.0
         },
         {
@@ -492,9 +492,9 @@
         },
         {
           "year": "1991",
-          "seats": 1,
-          "totalSeats": 521,
-          "pct": 0.2
+          "seats": 3,
+          "totalSeats": 534,
+          "pct": 0.6
         },
         {
           "year": "1996",
@@ -584,13 +584,13 @@
         {
           "year": "1980",
           "seats": 0,
-          "totalSeats": 542,
+          "totalSeats": 529,
           "pct": 0.0
         },
         {
           "year": "1984",
           "seats": 0,
-          "totalSeats": 542,
+          "totalSeats": 541,
           "pct": 0.0
         },
         {
@@ -601,9 +601,9 @@
         },
         {
           "year": "1991",
-          "seats": 5,
-          "totalSeats": 521,
-          "pct": 1.0
+          "seats": 0,
+          "totalSeats": 534,
+          "pct": 0.0
         },
         {
           "year": "1996",
@@ -662,105 +662,105 @@
       "data": [
         {
           "year": "1957",
-          "seats": 18,
+          "seats": 29,
           "totalSeats": 494,
-          "pct": 3.6
+          "pct": 5.9
         },
         {
           "year": "1962",
-          "seats": 25,
+          "seats": 30,
           "totalSeats": 494,
-          "pct": 5.1
+          "pct": 6.1
         },
         {
           "year": "1967",
-          "seats": 69,
+          "seats": 43,
           "totalSeats": 520,
-          "pct": 13.3
+          "pct": 8.3
         },
         {
           "year": "1971",
-          "seats": 23,
+          "seats": 47,
           "totalSeats": 518,
-          "pct": 4.4
+          "pct": 9.1
         },
         {
           "year": "1977",
-          "seats": 18,
+          "seats": 45,
           "totalSeats": 542,
-          "pct": 3.3
+          "pct": 8.3
         },
         {
           "year": "1980",
-          "seats": 24,
-          "totalSeats": 542,
-          "pct": 4.4
+          "seats": 28,
+          "totalSeats": 529,
+          "pct": 5.3
         },
         {
           "year": "1984",
-          "seats": 42,
-          "totalSeats": 542,
-          "pct": 7.7
+          "seats": 61,
+          "totalSeats": 541,
+          "pct": 11.3
         },
         {
           "year": "1989",
-          "seats": 18,
+          "seats": 36,
           "totalSeats": 529,
-          "pct": 3.4
+          "pct": 6.8
         },
         {
           "year": "1991",
-          "seats": 24,
-          "totalSeats": 521,
-          "pct": 4.6
+          "seats": 45,
+          "totalSeats": 534,
+          "pct": 8.4
         },
         {
           "year": "1996",
-          "seats": 87,
+          "seats": 99,
           "totalSeats": 543,
-          "pct": 16.0
+          "pct": 18.2
         },
         {
           "year": "1998",
-          "seats": 109,
+          "seats": 101,
           "totalSeats": 543,
-          "pct": 20.1
+          "pct": 18.6
         },
         {
           "year": "1999",
-          "seats": 100,
+          "seats": 124,
           "totalSeats": 543,
-          "pct": 18.4
+          "pct": 22.8
         },
         {
           "year": "2004",
-          "seats": 90,
+          "seats": 106,
           "totalSeats": 543,
-          "pct": 16.6
+          "pct": 19.5
         },
         {
           "year": "2009",
-          "seats": 93,
+          "seats": 117,
           "totalSeats": 543,
-          "pct": 17.1
+          "pct": 21.5
         },
         {
           "year": "2014",
-          "seats": 153,
+          "seats": 188,
           "totalSeats": 543,
-          "pct": 28.2
+          "pct": 34.6
         },
         {
           "year": "2019",
-          "seats": 114,
+          "seats": 146,
           "totalSeats": 543,
-          "pct": 21.0
+          "pct": 26.9
         },
         {
           "year": "2024",
-          "seats": 115,
+          "seats": 133,
           "totalSeats": 543,
-          "pct": 21.2
+          "pct": 24.5
         }
       ]
     },
@@ -771,105 +771,105 @@
       "data": [
         {
           "year": "1957",
-          "seats": 72,
+          "seats": 61,
           "totalSeats": 494,
-          "pct": 14.6
+          "pct": 12.3
         },
         {
           "year": "1962",
-          "seats": 65,
+          "seats": 56,
           "totalSeats": 494,
-          "pct": 13.2
+          "pct": 11.3
         },
         {
           "year": "1967",
-          "seats": 91,
+          "seats": 115,
           "totalSeats": 520,
-          "pct": 17.5
+          "pct": 22.1
         },
         {
           "year": "1971",
-          "seats": 73,
+          "seats": 44,
           "totalSeats": 518,
-          "pct": 14.1
-        },
-        {
-          "year": "1977",
-          "seats": 46,
-          "totalSeats": 542,
           "pct": 8.5
         },
         {
-          "year": "1980",
-          "seats": 77,
+          "year": "1977",
+          "seats": 12,
           "totalSeats": 542,
-          "pct": 14.2
+          "pct": 2.2
+        },
+        {
+          "year": "1980",
+          "seats": 22,
+          "totalSeats": 529,
+          "pct": 4.2
         },
         {
           "year": "1984",
-          "seats": 56,
-          "totalSeats": 542,
-          "pct": 10.3
+          "seats": 21,
+          "totalSeats": 541,
+          "pct": 3.9
         },
         {
           "year": "1989",
-          "seats": 38,
+          "seats": 13,
           "totalSeats": 529,
-          "pct": 7.2
+          "pct": 2.5
         },
         {
           "year": "1991",
-          "seats": 31,
-          "totalSeats": 521,
-          "pct": 6.0
+          "seats": 1,
+          "totalSeats": 534,
+          "pct": 0.2
         },
         {
           "year": "1996",
-          "seats": 37,
+          "seats": 17,
           "totalSeats": 543,
-          "pct": 6.8
+          "pct": 3.1
         },
         {
           "year": "1998",
-          "seats": 42,
+          "seats": 18,
           "totalSeats": 543,
-          "pct": 7.7
+          "pct": 3.3
         },
         {
           "year": "1999",
-          "seats": 43,
+          "seats": 6,
           "totalSeats": 543,
-          "pct": 7.9
+          "pct": 1.1
         },
         {
           "year": "2004",
-          "seats": 48,
+          "seats": 5,
           "totalSeats": 543,
-          "pct": 8.8
+          "pct": 0.9
         },
         {
           "year": "2009",
-          "seats": 40,
+          "seats": 9,
           "totalSeats": 543,
-          "pct": 7.4
+          "pct": 1.7
         },
         {
           "year": "2014",
-          "seats": 43,
+          "seats": 3,
           "totalSeats": 543,
-          "pct": 7.9
+          "pct": 0.6
         },
         {
           "year": "2019",
-          "seats": 38,
+          "seats": 4,
           "totalSeats": 543,
-          "pct": 7.0
+          "pct": 0.7
         },
         {
           "year": "2024",
-          "seats": 34,
+          "seats": 7,
           "totalSeats": 543,
-          "pct": 6.3
+          "pct": 1.3
         }
       ]
     }
@@ -879,7 +879,7 @@
       "party": "BJP",
       "fullName": "Bharatiya Janata Party",
       "seats": 240,
-      "voteShare": 36.6,
+      "voteShare": 36.93,
       "color": "#FF6B35",
       "alliance": "NDA"
     },
@@ -887,7 +887,7 @@
       "party": "INC",
       "fullName": "Indian National Congress",
       "seats": 99,
-      "voteShare": 21.2,
+      "voteShare": 21.4,
       "color": "#00BFFF",
       "alliance": "INDIA"
     },
@@ -895,7 +895,7 @@
       "party": "SP",
       "fullName": "Samajwadi Party",
       "seats": 37,
-      "voteShare": 4.5,
+      "voteShare": 4.62,
       "color": "#22C55E",
       "alliance": "INDIA"
     },
@@ -903,7 +903,7 @@
       "party": "TMC",
       "fullName": "All India Trinamool Congress",
       "seats": 29,
-      "voteShare": 4.2,
+      "voteShare": 4.42,
       "color": "#16A34A",
       "alliance": "INDIA"
     },
@@ -911,7 +911,7 @@
       "party": "DMK",
       "fullName": "Dravida Munnetra Kazhagam",
       "seats": 22,
-      "voteShare": 1.8,
+      "voteShare": 1.84,
       "color": "#DC2626",
       "alliance": "INDIA"
     },
@@ -919,7 +919,7 @@
       "party": "TDP",
       "fullName": "Telugu Desam Party",
       "seats": 16,
-      "voteShare": 1.7,
+      "voteShare": 2.0,
       "color": "#FBBF24",
       "alliance": "NDA"
     },
@@ -927,7 +927,7 @@
       "party": "JD(U)",
       "fullName": "Janata Dal (United)",
       "seats": 12,
-      "voteShare": 1.4,
+      "voteShare": 1.26,
       "color": "#6D28D9",
       "alliance": "NDA"
     },
@@ -935,7 +935,7 @@
       "party": "SS(UBT)",
       "fullName": "Shiv Sena (UBT)",
       "seats": 9,
-      "voteShare": 1.6,
+      "voteShare": 1.5,
       "color": "#EA580C",
       "alliance": "INDIA"
     },
@@ -943,7 +943,7 @@
       "party": "NCP(SP)",
       "fullName": "NCP (Sharadchandra Pawar)",
       "seats": 8,
-      "voteShare": 1.3,
+      "voteShare": 0.93,
       "color": "#3B82F6",
       "alliance": "INDIA"
     },
@@ -951,7 +951,7 @@
       "party": "SS",
       "fullName": "Shiv Sena",
       "seats": 7,
-      "voteShare": 1.4,
+      "voteShare": 1.16,
       "color": "#F97316",
       "alliance": "NDA"
     },
@@ -959,7 +959,7 @@
       "party": "IND",
       "fullName": "Independents",
       "seats": 7,
-      "voteShare": 5.8,
+      "voteShare": 2.79,
       "color": "#6B7280",
       "alliance": "—"
     },
@@ -967,7 +967,7 @@
       "party": "LJP(RV)",
       "fullName": "Lok Janshakti Party (Ram Vilas)",
       "seats": 5,
-      "voteShare": 0.7,
+      "voteShare": 0.44,
       "color": "#0EA5E9",
       "alliance": "NDA"
     },
@@ -975,7 +975,7 @@
       "party": "YSRCP",
       "fullName": "YSR Congress Party",
       "seats": 4,
-      "voteShare": 2.1,
+      "voteShare": 2.08,
       "color": "#7C3AED",
       "alliance": "—"
     },
@@ -983,7 +983,7 @@
       "party": "RJD",
       "fullName": "Rashtriya Janata Dal",
       "seats": 4,
-      "voteShare": 1.1,
+      "voteShare": 1.58,
       "color": "#059669",
       "alliance": "INDIA"
     },
@@ -991,7 +991,7 @@
       "party": "CPI(M)",
       "fullName": "Communist Party of India (Marxist)",
       "seats": 4,
-      "voteShare": 1.0,
+      "voteShare": 1.78,
       "color": "#DC2626",
       "alliance": "INDIA"
     },
@@ -999,7 +999,7 @@
       "party": "AAP",
       "fullName": "Aam Aadmi Party",
       "seats": 3,
-      "voteShare": 1.3,
+      "voteShare": 1.12,
       "color": "#2563EB",
       "alliance": "INDIA"
     },
@@ -1007,7 +1007,7 @@
       "party": "JMM",
       "fullName": "Jharkhand Mukti Morcha",
       "seats": 3,
-      "voteShare": 0.6,
+      "voteShare": 0.42,
       "color": "#14B8A6",
       "alliance": "INDIA"
     },
@@ -1015,7 +1015,7 @@
       "party": "IUML",
       "fullName": "Indian Union Muslim League",
       "seats": 3,
-      "voteShare": 0.3,
+      "voteShare": 0.27,
       "color": "#15803D",
       "alliance": "INDIA"
     },
@@ -1023,7 +1023,7 @@
       "party": "OTH",
       "fullName": "Other Parties",
       "seats": 3,
-      "voteShare": 5.5,
+      "voteShare": 8.58,
       "color": "#9CA3AF",
       "alliance": "—"
     },
@@ -1031,7 +1031,7 @@
       "party": "JD(S)",
       "fullName": "Janata Dal (Secular)",
       "seats": 2,
-      "voteShare": 0.3,
+      "voteShare": 0.34,
       "color": "#65A30D",
       "alliance": "NDA"
     },
@@ -1039,7 +1039,7 @@
       "party": "JSP",
       "fullName": "Jana Sena Party",
       "seats": 2,
-      "voteShare": 0.3,
+      "voteShare": 0.23,
       "color": "#E11D48",
       "alliance": "NDA"
     },
@@ -1047,7 +1047,7 @@
       "party": "RLD",
       "fullName": "Rashtriya Lok Dal",
       "seats": 2,
-      "voteShare": 0.2,
+      "voteShare": 0.14,
       "color": "#16A34A",
       "alliance": "NDA"
     },
@@ -1055,7 +1055,7 @@
       "party": "VCK",
       "fullName": "Viduthalai Chiruthaigal Katchi",
       "seats": 2,
-      "voteShare": 0.2,
+      "voteShare": 0.15,
       "color": "#B91C1C",
       "alliance": "INDIA"
     },
@@ -1063,7 +1063,7 @@
       "party": "CPI(ML)(L)",
       "fullName": "CPI (Marxist-Leninist) Liberation",
       "seats": 2,
-      "voteShare": 0.2,
+      "voteShare": 0.27,
       "color": "#EF4444",
       "alliance": "INDIA"
     },
@@ -1071,7 +1071,7 @@
       "party": "CPI",
       "fullName": "Communist Party of India",
       "seats": 2,
-      "voteShare": 0.5,
+      "voteShare": 0.49,
       "color": "#DC2626",
       "alliance": "INDIA"
     },
@@ -1079,7 +1079,7 @@
       "party": "JKNC",
       "fullName": "Jammu & Kashmir National Conference",
       "seats": 2,
-      "voteShare": 0.3,
+      "voteShare": 0.18,
       "color": "#DC2626",
       "alliance": "INDIA"
     },
@@ -1087,7 +1087,7 @@
       "party": "NCP",
       "fullName": "Nationalist Congress Party",
       "seats": 1,
-      "voteShare": 0.6,
+      "voteShare": 0.32,
       "color": "#0284C7",
       "alliance": "NDA"
     },
@@ -1095,7 +1095,7 @@
       "party": "AJSU",
       "fullName": "AJSU Party",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.07,
       "color": "#2563EB",
       "alliance": "NDA"
     },
@@ -1103,7 +1103,7 @@
       "party": "AGP",
       "fullName": "Asom Gana Parishad",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.2,
       "color": "#2563EB",
       "alliance": "NDA"
     },
@@ -1111,7 +1111,7 @@
       "party": "HAM(S)",
       "fullName": "Hindustani Awam Morcha (Secular)",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.08,
       "color": "#7C3AED",
       "alliance": "NDA"
     },
@@ -1119,7 +1119,7 @@
       "party": "SKM",
       "fullName": "Sikkim Krantikari Morcha",
       "seats": 1,
-      "voteShare": 0.0,
+      "voteShare": 0.03,
       "color": "#F59E0B",
       "alliance": "NDA"
     },
@@ -1127,7 +1127,7 @@
       "party": "UPPL",
       "fullName": "United People's Party Liberal",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.08,
       "color": "#0891B2",
       "alliance": "NDA"
     },
@@ -1135,15 +1135,15 @@
       "party": "ADAL",
       "fullName": "Apna Dal (Soneylal)",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.13,
       "color": "#CA8A04",
       "alliance": "NDA"
     },
     {
-      "party": "KC(M)",
-      "fullName": "Kerala Congress (Mani)",
+      "party": "KEC",
+      "fullName": "Kerala Congress",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.06,
       "color": "#047857",
       "alliance": "INDIA"
     },
@@ -1151,7 +1151,7 @@
       "party": "RSP",
       "fullName": "Revolutionary Socialist Party",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.09,
       "color": "#BE123C",
       "alliance": "INDIA"
     },
@@ -1159,15 +1159,15 @@
       "party": "MDMK",
       "fullName": "Marumalarchi Dravida Munnetra Kazhagam",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.08,
       "color": "#DC2626",
       "alliance": "INDIA"
     },
     {
-      "party": "AIFB",
-      "fullName": "All India Forward Bloc",
+      "party": "BAP",
+      "fullName": "Bharat Adivasi Party",
       "seats": 1,
-      "voteShare": 0.1,
+      "voteShare": 0.2,
       "color": "#B91C1C",
       "alliance": "INDIA"
     },
@@ -1175,7 +1175,7 @@
       "party": "RLP",
       "fullName": "Rashtriya Loktantrik Party",
       "seats": 1,
-      "voteShare": 0.2,
+      "voteShare": 0.09,
       "color": "#F59E0B",
       "alliance": "INDIA"
     },
@@ -1183,7 +1183,7 @@
       "party": "AIMIM",
       "fullName": "All India Majlis-e-Ittehadul Muslimeen",
       "seats": 1,
-      "voteShare": 0.4,
+      "voteShare": 0.22,
       "color": "#15803D",
       "alliance": "—"
     },
@@ -1191,7 +1191,7 @@
       "party": "ZPM",
       "fullName": "Zoram People's Movement",
       "seats": 1,
-      "voteShare": 0.0,
+      "voteShare": 0.03,
       "color": "#14B8A6",
       "alliance": "—"
     },

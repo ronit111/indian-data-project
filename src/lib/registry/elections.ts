@@ -28,7 +28,7 @@ registerChart({
     return {
       label: 'Turnout 2024',
       value: `${latest.turnout}%`,
-      context: `${latest.electors} crore voters were eligible. 64 crore voted.`,
+      context: `${latest.electors} crore voters were registered. 64.6 crore voted.`,
     };
   },
 });
@@ -114,7 +114,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'gender-gap',
   title: 'Women in Parliament — 1957 to 2024',
-  source: 'Lok Sabha Secretariat + PRS',
+  source: 'Election Commission of India, Atlas 2024',
   accentColor: ACCENT,
   dataFiles: [`${base}/representation.json`],
   chartType: 'line',
@@ -131,7 +131,7 @@ registerChart({
     return {
       label: 'Women MPs',
       value: `${latest.pct}%`,
-      context: `${latest.womenMPs} out of ${latest.totalSeats}. 33% reservation law passed 2023, not yet effective.`,
+      context: `${latest.womenMPs} out of ${latest.totalSeats}. 33% reservation applies after the next delimitation.`,
     };
   },
 });

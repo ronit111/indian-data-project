@@ -2,7 +2,7 @@
 Curated state-level data extracted from authoritative Indian government sources.
 
 Sources:
-  - RBI Handbook of Statistics on Indian States (2023-24 edition)
+  - RBI Handbook of Statistics on Indian States (December 2025 edition)
     https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+States
   - MoSPI: National Statistical Office — State GDP estimates
     https://mospi.gov.in/
@@ -49,7 +49,7 @@ STATE_GSDP_DATA: list[dict] = [
     {"id": "CG", "name": "Chhattisgarh", "gsdp": 458891.32, "gsdpConstant": 285816.97, "growthRate": 11.49, "perCapitaNsdp": 134996},
     {"id": "JH", "name": "Jharkhand", "gsdp": 414307.68, "gsdpConstant": 263530.58, "growthRate": 10.15, "perCapitaNsdp": 95839},
     {"id": "UK", "name": "Uttarakhand", "gsdp": 292669.94, "gsdpConstant": 189473.27, "growthRate": 14.79, "perCapitaNsdp": 219850},
-    {"id": "JK", "name": "Jammu & Kashmir*", "gsdp": 209815.52, "gsdpConstant": 122639.78, "growthRate": 11.27, "perCapitaNsdp": 123614},
+    {"id": "JK", "name": "Jammu & Kashmir", "gsdp": 209815.52, "gsdpConstant": 122639.78, "growthRate": 11.27, "perCapitaNsdp": 123614},
     {"id": "HP", "name": "Himachal Pradesh", "gsdp": 192026.13, "gsdpConstant": 129186.61, "growthRate": 12.71, "perCapitaNsdp": 214952},
     {"id": "GA", "name": "Goa", "gsdp": 93672.38, "gsdpConstant": 59866.75, "growthRate": 15.32, "perCapitaNsdp": 532854},
     {"id": "TR", "name": "Tripura", "gsdp": 70633.44, "gsdpConstant": 42633.03, "growthRate": 13.37, "perCapitaNsdp": 153584},
@@ -85,11 +85,10 @@ STATE_GSDP_HISTORY: list[dict] = [
 
 
 # ── STATE REVENUE DATA ──────────────────────────────────────────────────
-# Source: RBI Handbook of Statistics on Indian States, Tables 24-28
+# Source: RBI, State Finances: A Study of Budgets, state-wise revenue receipts,
+# 2022-23 actuals
 # Own tax revenue, central transfers, total revenue (Rs crore)
 # Self-sufficiency ratio = own tax revenue / total revenue × 100
-#
-# PLACEHOLDER — To be populated by Codex from RBI Handbook data
 STATE_REVENUE_DATA: list[dict] = [
     {"id": "AP", "name": "Andhra Pradesh", "ownTaxRevenue": 78026, "centralTransfers": 74325, "totalRevenue": 157768, "selfSufficiencyRatio": 49.5},
     {"id": "AR", "name": "Arunachal Pradesh", "ownTaxRevenue": 2237, "centralTransfers": 20534, "totalRevenue": 23789, "selfSufficiencyRatio": 9.4},
@@ -131,7 +130,7 @@ STATE_REVENUE_DATA: list[dict] = [
 
 
 # ── STATE FISCAL DATA ───────────────────────────────────────────────────
-# Source: RBI Handbook of Statistics on Indian States (November 2026 edition)
+# Source: RBI Handbook of Statistics on Indian States
 #   deficitCrore: Table 160, Gross Fiscal Deficit, 2022-23 actuals (minus = surplus)
 #   liabilitiesCrore: Table 172, Outstanding Liabilities, end-March 2023
 # https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+States

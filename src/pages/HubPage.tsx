@@ -62,7 +62,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
     },
     {
       id: 'states', title: 'State Finances',
-      about: "GSDP, growth, revenue self-sufficiency, fiscal health, and per capita income across 31 of India's 36 states and UTs.",
+      about: "GSDP, growth, revenue self-sufficiency, fiscal health, and per capita income across 28 states and 3 union territories.",
       figures: [
         { value: '36', label: 'states and UTs' },
         { value: v(states, (d) => d.topGsdpState), label: 'Largest economy' },

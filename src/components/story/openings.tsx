@@ -83,7 +83,7 @@ export function StatesOpening({ summary, gsdp }: { summary: StatesSummary; gsdp:
         name={[ranked[0].id, last(ranked).id]}
         format={(v) => `₹${formatIndianNumber(v)}`}
         label={`Income per person in ${ranked.length} states, highest to lowest: ${ranked[0].name} ₹${formatIndianNumber(ranked[0].perCapitaNsdp)}, ${last(ranked).name} ₹${formatIndianNumber(last(ranked).perCapitaNsdp)}.`}
-        note={`Income per person in a year (per capita NSDP). One column for each of the ${ranked.length} states and UTs with data.`}
+        note={`Income per person in ${gsdp.perCapitaYear} (per capita NSDP). One column for each of the ${ranked.length} states and UTs with data.`}
       />
     </StoryOpening>
   );

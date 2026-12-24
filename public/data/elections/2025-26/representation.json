@@ -10,20 +10,20 @@
     {
       "year": "1962",
       "totalSeats": 494,
-      "womenMPs": 34,
-      "pct": 6.9
+      "womenMPs": 31,
+      "pct": 6.3
     },
     {
       "year": "1967",
       "totalSeats": 520,
-      "womenMPs": 31,
-      "pct": 6.0
+      "womenMPs": 29,
+      "pct": 5.6
     },
     {
       "year": "1971",
       "totalSeats": 518,
-      "womenMPs": 22,
-      "pct": 4.2
+      "womenMPs": 29,
+      "pct": 5.6
     },
     {
       "year": "1977",
@@ -33,27 +33,27 @@
     },
     {
       "year": "1980",
-      "totalSeats": 542,
-      "womenMPs": 28,
-      "pct": 5.2
-    },
-    {
-      "year": "1984",
-      "totalSeats": 542,
-      "womenMPs": 44,
-      "pct": 8.1
-    },
-    {
-      "year": "1989",
       "totalSeats": 529,
       "womenMPs": 28,
       "pct": 5.3
     },
     {
+      "year": "1984",
+      "totalSeats": 541,
+      "womenMPs": 43,
+      "pct": 7.9
+    },
+    {
+      "year": "1989",
+      "totalSeats": 529,
+      "womenMPs": 29,
+      "pct": 5.5
+    },
+    {
       "year": "1991",
-      "totalSeats": 521,
+      "totalSeats": 534,
       "womenMPs": 39,
-      "pct": 7.5
+      "pct": 7.3
     },
     {
       "year": "1996",
@@ -109,5 +109,5 @@
     "pct": 33,
     "note": "Nari Shakti Vandan Adhiniyam passed Sep 2023. Effective after delimitation based on first Census post-Act."
   },
-  "source": "Lok Sabha Secretariat + PRS Legislative Research"
+  "source": "Election Commission of India, Atlas 2024"
 }

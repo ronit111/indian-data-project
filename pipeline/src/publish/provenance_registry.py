@@ -314,8 +314,8 @@ def elections_figures(files: dict[str, dict]) -> dict[str, dict]:
             [Check("Turnout × electors is consistent with ~64 crore votes cast",
                    lambda f: 60 < f["summary.json"]["turnout2024"] / 100
                    * f["summary.json"]["totalElectorsCrore"] < 68)],
-            basis="96.88 crore registered voters — the largest electorate ever "
-                  "assembled for a democratic election.")
+            basis="97.98 crore registered voters, from ECI's statistical report "
+                  "on the 2024 general election.")
     _figure(figures, files, "summary.criminalPct",
             "Winning MPs with declared criminal cases", "%", s["criminalPct"],
             [adr, cur],

@@ -133,7 +133,7 @@ const ROUTES = [
   {
     path: '/states',
     title: "State Finances — India's Federal Mosaic | Indian Data Project",
-    description: "State-wise GDP, growth rates, revenue self-sufficiency, fiscal health, and per capita income across 31 of India's 36 states and UTs — visualized from RBI Handbook data.",
+    description: "State-wise GDP, growth rates, revenue self-sufficiency, fiscal health, and per capita income across 28 states and 3 union territories — visualized from RBI Handbook data.",
     image: '/og-states.png',
   },
   {
@@ -294,7 +294,7 @@ const ROUTES = [
   // ── Elections ───────────────────────────────────────────────────
   {
     path: '/elections',
-    title: 'Elections — 96.88 Crore Voters | Indian Data Project',
+    title: 'Elections — 98 Crore Voters | Indian Data Project',
     description: "India's Lok Sabha elections from 1957 to 2024 — turnout trends, party landscape shifts, candidate wealth and criminal records, and women's representation. Data from ECI, TCPD, and ADR.",
     image: '/og-elections.png',
   },
@@ -383,7 +383,7 @@ const ROUTES = [
   {
     path: '/topics/regional-inequality',
     title: 'Regional Inequality — Indian Data Project',
-    description: "Goa's per capita income is nearly 10x Bihar's. What does the data reveal about India's geographic divide?",
+    description: "Sikkim's per capita income is about 9x Bihar's. What does the data reveal about India's geographic divide?",
     image: '/og-topics.png',
   },
   {

@@ -5,7 +5,7 @@ export const STATE_DIVIDE: StoryKitDef = {
   title: "India's Great State Divide",
   subtitle: "India isn't one economy — it's 28. The gap between the richest and poorest states is wider than the gap between some countries.",
   accent: 'var(--emerald)',
-  narrativeContext: `Maharashtra's GSDP exceeds that of many nations, while Bihar's per-capita income is comparable to sub-Saharan Africa. This kit brings together state-level economic data with demographic and health indicators to paint a complete picture of India's internal inequality. Useful for any story about federalism, Finance Commission allocations, or regional development.`,
+  narrativeContext: `Maharashtra's GSDP exceeds that of many nations, while income per person in Bihar is about a ninth of Sikkim's. This kit brings together state-level economic data with demographic and health indicators to paint a complete picture of India's internal inequality. Useful for any story about federalism, Finance Commission allocations, or regional development.`,
   charts: [
     {
       registryKey: 'states/gsdp',
@@ -13,11 +13,11 @@ export const STATE_DIVIDE: StoryKitDef = {
     },
     {
       registryKey: 'states/percapita',
-      caption: 'Per-capita NSDP by state. Goa and Sikkim lead due to small populations — the real comparison is between large states like UP, Bihar vs. TN, Karnataka.',
+      caption: 'Per-capita NSDP by state. Sikkim and Goa lead, both small. Among large states, compare UP and Bihar with Tamil Nadu and Karnataka.',
     },
     {
       registryKey: 'states/fiscal-health',
-      caption: 'Fiscal health indicators across states: debt-to-GSDP ratios, revenue deficits. Some states are borrowing to pay salaries.',
+      caption: 'Fiscal health indicators across states: debt and fiscal deficit as a share of GSDP. 16 of 31 had a deficit above 3% in 2022-23.',
     },
     {
       registryKey: 'census/literacy',
@@ -30,9 +30,9 @@ export const STATE_DIVIDE: StoryKitDef = {
   ],
   suggestedAngles: [
     "India's north-south economic divide: why southern states generate more GDP per person and what it means for national politics.",
-    "The Finance Commission paradox: states that contribute more in taxes get less in per-capita transfers.",
+    "The Finance Commission trade-off: the formula gives poorer states more per person.",
     "Bihar's development puzzle: why decades of investment haven't closed the gap.",
-    "Small state advantage? How Goa, Sikkim, and northeastern states perform on per-capita metrics.",
+    "Small state advantage? How Sikkim, Goa and northeastern states perform on per-capita metrics.",
     "The demographic-economic mismatch: two of India's three most populous states, Uttar Pradesh and Bihar, are also its poorest per person.",
   ],
   dataSources: ['RBI Handbook of Statistics on Indian States', 'Census 2011', 'NFHS-6 (2023-24)'],

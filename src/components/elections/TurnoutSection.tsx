@@ -51,7 +51,7 @@ export function TurnoutSection({ data }: TurnoutSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          From 19 crore voters in 1957 to nearly 97 crore in 2024 — India's electorate grew 5× in 67 years.
+          From 19 crore voters in 1957 to nearly 98 crore in 2024 — India's electorate grew 5× in 67 years.
           Peak turnout: {peak.turnout}% in {peak.year}.
           {highest && lowest && (
             <> The gap between states is enormous: {highest.name} at {highest.turnout}% vs. {lowest.name} at {lowest.turnout}%.</>

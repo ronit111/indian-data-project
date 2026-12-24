@@ -109,7 +109,7 @@ export const womenInIndia: TopicDef = {
   ],
 
   narrativeBridge:
-    'India passed the Women\'s Reservation Bill in 2023, promising 33% seats in Parliament. But representation is just one dimension. This topic traces women\'s progress across five domains — political power, economic participation, education, health, and demographics — to ask: how far has India actually come?',
+    'India passed the Women\'s Reservation Act in 2023, promising 33% seats in Parliament. But representation is just one dimension. This topic traces women\'s progress across five domains — political power, economic participation, education, health, and demographics — to ask: how far has India actually come?',
 
   sections: [
     // ── Section 1: Political voice ────────────────────────────────
@@ -118,9 +118,9 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 1,
       title: 'Political Voice',
       annotation:
-        'Women\'s representation in Lok Sabha has crawled from 4.5% in 1957 to 13.6% in 2024. At this pace, parity is over a century away — unless the 33% reservation changes the math.',
+        'Women\'s representation in Lok Sabha has crawled from 4.5% in 1957 to 13.6% in 2024. A 33% reservation law passed in 2023 takes effect after constituencies are redrawn.',
       domains: ['elections'],
-      sources: ['Election Commission of India', 'Lok Sabha Secretariat'],
+      sources: ['Election Commission of India'],
       charts: [
         {
           chartType: 'line',

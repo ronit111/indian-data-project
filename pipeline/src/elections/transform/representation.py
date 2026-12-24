@@ -31,5 +31,5 @@ def build_representation(women_trend: list[dict], survey_year: str) -> dict:
         "year": survey_year,
         "trend": trend,
         "target": target,
-        "source": "Lok Sabha Secretariat + PRS Legislative Research",
+        "source": "Election Commission of India, Atlas 2024",
     }

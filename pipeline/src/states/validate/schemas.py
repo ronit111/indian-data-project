@@ -30,6 +30,8 @@ class StateGSDPHistory(BaseModel):
 class GSDPData(BaseModel):
     year: str
     baseYear: str          # e.g. "2011-12"
+    gsdpYear: str
+    perCapitaYear: str
     states: list[StateGSDPEntry]
     gsdpHistory: list[StateGSDPHistory] | None = None
     populationNote: str
@@ -77,6 +79,8 @@ class StatesSummary(BaseModel):
     nationalGsdpTotal: float    # Rs lakh crore
     growthRange: str            # e.g. "3.2% – 14.1%"
     averagePerCapita: float     # Rs
+    gsdpYear: str
+    perCapitaYear: str
     totalStatesAndUTs: int = 36
     statesWithData: int
     stateCount: int             # backward compat alias for statesWithData
@@ -98,6 +102,7 @@ class StatesIndicator(BaseModel):
     name: str
     category: str  # 'gsdp' | 'revenue' | 'fiscal' | 'percapita'
     unit: str
+    dataYear: str
     states: list[StateValue]
     source: str
 
