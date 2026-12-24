@@ -1,5 +1,7 @@
 # Agriculture & Food Security -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 Agriculture employs 42% of India's workforce but produces only 17% of GDP. This productivity gap keeps rural incomes low, makes food prices the primary inflation driver, and locks India into a water-intensive farming model that is depleting the resource it depends on most. The sector is simultaneously India's largest employer, its biggest water consumer, and its most stubborn structural challenge.
 

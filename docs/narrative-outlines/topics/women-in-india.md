@@ -1,5 +1,7 @@
 # Women in India -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 India's progress on gender equity is real in classrooms and on paper, stalled in workplaces and legislatures, and reversed on the streets. The data across six domains reveals a pattern of "progress that plateaus" -- breakthroughs in access that fail to translate into power or safety.
 

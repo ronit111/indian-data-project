@@ -1,5 +1,7 @@
 # India's Democratic Health -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 India's elections are the world's largest logistical exercise, and turnout has risen steadily for seven decades. But democratic health is not just about showing up -- it is about who gets elected. Nearly half of MPs face criminal charges, average MP assets are 46 crore, and women hold 13.6% of seats. The gap between participation (high) and representation quality (low) is the central tension.
 

@@ -1,5 +1,7 @@
 # Urban vs Rural Divide -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 Two-thirds of India lives in villages, but cities command a disproportionate share of hospitals, schools, and economic output. The urban-rural divide is not narrowing -- it is shape-shifting. Urbanisation is accelerating, but urban slums can have worse outcomes than prosperous villages. The divide is about access, not just geography.
 

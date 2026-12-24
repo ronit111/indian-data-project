@@ -1,5 +1,7 @@
 # RBI — Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 
 Six people on the Monetary Policy Committee decide the price of money in India — and that single decision ripples into every home loan EMI, every fixed deposit return, every food price, and every rupee in your pocket.

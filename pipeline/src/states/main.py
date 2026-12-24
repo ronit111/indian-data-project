@@ -212,7 +212,7 @@ def _build_indicators(
         "category": "percapita",
         "unit": "Rs",
         "states": [{"id": s["id"], "name": s["name"], "value": s["perCapitaNsdp"]} for s in gsdp_data if s["perCapitaNsdp"] > 0],
-        "source": "RBI Handbook of Statistics on Indian States",
+        "source": "RBI Handbook of Statistics on Indian Economy",
     })
 
     # Revenue category

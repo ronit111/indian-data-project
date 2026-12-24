@@ -1,5 +1,7 @@
 # States -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 
 Being born in Goa versus being born in Bihar means growing up in two different countries that share the same flag.

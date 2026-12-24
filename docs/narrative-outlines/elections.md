@@ -1,5 +1,7 @@
 # Elections -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 
 India's democracy is the world's largest experiment in participation. The data shows it works at the ballot box -- and struggles everywhere else.

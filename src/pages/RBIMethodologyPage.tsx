@@ -23,8 +23,8 @@ const SECTIONS = [
               >
                 RBI DBIE (Database on Indian Economy)
               </a>{' '}
-              — The RBI's official statistical portal. Planned for future integration for the most current
-              monthly/weekly data.
+              — The RBI's official statistical portal, for anyone who wants the monthly and weekly series.
+              This site does not read from it.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -55,8 +55,8 @@ const SECTIONS = [
               >
                 RBI Monetary Policy Statements
               </a>{' '}
-              — Repo rate decisions, CRR/SLR changes, and stance announcements from MPC press releases.
-              Hand-verified against published statements.
+              — Each repo rate decision and stance is read from the Governor's Statement, and the final rate
+              must match the RBI homepage or the update stops.
             </span>
           </li>
         </ul>
@@ -156,8 +156,8 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Repo rate decisions</strong> — Updated manually after each MPC meeting (~6 per
-              year). Every value cross-referenced against the published MPC statement PDF.
+              <strong>Repo rate decisions</strong> — Checked every Monday, so a new decision appears
+              within a week of the MPC meeting.
             </span>
           </li>
           <li className="flex gap-3 items-start">

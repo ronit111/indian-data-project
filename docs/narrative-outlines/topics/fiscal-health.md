@@ -1,5 +1,7 @@
 # India's Fiscal Health -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 The budget, the central bank, and GDP growth form a triangle: each constrains and enables the other two. No single domain reveals whether India's fiscal math is sustainable -- only the intersection does.
 

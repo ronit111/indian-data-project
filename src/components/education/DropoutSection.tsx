@@ -83,7 +83,7 @@ export function DropoutSection({ data }: DropoutSectionProps) {
         <CrossDomainLink domain="education" sectionId="dropout" />
 
         <p className="source-attribution">
-          Source: {data.source}
+          Source: UDISE+ 2024-25
         </p>
         </div>
       </div>

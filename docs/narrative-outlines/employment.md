@@ -1,5 +1,7 @@
 # Employment & Labour -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 India has the workers. India has the growth. But the economy creates wealth without creating enough jobs -- and the people who need jobs most are the least equipped to get them.
 

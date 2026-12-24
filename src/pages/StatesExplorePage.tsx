@@ -214,7 +214,7 @@ export default function StatesExplorePage() {
                   />
 
                   <p className="source-attribution mt-4">
-                    Source: RBI Handbook of Statistics on Indian States (FY {activeIndicator.dataYear})
+                    Source: {activeIndicator.source} (FY {activeIndicator.dataYear})
                   </p>
                 </motion.div>
               )}

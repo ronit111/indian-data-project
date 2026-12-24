@@ -91,7 +91,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'percapita',
   title: 'Per Capita NSDP',
-  source: 'RBI Handbook of Statistics on Indian States',
+  source: 'RBI Handbook of Statistics on Indian Economy',
   accentColor: ACCENT,
   dataFiles: [`${base}/gsdp.json`],
   chartType: 'horizontal-bar',

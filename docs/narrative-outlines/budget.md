@@ -1,5 +1,7 @@
 # Budget — Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 
 India's government spends ₹50 lakh crore a year, and for every rupee it spends, it has to borrow a quarter of it — the budget is an act of faith that today's debt will pay for tomorrow's growth.

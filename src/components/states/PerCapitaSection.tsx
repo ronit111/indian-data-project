@@ -94,7 +94,7 @@ export function PerCapitaSection({ data }: PerCapitaSectionProps) {
         </p>
 
         <p className="source-attribution">
-          Source: {data.source} (FY {data.perCapitaYear})
+          Source: RBI Handbook of Statistics on Indian Economy, Table 9 (FY {data.perCapitaYear})
         </p>
         </div>
       </div>
