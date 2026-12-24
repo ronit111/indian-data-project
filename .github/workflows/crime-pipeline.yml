@@ -13,11 +13,6 @@ on:
     - cron: '0 6 15 1 *'    # Jan 15 — post-NCRB publication check
     - cron: '0 6 15 7 *'    # Jul 15 — mid-year corrections
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: 'Force re-process all crime data'
-        type: boolean
-        default: false
 
 permissions:
   contents: write

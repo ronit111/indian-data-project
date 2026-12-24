@@ -80,7 +80,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Surcharge slabs for high incomes, capped at 25% in the New regime</span>
+            <span>Surcharge slabs for high incomes, capped at 25% in the New regime, with marginal relief just above each threshold</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
