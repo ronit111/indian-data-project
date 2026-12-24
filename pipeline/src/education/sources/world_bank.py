@@ -25,7 +25,6 @@ INDICATORS = {
     "edu_spend_gdp": "SE.XPD.TOTL.GD.ZS",
     "edu_spend_govt": "SE.XPD.TOTL.GB.ZS",
     "prim_compl": "SE.PRM.CMPT.ZS",
-    "out_of_school": "SE.PRM.UNER",
     "ptr_primary": "SE.PRM.ENRL.TC.ZS",
     "ptr_secondary": "SE.SEC.ENRL.TC.ZS",
 }

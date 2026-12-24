@@ -102,6 +102,10 @@
       "value": 23.3
     }
   ],
+  "imrSrsNational": {
+    "year": "2024",
+    "value": 24
+  },
   "mmr": [
     {
       "year": "2000",
@@ -850,5 +854,5 @@
       "fullImmunization": 93.8
     }
   ],
-  "source": "World Bank Development Indicators + SRS 2024 + NFHS-6 (2023-24)"
+  "source": "World Bank (UN Inter-agency Group estimates) + SRS 2024 + NFHS-6 (2023-24)"
 }

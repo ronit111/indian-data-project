@@ -40,11 +40,11 @@ export const healthOutcomes: TopicDef = {
       id: 'child-health',
       sectionNumber: 1,
       title: 'Child Survival',
-      annotation: 'India\'s infant mortality rate has dropped from 66 per 1,000 live births in 2000 to about 23 today. Immunization coverage now exceeds 90% nationally, though state-level variation is wide.',
+      annotation: 'India\'s infant mortality rate has dropped from 66 per 1,000 live births in 2000 to about 23 in 2024 on the UN\'s estimate; India\'s own survey (SRS) says 24. Immunization coverage now exceeds 90% nationally, though state-level variation is wide.',
       domains: ['healthcare', 'census'],
       sources: ['SRS 2024', 'NFHS-6', 'World Bank'],
       charts: [{
-        chartType: 'line', chartTitle: 'Infant Mortality Rate (per 1,000 live births)', unit: 'per 1,000', accent: 'var(--rose)',
+        chartType: 'line', chartTitle: 'Infant Mortality Rate, UN estimate (per 1,000 live births)', unit: 'per 1,000', accent: 'var(--rose)',
         extractData: (bag) => {
           const d = healthData(bag);
           if (!d?.imrNational?.length || d.imrNational.length < 3) return null;

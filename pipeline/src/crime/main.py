@@ -117,9 +117,9 @@ def run_crime_pipeline():
         POLICE_NATIONAL, STATE_POLICE_RATIO, SURVEY_YEAR,
     )
     justice_data = build_justice(
-        JUSTICE_PIPELINE, TRIAL_DURATION, SURVEY_YEAR,
+        JUSTICE_PIPELINE, TRIAL_DURATION, NATIONAL_CRIME_TREND[-1]["ipc"], SURVEY_YEAR,
     )
-    summary_data = _build_summary()
+    summary_data = _build_summary(justice_data)
     indicators_data = _build_indicators()
     glossary_data = _build_glossary()
 
@@ -179,7 +179,7 @@ def run_crime_pipeline():
     logger.info("=" * 60)
 
 
-def _build_summary() -> dict:
+def _build_summary(justice: dict) -> dict:
     return {
         "year": SURVEY_YEAR,
         "totalCrimes": NATIONAL_TOTALS["totalCrimes"],
@@ -187,6 +187,7 @@ def _build_summary() -> dict:
         "roadDeaths": NATIONAL_TOTALS["roadDeaths"],
         "chargesheetRatePct": NATIONAL_TOTALS["chargesheetRatePct"],
         "convictionRatePct": NATIONAL_TOTALS["convictionRatePct"],
+        "convictionsPer100IpcCases": justice["funnel"]["convictionsPer100IpcCases"],
         "womenCrimes": NATIONAL_TOTALS["womenCrimes"],
         "cybercrimes": NATIONAL_TOTALS["cybercrimes"],
         "policeRatioActual": NATIONAL_TOTALS["policeRatioActual"],

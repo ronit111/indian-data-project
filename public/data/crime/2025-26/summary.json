@@ -5,10 +5,11 @@
   "roadDeaths": 172890,
   "chargesheetRatePct": 72.7,
   "convictionRatePct": 54.0,
+  "convictionsPer100IpcCases": 24,
   "womenCrimes": 448211,
   "cybercrimes": 86420,
   "policeRatioActual": 154.84,
   "dataYear": "2023",
-  "lastUpdated": "2026-07-15",
+  "lastUpdated": "2026-12-24",
   "source": "NCRB Crime in India 2023 + MoRTH 2023 + BPRD 2023"
 }

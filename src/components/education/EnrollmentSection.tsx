@@ -43,6 +43,9 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
     return series.filter((s) => s.data.length > 0);
   }, [data]);
 
+  const primary = data.primaryTimeSeries[data.primaryTimeSeries.length - 1];
+  const lastPrimary = primary ? `${primary.value.toFixed(0)}% for ${primary.year}` : 'higher';
+
   const change = (s: EnrollmentData['secondaryTimeSeries']) =>
     s.length ? `from ${s[0].value.toFixed(0)}% in ${s[0].year} to ${s[s.length - 1].value.toFixed(0)}%` : '';
 
@@ -59,7 +62,7 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's primary Gross Enrollment Ratio (GER) stands at ~91% under the tightened post-2022 methodology — and it exceeded 100% under the old one. Either way, access is near-universal. Getting nearly every child into a classroom in a country this large and this poor is a genuine civilizational achievement. The revolution is real: secondary enrollment climbed {change(data.secondaryTimeSeries)}, tertiary enrollment {change(data.tertiaryTimeSeries)}. Let the triumph land before asking what happens next.
+          India's primary Gross Enrollment Ratio (GER) is 90.9% in India's own school census (UDISE+ 2024-25). UNESCO's figure, drawn on the chart, is {lastPrimary}, because it counts more primary pupils. Do not compare the two. Getting nearly every child into a classroom in a country this large and this poor is a genuine civilizational achievement. On the UNESCO series, secondary enrollment climbed {change(data.secondaryTimeSeries)}, tertiary enrollment {change(data.tertiaryTimeSeries)}. Let the triumph land before asking what happens next.
         </p>
         </div>
         <div className="story-body">
@@ -67,7 +70,7 @@ export function EnrollmentSection({ data }: EnrollmentSectionProps) {
         {enrollmentSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Gross Enrollment Ratio by Level (%)
+              Gross Enrollment Ratio by Level (%), UNESCO via World Bank
             </p>
             <ChartActionsWrapper registryKey="education/enrollment" data={data}>
               <LineChart

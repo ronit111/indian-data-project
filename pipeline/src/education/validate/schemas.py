@@ -97,7 +97,6 @@ class SpendingData(BaseModel):
     year: str
     spendGDPTimeSeries: list[TimeSeriesPoint]
     spendGovtTimeSeries: list[TimeSeriesPoint]
-    outOfSchoolTimeSeries: list[TimeSeriesPoint]
     source: str
 
 

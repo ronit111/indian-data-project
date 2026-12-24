@@ -191,6 +191,10 @@ NFHS5_STATE_HEALTH = NFHS6_STATE_HEALTH
 # Refresh 2026-06: was mislabeled "SRS 2022" with older values; updated to the
 # verified SRS-2024 annual figures.
 
+# National combined rate from the same table. The World Bank series on the trend chart
+# is the UN Inter-agency Group's modelled estimate (SP.DYN.IMRT.IN), so it differs.
+SRS_NATIONAL_IMR = {"year": "2024", "value": 24}
+
 SRS_STATE_IMR = [
     {"id": "CG", "name": "Chhattisgarh", "value": 36},
     {"id": "MP", "name": "Madhya Pradesh", "value": 35},
