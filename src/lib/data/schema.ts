@@ -683,6 +683,8 @@ export interface EnrollmentData {
   femaleSecondary: TimeSeriesPoint[];
   maleSecondary: TimeSeriesPoint[];
   primaryCompletion: TimeSeriesPoint[];
+  /** All India, UDISE+; not an average of the states */
+  dropoutNational: { primary: number; upperPrimary: number; secondary: number };
   states: StateEnrollment[];
   source: string;
 }

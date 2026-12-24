@@ -31,7 +31,7 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
   suggestedAngles: [
     "Beyond the headline rate: what India's unemployment number doesn't tell you about job quality.",
     "The informal economy trap: 80%+ of workers without contracts, insurance, or pensions.",
-    "Engineering graduates driving Ubers: the education-employment mismatch in numbers.",
+    "Educated and out of work: how unemployment differs by level of education.",
     "Rural employment guarantee (MGNREGA) demand as an economic distress indicator.",
     "Which states are creating the most — and fewest — formal sector jobs?",
   ],

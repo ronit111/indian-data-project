@@ -12,22 +12,12 @@ interface DropoutSectionProps {
 export function DropoutSection({ data }: DropoutSectionProps) {
   const [ref, isVisible] = useScrollTrigger({ threshold: 0.08 });
 
-  const levelComparisonBars: BarItem[] = useMemo(() => {
-    const statesWithData = data.states.filter(
-      (s) => s.dropoutPrimary > 0 || s.dropoutSecondary > 0
-    );
-    if (statesWithData.length === 0) return [];
-
-    const avgPrimary =
-      statesWithData.reduce((sum, s) => sum + s.dropoutPrimary, 0) / statesWithData.length;
-    const avgSecondary =
-      statesWithData.reduce((sum, s) => sum + s.dropoutSecondary, 0) / statesWithData.length;
-
-    return [
-      { id: 'primary-avg', label: 'Primary (avg of states)', value: avgPrimary, color: 'var(--blue-light)' },
-      { id: 'secondary-avg', label: 'Secondary (avg of states)', value: avgSecondary, color: 'var(--blue)' },
-    ];
-  }, [data]);
+  const { primary, upperPrimary, secondary } = data.dropoutNational;
+  const levelComparisonBars: BarItem[] = [
+    { id: 'primary', label: 'Primary (classes 1–5)', value: primary, color: 'var(--blue-light)' },
+    { id: 'upper-primary', label: 'Upper primary (6–8)', value: upperPrimary, color: 'var(--blue-light)' },
+    { id: 'secondary', label: 'Secondary (9–10)', value: secondary, color: 'var(--blue)' },
+  ];
 
   const stateDropoutBars: BarItem[] = useMemo(() => {
     return data.states
@@ -60,10 +50,9 @@ export function DropoutSection({ data }: DropoutSectionProps) {
         </div>
         <div className="story-body">
 
-        {levelComparisonBars.length > 0 && (
           <div className="mb-10">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Average Dropout Rate by Level (%)
+              Children who leave school in a year, all India, 2024-25 (%)
             </p>
             <ChartActionsWrapper registryKey="education/dropout" data={data}>
               <HorizontalBarChart
@@ -74,7 +63,6 @@ export function DropoutSection({ data }: DropoutSectionProps) {
             />
             </ChartActionsWrapper>
           </div>
-        )}
 
         {stateDropoutBars.length > 0 && (
           <div>

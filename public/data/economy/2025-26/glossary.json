@@ -102,7 +102,7 @@
       "id": "advance-estimate",
       "term": "Advance Estimate",
       "simple": "The earliest GDP estimate, released before the financial year even ends.",
-      "detail": "The NSO releases the First Advance Estimate (FAE) in early January, based on 7-8 months of actual data and projections for the remaining months. It gives the first official signal of how the economy performed. The Second Advance Estimate, released around February with the Economic Survey, incorporates another month of data.",
+      "detail": "The NSO releases the First Advance Estimate (FAE) in early January, based on 7-8 months of actual data and projections for the remaining months. It gives the first official signal of how the economy performed. The Second Advance Estimate, released at the end of February, uses more months of data.",
       "inContext": "The January 2026 advance estimate for 2025-26 was 7.4%, on the old base. The figure is now 7.8%, on the 2022-23 base",
       "relatedTerms": ["provisional-estimate", "gdp-growth"]
     },

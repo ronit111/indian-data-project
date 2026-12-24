@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.education.sources.world_bank import fetch_multiple
 from src.education.sources.curated import (
+    NATIONAL_DROPOUT,
     UDISE_2024_25_STATES,
     ASER_2024_STATES,
     NATIONAL_TOTALS,
@@ -66,7 +67,7 @@ def run_education_pipeline():
     # ── Stage 2: TRANSFORM ──────────────────────────────────────────
     logger.info("Stage 2: TRANSFORM")
 
-    enrollment_data = build_enrollment(wb_data, UDISE_2024_25_STATES, SURVEY_YEAR)
+    enrollment_data = build_enrollment(wb_data, UDISE_2024_25_STATES, NATIONAL_DROPOUT, SURVEY_YEAR)
     quality_data = build_quality(wb_data, UDISE_2024_25_STATES, ASER_2024_STATES, SURVEY_YEAR)
     spending_data = build_spending(wb_data, SURVEY_YEAR)
     summary_data = _build_summary(wb_data)

@@ -17,7 +17,7 @@ export const WOMEN_DATA: StoryKitDef = {
     },
     {
       registryKey: 'education/gender',
-      caption: 'Female enrollment parity: India has reached near-parity in primary enrollment, but the gap widens in secondary and higher education.',
+      caption: 'Female enrollment parity: girls now match or lead boys at school, and women slightly lead men in higher education enrolment rates.',
     },
     {
       registryKey: 'census/vital-stats',

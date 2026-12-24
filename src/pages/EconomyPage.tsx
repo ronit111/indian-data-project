@@ -93,7 +93,7 @@ export default function EconomyPage() {
 
       {/* 04 External — India and the world */}
       <NarrativeBridge
-        text="The domestic picture is one half. India's position in the world — what it buys, what it sells, what it holds in foreign currency — is the other half. A persistent trade deficit means your petrol price is set in Houston as much as New Delhi."
+        text="The domestic picture is one half. India's position in the world — what it buys, what it sells, what it holds in foreign currency — is the other half. A persistent trade deficit means your petrol price depends on world oil prices as well as New Delhi."
       />
 
       <ExternalSection external={external} />

@@ -548,6 +548,11 @@
       "value": 90.25
     }
   ],
+  "dropoutNational": {
+    "primary": 0.3,
+    "upperPrimary": 3.5,
+    "secondary": 11.5
+  },
   "states": [
     {
       "id": "UP",

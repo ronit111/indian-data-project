@@ -7,7 +7,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def build_enrollment(wb_data: dict, udise_states: list[dict], year: str) -> dict:
+def build_enrollment(wb_data: dict, udise_states: list[dict], dropout_national: dict, year: str) -> dict:
     """
     Build enrollment.json matching the EnrollmentData TypeScript interface.
     """
@@ -34,6 +34,7 @@ def build_enrollment(wb_data: dict, udise_states: list[dict], year: str) -> dict
         "femaleSecondary": wb_data.get("sec_enroll_f", []),
         "maleSecondary": wb_data.get("sec_enroll_m", []),
         "primaryCompletion": wb_data.get("prim_compl", []),
+        "dropoutNational": dropout_national,
         "states": states,
         "source": "World Bank (UNESCO) for the national lines, UDISE+ 2024-25 for states",
     }

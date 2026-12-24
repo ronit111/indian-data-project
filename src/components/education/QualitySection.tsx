@@ -18,11 +18,6 @@ export function QualitySection({ data }: QualitySectionProps) {
       .map((s) => ({ id: s.id, name: s.name, value: s.canReadStd2 }));
   }, [data]);
 
-  const stateAvg = useMemo(() => {
-    const valid = data.learningOutcomes.filter((s) => s.canReadStd2 > 0);
-    return valid.reduce((sum, s) => sum + s.canReadStd2, 0) / valid.length;
-  }, [data]);
-
   return (
     <section ref={ref} id="quality" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -54,8 +49,8 @@ export function QualitySection({ data }: QualitySectionProps) {
                 formatValue={(v) => `${v.toFixed(1)}%`}
                 legendLabel="Can read at level"
                 isVisible={isVisible}
-                nationalAvg={stateAvg}
-                avgLabel="Average of states"
+                nationalAvg={23.4}
+                avgLabel="All rural India"
               />
             </ChartActionsWrapper>
           </div>

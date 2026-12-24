@@ -25,7 +25,7 @@ export const STATE_DIVIDE: StoryKitDef = {
     },
     {
       registryKey: 'census/health',
-      caption: 'Infant mortality by state: the starkest measure of development inequality. Madhya Pradesh\'s IMR is 4x Kerala\'s.',
+      caption: 'Infant mortality by state: the starkest measure of development inequality. Madhya Pradesh\'s rate is more than four times Kerala\'s (SRS 2024).',
     },
   ],
   suggestedAngles: [
@@ -33,7 +33,7 @@ export const STATE_DIVIDE: StoryKitDef = {
     "The Finance Commission paradox: states that contribute more in taxes get less in per-capita transfers.",
     "Bihar's development puzzle: why decades of investment haven't closed the gap.",
     "Small state advantage? How Goa, Sikkim, and northeastern states perform on per-capita metrics.",
-    "The demographic-economic mismatch: India's most populated states are its poorest.",
+    "The demographic-economic mismatch: two of India's three most populous states, Uttar Pradesh and Bihar, are also its poorest per person.",
   ],
   dataSources: ['RBI Handbook of Statistics on Indian States', 'Census 2011', 'NFHS-6 (2023-24)'],
   lastUpdated: '2025-07',

@@ -25,7 +25,7 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
     },
     {
       registryKey: 'census/age',
-      teachingNote: 'The age structure pyramid shows India\'s demographic dividend — a large working-age population (15-64). Compare with Japan (aging) or Nigeria (very young). India\'s window lasts until ~2055.',
+      teachingNote: 'The age structure pyramid shows India\'s demographic dividend — a large working-age population (15-64). Compare with Japan (aging) or Nigeria (very young). India\'s working-age share is projected to peak around 2034, then fall slowly.',
       discussionQuestions: [
         'What is the "demographic dividend" and why do economists talk about it?',
         'What must India do to take advantage of its young population before the window closes?',
@@ -43,13 +43,13 @@ export const CLASS10_GEOGRAPHY_POPULATION: LessonPlanDef = {
       registryKey: 'census/literacy',
       teachingNote: 'Literacy varies hugely: Kerala 94%, Bihar 62%. Show both the national trend (rising) and state variation (persistent). This connects to the textbook\'s discussion of human development.',
       discussionQuestions: [
-        'Why do southern states have higher literacy than northern states?',
+        'Why does Kerala have so much higher literacy than Bihar?',
         'Does literacy alone guarantee development? What else matters?',
       ],
     },
   ],
   wrapUpQuestions: [
-    'India overtook China as the world\'s most populous country in 2023. Is population a strength or a weakness?',
+    'India overtook China as the world\'s most populous country around 2022-23. Is population a strength or a weakness?',
     'If you were planning for 2050, what would India\'s population data tell you to prioritize?',
     'Why is census data important? What happens when a country doesn\'t have accurate population data?',
   ],

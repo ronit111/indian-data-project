@@ -145,3 +145,6 @@ NATIONAL_TOTALS = {
     "gerPrimary": 90.9,            # UDISE+ 2024-25 Table 6.1 (Primary 1-5, person)
     "gerSecondary": 78.7,          # UDISE+ 2024-25 Table 6.1 (Secondary 9-10, person)
 }
+
+# UDISE+ 2024-25 Table 6.13, all India, all children (%). Not an average of the states.
+NATIONAL_DROPOUT = {"primary": 0.3, "upperPrimary": 3.5, "secondary": 11.5}

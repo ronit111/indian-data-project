@@ -41,7 +41,7 @@ export const CLASS11_ECONOMICS_GDP: LessonPlanDef = {
     },
   ],
   wrapUpQuestions: [
-    'India\'s GDP is the 5th largest in the world. But its per-capita income is 140th. Why?',
+    'India has one of the largest economies in the world, but its income per person is well below the world average. Why?',
     'Does GDP growth alone mean development? What\'s missing?',
     'How would you explain the difference between GDP and well-being to a friend?',
   ],
