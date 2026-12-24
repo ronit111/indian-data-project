@@ -61,7 +61,7 @@ export function TreemapChart({ root, isVisible, ariaLabel }: TreemapChartProps) 
           onSelect={(id) => { const n = ranked.find((v) => v.id === id); if (n) open(n); }}
         />
       ) : (
-        <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `Spending by area: ${here.name}`}>
+        <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg fits-frame" role="img" aria-label={ariaLabel || `Spending by area: ${here.name}`}>
           {boxes.map((b, i) => {
             const w = b.x1 - b.x0;
             const h = b.y1 - b.y0;

@@ -49,7 +49,7 @@ export function DataTable({ data }: DataTableProps) {
   }, [data.ministries, sortKey, sortDir]);
 
   const exportCSV = useCallback(() => {
-    const headers = ['Expenditure Head', 'Budget Estimate (₹ Cr)', '% of Total', 'YoY Change %', 'Per Capita (₹)'];
+    const headers = ['Where it goes', 'Budget Estimate (₹ Cr)', '% of Total', 'YoY Change %', 'Per Capita (₹)'];
     const rows = sorted.map((m) => [
       m.name, m.budgetEstimate, m.percentOfTotal, m.yoyChange ?? 'N/A', m.perCapita,
     ]);
@@ -65,6 +65,7 @@ export function DataTable({ data }: DataTableProps) {
     URL.revokeObjectURL(url);
   }, [sorted, data.year]);
 
+  const largest = Math.max(...data.ministries.map((m) => m.budgetEstimate));
   const ministryCount = sorted.filter((m) => m.name.startsWith('Ministry')).length;
   const categoryCount = sorted.length - ministryCount;
 
@@ -81,7 +82,7 @@ export function DataTable({ data }: DataTableProps) {
             border: 'var(--border-subtle)',
           }}
         >
-          Export CSV
+          Download CSV
         </button>
       </div>
 
@@ -90,7 +91,7 @@ export function DataTable({ data }: DataTableProps) {
         <table className="w-full">
           <thead className="sticky top-16 z-10" style={{ background: 'var(--bg-raised)' }}>
             <tr>
-              {([['Expenditure Head', 'name'], ['Budget (₹ Cr)', 'budgetEstimate'], ['% Total', 'percentOfTotal'], ['YoY', 'yoyChange'], ['Per Capita', 'perCapita']] as const).map(([label, field]) => (
+              {([['Where it goes', 'name'], ['Budget', 'budgetEstimate'], ['Share of budget', 'percentOfTotal'], ['On last year', 'yoyChange'], ['Per person', 'perCapita']] as const).map(([label, field]) => (
                 <th
                   scope="col"
                   key={field}
@@ -119,7 +120,7 @@ export function DataTable({ data }: DataTableProps) {
               <MinistryRow
                 key={ministry.id}
                 ministry={ministry}
-                total={data.total}
+                largest={largest}
                 expanded={expandedId === ministry.id}
                 onToggle={() => setExpandedId(expandedId === ministry.id ? null : ministry.id)}
               />
@@ -134,7 +135,7 @@ export function DataTable({ data }: DataTableProps) {
           <MinistryCard
             key={ministry.id}
             ministry={ministry}
-            total={data.total}
+            largest={largest}
             expanded={expandedId === ministry.id}
             onToggle={() => setExpandedId(expandedId === ministry.id ? null : ministry.id)}
           />
@@ -144,28 +145,19 @@ export function DataTable({ data }: DataTableProps) {
   );
 }
 
-/** Non-ministry expenditure heads (obligations, not discretionary ministry spending) */
-const NON_MINISTRY_IDS = new Set([
-  'interest-payments',
-  'transfers-to-states',
-  'subsidies',
-  'other-expenditure',
-]);
-
 function MinistryRow({
   ministry,
-  total,
+  largest,
   expanded,
   onToggle,
 }: {
   ministry: MinistryExpenditure;
-  total: number;
+  largest: number;
   expanded: boolean;
   onToggle: () => void;
 }) {
   const hasSchemes = ministry.schemes.length > 0;
-  const barWidth = (ministry.budgetEstimate / total) * 100;
-  const isObligation = NON_MINISTRY_IDS.has(ministry.id);
+  const barWidth = (ministry.budgetEstimate / largest) * 100;
 
   return (
     <>
@@ -197,16 +189,8 @@ function MinistryRow({
             <div>
               <div className="flex items-center gap-2">
                 <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{ministry.name}</p>
-                {isObligation && (
-                  <span
-                    className="text-xs font-medium px-1.5 py-0.5 rounded"
-                    style={{ color: 'var(--cyan)', background: 'var(--cyan-dim)' }}
-                  >
-                    Obligation
-                  </span>
-                )}
               </div>
-              <p className="text-xs mt-0.5 max-w-xs truncate" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs mt-0.5 max-w-sm" style={{ color: 'var(--text-muted)' }}>
                 {ministry.humanContext}
               </p>
             </div>
@@ -218,7 +202,7 @@ function MinistryRow({
             <div className="flex-1 max-w-48 h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-hover)' }}>
               <div
                 className="h-full rounded-full"
-                style={{ width: `${Math.min(barWidth * 4, 100)}%`, background: 'var(--cyan)' }}
+                style={{ width: `${barWidth}%`, background: 'var(--cyan)' }}
               />
             </div>
             <span className="font-mono text-sm">{formatPercent(ministry.percentOfTotal)}</span>
@@ -260,18 +244,17 @@ function MinistryRow({
 
 function MinistryCard({
   ministry,
-  total,
+  largest,
   expanded,
   onToggle,
 }: {
   ministry: MinistryExpenditure;
-  total: number;
+  largest: number;
   expanded: boolean;
   onToggle: () => void;
 }) {
   const hasSchemes = ministry.schemes.length > 0;
-  const barWidth = (ministry.budgetEstimate / total) * 100;
-  const isObligation = NON_MINISTRY_IDS.has(ministry.id);
+  const barWidth = (ministry.budgetEstimate / largest) * 100;
 
   return (
     <div
@@ -290,14 +273,6 @@ function MinistryCard({
         <div className="flex-1">
           <div className="flex items-center gap-2">
             <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{ministry.name}</p>
-            {isObligation && (
-              <span
-                className="text-xs font-medium px-1.5 py-0.5 rounded"
-                style={{ color: 'var(--cyan)', background: 'var(--cyan-dim)' }}
-              >
-                Obligation
-              </span>
-            )}
           </div>
           <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{ministry.humanContext}</p>
         </div>
@@ -307,12 +282,12 @@ function MinistryCard({
       <div className="flex items-center justify-between mt-3">
         <span className="font-mono text-sm font-bold">{formatRsCrore(ministry.budgetEstimate)}</span>
         <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
-          {formatPercent(ministry.percentOfTotal)} &middot; {formatPerCapita(ministry.perCapita)}
+          {formatPercent(ministry.percentOfTotal)} of budget &middot; {formatPerCapita(ministry.perCapita)} a person
         </span>
       </div>
 
       <div className="w-full h-1.5 rounded-full mt-2 overflow-hidden" style={{ background: 'var(--bg-hover)' }}>
-        <div className="h-full rounded-full" style={{ width: `${Math.min(barWidth * 4, 100)}%`, background: 'var(--cyan)' }} />
+        <div className="h-full rounded-full" style={{ width: `${barWidth}%`, background: 'var(--cyan)' }} />
       </div>
 
       <AnimatePresence>

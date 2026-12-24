@@ -1,3 +1,4 @@
+import { formatLakhCroreShort } from '../lib/format.ts';
 import { IndicatorSelect } from '../components/ui/IndicatorSelect.tsx';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
@@ -46,7 +47,8 @@ const fadeUp = {
 function formatIndicatorValue(value: number, unit: string): string {
   if (unit === '%' || unit === '% of GSDP') return `${value.toFixed(1)}%`;
   if (unit === 'Rs/person') return `₹${Math.round(value).toLocaleString('en-IN')}`;
-  if (unit === '₹crore') return `₹${Math.round(value).toLocaleString('en-IN')} Cr`;
+  if (unit === 'Rs crore') return formatLakhCroreShort(value);
+  if (unit === 'Rs') return `₹${Math.round(value).toLocaleString('en-IN')}`;
   return value.toLocaleString('en-IN');
 }
 
@@ -200,7 +202,7 @@ export default function StatesExplorePage() {
                       {activeIndicator.name}
                     </h2>
                     <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                      {activeIndicator.states.filter((s) => s.value > 0).length} states &middot; Unit: {activeIndicator.unit}
+                      {activeIndicator.states.filter((s) => s.value > 0).length} states and union territories
                     </p>
                   </div>
 

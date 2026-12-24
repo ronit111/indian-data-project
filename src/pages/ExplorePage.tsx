@@ -79,7 +79,7 @@ export default function ExplorePage() {
           style={{ color: 'var(--text-secondary)' }}
           variants={fadeUp}
         >
-          Every ministry, every major scheme. Click headers to sort. Expand rows. Export to CSV.
+          Every ministry and its major schemes. Open a row to see the schemes, or download the whole table.
         </motion.p>
       </motion.div>
 

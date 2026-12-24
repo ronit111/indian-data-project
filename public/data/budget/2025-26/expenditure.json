@@ -11,7 +11,7 @@
       "percentOfTotal": 25.2,
       "yoyChange": 9.8,
       "perCapita": 9019.0,
-      "humanContext": "Rs 24.71 per person per day for interest on past debt",
+      "humanContext": "₹24.71 per person per day for interest on past debt",
       "schemes": []
     },
     {
@@ -23,7 +23,7 @@
       "percentOfTotal": 13.4,
       "yoyChange": 9.5,
       "perCapita": 4814.0,
-      "humanContext": "Rs 13.19 per person per day for the armed forces, equipment and defence pensions",
+      "humanContext": "₹13.19 per person per day for the armed forces, equipment and defence pensions",
       "schemes": [
         {
           "id": "defence-revenue",
@@ -51,7 +51,7 @@
       "percentOfTotal": 3.8,
       "yoyChange": 5.6,
       "perCapita": 1345.0,
-      "humanContext": "Rs 3.69 per person per day for rural jobs, housing and roads",
+      "humanContext": "₹3.69 per person per day for rural jobs, housing and roads",
       "schemes": [
         {
           "id": "mgnrega",
@@ -79,7 +79,7 @@
       "percentOfTotal": 2.7,
       "yoyChange": 4.0,
       "perCapita": 973.0,
-      "humanContext": "Rs 2.67 per person per day for farmer income support, crop insurance and research",
+      "humanContext": "₹2.67 per person per day for farmer income support, crop insurance and research",
       "schemes": [
         {
           "id": "pm-kisan",
@@ -102,7 +102,7 @@
       "percentOfTotal": 2.5,
       "yoyChange": 6.7,
       "perCapita": 909.0,
-      "humanContext": "Rs 2.49 per person per day for schools and higher education",
+      "humanContext": "₹2.49 per person per day for schools and higher education",
       "schemes": [
         {
           "id": "higher-education",
@@ -130,7 +130,7 @@
       "percentOfTotal": 2.0,
       "yoyChange": 9.8,
       "perCapita": 706.0,
-      "humanContext": "Rs 1.93 per person per day for public healthcare and medical research",
+      "humanContext": "₹1.93 per person per day for public healthcare and medical research",
       "schemes": [
         {
           "id": "nhm",
@@ -153,7 +153,7 @@
       "percentOfTotal": 5.0,
       "yoyChange": 0.0,
       "perCapita": 1805.0,
-      "humanContext": "Rs 4.95 per person per day for building and upgrading the railways",
+      "humanContext": "₹4.95 per person per day for building and upgrading the railways",
       "schemes": []
     },
     {
@@ -165,7 +165,7 @@
       "percentOfTotal": 4.6,
       "yoyChange": 6.2,
       "perCapita": 1648.0,
-      "humanContext": "Rs 4.51 per person per day for police, border security and Union Territories",
+      "humanContext": "₹4.51 per person per day for police, border security and Union Territories",
       "schemes": []
     },
     {
@@ -177,7 +177,7 @@
       "percentOfTotal": 5.7,
       "yoyChange": 3.4,
       "perCapita": 2030.0,
-      "humanContext": "Rs 5.56 per person per day for national highways",
+      "humanContext": "₹5.56 per person per day for national highways",
       "schemes": []
     },
     {
@@ -189,7 +189,7 @@
       "percentOfTotal": 6.5,
       "yoyChange": 1.6,
       "perCapita": 2318.0,
-      "humanContext": "Rs 6.35 per person per day for grants and loans to states, on top of their share of taxes",
+      "humanContext": "₹6.35 per person per day for grants and loans to states, on top of their share of taxes",
       "schemes": []
     },
     {
@@ -201,7 +201,7 @@
       "percentOfTotal": 7.6,
       "yoyChange": 0.6,
       "perCapita": 2709.0,
-      "humanContext": "Rs 7.42 per person per day for food, fertiliser and cooking gas subsidies",
+      "humanContext": "₹7.42 per person per day for food, fertiliser and cooking gas subsidies",
       "schemes": [
         {
           "id": "food-subsidy",

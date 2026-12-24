@@ -2,7 +2,7 @@ import { cardStyle } from '../../lib/cardStyle.ts';
 import { useCallback, useRef, useState } from 'react';
 import type { TaxBreakdown } from '../../lib/taxEngine.ts';
 import type { ExpenditureSharesData } from '../../lib/data/schema.ts';
-import { formatIndianNumber, formatPercent, formatLPA } from '../../lib/format.ts';
+import { formatIndianNumber, formatPercent } from '../../lib/format.ts';
 
 interface ShareCardProps {
   breakdown: TaxBreakdown;
@@ -35,7 +35,7 @@ export function ShareCard({ breakdown, regime, shares }: ShareCardProps) {
 
     ctx.fillStyle = c.ink;
     ctx.font = c.figure(28, 700);
-    ctx.fillText(`On ₹${formatIndianNumber(breakdown.grossIncome)} (${formatLPA(breakdown.grossIncome)})`, 60, 100);
+    ctx.fillText(`On ₹${formatIndianNumber(breakdown.grossIncome)} a year`, 60, 100);
 
     ctx.fillStyle = c.mark;
     ctx.font = c.figure(56, 700);

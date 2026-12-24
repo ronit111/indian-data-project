@@ -92,7 +92,7 @@ export function SankeyDiagram({ data, isVisible, ariaLabel }: SankeyDiagramProps
 
   return (
     <div ref={ref} className="w-full">
-      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || 'Money flow diagram'}>
+      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg fits-frame" role="img" aria-label={ariaLabel || 'Money flow diagram'}>
         {sides.map(({ side, y0, outer, inner, textX, anchor, potTop, rows }) => (
           <g key={side} transform={`translate(0, ${y0})`}>
             <text x={wide && side === 'out' ? width : 0} y={-16} textAnchor={wide && side === 'out' ? 'end' : 'start'} fontSize={16} fontWeight={700} fontFamily={CHART_FONT} fill="var(--text-primary)">{title[side]}</text>

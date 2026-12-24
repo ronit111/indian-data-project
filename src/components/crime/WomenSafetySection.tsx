@@ -30,7 +30,7 @@ export function WomenSafetySection({ data }: WomenSafetySectionProps) {
       id: ct.id,
       label: ct.name,
       value: ct.cases,
-      color: ct.id === 'cruelty' ? 'var(--crimson)' : 'var(--crimson-light)',
+      color: 'var(--crimson)',
     })),
   [data]);
 

@@ -91,13 +91,3 @@ export function paisaPerRupee(percentOfTotal: number): string {
   const paisa = (percentOfTotal).toFixed(1);
   return `${paisa} paisa per rupee`;
 }
-
-/**
- * Format income in LPA for display.
- */
-export function formatLPA(amount: number): string {
-  const lpa = amount / 100000;
-  if (lpa >= 100) return `₹${(lpa / 100).toFixed(0)} Cr`;
-  if (lpa >= 10) return `₹${lpa.toFixed(0)} LPA`;
-  return `₹${lpa.toFixed(1)} LPA`;
-}

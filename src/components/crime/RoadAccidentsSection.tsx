@@ -46,7 +46,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
       id: s.id,
       label: s.name,
       value: s.rate,
-      color: s.rate > 17 ? 'var(--crimson)' : 'var(--crimson-light)',
+      color: 'var(--crimson)',
     })),
   [data]);
 

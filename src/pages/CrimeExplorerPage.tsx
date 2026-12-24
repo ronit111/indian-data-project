@@ -101,7 +101,7 @@ export default function CrimeExplorerPage() {
         id: s.id,
         label: s.name,
         value: s.value,
-        color: s.value > (activeIndicator.unit === '%' ? 25 : 400) ? 'var(--crimson)' : 'var(--crimson-light)',
+        color: 'var(--crimson)',
       }));
   }, [activeIndicator]);
 

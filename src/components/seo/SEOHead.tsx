@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const BASE_URL = 'https://indiandataproject.org';
@@ -14,6 +15,9 @@ interface SEOHeadProps {
 export function SEOHead({ title, description, path, type = 'website', image = '/og-logo.png', jsonLd }: SEOHeadProps) {
   const url = `${BASE_URL}${path}`;
   const imageUrl = image.startsWith('http') ? image : `${BASE_URL}${image}`;
+
+  // index.html ships a title of its own, and the browser shows the first one it finds
+  useEffect(() => { document.title = title; }, [title]);
 
   return (
     <Helmet>

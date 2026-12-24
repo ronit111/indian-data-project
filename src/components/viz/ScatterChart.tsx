@@ -77,7 +77,7 @@ export function ScatterChart({
 
   return (
     <div ref={ref} className="w-full">
-      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg" role="img" aria-label={ariaLabel || `Scatter chart: ${xLabel} against ${yLabel}`}>
+      <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="chart-svg fits-frame" role="img" aria-label={ariaLabel || `Scatter chart: ${xLabel} against ${yLabel}`}>
         <text x={0} y={13} fontSize={TICK} fontFamily={CHART_FONT} fill="var(--text-secondary)">{`↑ ${yLabel}`}</text>
         <g transform={`translate(${left}, ${top})`}>
           {yTicks.map((t) => (

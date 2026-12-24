@@ -240,7 +240,7 @@ export function RoadAccidentsEmbed({ data }: { data: RoadAccidentData }) {
       </Panel>
       <Panel caption="State fatality rates per lakh population">
         <DotStrip
-          data={data.stateFatalities.map((s) => ({ id: s.id, label: s.name, value: s.rate, color: s.rate > 17 ? 'var(--crimson)' : 'var(--crimson-light)' }))}
+          data={data.stateFatalities.map((s) => ({ id: s.id, label: s.name, value: s.rate, color: 'var(--crimson)' }))}
           isVisible formatValue={(v) => v.toFixed(1)} accentColor="var(--crimson)"
         />
       </Panel>

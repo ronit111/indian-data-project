@@ -10,6 +10,7 @@
 .embed-chart .panel,
 .embed-chart .group > .absolute { display: none; }
 
-/* A map or scatter chart that is cut off is wrong, so it fits the frame people paste (450px high) */
+/* A map or scatter chart that is cut off is wrong, so it fits the frame people paste (450px high).
+   Bars, dots and lines keep their size and scroll: shrunk, nobody could read them. */
 .embed-chart .state-map-svg,
-.embed-chart .chart-svg[aria-label] { max-height: max(18rem, calc(100vh - 8.5rem)); }
+.embed-chart .chart-svg.fits-frame { max-height: max(18rem, calc(100vh - 8.5rem)); }

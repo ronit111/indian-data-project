@@ -153,8 +153,8 @@ export default function StateReportCardPage() {
           </motion.p>
         </div>
 
-        {/* State selector */}
-        <motion.div
+        {/* State selector, once there is a card to change; the list below does the first pick */}
+        {stateId && <motion.div
           className="mb-8"
           variants={fadeUp}
         >
@@ -164,7 +164,7 @@ export default function StateReportCardPage() {
             size="lg"
             showLabel
           />
-        </motion.div>
+        </motion.div>}
       </motion.div>
 
       {report ? (

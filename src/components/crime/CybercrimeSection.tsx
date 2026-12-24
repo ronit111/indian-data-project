@@ -45,7 +45,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
       id: ct.id,
       label: ct.name,
       value: ct.cases,
-      color: ct.id === 'fraud' ? 'var(--crimson)' : 'var(--crimson-light)',
+      color: 'var(--crimson)',
     })),
   [data]);
 

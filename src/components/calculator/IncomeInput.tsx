@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCalculatorStore } from '../../store/calculatorStore.ts';
 import { SegmentedControl } from '../ui/SegmentedControl.tsx';
-import { formatLPA, formatIndianNumber } from '../../lib/format.ts';
+import { formatCount, formatIndianNumber } from '../../lib/format.ts';
 
 const PRESETS = [500000, 1000000, 2500000, 5000000, 10000000, 50000000];
 
@@ -78,7 +78,7 @@ export function IncomeInput() {
               border: income === preset ? '1px solid var(--ink)' : 'var(--border-subtle)',
             }}
           >
-            {formatLPA(preset)}
+            {`₹${formatCount(preset)}`}
           </button>
         ))}
       </div>
@@ -99,41 +99,19 @@ export function IncomeInput() {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div
-              className="rounded-lg p-4 flex items-center gap-4"
-              style={{ background: 'var(--bg-surface)', border: 'var(--border-subtle)' }}
-            >
-              <div className="flex-1">
-                <label className="text-xs font-medium block mb-2" style={{ color: 'var(--text-muted)' }}>
-                  Total Deductions
-                </label>
-                <div className="relative">
-                  <span
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-xs"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    ₹
-                  </span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={oldRegimeDeductions === 0 ? '' : formatIndianNumber(oldRegimeDeductions)}
-                    onChange={handleDeductionsChange}
-                    placeholder="0"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg font-mono text-sm transition-colors"
-                    style={{
-                      background: 'var(--bg-void)',
-                      color: 'var(--text-primary)',
-                      border: 'var(--border-subtle)',
-                    }}
-                    aria-label="Total deductions under Old Regime"
-                  />
-                </div>
-                <p className="text-xs mt-2" style={{ color: 'var(--text-muted)' }}>
-                  Add up your 80C + 80D + HRA + 24(b) + other deductions
-                </p>
-              </div>
-            </div>
+            <label className="calc-deductions">
+              <span>Deductions, such as 80C, 80D and HRA</span>
+              <span className="calc-deductions-field">
+                ₹
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={oldRegimeDeductions === 0 ? '' : formatIndianNumber(oldRegimeDeductions)}
+                  onChange={handleDeductionsChange}
+                  placeholder="0"
+                />
+              </span>
+            </label>
           </motion.div>
         )}
       </AnimatePresence>
