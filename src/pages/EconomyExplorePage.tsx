@@ -81,7 +81,7 @@ export default function EconomyExplorePage() {
     >
       <SEOHead
         title="Explore Economic Indicators — Indian Data Project"
-        description="Browse and compare India's key economic indicators. GDP, inflation, trade, fiscal data from the Economic Survey 2025-26."
+        description="Browse and compare India's key economic indicators. GDP, inflation, trade and government finances, from MoSPI, the RBI, the Union Budget and the World Bank."
         path="/economy/explore"
         image="/og-economy.png"
       />

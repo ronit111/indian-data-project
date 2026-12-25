@@ -1,295 +1,83 @@
+/**
+ * Draws the link-preview cards in public/og-*.png, in each story's own colours.
+ * Colours come from src/styles/stories.css, the font from src/assets/fonts.
+ *
+ * All cards: node scripts/generate-og.mjs
+ * One card:  node scripts/generate-og.mjs og-census.png
+ */
 import puppeteer from 'puppeteer';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const palette = readFileSync(path.join(ROOT, 'src/styles/stories.css'), 'utf-8');
+const font = (file) => `data:font/woff2;base64,${readFileSync(path.join(ROOT, file)).toString('base64')}`;
+const ANEK = font('src/assets/fonts/anek-story.woff2');
+const SOURCE_SANS = font('node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2');
 
 const VARIANTS = [
-  {
-    filename: 'og-logo.png',
-    title: 'Indian Data Project',
-    tagline: 'Open government data, made accessible and visual',
-    accentFrom: '#FF9933',
-    accentMid: '#FFFFFF',
-    accentTo: '#138808',
-    cornerTL: 'rgba(255,153,51,0.2)',
-    cornerBR: 'rgba(19,136,8,0.2)',
-    glowColor: 'rgba(255,153,51,0.06)',
-  },
-  {
-    filename: 'og-open-data.png',
-    title: 'Open Data',
-    tagline: '80 JSON endpoints, no API key',
-    accentFrom: '#06B6D4',
-    accentTo: '#22D3EE',
-    cornerTL: 'rgba(6,182,212,0.25)',
-    cornerBR: 'rgba(34,211,238,0.2)',
-    glowColor: 'rgba(6,182,212,0.08)',
-  },
-  {
-    filename: 'og-journalists.png',
-    title: 'For Journalists',
-    tagline: 'Chart gallery, story kits, embeds',
-    accentFrom: '#F59E0B',
-    accentTo: '#FBBF24',
-    cornerTL: 'rgba(245,158,11,0.25)',
-    cornerBR: 'rgba(251,191,36,0.2)',
-    glowColor: 'rgba(245,158,11,0.08)',
-  },
-  {
-    filename: 'og-teachers.png',
-    title: 'For Teachers',
-    tagline: 'NCERT-mapped lesson plans',
-    accentFrom: '#22C55E',
-    accentTo: '#86EFAC',
-    cornerTL: 'rgba(34,197,94,0.25)',
-    cornerBR: 'rgba(134,239,172,0.2)',
-    glowColor: 'rgba(34,197,94,0.08)',
-  },
-  {
-    filename: 'og-budget.png',
-    title: 'Union Budget 2026-27',
-    tagline: 'Where your tax money goes — visualized from primary sources',
-    accentFrom: '#FF6B35',
-    accentTo: '#FFC857',
-    cornerTL: 'rgba(255,107,53,0.25)',
-    cornerBR: 'rgba(255,200,87,0.2)',
-    glowColor: 'rgba(255,107,53,0.08)',
-  },
-  {
-    filename: 'og-economy.png',
-    title: 'Economic Survey 2025-26',
-    tagline: "India's economic report card — GDP, inflation, trade, and more",
-    accentFrom: '#4AEADC',
-    accentTo: '#FFC857',
-    cornerTL: 'rgba(74,234,220,0.25)',
-    cornerBR: 'rgba(255,200,87,0.2)',
-    glowColor: 'rgba(74,234,220,0.08)',
-  },
-  {
-    filename: 'og-rbi.png',
-    title: 'RBI Data',
-    tagline: 'Monetary policy, repo rate decisions, forex reserves — from primary sources',
-    accentFrom: '#FFC857',
-    accentTo: '#FF6B35',
-    cornerTL: 'rgba(255,200,87,0.25)',
-    cornerBR: 'rgba(255,107,53,0.2)',
-    glowColor: 'rgba(255,200,87,0.08)',
-  },
-  {
-    filename: 'og-states.png',
-    title: 'State Finances',
-    tagline: 'GSDP, revenue, fiscal health across 28 states and 3 union territories',
-    accentFrom: '#4ADE80',
-    accentTo: '#86EFAC',
-    cornerTL: 'rgba(74,222,128,0.25)',
-    cornerBR: 'rgba(134,239,172,0.2)',
-    glowColor: 'rgba(74,222,128,0.08)',
-  },
-  {
-    filename: 'og-census.png',
-    title: 'Census & Demographics',
-    tagline: '1.46 billion people — population, literacy, health, and urbanization',
-    accentFrom: '#8B5CF6',
-    accentTo: '#A78BFA',
-    cornerTL: 'rgba(139,92,246,0.25)',
-    cornerBR: 'rgba(167,139,250,0.2)',
-    glowColor: 'rgba(139,92,246,0.08)',
-  },
-  {
-    filename: 'og-education.png',
-    title: 'Education',
-    tagline: '247 million students — enrollment, quality, spending, and the learning gap',
-    accentFrom: '#3B82F6',
-    accentTo: '#60A5FA',
-    cornerTL: 'rgba(59,130,246,0.25)',
-    cornerBR: 'rgba(96,165,250,0.2)',
-    glowColor: 'rgba(59,130,246,0.08)',
-  },
-  {
-    filename: 'og-employment.png',
-    title: 'Employment',
-    tagline: 'Labour force participation, unemployment, sectoral shifts, and informality',
-    accentFrom: '#F59E0B',
-    accentTo: '#FBBF24',
-    cornerTL: 'rgba(245,158,11,0.25)',
-    cornerBR: 'rgba(251,191,36,0.2)',
-    glowColor: 'rgba(245,158,11,0.08)',
-  },
-  {
-    filename: 'og-healthcare.png',
-    title: 'Healthcare',
-    tagline: 'Infrastructure, spending, immunization, and the doctor gap across India',
-    accentFrom: '#F43F5E',
-    accentTo: '#FB7185',
-    cornerTL: 'rgba(244,63,94,0.25)',
-    cornerBR: 'rgba(251,113,133,0.2)',
-    glowColor: 'rgba(244,63,94,0.08)',
-  },
-  {
-    filename: 'og-environment.png',
-    title: 'Environment',
-    tagline: 'Air quality, forest cover, energy transition, and the water crisis across India',
-    accentFrom: '#14B8A6',
-    accentTo: '#2DD4BF',
-    cornerTL: 'rgba(20,184,166,0.25)',
-    cornerBR: 'rgba(45,212,191,0.2)',
-    glowColor: 'rgba(20,184,166,0.08)',
-  },
-  {
-    filename: 'og-elections.png',
-    title: 'Elections',
-    tagline: "World's largest democracy — turnout, parties, candidates, and representation",
-    accentFrom: '#6366F1',
-    accentTo: '#818CF8',
-    cornerTL: 'rgba(99,102,241,0.25)',
-    cornerBR: 'rgba(129,140,248,0.2)',
-    glowColor: 'rgba(99,102,241,0.08)',
-  },
-  {
-    filename: 'og-crime.png',
-    title: 'Crime & Safety',
-    tagline: '484 road deaths a day. 58.9 lakh crimes in 2024.',
-    accentFrom: '#DC2626',
-    accentTo: '#EF4444',
-    cornerTL: 'rgba(220,38,38,0.25)',
-    cornerBR: 'rgba(239,68,68,0.2)',
-    glowColor: 'rgba(220,38,38,0.08)',
-  },
-  {
-    filename: 'og-emi-calculator.png',
-    title: 'EMI Impact Calculator',
-    tagline: 'How RBI repo rate changes affect your home, car, or personal loan EMI',
-    accentFrom: '#FFC857',
-    accentTo: '#FF6B35',
-    cornerTL: 'rgba(255,200,87,0.25)',
-    cornerBR: 'rgba(255,107,53,0.2)',
-    glowColor: 'rgba(255,200,87,0.08)',
-  },
-  {
-    filename: 'og-cost-of-living.png',
-    title: 'Cost of Living Calculator',
-    tagline: 'How CPI inflation has changed what your money buys — by expense category',
-    accentFrom: '#4AEADC',
-    accentTo: '#FFC857',
-    cornerTL: 'rgba(74,234,220,0.25)',
-    cornerBR: 'rgba(255,200,87,0.2)',
-    glowColor: 'rgba(74,234,220,0.08)',
-  },
-  {
-    filename: 'og-topics.png',
-    title: 'Cross-Domain Insights',
-    tagline: '11 topics weaving data across domains — from women in India to the water crisis',
-    accentFrom: '#A78BFA',
-    accentTo: '#818CF8',
-    cornerTL: 'rgba(167,139,250,0.25)',
-    cornerBR: 'rgba(129,140,248,0.2)',
-    glowColor: 'rgba(167,139,250,0.08)',
-  },
-  {
-    filename: 'og-state-report-card.png',
-    title: 'State Report Card',
-    tagline: 'How does your state rank across economy, education, health, and more?',
-    accentFrom: '#4ADE80',
-    accentTo: '#86EFAC',
-    cornerTL: 'rgba(74,222,128,0.25)',
-    cornerBR: 'rgba(134,239,172,0.2)',
-    glowColor: 'rgba(74,222,128,0.08)',
-  },
+  { filename: 'og-logo.png', story: '', title: 'Indian Data Project', tagline: 'Open government data, made accessible and visual' },
+  { filename: 'og-open-data.png', story: '', title: 'Open Data', tagline: '80 JSON endpoints, no API key' },
+  { filename: 'og-journalists.png', story: '', title: 'For Journalists', tagline: 'Chart gallery, story kits, embeds' },
+  { filename: 'og-teachers.png', story: '', title: 'For Teachers', tagline: 'NCERT-mapped lesson plans' },
+  { filename: 'og-budget.png', story: 'budget', title: 'Union Budget 2026-27', tagline: 'Where your tax money goes' },
+  { filename: 'og-economy.png', story: 'economy', title: 'Economic Survey 2025-26', tagline: "India's economic report card — GDP, inflation, trade, and more" },
+  { filename: 'og-rbi.png', story: 'rbi', title: 'RBI Data', tagline: 'Monetary policy, repo rate decisions, forex reserves — from primary sources' },
+  { filename: 'og-states.png', story: 'states', title: 'State Finances', tagline: 'Output, revenue and debt across 28 states and 3 union territories' },
+  { filename: 'og-census.png', story: 'census', title: 'Census & Demographics', tagline: '1.46 billion people — population, literacy, health, and urbanization' },
+  { filename: 'og-education.png', story: 'education', title: 'Education', tagline: '247 million students — enrollment, quality, spending, and the learning gap' },
+  { filename: 'og-employment.png', story: 'employment', title: 'Employment', tagline: 'Labour force participation, unemployment, sectoral shifts, and informality' },
+  { filename: 'og-healthcare.png', story: 'healthcare', title: 'Healthcare', tagline: 'Infrastructure, spending, immunization, and the doctor gap across India' },
+  { filename: 'og-environment.png', story: 'environment', title: 'Environment', tagline: 'Air quality, forest cover, energy transition, and the water crisis across India' },
+  { filename: 'og-elections.png', story: 'elections', title: 'Elections', tagline: "World's largest democracy — turnout, parties, candidates, and representation" },
+  { filename: 'og-crime.png', story: 'crime', title: 'Crime & Safety', tagline: '484 road deaths a day. 58.9 lakh crimes in 2024.' },
+  { filename: 'og-emi-calculator.png', story: 'rbi', title: 'EMI Impact Calculator', tagline: 'How RBI repo rate changes affect your home, car, or personal loan EMI' },
+  { filename: 'og-cost-of-living.png', story: 'economy', title: 'Cost of Living Calculator', tagline: 'How CPI inflation has changed what your money buys — by expense category' },
+  { filename: 'og-topics.png', story: '', title: 'Cross-Domain Topics', tagline: '11 topics weaving data across domains — from women in India to the water crisis' },
+  { filename: 'og-state-report-card.png', story: 'states', title: 'State Report Card', tagline: 'How does your state rank across economy, education, health, and more?' },
 ];
 
-function buildHTML(variant) {
-  return `<!DOCTYPE html>
-<html>
+// Site pages keep the logo's own colours; a story draws it in the story's mark colour
+const LOGO_COLOURS = ['#FF6B35', '#FFC857', '#4AEADC'];
+const logo = (story) => `<svg width="60" height="60" viewBox="0 0 100 100">${[0, 1, 2].flatMap((row) => [0, 1, 2].map((col) =>
+  `<rect x="${5 + col * 32}" y="${5 + row * 32}" width="26" height="26" rx="3" fill="${story ? 'var(--mark)' : LOGO_COLOURS[row]}"/>`)).join('')}</svg>`;
+
+const buildHTML = ({ story, title, tagline }) => `<!DOCTYPE html>
+<html${story ? ` data-story="${story}"` : ''}>
 <head>
 <meta charset="UTF-8">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  ${palette}
+  @font-face { font-family: 'Anek Story'; src: url('${ANEK}') format('woff2'); font-weight: 100 800; }
+  @font-face { font-family: 'Source Sans'; src: url('${SOURCE_SANS}') format('woff2'); font-weight: 200 900; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    width: 1200px; height: 630px; background: #06080f;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; position: relative;
+    width: 1200px; height: 630px; padding: 76px 80px 68px; background: var(--ground); color: var(--ink);
+    display: flex; flex-direction: column; font-family: 'Source Sans', sans-serif;
   }
-  .glow {
-    position: absolute; width: 500px; height: 500px;
-    left: 50%; top: 45%; transform: translate(-50%, -50%);
-    background: radial-gradient(circle, ${variant.glowColor} 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  .card {
-    position: relative; display: flex; flex-direction: column;
-    align-items: center; gap: 32px;
-  }
-  .logo-row { display: flex; align-items: center; gap: 28px; }
-  .title {
-    font-family: 'Inter', system-ui, sans-serif; font-weight: 800;
-    font-size: 52px; letter-spacing: -0.03em;
-    background: linear-gradient(135deg, ${variant.accentFrom}${variant.accentMid ? `, ${variant.accentMid}` : ''}, ${variant.accentTo});
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .tagline {
-    font-family: 'Inter', system-ui, sans-serif; font-weight: 400;
-    font-size: 22px; color: #b0b8c4; letter-spacing: -0.01em;
-    max-width: 800px; text-align: center;
-  }
-  .url {
-    font-family: 'JetBrains Mono', monospace; font-weight: 500;
-    font-size: 14px; color: #5c6a7e; letter-spacing: 0.02em;
-  }
-  .corner { position: absolute; width: 48px; height: 48px; }
-  .corner-tl { top: 48px; left: 48px; border-top: 1px solid ${variant.cornerTL}; border-left: 1px solid ${variant.cornerTL}; }
-  .corner-br { bottom: 48px; right: 48px; border-bottom: 1px solid ${variant.cornerBR}; border-right: 1px solid ${variant.cornerBR}; }
+  h1 { font: 800 122px/0.98 'Anek Story'; letter-spacing: -0.03em; color: var(--mark); text-wrap: balance; }
+  p { margin-top: 28px; max-width: 960px; font-size: 44px; line-height: 1.25; text-wrap: pretty; }
+  footer { margin-top: auto; display: flex; align-items: center; gap: 20px; font: 700 34px/1 'Anek Story'; }
+  footer span:last-child { margin-left: auto; font: 400 30px/1 'Source Sans'; }
 </style>
 </head>
 <body>
-  <div class="glow"></div>
-  <div class="corner corner-tl"></div>
-  <div class="corner corner-br"></div>
-  <div class="card">
-    <div class="logo-row">
-      <svg width="72" height="72" viewBox="0 0 100 100">
-        <rect x="5" y="5" width="26" height="26" rx="3" fill="#FF6B35"/>
-        <rect x="37" y="5" width="26" height="26" rx="3" fill="#FF6B35"/>
-        <rect x="69" y="5" width="26" height="26" rx="3" fill="#FF6B35"/>
-        <rect x="5" y="37" width="26" height="26" rx="3" fill="#FFC857"/>
-        <rect x="37" y="37" width="26" height="26" rx="3" fill="#FFC857"/>
-        <rect x="69" y="37" width="26" height="26" rx="3" fill="#FFC857"/>
-        <rect x="5" y="69" width="26" height="26" rx="3" fill="#4AEADC"/>
-        <rect x="37" y="69" width="26" height="26" rx="3" fill="#4AEADC"/>
-        <rect x="69" y="69" width="26" height="26" rx="3" fill="#4AEADC"/>
-      </svg>
-      <span class="title">${variant.title}</span>
-    </div>
-    <p class="tagline">${variant.tagline}</p>
-    <p class="url">indiandataproject.org</p>
-  </div>
+  <h1>${title}</h1>
+  <p>${tagline}</p>
+  <footer>${logo(story)}<span>Indian Data Project</span><span>indiandataproject.org</span></footer>
 </body>
 </html>`;
+
+const browser = await puppeteer.launch({ headless: true });
+const page = await browser.newPage();
+await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
+for (const variant of VARIANTS.filter((v) => !process.argv[2] || v.filename === process.argv[2])) {
+  await page.setContent(buildHTML(variant), { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const fits = await page.evaluate(() => document.body.scrollHeight <= 630 && document.body.scrollWidth <= 1200);
+  if (!fits) throw new Error(`${variant.filename}: text does not fit the card`);
+  await page.screenshot({ path: path.join(ROOT, 'public', variant.filename), type: 'png' });
+  console.log(`Drew ${variant.filename}`);
 }
-
-async function generateOGCards() {
-  const browser = await puppeteer.launch({ headless: true });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
-
-  // Pass a filename to redraw one card: node scripts/generate-og.mjs og-census.png
-  for (const variant of VARIANTS.filter((v) => !process.argv[2] || v.filename === process.argv[2])) {
-    await page.setContent(buildHTML(variant), { waitUntil: 'load', timeout: 60000 });
-    await page.evaluate(() => document.fonts.ready).catch(() => {});
-    await new Promise(r => setTimeout(r, 1000));
-
-    const outputPath = path.join(__dirname, '..', 'public', variant.filename);
-    await page.screenshot({
-      path: outputPath,
-      type: 'png',
-      clip: { x: 0, y: 0, width: 1200, height: 630 },
-    });
-    console.log(`Generated: ${outputPath}`);
-  }
-
-  await browser.close();
-  console.log(`\nDone.`);
-}
-
-generateOGCards().catch(console.error);
+await browser.close();

@@ -97,7 +97,7 @@ How it looks: [DESIGN.md](./DESIGN.md). How it writes: [BRAND.md](./BRAND.md).
 6. **Sub-pages**: Explorer (category filters), Methodology, Glossary (`glossary.json` + wrapper page)
 7. **Chart sharing**: Registry entries, `ChartActionsWrapper` on every chart, embed routes
 8. **Cross-domain**: `CrossDomainLink` config entries, `RelatedTopics` pills, topic integration
-9. **SEO**: `prerender.mjs` routes, `sitemap.xml`, `llms.txt`, noscript fallback, OG image, JSON-LD
+9. **SEO**: `prerender.mjs` and `inject-og.mjs` routes (the build writes `sitemap.xml`, breadcrumbs and data dates from them), `llms.txt`, noscript fallback, OG image, JSON-LD
 10. **Browser QA**: Hub card, all story sections, explorer, methodology, glossary, mobile, search
 
 ## QA
