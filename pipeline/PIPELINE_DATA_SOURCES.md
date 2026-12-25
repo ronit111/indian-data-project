@@ -31,7 +31,7 @@ These are hardcoded data constants in Python files, sourced from government PDFs
 **Changing the budget year.** `BUDGET_YEARS` and `src/lib/budgetYear.ts` move the data paths and most labels. These still need a hand edit each year:
 
 - `public/data/budget/<year>/glossary.json` (hand-written; the glossary page and search fail without it)
-- `public/data/questions.json`, `public/llms.txt`, `public/sitemap.xml`, `public/locales/`, `index.html`
+- `public/data/questions.json`, `public/llms.txt`, `public/locales/`, `index.html`
 - `src/lib/storyKitConfigs/budget-breakdown.ts`, `src/lib/lessonPlanConfigs/`, `src/lib/topicConfigs/`, and the budget text in `HubPage.tsx`, `JournalistsPage.tsx` and `MethodologyPage.tsx`
 - `scripts/inject-og.mjs`, and `scripts/generate-og.mjs` for the share image
 - the budget path in `.github/workflows/data-freshness-monitor.yml`

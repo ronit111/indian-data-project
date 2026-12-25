@@ -75,7 +75,7 @@ const ROUTES = [
   {
     path: '/economy/explore',
     title: 'Explore Economic Indicators — Indian Data Project',
-    description: "Browse and compare India's key economic indicators. GDP, inflation, trade, fiscal data from the Economic Survey 2025-26.",
+    description: "Browse and compare India's key economic indicators. GDP, inflation, trade and government finances, from MoSPI, the RBI, the Union Budget and the World Bank.",
     image: '/og-economy.png',
   },
   {
@@ -547,6 +547,66 @@ function injectFontPreloads(html, preloadTags) {
   return html.replace('</head>', `    ${preloadTags}\n  </head>`);
 }
 
+// ─── Structured data and sitemap ───────────────────────────────────
+// Dates come from the data files, so search engines see a new date only when the data changed.
+
+const DATA = join(DIST, 'data');
+/** domain -> date its data last changed, e.g. { rbi: '2026-12-25' } */
+const DATA_DATES = Object.fromEntries(
+  readdirSync(DATA, { withFileTypes: true }).filter((entry) => entry.isDirectory()).flatMap(({ name: domain }) => {
+    const dates = readdirSync(join(DATA, domain), { withFileTypes: true })
+      .filter((year) => year.isDirectory() && existsSync(join(DATA, domain, year.name, 'summary.json')))
+      .map((year) => JSON.parse(readFileSync(join(DATA, domain, year.name, 'summary.json'), 'utf-8')).lastUpdated)
+      .filter(Boolean);
+    return dates.length ? [[domain, dates.sort().at(-1)]] : [];
+  })
+);
+const LATEST = Object.values(DATA_DATES).sort().at(-1);
+
+const domainOf = (path) => path.split('/')[1];
+/** "Glossary — RBI Data — Indian Data Project" -> "Glossary" */
+const shortTitle = (route) => route.title.split(/ [—|] /)[0];
+
+function breadcrumb(route) {
+  const parts = route.path.split('/').filter(Boolean);
+  const trail = parts
+    .map((_, i) => ROUTES.find((r) => r.path === `/${parts.slice(0, i + 1).join('/')}`))
+    .filter(Boolean);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ path: '/', title: 'Home' }, ...trail].map((r, i) => ({
+      '@type': 'ListItem', position: i + 1, name: shortTitle(r), item: `${BASE_URL}${r.path}`,
+    })),
+  };
+}
+
+/** Dates each block, keeps only the datasets this page is about, and adds the page's own breadcrumb. */
+function injectStructuredData(html, route) {
+  const script = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  const domain = domainOf(route.path);
+  const allDatasets = route.path === '/' || route.path === '/open-data';
+  const result = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, json) => {
+    const data = JSON.parse(json);
+    if (data['@type'] !== 'Dataset') return script({ ...data, dateModified: LATEST });
+    const about = domainOf(new URL(data.url).pathname);
+    if (!DATA_DATES[about]) throw new Error(`[inject-og] No data date for dataset "${data.name}"`);
+    return allDatasets || about === domain ? script({ ...data, dateModified: DATA_DATES[about] }) : '';
+  });
+  return route.path === '/' ? result : result.replace('</head>', () => `  ${script(breadcrumb(route))}\n  </head>`);
+}
+
+/** Pages with no data of their own carry no date. */
+function writeSitemap() {
+  const urls = ROUTES.map(({ path }) => {
+    const date = DATA_DATES[domainOf(path)] ?? (/^\/($|topics|open-data)/.test(path) ? LATEST : null);
+    return `  <url><loc>${BASE_URL}${path}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+  });
+  writeFileSync(join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`, 'utf-8');
+  console.log(`[inject-og] Wrote sitemap.xml with ${urls.length} pages.`);
+}
+
 // ─── Main ──────────────────────────────────────────────────────────
 
 function main() {
@@ -592,10 +652,11 @@ function main() {
       mkdirSync(outDir, { recursive: true });
     }
 
-    writeFileSync(join(outDir, 'index.html'), html, 'utf-8');
+    writeFileSync(join(outDir, 'index.html'), injectStructuredData(html, route), 'utf-8');
     injected++;
   }
 
+  writeSitemap();
   console.log(`[inject-og] Injected OG tags for ${injected} routes.`);
 
   if (errors > 0) {
