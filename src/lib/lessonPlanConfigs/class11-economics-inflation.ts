@@ -6,8 +6,8 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
   subtitle: 'Understanding how prices rise, how the RBI responds, and what it means for households.',
   accent: 'var(--gold)',
   subject: 'economics',
-  class: 11,
-  chapter: 'Chapter: Money and Banking / Inflation (NCERT Economics)',
+  class: 12,
+  chapter: 'Chapter 3: Money and Banking (NCERT Economics, Introductory Macroeconomics)',
   learningObjectives: [
     'Define inflation, CPI, and the inflation targeting framework',
     'Understand how the RBI uses the repo rate to control inflation',
@@ -17,7 +17,7 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
   charts: [
     {
       registryKey: 'economy/inflation',
-      teachingNote: 'Show the CPI inflation trend. The green band shows the RBI\'s 2-6% target. When inflation breaches the band, the RBI must explain to the government why. Ask students to find the months where this happened.',
+      teachingNote: 'Show the CPI inflation trend. The green band shows the RBI\'s 2-6% target. If inflation stays outside the band for three quarters in a row, the RBI must explain why to the government. Ask students to find the years when the average was outside it.',
       discussionQuestions: [
         'Why does the RBI target 4% inflation rather than 0%?',
         'What happens to a family earning ₹30,000/month when inflation is 7%?',
@@ -25,7 +25,7 @@ export const CLASS11_ECONOMICS_INFLATION: LessonPlanDef = {
     },
     {
       registryKey: 'rbi/monetary-policy',
-      teachingNote: 'Show the repo rate decisions timeline. Explain: when the RBI raises the repo rate, borrowing becomes expensive, people spend less, and prices cool down. Connect each rate change to the inflation chart — they should move inversely.',
+      teachingNote: 'Show the repo rate decisions timeline. Explain: when the RBI raises the repo rate, borrowing becomes expensive, people spend less, and prices cool down. Connect each rate change to the inflation chart — rates usually rise after inflation rises, and inflation eases later.',
       discussionQuestions: [
         'If you were the RBI Governor, would you raise or lower rates right now? Why?',
         'How does a repo rate hike affect someone with a home loan?',

@@ -4,11 +4,13 @@
   "topGsdpValue": 36.42,
   "nationalGsdpTotal": 272.2,
   "growthRange": "2.8% – 18.1%",
-  "averagePerCapita": 174343,
+  "averagePerCapita": 194868,
+  "gsdpYear": "2022-23",
+  "perCapitaYear": "2023-24",
   "totalStatesAndUTs": 36,
   "statesWithData": 31,
   "stateCount": 31,
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "source": "RBI Handbook of Statistics on Indian States",
-  "note": "India has 28 states and 8 union territories (36 total). Data covers 31; remaining UTs have incomplete state accounts in the RBI Handbook."
+  "note": "India has 28 states and 8 union territories (36 total). Data covers 31: all states and the 3 UTs with their own legislatures."
 }

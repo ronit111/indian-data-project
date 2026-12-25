@@ -23,8 +23,8 @@ const SECTIONS = [
               >
                 RBI DBIE (Database on Indian Economy)
               </a>{' '}
-              — The RBI's official statistical portal. Planned for future integration for the most current
-              monthly/weekly data.
+              — The RBI's official statistical portal, for anyone who wants the monthly and weekly series.
+              This site does not read from it.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -39,8 +39,8 @@ const SECTIONS = [
               >
                 World Bank Open Data API
               </a>{' '}
-              — Historical time series for money supply, credit, forex reserves and
-              interest rates, and inflation up to 2011-12 (no authentication required, JSON format)
+              — Historical time series for money supply, credit and
+              interest rates (no authentication required, JSON format)
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -55,8 +55,8 @@ const SECTIONS = [
               >
                 RBI Monetary Policy Statements
               </a>{' '}
-              — Repo rate decisions, CRR/SLR changes, and stance announcements from MPC press releases.
-              Hand-verified against published statements.
+              — Each repo rate decision and stance is read from the Governor's Statement, and the final rate
+              must match the RBI homepage or the update stops.
             </span>
           </li>
         </ul>
@@ -126,7 +126,7 @@ const SECTIONS = [
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Private Credit (% GDP)</td><td className="py-2 pr-4 font-mono text-xs">FD.AST.PRVT.GD.ZS</td><td className="py-2">% of GDP</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Forex Reserves</td><td className="py-2 pr-4 text-xs">RBI, not World Bank</td><td className="py-2">US$ billion</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Exchange Rate</td><td className="py-2 pr-4 text-xs">RBI Handbook, Table 133, average for the financial year</td><td className="py-2">INR per USD</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 text-xs">RBI Handbook, Table 236, from 2012-13; World Bank FP.CPI.TOTL.ZG before that; latest month from MoSPI</td><td className="py-2">%</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">CPI Inflation</td><td className="py-2 pr-4 text-xs">RBI Handbook, Table 236: all-India CPI from 2012-13, CPI for Industrial Workers before that; latest month from MoSPI</td><td className="py-2">%</td></tr>
               <tr><td className="py-2 pr-4">Lending Interest Rate</td><td className="py-2 pr-4 font-mono text-xs">FR.INR.LEND</td><td className="py-2">%</td></tr>
             </tbody>
           </table>
@@ -156,8 +156,8 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Repo rate decisions</strong> — Updated manually after each MPC meeting (~6 per
-              year). Every value cross-referenced against the published MPC statement PDF.
+              <strong>Repo rate decisions</strong> — Checked every Monday, so a new decision appears
+              within a week of the MPC meeting.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -170,7 +170,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 62) is automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
+              <strong>RBI Handbook Tables</strong> — Interest rate structure (Table 59) is automatically extracted from the Handbook XLSX files. The pipeline scrapes the RBI publications page for current download URLs and parses the Excel data.
             </span>
           </li>
         </ul>

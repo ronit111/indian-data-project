@@ -194,13 +194,12 @@ const SECTIONS = [
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">World Bank API</td><td className="py-2 pr-4 text-xs">2000-2025</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Time series trends</td></tr>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">PLFS Quarterly</td><td className="py-2 pr-4 text-xs">Oct-Dec 2025</td><td className="py-2 pr-4 text-xs">National</td><td className="py-2">Latest quarterly UR, LFPR</td></tr>
-              <tr><td className="py-2 pr-4">PLFS Annual</td><td className="py-2 pr-4 text-xs">2025</td><td className="py-2 pr-4 text-xs">State</td><td className="py-2">State-level indicators</td></tr>
+              <tr><td className="py-2 pr-4">PLFS Annual</td><td className="py-2 pr-4 text-xs">2025</td><td className="py-2 pr-4 text-xs">National and state</td><td className="py-2">Headline figures and state-level indicators</td></tr>
             </tbody>
           </table>
         </div>
         <p className="mt-4 text-sm" style={{ color: 'var(--text-muted)' }}>
-          World Bank data has approximately a 1-year lag. PLFS quarterly bulletins are the most current source for national unemployment and participation rates. State-level data requires the annual PLFS report, which publishes with a longer lag.
+          World Bank data has approximately a 1-year lag. National and state figures come from the annual PLFS for January to December 2025. MoSPI also publishes monthly and quarterly bulletins on a weekly-status basis; those are not comparable with the annual figures and are not used here.
         </p>
       </>
     ),

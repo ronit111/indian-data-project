@@ -47,7 +47,7 @@ export function MoneyMuscleSection({ data }: MoneyMuscleSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          These numbers come from the candidates themselves. Not allegations. Not media reports. Sworn affidavits filed under oath with the Election Commission of India. {criminal.pctAny}% of elected MPs declared criminal cases. {criminal.pctSerious}% face serious charges — murder, attempt to murder, kidnapping, rape. The average MP declared assets of ₹{assets.avgCrore.toFixed(0)} crore. The 64 crore people who showed up chose this Parliament.
+          These numbers come from the candidates themselves. Not allegations. Not media reports. Sworn affidavits filed under oath with the Election Commission of India. {criminal.pctAny}% of elected MPs declared criminal cases. {criminal.pctSerious}% face serious charges — murder, attempt to murder, kidnapping, rape. The average MP declared assets of ₹{assets.avgCrore.toFixed(0)} crore. The 64.6 crore people who showed up chose this Parliament.
         </p>
         </div>
         <div className="story-body">

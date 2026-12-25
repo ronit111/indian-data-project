@@ -1,5 +1,7 @@
 # Environment -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 India breathes the world's dirtiest air, drinks from a water table that is falling every year, and yet is building solar capacity faster than any nation its size -- the question is whether the invisible crisis underground will overtake the visible progress above ground.
 

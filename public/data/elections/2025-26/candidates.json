@@ -11,9 +11,9 @@
     "avgCrore": 46.34
   },
   "education": {
-    "postGradAndAbove": 37,
-    "graduate": 39,
-    "belowGraduate": 24
+    "postGradAndAbove": 32,
+    "graduate": 45,
+    "belowGraduate": 23
   },
   "topWealthiest": [
     {
@@ -146,17 +146,17 @@
     },
     {
       "rank": 9,
+      "name": "Babu Singh Kushwaha",
+      "constituency": "Jaunpur (UP)",
+      "party": "SP",
+      "cases": 25
+    },
+    {
+      "rank": 10,
       "name": "Shantanu Thakur",
       "constituency": "Bangaon (WB)",
       "party": "BJP",
       "cases": 23
-    },
-    {
-      "rank": 10,
-      "name": "Dulu Mahato",
-      "constituency": "Dhanbad (JH)",
-      "party": "BJP",
-      "cases": 22
     }
   ],
   "source": "ADR / MyNeta.info — Analysis of self-sworn affidavits, 18th Lok Sabha"

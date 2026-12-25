@@ -15,7 +15,7 @@
     },
     {
       "year": "1967",
-      "turnout": 61.3,
+      "turnout": 61.0,
       "electors": 25.0,
       "lsNumber": 4
     },
@@ -40,7 +40,7 @@
     {
       "year": "1984",
       "turnout": 64.0,
-      "electors": 37.9,
+      "electors": 40.0,
       "lsNumber": 8
     },
     {
@@ -51,8 +51,8 @@
     },
     {
       "year": "1991",
-      "turnout": 56.7,
-      "electors": 49.8,
+      "turnout": 55.9,
+      "electors": 51.2,
       "lsNumber": 10
     },
     {
@@ -64,7 +64,7 @@
     {
       "year": "1998",
       "turnout": 62.0,
-      "electors": 60.5,
+      "electors": 60.6,
       "lsNumber": 12
     },
     {
@@ -88,7 +88,7 @@
     {
       "year": "2014",
       "turnout": 66.4,
-      "electors": 81.5,
+      "electors": 83.4,
       "lsNumber": 16
     },
     {
@@ -99,8 +99,8 @@
     },
     {
       "year": "2024",
-      "turnout": 65.8,
-      "electors": 96.9,
+      "turnout": 66.1,
+      "electors": 98.0,
       "lsNumber": 18
     }
   ],
@@ -138,11 +138,16 @@
     {
       "id": "LD",
       "name": "Lakshadweep",
-      "turnout": 84.1
+      "turnout": 85.0
     },
     {
-      "id": "AP",
-      "name": "Andhra Pradesh",
+      "id": "SK",
+      "name": "Sikkim",
+      "turnout": 83.3
+    },
+    {
+      "id": "AS",
+      "name": "Assam",
       "turnout": 81.9
     },
     {
@@ -151,44 +156,54 @@
       "turnout": 81.8
     },
     {
-      "id": "AS",
-      "name": "Assam",
-      "turnout": 80.2
+      "id": "AP",
+      "name": "Andhra Pradesh",
+      "turnout": 81.8
+    },
+    {
+      "id": "AR",
+      "name": "Arunachal Pradesh",
+      "turnout": 81.1
     },
     {
       "id": "WB",
       "name": "West Bengal",
-      "turnout": 73.5
-    },
-    {
-      "id": "OD",
-      "name": "Odisha",
-      "turnout": 73.4
+      "turnout": 79.6
     },
     {
       "id": "PY",
       "name": "Puducherry",
-      "turnout": 73.2
-    },
-    {
-      "id": "SK",
-      "name": "Sikkim",
-      "turnout": 73.0
+      "turnout": 79.2
     },
     {
       "id": "MN",
       "name": "Manipur",
-      "turnout": 72.8
-    },
-    {
-      "id": "AN",
-      "name": "Andaman & Nicobar",
-      "turnout": 72.4
+      "turnout": 78.3
     },
     {
       "id": "GA",
       "name": "Goa",
-      "turnout": 72.1
+      "turnout": 77.0
+    },
+    {
+      "id": "ML",
+      "name": "Meghalaya",
+      "turnout": 76.9
+    },
+    {
+      "id": "OD",
+      "name": "Odisha",
+      "turnout": 74.8
+    },
+    {
+      "id": "CG",
+      "name": "Chhattisgarh",
+      "turnout": 72.9
+    },
+    {
+      "id": "KL",
+      "name": "Kerala",
+      "turnout": 72.0
     },
     {
       "id": "HP",
@@ -196,119 +211,109 @@
       "turnout": 71.5
     },
     {
-      "id": "KL",
-      "name": "Kerala",
-      "turnout": 71.3
+      "id": "DN",
+      "name": "Dadra & Nagar Haveli and Daman & Diu",
+      "turnout": 71.4
     },
     {
-      "id": "NL",
-      "name": "Nagaland",
-      "turnout": 70.2
-    },
-    {
-      "id": "TN",
-      "name": "Tamil Nadu",
-      "turnout": 69.7
-    },
-    {
-      "id": "MZ",
-      "name": "Mizoram",
-      "turnout": 69.5
+      "id": "LA",
+      "name": "Ladakh",
+      "turnout": 71.2
     },
     {
       "id": "KA",
       "name": "Karnataka",
-      "turnout": 69.2
+      "turnout": 70.9
     },
     {
-      "id": "AR",
-      "name": "Arunachal Pradesh",
-      "turnout": 68.3
+      "id": "TN",
+      "name": "Tamil Nadu",
+      "turnout": 70.1
     },
     {
       "id": "CH",
       "name": "Chandigarh",
-      "turnout": 68.2
-    },
-    {
-      "id": "DD",
-      "name": "Dadra & Nagar Haveli and Daman & Diu",
-      "turnout": 67.8
-    },
-    {
-      "id": "JH",
-      "name": "Jharkhand",
-      "turnout": 67.5
-    },
-    {
-      "id": "ML",
-      "name": "Meghalaya",
-      "turnout": 67.4
-    },
-    {
-      "id": "CG",
-      "name": "Chhattisgarh",
-      "turnout": 67.1
-    },
-    {
-      "id": "TS",
-      "name": "Telangana",
-      "turnout": 65.7
-    },
-    {
-      "id": "PB",
-      "name": "Punjab",
-      "turnout": 65.4
+      "turnout": 68.0
     },
     {
       "id": "MP",
       "name": "Madhya Pradesh",
-      "turnout": 64.8
+      "turnout": 67.0
+    },
+    {
+      "id": "JH",
+      "name": "Jharkhand",
+      "turnout": 66.8
+    },
+    {
+      "id": "TS",
+      "name": "Telangana",
+      "turnout": 66.3
     },
     {
       "id": "HR",
       "name": "Haryana",
-      "turnout": 64.0
+      "turnout": 64.8
     },
     {
-      "id": "MH",
-      "name": "Maharashtra",
-      "turnout": 61.3
+      "id": "AN",
+      "name": "Andaman & Nicobar",
+      "turnout": 64.2
     },
     {
-      "id": "GJ",
-      "name": "Gujarat",
-      "turnout": 59.5
+      "id": "PB",
+      "name": "Punjab",
+      "turnout": 62.8
     },
     {
       "id": "RJ",
       "name": "Rajasthan",
-      "turnout": 59.2
+      "turnout": 62.1
+    },
+    {
+      "id": "MH",
+      "name": "Maharashtra",
+      "turnout": 61.5
+    },
+    {
+      "id": "GJ",
+      "name": "Gujarat",
+      "turnout": 60.7
     },
     {
       "id": "DL",
       "name": "Delhi",
-      "turnout": 58.7
+      "turnout": 58.8
     },
     {
       "id": "JK",
       "name": "Jammu & Kashmir",
-      "turnout": 58.5
+      "turnout": 58.7
+    },
+    {
+      "id": "NL",
+      "name": "Nagaland",
+      "turnout": 57.8
     },
     {
       "id": "UK",
       "name": "Uttarakhand",
-      "turnout": 57.8
+      "turnout": 57.7
     },
     {
-      "id": "BR",
-      "name": "Bihar",
-      "turnout": 57.3
+      "id": "MZ",
+      "name": "Mizoram",
+      "turnout": 57.1
     },
     {
       "id": "UP",
       "name": "Uttar Pradesh",
-      "turnout": 56.0
+      "turnout": 57.0
+    },
+    {
+      "id": "BR",
+      "name": "Bihar",
+      "turnout": 56.3
     }
   ],
   "source": "Election Commission of India — Statistical Reports on General Elections"

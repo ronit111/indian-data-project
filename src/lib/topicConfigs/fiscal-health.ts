@@ -109,7 +109,7 @@ export const fiscalHealth: TopicDef = {
       sectionNumber: 1,
       title: 'The Growth Engine',
       annotation:
-        'India\'s GDP growth has averaged 6-7% over the past decade, making it the fastest-growing major economy. But growth is volatile — pandemic, recovery, normalization — and the fiscal math depends on this engine keeping pace.',
+        'India\'s GDP growth has averaged about 6% over the past decade, making it the fastest-growing major economy. But growth is volatile — pandemic, recovery, normalization — and the fiscal math depends on this engine keeping pace.',
       domains: ['economy'],
       sources: ['MoSPI'],
       charts: [

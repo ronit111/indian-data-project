@@ -23,7 +23,7 @@ export function LiquiditySection({ data }: LiquiditySectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          M3 — broad money — is the total money in the economy: cash in wallets, savings accounts, fixed deposits, everything. RBI controls the tap through OMOs (Open Market Operations — buying bonds to pump money in, selling to pull it out), CRR (locking a fraction of every deposit with RBI), and SLR (forcing banks to park a fraction in government bonds). When M3 grows faster than GDP, there's too much money chasing too few goods — inflation. When it grows slower, the economy starves for credit.
+          M3 — broad money — is the total money in the economy: cash in wallets, savings accounts, fixed deposits, everything. RBI controls the tap through OMOs (Open Market Operations — buying bonds to pump money in, selling to pull it out), CRR (locking a fraction of every deposit with RBI), and SLR (forcing banks to park a fraction in government bonds). When M3 grows faster than GDP, it can add to inflation. When it grows slower, it can mean credit is tight.
         </p>
         </div>
         <div className="story-body">

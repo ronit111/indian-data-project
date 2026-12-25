@@ -2,7 +2,7 @@
 Curated state-level data extracted from authoritative Indian government sources.
 
 Sources:
-  - RBI Handbook of Statistics on Indian States (2023-24 edition)
+  - RBI Handbook of Statistics on Indian States (December 2025 edition)
     https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+States
   - MoSPI: National Statistical Office — State GDP estimates
     https://mospi.gov.in/
@@ -26,45 +26,45 @@ BASE_YEAR = "2011-12"
 # Source: RBI Handbook of Statistics on Indian States, FY 2022-23, 2011-12 base
 #   gsdp: Table 21 (current prices, Rs crore); gsdpConstant: Table 22
 #   perCapitaNsdp: Table 19 (Rs); growthRate: change in gsdp over 2021-22 (%)
-#   population: lakh, implied from GSDP / perCapitaNsdp, so approximate only
+#   Population comes from sources/population.py, added in transform/gsdp.py
 # Zeros mark union territories with no figures in the Handbook.
 STATE_GSDP_DATA: list[dict] = [
-    {"id": "MH", "name": "Maharashtra", "gsdp": 3641542.9, "gsdpConstant": 2255707.88, "growthRate": 15.83, "perCapitaNsdp": 252289, "population": 1443.4},
-    {"id": "TN", "name": "Tamil Nadu", "gsdp": 2372469.27, "gsdpConstant": 1425735.53, "growthRate": 14.47, "perCapitaNsdp": 275272, "population": 861.86},
-    {"id": "KA", "name": "Karnataka", "gsdp": 2319696.23, "gsdpConstant": 1380065.42, "growthRate": 16.45, "perCapitaNsdp": 310325, "population": 747.51},
-    {"id": "UP", "name": "Uttar Pradesh", "gsdp": 2295763.18, "gsdpConstant": 1333063.65, "growthRate": 13.2, "perCapitaNsdp": 84640, "population": 2712.39},
-    {"id": "GJ", "name": "Gujarat", "gsdp": 2203418.97, "gsdpConstant": 1465997.53, "growthRate": 14.71, "perCapitaNsdp": 272451, "population": 808.74},
-    {"id": "WB", "name": "West Bengal", "gsdp": 1515564.5, "gsdpConstant": 831251.09, "growthRate": 13.1, "perCapitaNsdp": 137909, "population": 1098.96},
-    {"id": "RJ", "name": "Rajasthan", "gsdp": 1356479.87, "gsdpConstant": 779196.09, "growthRate": 13.45, "perCapitaNsdp": 150020, "population": 904.2},
-    {"id": "TS", "name": "Telangana", "gsdp": 1310720.67, "gsdpConstant": 718724.86, "growthRate": 16.6, "perCapitaNsdp": 312046, "population": 420.04},
-    {"id": "AP", "name": "Andhra Pradesh", "gsdp": 1309463.97, "gsdpConstant": 752796.53, "growthRate": 15.71, "perCapitaNsdp": 219917, "population": 595.44},
-    {"id": "MP", "name": "Madhya Pradesh", "gsdp": 1221812.5, "gsdpConstant": 628256.2, "growthRate": 10.96, "perCapitaNsdp": 127947, "population": 954.94},
-    {"id": "KL", "name": "Kerala", "gsdp": 1038734.06, "gsdpConstant": 604632.74, "growthRate": 12.36, "perCapitaNsdp": 257307, "population": 403.69},
-    {"id": "DL", "name": "Delhi", "gsdp": 999749.39, "gsdpConstant": 613654.37, "growthRate": 14.83, "perCapitaNsdp": 417217, "population": 239.62},
-    {"id": "HR", "name": "Haryana", "gsdp": 974732.33, "gsdpConstant": 584170.87, "growthRate": 11.11, "perCapitaNsdp": 289213, "population": 337.03},
-    {"id": "BR", "name": "Bihar", "gsdp": 763164.72, "gsdpConstant": 436909.11, "growthRate": 17.88, "perCapitaNsdp": 54637, "population": 1396.79},
-    {"id": "OD", "name": "Odisha", "gsdp": 715262.45, "gsdpConstant": 451785.36, "growthRate": 2.84, "perCapitaNsdp": 134612, "population": 531.35},
-    {"id": "PB", "name": "Punjab", "gsdp": 692519.25, "gsdpConstant": 468395.55, "growthRate": 10.32, "perCapitaNsdp": 185802, "population": 372.72},
-    {"id": "AS", "name": "Assam", "gsdp": 484984.93, "gsdpConstant": 289793.18, "growthRate": 18.08, "perCapitaNsdp": 121573, "population": 398.92},
-    {"id": "CG", "name": "Chhattisgarh", "gsdp": 458891.32, "gsdpConstant": 285816.97, "growthRate": 11.49, "perCapitaNsdp": 134996, "population": 339.93},
-    {"id": "JH", "name": "Jharkhand", "gsdp": 414307.68, "gsdpConstant": 263530.58, "growthRate": 10.15, "perCapitaNsdp": 95839, "population": 432.3},
-    {"id": "UK", "name": "Uttarakhand", "gsdp": 292669.94, "gsdpConstant": 189473.27, "growthRate": 14.79, "perCapitaNsdp": 219850, "population": 133.12},
-    {"id": "JK", "name": "Jammu & Kashmir*", "gsdp": 209815.52, "gsdpConstant": 122639.78, "growthRate": 11.27, "perCapitaNsdp": 123614, "population": 169.73},
-    {"id": "HP", "name": "Himachal Pradesh", "gsdp": 192026.13, "gsdpConstant": 129186.61, "growthRate": 12.71, "perCapitaNsdp": 214952, "population": 89.33},
-    {"id": "GA", "name": "Goa", "gsdp": 93672.38, "gsdpConstant": 59866.75, "growthRate": 15.32, "perCapitaNsdp": 532854, "population": 17.58},
-    {"id": "TR", "name": "Tripura", "gsdp": 70633.44, "gsdpConstant": 42633.03, "growthRate": 13.37, "perCapitaNsdp": 153584, "population": 45.99},
-    {"id": "ML", "name": "Meghalaya", "gsdp": 46833.8, "gsdpConstant": 27255.01, "growthRate": 16.44, "perCapitaNsdp": 124673, "population": 37.57},
-    {"id": "SK", "name": "Sikkim", "gsdp": 42677.45, "gsdpConstant": 22947.96, "growthRate": 13.35, "perCapitaNsdp": 520466, "population": 8.2},
-    {"id": "PY", "name": "Puducherry", "gsdp": 42315.29, "gsdpConstant": 25167.25, "growthRate": 3.45, "perCapitaNsdp": 231231, "population": 18.3},
-    {"id": "MN", "name": "Manipur", "gsdp": 38524.31, "gsdpConstant": 21174.1, "growthRate": 9.98, "perCapitaNsdp": 107133, "population": 35.96},
-    {"id": "AR", "name": "Arunachal Pradesh", "gsdp": 35711.5, "gsdpConstant": 19300.51, "growthRate": 9.19, "perCapitaNsdp": 204469, "population": 17.47},
-    {"id": "NL", "name": "Nagaland", "gsdp": 35628.63, "gsdpConstant": 18700.98, "growthRate": 10.42, "perCapitaNsdp": 138889, "population": 25.65},
-    {"id": "MZ", "name": "Mizoram", "gsdp": 30184.18, "gsdpConstant": 19661.95, "growthRate": 13.07, "perCapitaNsdp": 213665, "population": 14.13},
-    {"id": "AN", "name": "Andaman and Nicobar Islands", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0, "population": 0},
-    {"id": "CH", "name": "Chandigarh", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0, "population": 0},
-    {"id": "DN", "name": "Dadra and Nagar Haveli and Daman and Diu", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0, "population": 0},
-    {"id": "LA", "name": "Ladakh", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0, "population": 0},
-    {"id": "LD", "name": "Lakshadweep", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0, "population": 0},
+    {"id": "MH", "name": "Maharashtra", "gsdp": 3641542.9, "gsdpConstant": 2255707.88, "growthRate": 15.83, "perCapitaNsdp": 252289},
+    {"id": "TN", "name": "Tamil Nadu", "gsdp": 2372469.27, "gsdpConstant": 1425735.53, "growthRate": 14.47, "perCapitaNsdp": 275272},
+    {"id": "KA", "name": "Karnataka", "gsdp": 2319696.23, "gsdpConstant": 1380065.42, "growthRate": 16.45, "perCapitaNsdp": 310325},
+    {"id": "UP", "name": "Uttar Pradesh", "gsdp": 2295763.18, "gsdpConstant": 1333063.65, "growthRate": 13.2, "perCapitaNsdp": 84640},
+    {"id": "GJ", "name": "Gujarat", "gsdp": 2203418.97, "gsdpConstant": 1465997.53, "growthRate": 14.71, "perCapitaNsdp": 272451},
+    {"id": "WB", "name": "West Bengal", "gsdp": 1515564.5, "gsdpConstant": 831251.09, "growthRate": 13.1, "perCapitaNsdp": 137909},
+    {"id": "RJ", "name": "Rajasthan", "gsdp": 1356479.87, "gsdpConstant": 779196.09, "growthRate": 13.45, "perCapitaNsdp": 150020},
+    {"id": "TS", "name": "Telangana", "gsdp": 1310720.67, "gsdpConstant": 718724.86, "growthRate": 16.6, "perCapitaNsdp": 312046},
+    {"id": "AP", "name": "Andhra Pradesh", "gsdp": 1309463.97, "gsdpConstant": 752796.53, "growthRate": 15.71, "perCapitaNsdp": 219917},
+    {"id": "MP", "name": "Madhya Pradesh", "gsdp": 1221812.5, "gsdpConstant": 628256.2, "growthRate": 10.96, "perCapitaNsdp": 127947},
+    {"id": "KL", "name": "Kerala", "gsdp": 1038734.06, "gsdpConstant": 604632.74, "growthRate": 12.36, "perCapitaNsdp": 257307},
+    {"id": "DL", "name": "Delhi", "gsdp": 999749.39, "gsdpConstant": 613654.37, "growthRate": 14.83, "perCapitaNsdp": 417217},
+    {"id": "HR", "name": "Haryana", "gsdp": 974732.33, "gsdpConstant": 584170.87, "growthRate": 11.11, "perCapitaNsdp": 289213},
+    {"id": "BR", "name": "Bihar", "gsdp": 763164.72, "gsdpConstant": 436909.11, "growthRate": 17.88, "perCapitaNsdp": 54637},
+    {"id": "OD", "name": "Odisha", "gsdp": 715262.45, "gsdpConstant": 451785.36, "growthRate": 2.84, "perCapitaNsdp": 134612},
+    {"id": "PB", "name": "Punjab", "gsdp": 692519.25, "gsdpConstant": 468395.55, "growthRate": 10.32, "perCapitaNsdp": 185802},
+    {"id": "AS", "name": "Assam", "gsdp": 484984.93, "gsdpConstant": 289793.18, "growthRate": 18.08, "perCapitaNsdp": 121573},
+    {"id": "CG", "name": "Chhattisgarh", "gsdp": 458891.32, "gsdpConstant": 285816.97, "growthRate": 11.49, "perCapitaNsdp": 134996},
+    {"id": "JH", "name": "Jharkhand", "gsdp": 414307.68, "gsdpConstant": 263530.58, "growthRate": 10.15, "perCapitaNsdp": 95839},
+    {"id": "UK", "name": "Uttarakhand", "gsdp": 292669.94, "gsdpConstant": 189473.27, "growthRate": 14.79, "perCapitaNsdp": 219850},
+    {"id": "JK", "name": "Jammu & Kashmir", "gsdp": 209815.52, "gsdpConstant": 122639.78, "growthRate": 11.27, "perCapitaNsdp": 123614},
+    {"id": "HP", "name": "Himachal Pradesh", "gsdp": 192026.13, "gsdpConstant": 129186.61, "growthRate": 12.71, "perCapitaNsdp": 214952},
+    {"id": "GA", "name": "Goa", "gsdp": 93672.38, "gsdpConstant": 59866.75, "growthRate": 15.32, "perCapitaNsdp": 532854},
+    {"id": "TR", "name": "Tripura", "gsdp": 70633.44, "gsdpConstant": 42633.03, "growthRate": 13.37, "perCapitaNsdp": 153584},
+    {"id": "ML", "name": "Meghalaya", "gsdp": 46833.8, "gsdpConstant": 27255.01, "growthRate": 16.44, "perCapitaNsdp": 124673},
+    {"id": "SK", "name": "Sikkim", "gsdp": 42677.45, "gsdpConstant": 22947.96, "growthRate": 13.35, "perCapitaNsdp": 520466},
+    {"id": "PY", "name": "Puducherry", "gsdp": 42315.29, "gsdpConstant": 25167.25, "growthRate": 3.45, "perCapitaNsdp": 231231},
+    {"id": "MN", "name": "Manipur", "gsdp": 38524.31, "gsdpConstant": 21174.1, "growthRate": 9.98, "perCapitaNsdp": 107133},
+    {"id": "AR", "name": "Arunachal Pradesh", "gsdp": 35711.5, "gsdpConstant": 19300.51, "growthRate": 9.19, "perCapitaNsdp": 204469},
+    {"id": "NL", "name": "Nagaland", "gsdp": 35628.63, "gsdpConstant": 18700.98, "growthRate": 10.42, "perCapitaNsdp": 138889},
+    {"id": "MZ", "name": "Mizoram", "gsdp": 30184.18, "gsdpConstant": 19661.95, "growthRate": 13.07, "perCapitaNsdp": 213665},
+    {"id": "AN", "name": "Andaman and Nicobar Islands", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0},
+    {"id": "CH", "name": "Chandigarh", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0},
+    {"id": "DN", "name": "Dadra and Nagar Haveli and Daman and Diu", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0},
+    {"id": "LA", "name": "Ladakh", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0},
+    {"id": "LD", "name": "Lakshadweep", "gsdp": 0, "gsdpConstant": 0, "growthRate": 0, "perCapitaNsdp": 0},
 ]
 
 
@@ -85,11 +85,10 @@ STATE_GSDP_HISTORY: list[dict] = [
 
 
 # ── STATE REVENUE DATA ──────────────────────────────────────────────────
-# Source: RBI Handbook of Statistics on Indian States, Tables 24-28
+# Source: RBI, State Finances: A Study of Budgets, state-wise revenue receipts,
+# 2022-23 actuals
 # Own tax revenue, central transfers, total revenue (Rs crore)
 # Self-sufficiency ratio = own tax revenue / total revenue × 100
-#
-# PLACEHOLDER — To be populated by Codex from RBI Handbook data
 STATE_REVENUE_DATA: list[dict] = [
     {"id": "AP", "name": "Andhra Pradesh", "ownTaxRevenue": 78026, "centralTransfers": 74325, "totalRevenue": 157768, "selfSufficiencyRatio": 49.5},
     {"id": "AR", "name": "Arunachal Pradesh", "ownTaxRevenue": 2237, "centralTransfers": 20534, "totalRevenue": 23789, "selfSufficiencyRatio": 9.4},
@@ -131,7 +130,7 @@ STATE_REVENUE_DATA: list[dict] = [
 
 
 # ── STATE FISCAL DATA ───────────────────────────────────────────────────
-# Source: RBI Handbook of Statistics on Indian States (November 2026 edition)
+# Source: RBI Handbook of Statistics on Indian States
 #   deficitCrore: Table 160, Gross Fiscal Deficit, 2022-23 actuals (minus = surplus)
 #   liabilitiesCrore: Table 172, Outstanding Liabilities, end-March 2023
 # https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+States

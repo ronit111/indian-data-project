@@ -69,7 +69,7 @@
         "RBI monetary policy trajectory and repo rate history",
         "Forex reserves and exchange rate visualization",
         "Credit growth and money supply analysis",
-        "State-wise GSDP, revenue, and fiscal health comparison across 31 of India's 36 states and UTs",
+        "State-wise GSDP, revenue, and fiscal health comparison across 28 states and 3 union territories",
         "Census population structure, age demographics, and vital statistics",
         "Literacy gender gap visualization and state-wise literacy comparison",
         "Infant mortality and health indicators from NFHS-6 and SRS",
@@ -221,7 +221,7 @@
       "@context": "https://schema.org",
       "@type": "Dataset",
       "name": "India State Finances Data (FY 2022-23)",
-      "description": "Structured JSON datasets for Indian state finances: GSDP (current and constant prices), per capita income, own tax revenue vs central transfers, fiscal deficit, and debt-to-GSDP across 31 of India's 36 states and UTs (RBI Handbook coverage).",
+      "description": "Structured JSON datasets for Indian state finances: GSDP (current and constant prices), per capita income, own tax revenue vs central transfers, fiscal deficit, and debt-to-GSDP across 28 states and 3 union territories.",
       "url": "https://indiandataproject.org/states/explore",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
@@ -229,7 +229,7 @@
         "name": "Reserve Bank of India",
         "url": "https://www.rbi.org.in"
       },
-      "temporalCoverage": "2022/2023",
+      "temporalCoverage": "2022/2024",
       "spatialCoverage": {
         "@type": "Place",
         "name": "India"
@@ -399,13 +399,13 @@
       "@context": "https://schema.org",
       "@type": "Dataset",
       "name": "India Healthcare Infrastructure and Spending Data",
-      "description": "Structured JSON datasets for India's healthcare system: hospital beds, physicians, health expenditure, out-of-pocket spending, immunization coverage, and disease burden. Combines NHP 2022, NFHS-6 (2023-24), and World Bank data.",
+      "description": "Structured JSON datasets for India's healthcare system: hospital beds, physicians, health expenditure, out-of-pocket spending, immunization coverage, and disease burden. Combines WHO, health ministry, NFHS-6 (2023-24) and World Bank data.",
       "url": "https://indiandataproject.org/healthcare/explore",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
         "@type": "GovernmentOrganization",
-        "name": "CBHI / NFHS / World Bank",
-        "url": "https://cbhidghs.mohfw.gov.in"
+        "name": "MoHFW / WHO / World Bank",
+        "url": "https://www.mohfw.gov.in"
       },
       "temporalCoverage": "2000/2026",
       "spatialCoverage": {
@@ -442,7 +442,7 @@
       "@context": "https://schema.org",
       "@type": "Dataset",
       "name": "India Environment Data — Air Quality, Forest Cover, Energy, Water",
-      "description": "Structured JSON datasets for India's environment: PM2.5 air quality, CPCB state AQI, ISFR forest cover, CEA installed electricity capacity mix, CO₂ emissions, groundwater stress, and reservoir storage.",
+      "description": "Structured JSON datasets for India's environment: national PM2.5 air quality, ISFR forest cover, CEA installed electricity capacity mix, CO₂ emissions, groundwater stress, and reservoir storage.",
       "url": "https://indiandataproject.org/environment/explore",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
@@ -632,7 +632,7 @@
 
         <h2>RBI Data</h2>
         <ul>
-          <li>Repo Rate: 6.00% (calibrated tightening, December 2026)</li>
+          <li>Repo Rate: 6.00% (calibrated tightening, as of 4 December 2026)</li>
           <li>CRR: 3.00%, SLR: 18.00%</li>
           <li>Forex Reserves: $691 billion (end of March 2026)</li>
           <li>M3 Growth: 10.7% (year on year, 15 March 2026)</li>
@@ -650,7 +650,8 @@
           <li>Top GSDP: Maharashtra Rs 36.42 lakh crore</li>
           <li>Combined state GDP: Rs 272.2 lakh crore</li>
           <li>Growth range: 2.8% to 18.1%</li>
-          <li>Data across 31 of 36 states/UTs</li>
+          <li>Average income per person: Rs 1,94,868 (2023-24)</li>
+          <li>Data across 28 states and 3 union territories</li>
         </ul>
         <ul>
           <li><a href="/states">State Finances Visual Story</a></li>
@@ -662,7 +663,7 @@
         <h2>Census & Demographics</h2>
         <ul>
           <li>Total Population: ~1.46 billion (2025 estimate)</li>
-          <li>Literacy Rate: 74.04% (Census 2011)</li>
+          <li>Literacy Rate: 72.98% (Census 2011, final)</li>
           <li>Sex Ratio: 943 females per 1000 males</li>
           <li>Infant Mortality Rate: 24 per 1000 live births (SRS 2024)</li>
           <li>Total Fertility Rate: 1.96 (World Bank 2024, below replacement)</li>
@@ -704,10 +705,10 @@
 
         <h2>Healthcare</h2>
         <ul>
-          <li>Hospital Beds: 0.5 per 1,000 in government hospitals, ~1.6 including private (World Bank 2021; WHO recommends 3.5)</li>
-          <li>Physicians: 0.7 per 1,000</li>
-          <li>Health Expenditure: 3.3% of GDP</li>
-          <li>Out-of-Pocket Spending: 43.9% of total health expenditure</li>
+          <li>Government Beds: 0.75 per 1,000 people (31 March 2025)</li>
+          <li>Doctors: about 10 registered per 10,000 people; the world has 18 (WHO, 2024)</li>
+          <li>Health Expenditure: 2.9% of GDP (WHO, 2024)</li>
+          <li>Out-of-Pocket Spending: 50.1% of running health costs (WHO, 2024); 42.7% of total spending in India's own accounts (2023-24)</li>
         </ul>
         <ul>
           <li><a href="/healthcare">Healthcare Visual Story</a></li>
@@ -717,12 +718,12 @@
         </ul>
 
         <h2>Environment</h2>
-        <p>PM2.5: 54.1 ug/m3. Forest cover: 21.76% (25.17% incl. tree cover). Renewable capacity share: 43.4%.</p>
+        <p>PM2.5: 54.1 ug/m3. Forest cover: 21.76% (25.17% incl. tree cover). Renewable capacity share: 51.6% (March 2026).</p>
         <a href="/environment">View Environment Data</a>
 
         <h2>Elections</h2>
         <ul>
-          <li>Voter turnout 2024: 65.8% (96.88 crore electors)</li>
+          <li>Voter turnout 2024: 66.1% (97.98 crore electors)</li>
           <li>BJP seats: 240, INC seats: 99 (NDA: 293, INDIA: 234)</li>
           <li>MPs with criminal cases: 46%</li>
           <li>Women MPs: 13.6% (74 out of 543)</li>
@@ -736,11 +737,11 @@
 
         <h2>Crime &amp; Safety</h2>
         <ul>
-          <li>Total cognizable crimes 2023: 62.4 lakh (rate: 448 per lakh)</li>
-          <li>Crimes against women: 4.48 lakh (cruelty, kidnapping, assault lead)</li>
-          <li>Road accident deaths: 1.73 lakh (474 per day)</li>
-          <li>Conviction rate: 54% of completed trials | Chargesheet rate: 72.7%</li>
-          <li>Police-population ratio: 155 per lakh (UN recommends 222)</li>
+          <li>Total cognizable crimes 2024: 58.9 lakh (rate: 419 per lakh)</li>
+          <li>Crimes against women: 4.42 lakh (cruelty and assault lead)</li>
+          <li>Road accident deaths: 1.77 lakh (484 per day)</li>
+          <li>Conviction rate: 53.3% of completed trials | Chargesheet rate: 72.1%</li>
+          <li>Police-population ratio: 155 per lakh (197 sanctioned)</li>
         </ul>
         <ul>
           <li><a href="/crime">Crime &amp; Safety Visual Story</a></li>
@@ -831,7 +832,7 @@
           <li><a href="/contribute">Contribute</a> — Report issues, contribute datasets, open source</li>
         </ul>
 
-        <p>Data sourced from <a href="https://www.indiabudget.gov.in">indiabudget.gov.in</a>, the <a href="https://www.indiabudget.gov.in/economicsurvey/">Economic Survey</a>, <a href="https://censusindia.gov.in">Census of India</a>, <a href="https://udiseplus.gov.in">UDISE+</a>, <a href="https://mospi.gov.in">MoSPI PLFS</a>, <a href="https://cbhidghs.mohfw.gov.in">NHP/CBHI</a>, <a href="https://eci.gov.in">ECI</a>, <a href="https://adrindia.org">ADR</a>, <a href="https://ncrb.gov.in">NCRB</a>, and <a href="https://data.worldbank.org">World Bank Open Data</a> under the <a href="https://data.gov.in/government-open-data-license-india">Government Open Data License - India</a>.</p>
+        <p>Data sourced from <a href="https://www.indiabudget.gov.in">indiabudget.gov.in</a>, the <a href="https://www.indiabudget.gov.in/economicsurvey/">Economic Survey</a>, <a href="https://censusindia.gov.in">Census of India</a>, <a href="https://udiseplus.gov.in">UDISE+</a>, <a href="https://mospi.gov.in">MoSPI PLFS</a>, <a href="https://www.mohfw-dohfw.gov.in">health ministry</a>, <a href="https://www.who.int/data/gho">WHO</a>, <a href="https://eci.gov.in">ECI</a>, <a href="https://adrindia.org">ADR</a>, <a href="https://ncrb.gov.in">NCRB</a>, and <a href="https://data.worldbank.org">World Bank Open Data</a> under the <a href="https://data.gov.in/government-open-data-license-india">Government Open Data License - India</a>.</p>
       </div>
     </noscript>
   </body>

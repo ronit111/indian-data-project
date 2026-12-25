@@ -31,7 +31,7 @@
       "date": "2025-04-09",
       "rate": 6.0,
       "change": -0.25,
-      "stance": "Neutral"
+      "stance": "Accommodative"
     },
     {
       "date": "2025-02-07",
@@ -79,7 +79,7 @@
       "date": "2022-05-04",
       "rate": 4.4,
       "change": 0.4,
-      "stance": "Withdrawal of Accommodation"
+      "stance": "Accommodative, focused on withdrawal"
     },
     {
       "date": "2020-05-22",
@@ -151,37 +151,37 @@
       "date": "2016-04-05",
       "rate": 6.5,
       "change": -0.25,
-      "stance": "Easing"
+      "stance": "Accommodative"
     },
     {
       "date": "2015-09-29",
       "rate": 6.75,
       "change": -0.5,
-      "stance": "Easing"
+      "stance": "Accommodative"
     },
     {
       "date": "2015-06-02",
       "rate": 7.25,
       "change": -0.25,
-      "stance": "Easing"
+      "stance": "Not stated"
     },
     {
       "date": "2015-03-04",
       "rate": 7.5,
       "change": -0.25,
-      "stance": "Easing"
+      "stance": "Not stated"
     },
     {
       "date": "2015-01-15",
       "rate": 7.75,
       "change": -0.25,
-      "stance": "Easing"
+      "stance": "Not stated"
     },
     {
       "date": "2014-01-28",
       "rate": 8.0,
       "change": 0.25,
-      "stance": "Tightening"
+      "stance": "Not stated"
     }
   ],
   "lastMeetingReviewed": "2026-12-04",
@@ -217,7 +217,7 @@
     },
     {
       "year": "2019-20",
-      "value": 4.0
+      "value": 3.0
     },
     {
       "year": "2020-21",

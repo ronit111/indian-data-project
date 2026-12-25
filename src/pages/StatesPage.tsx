@@ -20,7 +20,8 @@ export default function StatesPage() {
   const { summary, gsdp, revenue, fiscalHealth, loading, error } = useStatesData(year);
 
   const income = (id: string) => gsdp?.states.find((s) => s.id === id)?.perCapitaNsdp ?? 0;
-  const gap = income('BR') ? Math.round(income('GA') / income('BR')) : null;
+  const top = gsdp ? [...gsdp.states].sort((a, b) => b.perCapitaNsdp - a.perCapitaNsdp)[0] : null;
+  const gap = top && income('BR') ? Math.round(top.perCapitaNsdp / income('BR')) : null;
 
   if (loading) {
     return (
@@ -46,7 +47,7 @@ export default function StatesPage() {
     >
       <SEOHead
         title="State Finances — India's Federal Mosaic | Indian Data Project"
-        description="State-wise GDP, growth rates, revenue self-sufficiency, fiscal health, and per capita income across 31 of India's 36 states and UTs — visualized from RBI Handbook data."
+        description="State-wise GDP, growth rates, revenue self-sufficiency, fiscal health, and per capita income across 28 states and 3 union territories — visualized from RBI Handbook data."
         path="/states"
         image="/og-states.png"
       />
@@ -55,7 +56,7 @@ export default function StatesPage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: `₹${formatIndianNumber(summary.averagePerCapita)}`, label: `Average income per person${gap ? ` — but Goa’s is about ${gap}x Bihar’s` : ''}`, sectionId: 'percapita' },
+          { value: `₹${formatIndianNumber(summary.averagePerCapita)}`, label: `Average income per person${top && gap ? ` — but ${top.name}’s is about ${gap}x Bihar’s` : ''}`, sectionId: 'percapita' },
           { value: summary.growthRange, label: 'Growth gap: slowest to fastest state', sectionId: 'growth' },
           { value: `₹${summary.topGsdpValue} lakh crore`, label: 'Maharashtra alone — more than most nations', sectionId: 'gsdp' },
           { value: `${summary.totalStatesAndUTs}`, label: 'Economies sharing one Constitution', sectionId: 'fiscal-health' },
@@ -63,7 +64,7 @@ export default function StatesPage() {
       />}
 
       <NarrativeBridge
-        text="A child born in Goa today inherits a different country than a child born in Bihar. Same Constitution. Same anthem. Same central government. But the same country, two radically different economic realities."
+        text="A child born in Sikkim today inherits a different country than a child born in Bihar. Same Constitution. Same anthem. Same central government. But the same country, two radically different economic realities."
       />
 
       {gsdp && <GSDPSection data={gsdp} />}
@@ -75,19 +76,19 @@ export default function StatesPage() {
       {gsdp && <GrowthSection data={gsdp} />}
 
       <NarrativeBridge
-        text="Growth depends on agency. States that raise their own revenue can invest where they choose — schools, roads, hospitals. States dependent on Delhi must wait for a cheque before they can set their own priorities. This is the fairness question at the heart of Indian federalism."
+        text="Growth depends on agency. States that raise their own revenue can invest where they choose — schools, roads, hospitals. States that lean on central transfers have less room to choose. This is the fairness question at the heart of Indian federalism."
       />
 
       {revenue && <RevenueSection data={revenue} />}
 
       <NarrativeBridge
-        text="Dependence is one thing. Debt is another. High debt leads to high interest payments, which crowd out schools and hospitals, which keeps a state poor, which keeps it borrowing. Some states are caught in this loop."
+        text="Dependence is one thing. Debt is another. High interest bills leave less for schools and hospitals."
       />
 
       {fiscalHealth && <FiscalHealthSection data={fiscalHealth} />}
 
       <NarrativeBridge
-        text={`Output, growth, revenue, debt — all matter to economists. For a citizen, only one number matters: how much reaches me? Per capita income strips away every abstraction.${gap ? ` What a person in Goa produces in one month takes a person in Bihar about ${gap} months.` : ''}`}
+        text={`Output, growth, revenue, debt — all matter to economists. For a citizen, only one number matters: how much reaches me? Per capita income strips away every abstraction.${top && gap ? ` Income per person in ${top.name} is about ${gap} times Bihar’s.` : ''}`}
       />
 
       {gsdp && <PerCapitaSection data={gsdp} />}

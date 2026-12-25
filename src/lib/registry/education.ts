@@ -1,4 +1,5 @@
 import { registerChart } from '../chartRegistry.ts';
+import { byYear } from './byYear.ts';
 import type { EnrollmentData, QualityData, SpendingData } from '../data/schema.ts';
 
 const DOMAIN = 'education';
@@ -18,12 +19,7 @@ registerChart({
     const d = data as EnrollmentData;
     return {
       headers: ['Year', 'Primary GER, UNESCO (%)', 'Secondary GER, UNESCO (%)', 'Tertiary GER, UNESCO (%)'],
-      rows: d.primaryTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.secondaryTimeSeries[i]?.value ?? '',
-        d.tertiaryTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.primaryTimeSeries, d.secondaryTimeSeries, d.tertiaryTimeSeries),
     };
   },
 });
@@ -40,11 +36,7 @@ registerChart({
     const d = data as EnrollmentData;
     return {
       headers: ['Year', 'Female Secondary GER (%)', 'Male Secondary GER (%)'],
-      rows: d.femaleSecondary.map((p, i) => [
-        p.year,
-        p.value,
-        d.maleSecondary[i]?.value ?? '',
-      ]),
+      rows: byYear(d.femaleSecondary, d.maleSecondary),
     };
   },
 });
@@ -78,11 +70,7 @@ registerChart({
     const d = data as QualityData;
     return {
       headers: ['Year', 'PTR Primary', 'PTR Secondary'],
-      rows: d.ptrPrimaryTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.ptrSecondaryTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.ptrPrimaryTimeSeries, d.ptrSecondaryTimeSeries),
     };
   },
 });
@@ -116,11 +104,7 @@ registerChart({
     const d = data as SpendingData;
     return {
       headers: ['Year', 'Spending (% GDP)', 'Spending (% Govt)'],
-      rows: d.spendGDPTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.spendGovtTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.spendGDPTimeSeries, d.spendGovtTimeSeries),
     };
   },
 });

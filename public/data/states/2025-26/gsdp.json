@@ -1,6 +1,8 @@
 {
   "year": "2025-26",
   "baseYear": "2011-12",
+  "gsdpYear": "2022-23",
+  "perCapitaYear": "2023-24",
   "states": [
     {
       "id": "MH",
@@ -8,8 +10,8 @@
       "gsdp": 3641542.9,
       "gsdpConstant": 2255707.88,
       "growthRate": 15.83,
-      "perCapitaNsdp": 252289,
-      "population": 1443.4
+      "perCapitaNsdp": 285290,
+      "population": 1269.54
     },
     {
       "id": "TN",
@@ -17,8 +19,8 @@
       "gsdp": 2372469.27,
       "gsdpConstant": 1425735.53,
       "growthRate": 14.47,
-      "perCapitaNsdp": 275272,
-      "population": 861.86
+      "perCapitaNsdp": 313329,
+      "population": 769.93
     },
     {
       "id": "KA",
@@ -26,8 +28,8 @@
       "gsdp": 2319696.23,
       "gsdpConstant": 1380065.42,
       "growthRate": 16.45,
-      "perCapitaNsdp": 310325,
-      "population": 747.51
+      "perCapitaNsdp": 346737,
+      "population": 679.39
     },
     {
       "id": "UP",
@@ -35,8 +37,8 @@
       "gsdp": 2295763.18,
       "gsdpConstant": 1333063.65,
       "growthRate": 13.2,
-      "perCapitaNsdp": 84640,
-      "population": 2712.39
+      "perCapitaNsdp": 98048,
+      "population": 2370.82
     },
     {
       "id": "GJ",
@@ -44,8 +46,8 @@
       "gsdp": 2203418.97,
       "gsdpConstant": 1465997.53,
       "growthRate": 14.71,
-      "perCapitaNsdp": 272451,
-      "population": 808.74
+      "perCapitaNsdp": 299861,
+      "population": 720.09
     },
     {
       "id": "WB",
@@ -53,8 +55,8 @@
       "gsdp": 1515564.5,
       "gsdpConstant": 831251.09,
       "growthRate": 13.1,
-      "perCapitaNsdp": 137909,
-      "population": 1098.96
+      "perCapitaNsdp": 150221,
+      "population": 993.63
     },
     {
       "id": "RJ",
@@ -62,8 +64,8 @@
       "gsdp": 1356479.87,
       "gsdpConstant": 779196.09,
       "growthRate": 13.45,
-      "perCapitaNsdp": 150020,
-      "population": 904.2
+      "perCapitaNsdp": 167027,
+      "population": 815.34
     },
     {
       "id": "TS",
@@ -71,8 +73,8 @@
       "gsdp": 1310720.67,
       "gsdpConstant": 718724.86,
       "growthRate": 16.6,
-      "perCapitaNsdp": 312046,
-      "population": 420.04
+      "perCapitaNsdp": 346165,
+      "population": 381.81
     },
     {
       "id": "AP",
@@ -80,8 +82,8 @@
       "gsdp": 1309463.97,
       "gsdpConstant": 752796.53,
       "growthRate": 15.71,
-      "perCapitaNsdp": 219917,
-      "population": 595.44
+      "perCapitaNsdp": 239311,
+      "population": 532.63
     },
     {
       "id": "MP",
@@ -89,8 +91,8 @@
       "gsdp": 1221812.5,
       "gsdpConstant": 628256.2,
       "growthRate": 10.96,
-      "perCapitaNsdp": 127947,
-      "population": 954.94
+      "perCapitaNsdp": 141756,
+      "population": 871.8
     },
     {
       "id": "KL",
@@ -98,8 +100,8 @@
       "gsdp": 1038734.06,
       "gsdpConstant": 604632.74,
       "growthRate": 12.36,
-      "perCapitaNsdp": 257307,
-      "population": 403.69
+      "perCapitaNsdp": 281269,
+      "population": 358.6
     },
     {
       "id": "DL",
@@ -107,8 +109,8 @@
       "gsdp": 999749.39,
       "gsdpConstant": 613654.37,
       "growthRate": 14.83,
-      "perCapitaNsdp": 417217,
-      "population": 239.62
+      "perCapitaNsdp": 457708,
+      "population": 215.88
     },
     {
       "id": "HR",
@@ -116,8 +118,8 @@
       "gsdp": 974732.33,
       "gsdpConstant": 584170.87,
       "growthRate": 11.11,
-      "perCapitaNsdp": 289213,
-      "population": 337.03
+      "perCapitaNsdp": 319363,
+      "population": 304.21
     },
     {
       "id": "BR",
@@ -125,8 +127,8 @@
       "gsdp": 763164.72,
       "gsdpConstant": 436909.11,
       "growthRate": 17.88,
-      "perCapitaNsdp": 54637,
-      "population": 1396.79
+      "perCapitaNsdp": 62204,
+      "population": 1278.27
     },
     {
       "id": "OD",
@@ -134,8 +136,8 @@
       "gsdp": 715262.45,
       "gsdpConstant": 451785.36,
       "growthRate": 2.84,
-      "perCapitaNsdp": 134612,
-      "population": 531.35
+      "perCapitaNsdp": 155125,
+      "population": 443.66
     },
     {
       "id": "PB",
@@ -143,8 +145,8 @@
       "gsdp": 692519.25,
       "gsdpConstant": 468395.55,
       "growthRate": 10.32,
-      "perCapitaNsdp": 185802,
-      "population": 372.72
+      "perCapitaNsdp": 201062,
+      "population": 308.45
     },
     {
       "id": "AS",
@@ -152,8 +154,8 @@
       "gsdp": 484984.93,
       "gsdpConstant": 289793.18,
       "growthRate": 18.08,
-      "perCapitaNsdp": 121573,
-      "population": 398.92
+      "perCapitaNsdp": 143852,
+      "population": 359.08
     },
     {
       "id": "CG",
@@ -161,8 +163,8 @@
       "gsdp": 458891.32,
       "gsdpConstant": 285816.97,
       "growthRate": 11.49,
-      "perCapitaNsdp": 134996,
-      "population": 339.93
+      "perCapitaNsdp": 149781,
+      "population": 303.8
     },
     {
       "id": "JH",
@@ -170,8 +172,8 @@
       "gsdp": 414307.68,
       "gsdpConstant": 263530.58,
       "growthRate": 10.15,
-      "perCapitaNsdp": 95839,
-      "population": 432.3
+      "perCapitaNsdp": 106529,
+      "population": 397.56
     },
     {
       "id": "UK",
@@ -179,17 +181,17 @@
       "gsdp": 292669.94,
       "gsdpConstant": 189473.27,
       "growthRate": 14.79,
-      "perCapitaNsdp": 219850,
-      "population": 133.12
+      "perCapitaNsdp": 232457,
+      "population": 117.06
     },
     {
       "id": "JK",
-      "name": "Jammu & Kashmir*",
+      "name": "Jammu & Kashmir",
       "gsdp": 209815.52,
       "gsdpConstant": 122639.78,
       "growthRate": 11.27,
-      "perCapitaNsdp": 123614,
-      "population": 169.73
+      "perCapitaNsdp": 139468,
+      "population": 136.6
     },
     {
       "id": "HP",
@@ -197,8 +199,8 @@
       "gsdp": 192026.13,
       "gsdpConstant": 129186.61,
       "growthRate": 12.71,
-      "perCapitaNsdp": 214952,
-      "population": 89.33
+      "perCapitaNsdp": 234436,
+      "population": 74.9
     },
     {
       "id": "GA",
@@ -206,8 +208,8 @@
       "gsdp": 93672.38,
       "gsdpConstant": 59866.75,
       "growthRate": 15.32,
-      "perCapitaNsdp": 532854,
-      "population": 17.58
+      "perCapitaNsdp": 542341,
+      "population": 15.79
     },
     {
       "id": "TR",
@@ -215,8 +217,8 @@
       "gsdp": 70633.44,
       "gsdpConstant": 42633.03,
       "growthRate": 13.37,
-      "perCapitaNsdp": 153584,
-      "population": 45.99
+      "perCapitaNsdp": 169418,
+      "population": 41.65
     },
     {
       "id": "ML",
@@ -224,8 +226,8 @@
       "gsdp": 46833.8,
       "gsdpConstant": 27255.01,
       "growthRate": 16.44,
-      "perCapitaNsdp": 124673,
-      "population": 37.57
+      "perCapitaNsdp": 141195,
+      "population": 33.64
     },
     {
       "id": "SK",
@@ -233,8 +235,8 @@
       "gsdp": 42677.45,
       "gsdpConstant": 22947.96,
       "growthRate": 13.35,
-      "perCapitaNsdp": 520466,
-      "population": 8.2
+      "perCapitaNsdp": 585295,
+      "population": 6.92
     },
     {
       "id": "PY",
@@ -242,8 +244,8 @@
       "gsdp": 42315.29,
       "gsdpConstant": 25167.25,
       "growthRate": 3.45,
-      "perCapitaNsdp": 231231,
-      "population": 18.3
+      "perCapitaNsdp": 252164,
+      "population": 16.67
     },
     {
       "id": "MN",
@@ -251,8 +253,8 @@
       "gsdp": 38524.31,
       "gsdpConstant": 21174.1,
       "growthRate": 9.98,
-      "perCapitaNsdp": 107133,
-      "population": 35.96
+      "perCapitaNsdp": 119967,
+      "population": 32.38
     },
     {
       "id": "AR",
@@ -260,8 +262,8 @@
       "gsdp": 35711.5,
       "gsdpConstant": 19300.51,
       "growthRate": 9.19,
-      "perCapitaNsdp": 204469,
-      "population": 17.47
+      "perCapitaNsdp": 212363,
+      "population": 15.69
     },
     {
       "id": "NL",
@@ -269,8 +271,8 @@
       "gsdp": 35628.63,
       "gsdpConstant": 18700.98,
       "growthRate": 10.42,
-      "perCapitaNsdp": 138889,
-      "population": 25.65
+      "perCapitaNsdp": 154828,
+      "population": 22.43
     },
     {
       "id": "MZ",
@@ -278,8 +280,8 @@
       "gsdp": 30184.18,
       "gsdpConstant": 19661.95,
       "growthRate": 13.07,
-      "perCapitaNsdp": 213665,
-      "population": 14.13
+      "perCapitaNsdp": 234996,
+      "population": 12.44
     },
     {
       "id": "AN",
@@ -288,7 +290,7 @@
       "gsdpConstant": 0,
       "growthRate": 0,
       "perCapitaNsdp": 0,
-      "population": 0
+      "population": 4.03
     },
     {
       "id": "CH",
@@ -297,7 +299,7 @@
       "gsdpConstant": 0,
       "growthRate": 0,
       "perCapitaNsdp": 0,
-      "population": 0
+      "population": 12.38
     },
     {
       "id": "DN",
@@ -306,7 +308,7 @@
       "gsdpConstant": 0,
       "growthRate": 0,
       "perCapitaNsdp": 0,
-      "population": 0
+      "population": 13.17
     },
     {
       "id": "LA",
@@ -315,7 +317,7 @@
       "gsdpConstant": 0,
       "growthRate": 0,
       "perCapitaNsdp": 0,
-      "population": 0
+      "population": 3.01
     },
     {
       "id": "LD",
@@ -324,10 +326,10 @@
       "gsdpConstant": 0,
       "growthRate": 0,
       "perCapitaNsdp": 0,
-      "population": 0
+      "population": 0.69
     }
   ],
-  "populationNote": "Not a count of people. This is GSDP divided by per-person NSDP, and NSDP is the smaller of the two, so it runs about 14% above the official projections. It is used only as a weight for the all-state average.",
+  "populationNote": "Lakh people on 1 October of the income year (perCapitaYear), from the official Technical Group on Population Projections (July 2020). Used as the weight for the all-state average.",
   "source": "RBI Handbook of Statistics on Indian States",
   "gsdpHistory": [
     {

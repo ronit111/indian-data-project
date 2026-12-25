@@ -46,7 +46,7 @@ export function HealthSection({ data }: HealthSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's infant mortality rate has dropped dramatically — from 66 per 1,000 live births in 2000 to about 23 in 2024 on the UN's estimate. India's own survey, the SRS, puts it at {data.imrSrsNational.value} for {data.imrSrsNational.year}. That is real progress. But the gradient on the map below tells the deeper story: the states at developed-country levels (Kerala, Goa) and the states that lag by a full generation (MP, UP, Assam) coexist inside the same national border. The inequality is not natural. It is a policy choice.
+          India's infant mortality rate has dropped dramatically — from 66 per 1,000 live births in 2000 to about 23 in 2024 on the UN's estimate. India's own survey, the SRS, puts it at {data.imrSrsNational.value} for {data.imrSrsNational.year}. That is real progress. But the gradient on the map below tells the deeper story: Kerala loses 8 babies for every 1,000 born, while Chhattisgarh, Madhya Pradesh and Uttar Pradesh each lose more than four times as many.
         </p>
         </div>
         <div className="story-body">

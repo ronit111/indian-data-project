@@ -1,15 +1,15 @@
 {
   "year": "2025-26",
-  "totalCrimes": 6241569,
-  "crimeRate": 448.3,
-  "roadDeaths": 172890,
-  "chargesheetRatePct": 72.7,
-  "convictionRatePct": 54.0,
+  "totalCrimes": 5885867,
+  "crimeRate": 418.9,
+  "roadDeaths": 177175,
+  "chargesheetRatePct": 72.1,
+  "convictionRatePct": 53.3,
   "convictionsPer100IpcCases": 24,
-  "womenCrimes": 448211,
-  "cybercrimes": 86420,
-  "policeRatioActual": 154.84,
-  "dataYear": "2023",
-  "lastUpdated": "2026-12-24",
-  "source": "NCRB Crime in India 2023 + MoRTH 2023 + BPRD 2023"
+  "womenCrimes": 441534,
+  "cybercrimes": 101928,
+  "policeRatioActual": 154.96,
+  "dataYear": "2024",
+  "lastUpdated": "2026-12-25",
+  "source": "NCRB Crime in India 2024 + MoRTH 2024 + BPRD (as on 01.01.2024)"
 }

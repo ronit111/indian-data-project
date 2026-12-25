@@ -49,9 +49,10 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
     })),
   [data]);
 
+  const fraud = data.crimeTypes.find((c) => c.id === 'fraud');
   const firstYear = data.ncrbTrend[0];
   const lastYear = data.ncrbTrend[data.ncrbTrend.length - 1];
-  const multiplier = firstYear && lastYear ? (lastYear.cases / firstYear.cases).toFixed(0) : null;
+  const multiplier = firstYear && lastYear ? (lastYear.cases / firstYear.cases).toFixed(1) : null;
 
   return (
     <section ref={ref} id="cybercrime" className="composition">
@@ -66,9 +67,9 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {lastYear ? formatCount(lastYear.cases) : '—'} cybercrime FIRs in 2023, {multiplier ?? '—'}x the number {data.ncrbTrend.length - 1} years earlier.
+          {lastYear ? formatCount(lastYear.cases) : '—'} cybercrime FIRs in {lastYear?.year}, {multiplier ?? '—'}x the number {data.ncrbTrend.length - 1} years earlier.
           Over {data.i4cPeriod}, citizens filed {formatCount(data.i4cComplaints)} financial fraud complaints on the national portal, and police registered FIRs for {((data.i4cFirs / data.i4cComplaints) * 100).toFixed(0)} in every 100.
-          Online fraud alone accounts for ~69% of registered cases.
+          Fraud was the motive in {fraud ? Math.round(fraud.pct) : '—'}% of registered cases.
         </p>
         </div>
         <div className="story-body">
@@ -76,7 +77,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         {/* NCRB FIR trend */}
         <div className="mb-6">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            NCRB-registered cybercrime FIRs, 2017–2023
+            Cybercrime FIRs counted by NCRB, {firstYear?.year}–{lastYear?.year}
           </p>
           <ChartActionsWrapper registryKey="crime/cybercrime" data={data}>
             <LineChart
@@ -106,7 +107,7 @@ export function CybercrimeSection({ data }: CybercrimeSectionProps) {
         {/* Crime types */}
         <div className="mt-8">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Cybercrime types — online fraud dominates
+            Cybercrime by motive — fraud dominates
           </p>
           <ChartActionsWrapper registryKey="crime/cybercrime" data={data}>
             <HorizontalBarChart

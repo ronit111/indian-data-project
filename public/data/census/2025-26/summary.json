@@ -2,7 +2,7 @@
   "year": "2025-26",
   "totalPopulation": 1463865525,
   "populationGrowthRate": 0.89,
-  "literacyRate": 74.04,
+  "literacyRate": 72.98,
   "urbanizationRate": 35.69,
   "sexRatio": 943,
   "topPopulousStates": [
@@ -27,6 +27,6 @@
       "population": 89965000
     }
   ],
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "source": "World Bank + NPC Projections 2026 + Census of India 2011"
 }

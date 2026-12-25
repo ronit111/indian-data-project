@@ -1,27 +1,30 @@
 {
   "year": "2025-26",
   "funnel": {
-    "totalForInvestigation": 5361518,
-    "investigated": 3785839,
-    "chargesheeted": 2753235,
-    "chargesheetRate": 72.7,
-    "totalForTrial": 17990929,
-    "trialCompleted": 1678367,
-    "convicted": 907028,
-    "acquitted": 706718,
-    "convictionRate": 54.0,
-    "ipcCasesRegistered": 3763102,
+    "totalForInvestigation": 5124205,
+    "investigated": 3521488,
+    "chargesheeted": 2540668,
+    "chargesheetRate": 72.1,
+    "totalForTrial": 18427760,
+    "trialCompleted": 1584487,
+    "convicted": 845098,
+    "acquitted": 680610,
+    "convictionRate": 53.3,
+    "ipcCasesRegistered": 3544608,
     "convictionsPer100IpcCases": 24,
-    "pendingInvestigation": 1565450,
-    "pendingAtStart": 15237694,
-    "pendingTrial": 15880050,
-    "pendencyRate": 88.3
+    "pendingInvestigation": 1596735,
+    "pendingAtStart": 15887092,
+    "pendingTrial": 16644622,
+    "pendencyRate": 90.3
   },
   "trialDuration": {
-    "avgYears": 3.5,
-    "casesOver5Years": 28.6,
-    "casesOver10Years": 10.2,
-    "judgesPerMillion": 21.0
+    "completedOver1YearPct": 53.9,
+    "completedOver3YearsPct": 23.7,
+    "pendingOver3YearsPct": 36.2,
+    "pendingOver5YearsPct": 12.4,
+    "pendingOver10YearsPct": 2.4,
+    "judgesPerMillion": 22,
+    "judgesPerMillionTarget": 50
   },
-  "source": "NCRB Crime in India 2023 — Disposal of IPC Cases by Police & Courts (Table 18A.1)"
+  "source": "NCRB Crime in India 2024, Tables 17A.1 and 18A.1 (disposal of IPC/BNS cases by police and courts), 18A.5 (trial length, all laws) and 18A.7 (age of pending IPC/BNS cases); judges per million: Ministry of Law and Justice, Rajya Sabha question 704, 5 February 2026"
 }

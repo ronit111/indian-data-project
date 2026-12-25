@@ -1,5 +1,7 @@
 # Youth & Jobs -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 India's demographic dividend is a ticking clock, not a guaranteed prize. 65% of the population is under 35, but youth unemployment is 2-3x the national average, and most new employment is self-employment in agriculture. The dividend becomes a burden if the jobs do not materialise.
 

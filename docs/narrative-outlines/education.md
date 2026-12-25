@@ -1,5 +1,7 @@
 # Education -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 India got 248 million children into classrooms -- and then discovered that showing up is not the same as learning.
 

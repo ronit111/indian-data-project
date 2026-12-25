@@ -118,7 +118,8 @@ export function Crowd({ picked, wanted, label }: { picked: number; wanted: numbe
   // One in each block of the crowd, so the gaps between them read as distance
   const at = (i: number) => {
     const col = i % 4, row = Math.floor(i / 4);
-    return [(14 + col * 24 + (row % 2) * 6 + 0.5) * pitch, (16 + row * 33 + (col % 2) * 8 + 0.5) * pitch];
+    const step = Math.min(33, 74 / Math.max(1, Math.ceil(wanted / 4) - 1));
+    return [(14 + col * 24 + (row % 2) * 6 + 0.5) * pitch, (Math.round(10 + row * step) + (col % 2) * 6 + 0.5) * pitch];
   };
   return (
     <figure ref={ref} className="opening-figure">
@@ -144,7 +145,7 @@ export function Crowd({ picked, wanted, label }: { picked: number; wanted: numbe
       </svg>
       <ul className="mark-key">
         <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--mark)" /></svg><strong>{picked}</strong> doctors</li>
-        <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--mark)" strokeWidth="2" strokeDasharray="4 3" /></svg><strong>{wanted - picked}</strong> more to reach the WHO norm</li>
+        <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--mark)" strokeWidth="2" strokeDasharray="4 3" /></svg><strong>{wanted - picked}</strong> more to match the world as a whole</li>
         <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="2" fill="var(--ink)" fillOpacity="0.7" /></svg><strong>10,000</strong> people</li>
       </ul>
     </figure>

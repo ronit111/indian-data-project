@@ -1,5 +1,7 @@
 # Education to Employment Pipeline -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 India enrols 248 million students -- more than most countries' total population -- but the pipeline from classroom to career leaks at every stage. Near-universal primary enrollment masks dropouts at secondary, a skills mismatch at graduation, and a labour market that absorbs most new workers into informality. Education without employability is an expensive detour.
 

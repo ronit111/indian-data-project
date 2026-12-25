@@ -7,9 +7,9 @@ export const CLASS11_GEOGRAPHY_ENVIRONMENT: LessonPlanDef = {
   accent: 'var(--teal)',
   subject: 'geography',
   class: 11,
-  chapter: 'Chapter: Environment and Natural Resources / Hazards and Disasters (NCERT Geography)',
+  chapter: 'Chapter 5: Natural Vegetation / Chapter 6: Natural Hazards and Disasters (NCERT Geography, India: Physical Environment)',
   learningObjectives: [
-    'Analyze India\'s air quality crisis using PM2.5 and AQI data',
+    'Analyze India\'s air quality crisis using PM2.5 data',
     'Understand forest cover trends and the role of protected areas',
     'Examine India\'s energy transition from coal to renewables',
     'Assess water stress indicators and groundwater depletion',
@@ -17,7 +17,7 @@ export const CLASS11_GEOGRAPHY_ENVIRONMENT: LessonPlanDef = {
   charts: [
     {
       registryKey: 'environment/air-quality',
-      teachingNote: 'Show PM2.5 trends and city-level AQI. Delhi is the obvious case, but show that even "clean" cities like Bangalore have worsened. The WHO guideline (5 µg/m³) makes even the best Indian cities look bad.',
+      teachingNote: 'Show the PM2.5 trend against the WHO guideline (5 µg/m³) and India\'s own limit (40 µg/m³). For city figures, open the Central Pollution Control Board\'s live air quality portal and compare Delhi with your own city.',
       discussionQuestions: [
         'Why is Delhi\'s air quality worse than most other cities?',
         'What can individuals do vs. what requires government policy to fix air pollution?',
@@ -33,7 +33,7 @@ export const CLASS11_GEOGRAPHY_ENVIRONMENT: LessonPlanDef = {
     },
     {
       registryKey: 'environment/energy-transition',
-      teachingNote: 'Show the renewable capacity growth (solar + wind) vs. coal dependence. India committed to 50% non-fossil power by 2030 at COP26. Are we on track? This chart answers that question.',
+      teachingNote: 'Show the renewable capacity growth (solar + wind) vs. coal dependence. In 2022 India pledged that half its installed capacity would be non-fossil by 2030, and it passed that mark in 2025. Ask why coal still makes over 70% of the electricity.',
       discussionQuestions: [
         'Should India shut down coal power plants immediately, or transition gradually?',
         'India argues it shouldn\'t sacrifice growth for climate goals since developed countries polluted first. Is this fair?',

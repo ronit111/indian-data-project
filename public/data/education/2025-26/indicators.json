@@ -848,7 +848,7 @@
     },
     {
       "id": "can_read_std2",
-      "name": "Can Read Std II Text (Std III children)",
+      "name": "Can Read Std II Text (Std III, rural government schools)",
       "category": "quality",
       "unit": "%",
       "states": [
@@ -992,7 +992,7 @@
     },
     {
       "id": "can_do_subtraction",
-      "name": "Can Do Subtraction (Std III children)",
+      "name": "Can Do Subtraction (Std III, rural government schools)",
       "category": "quality",
       "unit": "%",
       "states": [

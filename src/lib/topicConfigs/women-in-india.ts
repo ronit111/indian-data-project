@@ -109,7 +109,7 @@ export const womenInIndia: TopicDef = {
   ],
 
   narrativeBridge:
-    'India passed the Women\'s Reservation Bill in 2023, promising 33% seats in Parliament. But representation is just one dimension. This topic traces women\'s progress across five domains — political power, economic participation, education, health, and demographics — to ask: how far has India actually come?',
+    'India passed the Women\'s Reservation Act in 2023, promising 33% seats in Parliament. But representation is just one dimension. This topic traces women\'s progress across five domains — political power, economic participation, education, health, and demographics — to ask: how far has India actually come?',
 
   sections: [
     // ── Section 1: Political voice ────────────────────────────────
@@ -118,9 +118,9 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 1,
       title: 'Political Voice',
       annotation:
-        'Women\'s representation in Lok Sabha has crawled from 4.5% in 1957 to 13.6% in 2024. At this pace, parity is over a century away — unless the 33% reservation changes the math.',
+        'Women\'s representation in Lok Sabha has crawled from 4.5% in 1957 to 13.6% in 2024. A 33% reservation law passed in 2023 takes effect after constituencies are redrawn.',
       domains: ['elections'],
-      sources: ['Election Commission of India', 'Lok Sabha Secretariat'],
+      sources: ['Election Commission of India'],
       charts: [
         {
           chartType: 'line',
@@ -154,7 +154,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 2,
       title: 'Economic Participation',
       annotation:
-        'India\'s female LFPR hovered around 20-25% for years — one of the lowest globally. Recent data shows a recovery, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
+        'India\'s female LFPR fell from about 35% in 2004 to under 27% in 2018 (ILO). It has since recovered, but the gap with men remains stark. PLFS 2025 reports female LFPR at 40.0% (usual status, 15+), while male LFPR (79.1%) remains nearly double. More women are working, but mostly in agriculture and self-employment.',
       domains: ['employment'],
       sources: ['PLFS (MoSPI)', 'World Bank'],
       charts: [
@@ -200,7 +200,7 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 3,
       title: 'Education & Health',
       annotation:
-        'The literacy gender gap has shrunk from 25 percentage points in 1991 to 17 in 2011 (Census, ages 7 and over), and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
+        'The literacy gender gap has shrunk from 25 percentage points in 1991 to 16 in 2011 (Census, ages 7 and over), and girls now outnumber boys in secondary enrollment in many states. But maternal mortality and child marriage rates remind us that progress is uneven.',
       domains: ['education', 'census', 'healthcare'],
       sources: ['Census of India', 'UDISE+', 'NFHS-6', 'World Bank'],
       charts: [
@@ -279,9 +279,9 @@ export const womenInIndia: TopicDef = {
       sectionNumber: 4,
       title: 'Safety & Violence',
       annotation:
-        '4.48 lakh crimes against women were registered in 2023 — cruelty by husband, kidnapping, and assault lead the categories. The reported number is widely believed to be a fraction of the actual incidence due to stigma and institutional barriers to filing complaints.',
+        '4.42 lakh crimes against women were registered in 2024 — cruelty by husband and assault lead the categories. The reported number is widely believed to be a fraction of the actual incidence due to stigma and institutional barriers to filing complaints.',
       domains: ['crime'],
-      sources: ['NCRB "Crime in India" 2023'],
+      sources: ['NCRB "Crime in India" 2024'],
       charts: [
         {
           chartType: 'area',
@@ -305,7 +305,7 @@ export const womenInIndia: TopicDef = {
         },
         {
           chartType: 'horizontal-bar',
-          chartTitle: 'Share of reported crimes against women, by type (2023)',
+          chartTitle: 'Share of reported crimes against women, by type (2024)',
           unit: '%',
           whole: true,
           accent: 'var(--crimson)',
@@ -360,7 +360,7 @@ export const womenInIndia: TopicDef = {
       label: 'Crime & Safety',
       route: '/crime',
       domain: 'crime',
-      description: 'Crimes against women — 4.48 lakh cases in 2023',
+      description: 'Crimes against women — 4.42 lakh cases in 2024',
     },
   ],
 };

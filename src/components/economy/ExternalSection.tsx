@@ -46,7 +46,7 @@ export function ExternalSection({ external }: ExternalSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India's trade deficit is structural, not cyclical: we import oil, electronics, and gold; we export IT services and some manufacturing. The Current Account Deficit (CAD) is the gap between what India earns from the world and what it pays. Remittances from Indians working abroad are the single biggest cushion. Forex reserves are the war chest that keeps a global oil shock from immediately spiking your petrol price.
+          India's trade deficit is structural, not cyclical: we import oil, electronics, and gold; we export IT services and some manufacturing. The Current Account Deficit (CAD) is the gap between what India earns from the world and what it pays. Services exports, and money sent home by Indians abroad, are the two biggest cushions. Forex reserves are the war chest that keeps a global oil shock from immediately spiking your petrol price.
         </p>
         </div>
         <div className="story-body">

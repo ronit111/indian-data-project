@@ -11,11 +11,11 @@ Sources:
   - Central Electricity Authority (CEA) — All India Installed Capacity reports
     Monthly fuel-wise capacity (MW): coal, gas, nuclear, hydro, solar, wind, biomass, small hydro
     https://cea.nic.in/installed-capacity-report/
-  - Central Water Commission (CWC) — Weekly reservoir bulletin
+  - Central Water Commission (CWC) — Weekly reservoir bulletin of 24 December 2026
     Major reservoir storage by region (% of capacity)
-    https://cwc.gov.in/
-  - Central Ground Water Board (CGWB) — Dynamic Ground Water Resources Assessment 2023
-    State-wise groundwater development stage classification
+    https://rsms.cwc.gov.in/
+  - Central Ground Water Board (CGWB) — Dynamic Ground Water Resources, 2025
+    State-wise stage of groundwater extraction
     https://cgwb.gov.in/
 
 IMPORTANT: Every number must be cross-checked against primary source documents.
@@ -47,7 +47,7 @@ CPCB_AQI_CITIES: list[dict] = []
 # forestCoverKm2: Total forest cover (very dense + moderately dense + open)
 # pctGeographicArea: Forest cover as % of state geographic area
 # changeKm2: Change from ISFR 2021 (positive = gain, negative = loss)
-# National total forest cover: 8,27,357 km2 (25.17% of geographic area)
+# National forest cover: 7,15,343 km2 (21.76%). With tree cover: 8,27,357 km2 (25.17%).
 #
 # All 30 states verified against ISFR 2023 Volume II PDF (Tables 10.X.2 and 10.X.3).
 # forestCoverKm2 = Total from Table 10.X.2 (VDF + MDF + OF), rounded to integer.
@@ -88,133 +88,108 @@ FSI_FOREST_STATES = [
     {"id": "DL", "name": "Delhi", "forestCoverKm2": 195, "pctGeographicArea": 13.17, "changeKm2": -0.08},
 ]
 
-# ── CEA — Installed Capacity Mix (MW), 2015-2024 ─────────────────
-# Source: Central Electricity Authority — All India Installed Capacity reports
-# https://cea.nic.in/installed-capacity-report/
-# Values as of 31 March each year (end of fiscal year)
-# Categories: coal, gas, nuclear, hydro, solar, wind, biomass, smallHydro
+# ── CEA: installed capacity (MW) on 31 March, 2018-2026 ───────────
+# Source: Central Electricity Authority, "All India Installed Capacity of Power
+# Stations" for March of each year, National Power Portal (npp.gov.in),
+# e.g. .../installcap/2026/MAR/capacity1-2026-03.pdf
+# "Total of ALL INDIA" row, plus the renewable break-up table in the same sheet.
+# coal includes lignite in every year: the sheets listed the two together until
+# 2021 and apart from 2022, so coal alone would show a drop that never happened.
+# biomass = biomass/cogeneration + waste to energy. total is CEA's grand total.
+# The 2015-2017 sheets are no longer online, so the series starts in 2018.
 
 CEA_ENERGY_MIX = [
-    {
-        "year": "2015",
-        "coal": 164636, "gas": 23062, "nuclear": 5780, "hydro": 41267,
-        "solar": 3744, "wind": 23354, "biomass": 4418, "smallHydro": 3990,
-    },
-    {
-        "year": "2016",
-        "coal": 176163, "gas": 24509, "nuclear": 5780, "hydro": 42783,
-        "solar": 6763, "wind": 26777, "biomass": 4831, "smallHydro": 4274,
-    },
-    {
-        "year": "2017",
-        "coal": 188898, "gas": 25329, "nuclear": 6780, "hydro": 44478,
-        "solar": 12289, "wind": 32280, "biomass": 8182, "smallHydro": 4380,
-    },
-    {
-        "year": "2018",
-        "coal": 197172, "gas": 24897, "nuclear": 6780, "hydro": 45399,
-        "solar": 21651, "wind": 34046, "biomass": 8839, "smallHydro": 4486,
-    },
-    {
-        "year": "2019",
-        "coal": 200704, "gas": 24937, "nuclear": 6780, "hydro": 45399,
-        "solar": 28181, "wind": 36625, "biomass": 9524, "smallHydro": 4647,
-    },
-    {
-        "year": "2020",
-        "coal": 205135, "gas": 24955, "nuclear": 6780, "hydro": 45699,
-        "solar": 34628, "wind": 37694, "biomass": 9942, "smallHydro": 4744,
-    },
-    {
-        "year": "2021",
-        "coal": 209285, "gas": 24924, "nuclear": 6780, "hydro": 46209,
-        "solar": 40085, "wind": 39248, "biomass": 10145, "smallHydro": 4786,
-    },
-    {
-        "year": "2022",
-        "coal": 210700, "gas": 24824, "nuclear": 6780, "hydro": 46722,
-        "solar": 50778, "wind": 40080, "biomass": 10176, "smallHydro": 4841,
-    },
-    {
-        "year": "2023",
-        "coal": 211666, "gas": 24824, "nuclear": 7480, "hydro": 46850,
-        "solar": 66780, "wind": 42633, "biomass": 10261, "smallHydro": 4943,
-    },
-    {
-        "year": "2024",
-        "coal": 210969, "gas": 25038, "nuclear": 8180, "hydro": 46928,
-        "solar": 81814, "wind": 46160, "biomass": 10544, "smallHydro": 5011,
-    },
+    {"year": "2018", "coal": 197171.50, "gas": 24897.46, "diesel": 837.63, "nuclear": 6780.00, "hydro": 45293.42, "solar": 21651.48, "wind": 34046.00, "biomass": 8839.10, "smallHydro": 4485.81, "total": 344002.39},
+    {"year": "2019", "coal": 200704.50, "gas": 24937.22, "diesel": 637.63, "nuclear": 6780.00, "hydro": 45399.22, "solar": 28180.71, "wind": 35625.97, "biomass": 9241.80, "smallHydro": 4593.15, "total": 356100.19},
+    {"year": "2020", "coal": 205134.50, "gas": 24955.36, "diesel": 509.71, "nuclear": 6780.00, "hydro": 45699.22, "solar": 34627.82, "wind": 37693.75, "biomass": 10022.95, "smallHydro": 4683.16, "total": 370106.46},
+    {"year": "2021", "coal": 209294.50, "gas": 24924.01, "diesel": 509.71, "nuclear": 6780.00, "hydro": 46209.22, "solar": 40085.37, "wind": 39247.05, "biomass": 10314.56, "smallHydro": 4786.81, "total": 382151.22},
+    {"year": "2022", "coal": 210699.50, "gas": 24899.51, "diesel": 509.71, "nuclear": 6780.00, "hydro": 46722.52, "solar": 53996.54, "wind": 40357.58, "biomass": 10682.36, "smallHydro": 4848.90, "total": 399496.61},
+    {"year": "2023", "coal": 211855.50, "gas": 24824.21, "diesel": 589.20, "nuclear": 6780.00, "hydro": 46850.17, "solar": 66780.34, "wind": 42633.13, "biomass": 10802.04, "smallHydro": 4944.30, "total": 416058.89},
+    {"year": "2024", "coal": 217589.51, "gas": 25038.21, "diesel": 589.20, "nuclear": 8180.00, "hydro": 46928.17, "solar": 81813.60, "wind": 45886.51, "biomass": 10941.15, "smallHydro": 5003.25, "total": 441969.60},
+    {"year": "2025", "coal": 218988.01, "gas": 20132.41, "diesel": 589.20, "nuclear": 8080.00, "hydro": 47728.16, "solar": 105646.49, "wind": 50037.82, "biomass": 11583.32, "smallHydro": 5100.55, "total": 467885.96},
+    {"year": "2026", "coal": 228560.01, "gas": 20122.41, "diesel": 589.20, "nuclear": 8780.00, "hydro": 51414.66, "solar": 150260.70, "wind": 56094.84, "biomass": 11746.53, "smallHydro": 5171.36, "total": 532739.72},
 ]
 
-# ── CWC — Major Reservoir Storage (Jan 2024 snapshot) ─────────────
-# Source: Central Water Commission — Weekly Reservoir Storage Bulletin
-# https://cwc.gov.in/
-# storagePct = live storage as % of full reservoir level
-# Regions: North, East, West, Central, South
+# ── CWC: live storage of major reservoirs ─────────────────────────
+# Source: Central Water Commission, Reservoir Storage Bulletin of 24.12.2026
+# https://rsms.cwc.gov.in/admin/storage/bulletins/bulletin-24-12-2026-136.pdf
+# storagePct = live storage as % of live capacity at full reservoir level.
+# lastYearPct / normalPct = same week last year / average of the last ten years.
+
+CWC_BULLETIN_DATE = "2026-12-24"
 
 CWC_RESERVOIR_STORAGE = [
-    {"region": "North", "storagePct": 47, "reservoirCount": 15, "capacityBCM": 19.66},
-    {"region": "East", "storagePct": 39, "reservoirCount": 23, "capacityBCM": 21.38},
-    {"region": "West", "storagePct": 51, "reservoirCount": 36, "capacityBCM": 37.13},
-    {"region": "Central", "storagePct": 43, "reservoirCount": 26, "capacityBCM": 48.30},
-    {"region": "South", "storagePct": 56, "reservoirCount": 50, "capacityBCM": 53.33},
+    {"region": "North", "storagePct": 41.81, "lastYearPct": 74.96, "normalPct": 60.62, "reservoirCount": 11, "capacityBCM": 19.836},
+    {"region": "East", "storagePct": 72.04, "lastYearPct": 75.92, "normalPct": 72.53, "reservoirCount": 31, "capacityBCM": 21.853},
+    {"region": "West", "storagePct": 59.02, "lastYearPct": 88.83, "normalPct": 75.28, "reservoirCount": 58, "capacityBCM": 38.606},
+    {"region": "Central", "storagePct": 69.41, "lastYearPct": 82.66, "normalPct": 72.07, "reservoirCount": 28, "capacityBCM": 48.588},
+    {"region": "South", "storagePct": 33.70, "lastYearPct": 76.86, "normalPct": 66.11, "reservoirCount": 50, "capacityBCM": 55.879},
 ]
 
-# ── CGWB — State-wise Groundwater Stage (2023 Assessment) ─────────
-# Source: CGWB Dynamic Ground Water Resources Assessment 2023
-# https://cgwb.gov.in/
-# stage: Safe (<70%), Semi-Critical (70-90%), Critical (90-100%),
-#        Over-Exploited (>100%)
-# stagePct = stage of groundwater development (extraction/recharge * 100)
+# All 178 reservoirs, BCM: storage now, a year ago, ten-year normal, capacity
+CWC_ALL_INDIA = {"storageBCM": 99.377, "lastYearBCM": 148.863, "normalBCM": 128.895, "capacityBCM": 184.762}
+
+# ── CGWB: stage of groundwater extraction by state, 2025 assessment ─
+# Source: National Compilation on Dynamic Ground Water Resources of India, 2025,
+# Annexure I (page 143). https://cgwb.gov.in/cgwbpnm/download/1741
+# extractableBCM = water that can be drawn in a year without lowering the store;
+# extractionBCM = water drawn; stagePct = the second as % of the first, as printed.
+# The class (Safe, Semi-Critical, Critical, Over-Exploited) is set in the transform.
 
 CGWB_GROUNDWATER_STATES = [
-    {"id": "DL", "name": "Delhi", "stagePct": 137, "stage": "Over-Exploited"},
-    {"id": "RJ", "name": "Rajasthan", "stagePct": 140, "stage": "Over-Exploited"},
-    {"id": "HR", "name": "Haryana", "stagePct": 137, "stage": "Over-Exploited"},
-    {"id": "PB", "name": "Punjab", "stagePct": 165, "stage": "Over-Exploited"},
-    {"id": "TN", "name": "Tamil Nadu", "stagePct": 77, "stage": "Semi-Critical"},
-    {"id": "UP", "name": "Uttar Pradesh", "stagePct": 74, "stage": "Semi-Critical"},
-    {"id": "KA", "name": "Karnataka", "stagePct": 73, "stage": "Semi-Critical"},
-    {"id": "GJ", "name": "Gujarat", "stagePct": 69, "stage": "Safe"},
-    {"id": "MP", "name": "Madhya Pradesh", "stagePct": 56, "stage": "Safe"},
-    {"id": "MH", "name": "Maharashtra", "stagePct": 54, "stage": "Safe"},
-    {"id": "AP", "name": "Andhra Pradesh", "stagePct": 51, "stage": "Safe"},
-    {"id": "TS", "name": "Telangana", "stagePct": 48, "stage": "Safe"},
-    {"id": "WB", "name": "West Bengal", "stagePct": 44, "stage": "Safe"},
-    {"id": "BR", "name": "Bihar", "stagePct": 42, "stage": "Safe"},
-    {"id": "OD", "name": "Odisha", "stagePct": 35, "stage": "Safe"},
-    {"id": "JH", "name": "Jharkhand", "stagePct": 32, "stage": "Safe"},
-    {"id": "CG", "name": "Chhattisgarh", "stagePct": 28, "stage": "Safe"},
-    {"id": "AS", "name": "Assam", "stagePct": 22, "stage": "Safe"},
-    {"id": "KL", "name": "Kerala", "stagePct": 47, "stage": "Safe"},
-    {"id": "UK", "name": "Uttarakhand", "stagePct": 38, "stage": "Safe"},
-    {"id": "HP", "name": "Himachal Pradesh", "stagePct": 24, "stage": "Safe"},
-    {"id": "JK", "name": "Jammu & Kashmir", "stagePct": 19, "stage": "Safe"},
-    {"id": "GA", "name": "Goa", "stagePct": 26, "stage": "Safe"},
-    {"id": "SK", "name": "Sikkim", "stagePct": 8, "stage": "Safe"},
-    {"id": "NL", "name": "Nagaland", "stagePct": 6, "stage": "Safe"},
-    {"id": "MZ", "name": "Mizoram", "stagePct": 5, "stage": "Safe"},
-    {"id": "ML", "name": "Meghalaya", "stagePct": 4, "stage": "Safe"},
-    {"id": "MN", "name": "Manipur", "stagePct": 3, "stage": "Safe"},
-    {"id": "AR", "name": "Arunachal Pradesh", "stagePct": 2, "stage": "Safe"},
-    {"id": "TR", "name": "Tripura", "stagePct": 15, "stage": "Safe"},
+    {"id": "PB", "name": "Punjab", "extractableBCM": 16.8, "extractionBCM": 26.27, "stagePct": 156.36},
+    {"id": "RJ", "name": "Rajasthan", "extractableBCM": 11.62, "extractionBCM": 17.1, "stagePct": 147.11},
+    {"id": "HR", "name": "Haryana", "extractableBCM": 9.3, "extractionBCM": 12.72, "stagePct": 136.75},
+    {"id": "DL", "name": "Delhi", "extractableBCM": 0.35, "extractionBCM": 0.32, "stagePct": 92.1},
+    {"id": "PY", "name": "Puducherry", "extractableBCM": 0.17, "extractionBCM": 0.13, "stagePct": 75.98},
+    {"id": "TN", "name": "Tamil Nadu", "extractableBCM": 20.46, "extractionBCM": 15.04, "stagePct": 73.5},
+    {"id": "UP", "name": "Uttar Pradesh", "extractableBCM": 66.97, "extractionBCM": 46.89, "stagePct": 70.0},
+    {"id": "CH", "name": "Chandigarh", "extractableBCM": 0.05, "extractionBCM": 0.03, "stagePct": 67.0},
+    {"id": "KA", "name": "Karnataka", "extractableBCM": 17.41, "extractionBCM": 11.58, "stagePct": 66.49},
+    {"id": "MP", "name": "Madhya Pradesh", "extractableBCM": 34.15, "extractionBCM": 20.26, "stagePct": 59.32},
+    {"id": "LD", "name": "Lakshadweep", "extractableBCM": 0.01, "extractionBCM": 0.0, "stagePct": 57.79},
+    {"id": "GJ", "name": "Gujarat", "extractableBCM": 25.61, "extractionBCM": 14.33, "stagePct": 55.95},
+    {"id": "UK", "name": "Uttarakhand", "extractableBCM": 1.95, "extractionBCM": 1.05, "stagePct": 53.92},
+    {"id": "MH", "name": "Maharashtra", "extractableBCM": 31.99, "extractionBCM": 16.57, "stagePct": 51.79},
+    {"id": "KL", "name": "Kerala", "extractableBCM": 4.93, "extractionBCM": 2.46, "stagePct": 49.95},
+    {"id": "OD", "name": "Odisha", "extractableBCM": 16.02, "extractionBCM": 7.81, "stagePct": 48.75},
+    {"id": "CG", "name": "Chhattisgarh", "extractableBCM": 13.07, "extractionBCM": 6.3, "stagePct": 48.18},
+    {"id": "TS", "name": "Telangana", "extractableBCM": 19.84, "extractionBCM": 9.26, "stagePct": 46.69},
+    {"id": "BR", "name": "Bihar", "extractableBCM": 31.32, "extractionBCM": 14.47, "stagePct": 46.2},
+    {"id": "WB", "name": "West Bengal", "extractableBCM": 23.5, "extractionBCM": 10.62, "stagePct": 45.19},
+    {"id": "DN", "name": "Dadra & Nagar Haveli and Daman & Diu", "extractableBCM": 0.12, "extractionBCM": 0.05, "stagePct": 40.45},
+    {"id": "HP", "name": "Himachal Pradesh", "extractableBCM": 1.01, "extractionBCM": 0.39, "stagePct": 38.5},
+    {"id": "JH", "name": "Jharkhand", "extractableBCM": 5.63, "extractionBCM": 1.85, "stagePct": 32.89},
+    {"id": "AP", "name": "Andhra Pradesh", "extractableBCM": 25.02, "extractionBCM": 7.88, "stagePct": 31.51},
+    {"id": "LA", "name": "Ladakh", "extractableBCM": 0.06, "extractionBCM": 0.02, "stagePct": 30.93},
+    {"id": "JK", "name": "Jammu & Kashmir", "extractableBCM": 2.07, "extractionBCM": 0.51, "stagePct": 24.73},
+    {"id": "GA", "name": "Goa", "extractableBCM": 0.31, "extractionBCM": 0.07, "stagePct": 23.3},
+    {"id": "AS", "name": "Assam", "extractableBCM": 20.29, "extractionBCM": 2.93, "stagePct": 14.45},
+    {"id": "TR", "name": "Tripura", "extractableBCM": 1.24, "extractionBCM": 0.12, "stagePct": 10.06},
+    {"id": "MN", "name": "Manipur", "extractableBCM": 0.4, "extractionBCM": 0.04, "stagePct": 9.09},
+    {"id": "SK", "name": "Sikkim", "extractableBCM": 0.22, "extractionBCM": 0.01, "stagePct": 5.87},
+    {"id": "ML", "name": "Meghalaya", "extractableBCM": 1.54, "extractionBCM": 0.08, "stagePct": 5.24},
+    {"id": "NL", "name": "Nagaland", "extractableBCM": 0.5, "extractionBCM": 0.02, "stagePct": 4.72},
+    {"id": "MZ", "name": "Mizoram", "extractableBCM": 0.19, "extractionBCM": 0.01, "stagePct": 4.03},
+    {"id": "AN", "name": "Andaman & Nicobar", "extractableBCM": 0.35, "extractionBCM": 0.01, "stagePct": 2.27},
+    {"id": "AR", "name": "Arunachal Pradesh", "extractableBCM": 3.29, "extractionBCM": 0.01, "stagePct": 0.41},
 ]
 
+# National row of the same table (BCM), and blocks by class (section 6.4)
+CGWB_NATIONAL = {
+    "stagePct": 60.63, "rechargeBCM": 448.52, "extractableBCM": 407.75,
+    "extractionBCM": 247.22, "irrigationBCM": 215.10,
+    "units": 6762, "overExploitedUnits": 730,
+}
+
 # ── National headline numbers ──────────────────────────────────────
-# Sources:
-#   CO2/capita: World Bank 2021 (latest available)
-#   Forest %: ISFR 2023 (25.17% of geographic area = 8,27,357 km2)
-#   Renewables %: CEA March 2024 (renewable % of installed capacity)
-#   PM2.5: World Bank 2021 / WHO Global Air Quality Database
-#   Coal %: CEA March 2024 (coal % of installed capacity)
-#   GHG: World Bank 2021 (including LULUCF)
+# Renewable and coal shares are worked out from the latest CEA row in main.py.
+# The three World Bank figures below are used only when its API is down;
+# otherwise main.py takes the latest point of each series.
 
 NATIONAL_TOTALS = {
-    "co2PerCapita": 2.2,                # tonnes, World Bank 2024 (EN.GHG.CO2.PC.CE.AR5 = 2.17, excluding land use)
-    "forestPct": 21.76,                  # ISFR 2023 forest cover (7,15,343 km2). NOTE: 25.17% is forest+TREE cover; forest cover alone is 21.76%.
-    "renewablesPct": 43.4,              # CEA Mar 2024 (solar+wind+hydro+bio+smallHydro / total)
-    "pm25": 54.1,                        # μg/m3, World Bank 2023 (54.05)
-    "coalPct": 47.73,                   # CEA 31.03.2024 (coal-only / 441,970 MW grand total)
-    "ghgTotal": 3720.9,                 # Mt CO2e, World Bank 2023 (EN.GHG.ALL.LU.MT.CE.AR5, including land use)
+    "forestPct": 21.76,     # ISFR 2023, forest cover alone (7,15,343 km2). 25.17% adds tree cover.
+    "co2PerCapita": 2.2,    # tonnes, World Bank 2024 (EN.GHG.CO2.PC.CE.AR5 = 2.17, excluding land use)
+    "pm25": 54.1,           # ug/m3, World Bank 2023 (54.05)
+    "ghgTotal": 3720.9,     # Mt CO2e, World Bank 2023 (EN.GHG.ALL.LU.MT.CE.AR5, including land use)
 }

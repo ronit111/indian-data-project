@@ -1158,21 +1158,21 @@
       "id": "MH",
       "name": "Maharashtra",
       "sexRatio": 929,
-      "urbanizationRate": 45.23,
+      "urbanizationRate": 45.22,
       "growthRate": 15.99
     },
     {
       "id": "BR",
       "name": "Bihar",
       "sexRatio": 918,
-      "urbanizationRate": 11.3,
+      "urbanizationRate": 11.29,
       "growthRate": 25.42
     },
     {
       "id": "WB",
       "name": "West Bengal",
       "sexRatio": 950,
-      "urbanizationRate": 31.89,
+      "urbanizationRate": 31.87,
       "growthRate": 13.84
     },
     {
@@ -1186,56 +1186,56 @@
       "id": "TN",
       "name": "Tamil Nadu",
       "sexRatio": 996,
-      "urbanizationRate": 48.45,
+      "urbanizationRate": 48.4,
       "growthRate": 15.61
     },
     {
       "id": "RJ",
       "name": "Rajasthan",
       "sexRatio": 928,
-      "urbanizationRate": 24.89,
+      "urbanizationRate": 24.87,
       "growthRate": 21.31
     },
     {
       "id": "KA",
       "name": "Karnataka",
       "sexRatio": 973,
-      "urbanizationRate": 38.57,
+      "urbanizationRate": 38.67,
       "growthRate": 15.6
     },
     {
       "id": "GJ",
       "name": "Gujarat",
       "sexRatio": 919,
-      "urbanizationRate": 42.58,
+      "urbanizationRate": 42.6,
       "growthRate": 19.28
     },
     {
       "id": "AP",
       "name": "Andhra Pradesh",
-      "sexRatio": 993,
-      "urbanizationRate": 29.47,
-      "growthRate": 11.1
+      "sexRatio": 996,
+      "urbanizationRate": 29.58,
+      "growthRate": 9.21
     },
     {
       "id": "OD",
       "name": "Odisha",
       "sexRatio": 979,
-      "urbanizationRate": 16.68,
+      "urbanizationRate": 16.69,
       "growthRate": 14.05
     },
     {
       "id": "TS",
       "name": "Telangana",
       "sexRatio": 988,
-      "urbanizationRate": 38.89,
+      "urbanizationRate": 38.67,
       "growthRate": 13.58
     },
     {
       "id": "KL",
       "name": "Kerala",
       "sexRatio": 1084,
-      "urbanizationRate": 47.72,
+      "urbanizationRate": 47.7,
       "growthRate": 4.91
     },
     {
@@ -1249,14 +1249,14 @@
       "id": "AS",
       "name": "Assam",
       "sexRatio": 958,
-      "urbanizationRate": 14.08,
+      "urbanizationRate": 14.1,
       "growthRate": 17.07
     },
     {
       "id": "PB",
       "name": "Punjab",
       "sexRatio": 895,
-      "urbanizationRate": 37.49,
+      "urbanizationRate": 37.48,
       "growthRate": 13.89
     },
     {
@@ -1270,56 +1270,56 @@
       "id": "HR",
       "name": "Haryana",
       "sexRatio": 879,
-      "urbanizationRate": 34.79,
+      "urbanizationRate": 34.88,
       "growthRate": 19.9
     },
     {
       "id": "JK",
       "name": "Jammu & Kashmir",
       "sexRatio": 889,
-      "urbanizationRate": 27.21,
+      "urbanizationRate": 27.38,
       "growthRate": 23.64
     },
     {
       "id": "UK",
       "name": "Uttarakhand",
       "sexRatio": 963,
-      "urbanizationRate": 30.55,
+      "urbanizationRate": 30.23,
       "growthRate": 18.81
     },
     {
       "id": "HP",
       "name": "Himachal Pradesh",
       "sexRatio": 972,
-      "urbanizationRate": 10.04,
+      "urbanizationRate": 10.03,
       "growthRate": 12.94
     },
     {
       "id": "TR",
       "name": "Tripura",
       "sexRatio": 960,
-      "urbanizationRate": 26.18,
+      "urbanizationRate": 26.17,
       "growthRate": 14.84
     },
     {
       "id": "ML",
       "name": "Meghalaya",
       "sexRatio": 989,
-      "urbanizationRate": 20.08,
+      "urbanizationRate": 20.07,
       "growthRate": 27.95
     },
     {
       "id": "MN",
       "name": "Manipur",
       "sexRatio": 985,
-      "urbanizationRate": 32.45,
-      "growthRate": 18.65
+      "urbanizationRate": 29.21,
+      "growthRate": 24.5
     },
     {
       "id": "NL",
       "name": "Nagaland",
       "sexRatio": 931,
-      "urbanizationRate": 28.97,
+      "urbanizationRate": 28.86,
       "growthRate": -0.58
     },
     {
@@ -1333,7 +1333,7 @@
       "id": "AR",
       "name": "Arunachal Pradesh",
       "sexRatio": 938,
-      "urbanizationRate": 22.67,
+      "urbanizationRate": 22.94,
       "growthRate": 26.03
     },
     {
@@ -1347,7 +1347,7 @@
       "id": "SK",
       "name": "Sikkim",
       "sexRatio": 890,
-      "urbanizationRate": 24.97,
+      "urbanizationRate": 25.15,
       "growthRate": 12.89
     },
     {
@@ -1361,7 +1361,7 @@
       "id": "PY",
       "name": "Puducherry",
       "sexRatio": 1037,
-      "urbanizationRate": 68.31,
+      "urbanizationRate": 68.33,
       "growthRate": 28.08
     },
     {
@@ -1389,7 +1389,7 @@
       "id": "DD",
       "name": "Daman & Diu",
       "sexRatio": 618,
-      "urbanizationRate": 75.16,
+      "urbanizationRate": 75.17,
       "growthRate": 53.76
     },
     {

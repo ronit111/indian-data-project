@@ -41,7 +41,7 @@ export default function ElectionsPage() {
       exit={{ opacity: 0 }}
     >
       <SEOHead
-        title="Elections — 96.88 Crore Voters | Indian Data Project"
+        title="Elections — 98 Crore Voters | Indian Data Project"
         description="India's Lok Sabha elections from 1957 to 2024 — turnout trends, party landscape shifts, candidate wealth and criminal records, and women's representation. Data from ECI, TCPD, and ADR."
         path="/elections"
         image="/og-elections.png"
@@ -51,21 +51,21 @@ export default function ElectionsPage() {
 
       {summary && <KeyTakeaways
         pills={[
-          { value: `${summary.turnout2024}%`, label: 'Turnout in 2024 — 64 crore voted', sectionId: 'turnout' },
+          { value: `${summary.turnout2024}%`, label: 'Turnout in 2024 — 64.6 crore voted', sectionId: 'turnout' },
           { value: `${summary.bjpSeats2024}`, label: 'BJP seats — 32 short of majority', sectionId: 'lok-sabha-2024' },
           { value: `${summary.criminalPct}%`, label: 'MPs with criminal cases — from their own sworn affidavits', sectionId: 'money-muscle' },
-          { value: `${summary.womenMPsPct2024}%`, label: 'Women in Parliament — half the global average', sectionId: 'gender-gap' },
+          { value: `${summary.womenMPsPct2024}%`, label: 'Women in Parliament — 74 of 543 MPs', sectionId: 'gender-gap' },
         ]}
       />}
 
       <NarrativeBridge
-        text="96.88 crore eligible voters. More people than Europe's entire population. In 2024, nearly two-thirds walked to a polling booth, waited in line, and pressed a button. This is the most staggering act of collective civic faith on the planet. But faith in what?"
+        text="About 98 crore registered voters. In 2024, nearly two-thirds of them voted. Who did they choose, and who got in?"
       />
 
       {turnout && <TurnoutSection data={turnout} />}
 
       <NarrativeBridge
-        text="Those 64 crore people chose. India's political map has been redrawn three times in 67 years — Congress dominance, coalition fragmentation, then BJP's ascent."
+        text="Those 64.6 crore people chose. India's political map has been redrawn three times in 67 years — Congress dominance, coalition fragmentation, then BJP's ascent."
       />
 
       {results && <PartyLandscapeSection data={results} />}
@@ -79,7 +79,7 @@ export default function ElectionsPage() {
       {candidates && <MoneyMuscleSection data={candidates} />}
 
       <NarrativeBridge
-        text="It gets worse. Not only are many representatives wealthy and facing criminal charges — half the population is systematically excluded from the room where laws are made."
+        text="Many representatives are wealthy, and nearly half face criminal cases. And women, half the population, are fewer than one in seven of the people making the laws."
       />
 
       {representation && <GenderGapSection data={representation} />}

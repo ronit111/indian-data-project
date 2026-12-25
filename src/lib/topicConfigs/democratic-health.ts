@@ -24,7 +24,7 @@ export const democraticHealth: TopicDef = {
       return e ? `${e.turnout2024}%` : '—';
     },
     label: 'Voter Turnout 2024',
-    context: '96.88 crore electors were eligible to vote in the 2024 Lok Sabha elections',
+    context: '97.98 crore electors were registered for the 2024 Lok Sabha election',
   },
 
   takeaways: [
@@ -41,7 +41,7 @@ export const democraticHealth: TopicDef = {
       id: 'participation-arc',
       sectionNumber: 1,
       title: 'The Participation Arc',
-      annotation: 'Voter turnout has climbed, unevenly, from 48% in 1957 to a peak of 67.4% in 2019. The 2024 election saw 65.8% turnout across 96.88 crore electors.',
+      annotation: 'Voter turnout has climbed, unevenly, from 48% in 1957 to a peak of 67.4% in 2019. The 2024 election saw 66.1% turnout across 97.98 crore electors.',
       domains: ['elections'],
       sources: ['Election Commission of India'],
       charts: [{
@@ -58,7 +58,7 @@ export const democraticHealth: TopicDef = {
       id: 'quality-representation',
       sectionNumber: 2,
       title: 'Quality of Representation',
-      annotation: 'Nearly half of elected MPs in 2024 face criminal charges. The average MP\'s declared assets are ₹46 crore. Women hold only 13.6% of seats, despite the 33% reservation bill. Literacy and education of the electorate haven\'t kept pace with democratic ambition.',
+      annotation: 'Nearly half of elected MPs in 2024 face criminal charges. The average MP\'s declared assets are ₹46 crore. Women hold only 13.6% of seats, and the 33% reservation law has not taken effect yet.',
       domains: ['elections', 'census'],
       sources: ['ADR / MyNeta', 'ECI', 'Census 2011'],
       charts: [{

@@ -1,111 +1,77 @@
 {
   "year": "2025-26",
-  "hospitalBedsTimeSeries": [
+  "physiciansTimeSeries": [
     {
       "year": "2000",
-      "value": 2.13
+      "value": 0.525
     },
     {
       "year": "2001",
-      "value": 2.09
+      "value": 0.545
     },
     {
       "year": "2002",
-      "value": 2.05
+      "value": 0.555
     },
     {
       "year": "2003",
-      "value": 2.02
+      "value": 0.565
     },
     {
       "year": "2004",
-      "value": 1.99
+      "value": 0.567
     },
     {
       "year": "2005",
-      "value": 1.95
+      "value": 0.585
     },
     {
       "year": "2006",
-      "value": 1.92
+      "value": 0.597
     },
     {
       "year": "2007",
-      "value": 1.89
+      "value": 0.614
     },
     {
       "year": "2008",
-      "value": 1.87
+      "value": 0.63
     },
     {
       "year": "2009",
-      "value": 1.84
+      "value": 0.647
     },
     {
       "year": "2010",
-      "value": 1.81
+      "value": 0.665
     },
     {
       "year": "2011",
-      "value": 1.79
+      "value": 0.731
     },
     {
       "year": "2012",
-      "value": 1.76
+      "value": 0.691
     },
     {
       "year": "2013",
-      "value": 1.74
+      "value": 0.709
     },
     {
       "year": "2014",
-      "value": 1.72
+      "value": 0.715
     },
     {
       "year": "2015",
-      "value": 1.7
+      "value": 0.723
     },
     {
       "year": "2016",
-      "value": 1.68
+      "value": 0.748
     },
     {
       "year": "2017",
-      "value": 1.66
-    },
-    {
-      "year": "2018",
-      "value": 1.64
-    },
-    {
-      "year": "2019",
-      "value": 1.62
-    },
-    {
-      "year": "2020",
-      "value": 1.61
-    },
-    {
-      "year": "2021",
-      "value": 1.59
-    }
-  ],
-  "physiciansTimeSeries": [
-    {
-      "year": "2014",
-      "value": 0.71
-    },
-    {
-      "year": "2015",
-      "value": 0.72
-    },
-    {
-      "year": "2016",
-      "value": 0.75
-    },
-    {
-      "year": "2017",
-      "value": 0.77
+      "value": 0.766
     },
     {
       "year": "2018",
@@ -113,81 +79,77 @@
     },
     {
       "year": "2019",
-      "value": 0.89
+      "value": 0.889
     },
     {
       "year": "2020",
-      "value": 0.72
+      "value": 0.904
+    },
+    {
+      "year": "2021",
+      "value": 0.92
+    },
+    {
+      "year": "2022",
+      "value": 0.918
+    },
+    {
+      "year": "2023",
+      "value": 0.939
+    },
+    {
+      "year": "2024",
+      "value": 0.955
     }
   ],
   "nursesTimeSeries": [
     {
-      "year": "2000",
-      "value": 0.73
-    },
-    {
-      "year": "2001",
-      "value": 0.75
-    },
-    {
-      "year": "2003",
-      "value": 0.75
-    },
-    {
-      "year": "2004",
-      "value": 1.21
-    },
-    {
       "year": "2005",
-      "value": 1.28
+      "value": 1.283
     },
     {
       "year": "2006",
-      "value": 0.78
+      "value": 1.287
     },
     {
       "year": "2007",
-      "value": 0.78
+      "value": 1.321
     },
     {
       "year": "2008",
-      "value": 0.8
+      "value": 1.368
     },
     {
       "year": "2009",
-      "value": 0.85
+      "value": 1.389
     },
     {
       "year": "2010",
-      "value": 0.86
+      "value": 1.524
     },
     {
       "year": "2011",
-      "value": 0.98
+      "value": 1.685
     },
     {
       "year": "2012",
-      "value": 1.1
-    },
-    {
-      "year": "2013",
-      "value": 1.21
+      "value": 1.833
     },
     {
       "year": "2014",
-      "value": 1.36
+      "value": 1.998
     },
     {
       "year": "2015",
-      "value": 1.43
+      "value": 2.092
     },
     {
       "year": "2016",
-      "value": 1.47
+      "value": 2.142
     },
     {
       "year": "2017",
-      "value": 2.13
+      "value": 2.182
     },
     {
       "year": "2018",
@@ -195,310 +157,387 @@
     },
     {
       "year": "2020",
-      "value": 1.72
+      "value": 2.327
+    },
+    {
+      "year": "2021",
+      "value": 2.485
+    },
+    {
+      "year": "2022",
+      "value": 2.535
+    },
+    {
+      "year": "2023",
+      "value": 2.657
+    },
+    {
+      "year": "2024",
+      "value": 2.715
     }
   ],
   "stateInfrastructure": [
     {
-      "id": "UP",
-      "name": "Uttar Pradesh",
-      "bedsPerLakh": 32,
-      "phcs": 3621,
-      "chcs": 773,
-      "subCentres": 20521,
-      "doctorsAtPHC": 3218,
-      "doctorsPer10K": 3.8
-    },
-    {
-      "id": "MH",
-      "name": "Maharashtra",
-      "bedsPerLakh": 58,
-      "phcs": 1814,
-      "chcs": 364,
-      "subCentres": 10580,
-      "doctorsAtPHC": 2648,
-      "doctorsPer10K": 10.2
-    },
-    {
-      "id": "BR",
-      "name": "Bihar",
-      "bedsPerLakh": 11,
-      "phcs": 1883,
-      "chcs": 252,
-      "subCentres": 9729,
-      "doctorsAtPHC": 1424,
-      "doctorsPer10K": 2.4
-    },
-    {
-      "id": "WB",
-      "name": "West Bengal",
-      "bedsPerLakh": 52,
-      "phcs": 909,
-      "chcs": 348,
-      "subCentres": 10356,
-      "doctorsAtPHC": 1842,
-      "doctorsPer10K": 7.8
-    },
-    {
-      "id": "MP",
-      "name": "Madhya Pradesh",
-      "bedsPerLakh": 28,
-      "phcs": 1171,
-      "chcs": 334,
-      "subCentres": 9192,
-      "doctorsAtPHC": 1628,
-      "doctorsPer10K": 4.2
-    },
-    {
-      "id": "TN",
-      "name": "Tamil Nadu",
-      "bedsPerLakh": 86,
-      "phcs": 1682,
-      "chcs": 385,
-      "subCentres": 8706,
-      "doctorsAtPHC": 2486,
-      "doctorsPer10K": 12.4
-    },
-    {
-      "id": "RJ",
-      "name": "Rajasthan",
-      "bedsPerLakh": 36,
-      "phcs": 2080,
-      "chcs": 579,
-      "subCentres": 14407,
-      "doctorsAtPHC": 2842,
-      "doctorsPer10K": 5.6
-    },
-    {
-      "id": "KA",
-      "name": "Karnataka",
-      "bedsPerLakh": 68,
-      "phcs": 2310,
-      "chcs": 207,
-      "subCentres": 8143,
-      "doctorsAtPHC": 2648,
-      "doctorsPer10K": 9.8
-    },
-    {
-      "id": "GJ",
-      "name": "Gujarat",
-      "bedsPerLakh": 42,
-      "phcs": 1516,
-      "chcs": 363,
-      "subCentres": 7274,
-      "doctorsAtPHC": 2186,
-      "doctorsPer10K": 7.4
+      "id": "AN",
+      "name": "Andaman & Nicobar",
+      "bedsPerLakh": 391,
+      "phcs": 27,
+      "chcs": 4,
+      "subCentres": 126,
+      "doctorsAtPHC": 52,
+      "govtDoctorsPerLakh": 50.1
     },
     {
       "id": "AP",
       "name": "Andhra Pradesh",
-      "bedsPerLakh": 48,
-      "phcs": 1147,
-      "chcs": 194,
-      "subCentres": 7458,
-      "doctorsAtPHC": 1842,
-      "doctorsPer10K": 8.6
-    },
-    {
-      "id": "TS",
-      "name": "Telangana",
-      "bedsPerLakh": 56,
-      "phcs": 762,
-      "chcs": 116,
-      "subCentres": 4742,
-      "doctorsAtPHC": 1248,
-      "doctorsPer10K": 10.8
-    },
-    {
-      "id": "OD",
-      "name": "Odisha",
-      "bedsPerLakh": 24,
-      "phcs": 1226,
-      "chcs": 377,
-      "subCentres": 6688,
-      "doctorsAtPHC": 1486,
-      "doctorsPer10K": 4.8
-    },
-    {
-      "id": "KL",
-      "name": "Kerala",
-      "bedsPerLakh": 94,
-      "phcs": 847,
-      "chcs": 234,
-      "subCentres": 5094,
-      "doctorsAtPHC": 1624,
-      "doctorsPer10K": 18.6
-    },
-    {
-      "id": "JH",
-      "name": "Jharkhand",
-      "bedsPerLakh": 18,
-      "phcs": 327,
-      "chcs": 188,
-      "subCentres": 3958,
-      "doctorsAtPHC": 486,
-      "doctorsPer10K": 3.2
-    },
-    {
-      "id": "AS",
-      "name": "Assam",
-      "bedsPerLakh": 22,
-      "phcs": 975,
-      "chcs": 151,
-      "subCentres": 4621,
-      "doctorsAtPHC": 1086,
-      "doctorsPer10K": 4.6
-    },
-    {
-      "id": "PB",
-      "name": "Punjab",
-      "bedsPerLakh": 62,
-      "phcs": 427,
-      "chcs": 150,
-      "subCentres": 2950,
-      "doctorsAtPHC": 864,
-      "doctorsPer10K": 11.4
-    },
-    {
-      "id": "CG",
-      "name": "Chhattisgarh",
-      "bedsPerLakh": 20,
-      "phcs": 790,
-      "chcs": 169,
-      "subCentres": 5211,
-      "doctorsAtPHC": 842,
-      "doctorsPer10K": 3.4
-    },
-    {
-      "id": "HR",
-      "name": "Haryana",
-      "bedsPerLakh": 38,
-      "phcs": 473,
-      "chcs": 119,
-      "subCentres": 2630,
-      "doctorsAtPHC": 648,
-      "doctorsPer10K": 8.2
-    },
-    {
-      "id": "UK",
-      "name": "Uttarakhand",
-      "bedsPerLakh": 42,
-      "phcs": 257,
-      "chcs": 69,
-      "subCentres": 1847,
-      "doctorsAtPHC": 462,
-      "doctorsPer10K": 7.6
-    },
-    {
-      "id": "JK",
-      "name": "Jammu & Kashmir",
-      "bedsPerLakh": 34,
-      "phcs": 692,
-      "chcs": 87,
-      "subCentres": 1949,
-      "doctorsAtPHC": 824,
-      "doctorsPer10K": 6.2
-    },
-    {
-      "id": "HP",
-      "name": "Himachal Pradesh",
-      "bedsPerLakh": 68,
-      "phcs": 522,
-      "chcs": 79,
-      "subCentres": 2065,
-      "doctorsAtPHC": 648,
-      "doctorsPer10K": 12.8
-    },
-    {
-      "id": "DL",
-      "name": "Delhi",
-      "bedsPerLakh": 124,
-      "phcs": 8,
-      "chcs": 2,
-      "subCentres": 18,
-      "doctorsAtPHC": 42,
-      "doctorsPer10K": 24.6
-    },
-    {
-      "id": "GA",
-      "name": "Goa",
-      "bedsPerLakh": 148,
-      "phcs": 25,
-      "chcs": 4,
-      "subCentres": 210,
-      "doctorsAtPHC": 86,
-      "doctorsPer10K": 22.4
-    },
-    {
-      "id": "TR",
-      "name": "Tripura",
-      "bedsPerLakh": 28,
-      "phcs": 112,
-      "chcs": 22,
-      "subCentres": 1062,
-      "doctorsAtPHC": 186,
-      "doctorsPer10K": 5.4
-    },
-    {
-      "id": "MN",
-      "name": "Manipur",
-      "bedsPerLakh": 24,
-      "phcs": 86,
-      "chcs": 16,
-      "subCentres": 420,
-      "doctorsAtPHC": 124,
-      "doctorsPer10K": 5.8
-    },
-    {
-      "id": "ML",
-      "name": "Meghalaya",
-      "bedsPerLakh": 18,
-      "phcs": 118,
-      "chcs": 29,
-      "subCentres": 582,
-      "doctorsAtPHC": 142,
-      "doctorsPer10K": 4.2
-    },
-    {
-      "id": "NL",
-      "name": "Nagaland",
-      "bedsPerLakh": 16,
-      "phcs": 126,
-      "chcs": 21,
-      "subCentres": 396,
-      "doctorsAtPHC": 108,
-      "doctorsPer10K": 3.8
-    },
-    {
-      "id": "MZ",
-      "name": "Mizoram",
-      "bedsPerLakh": 22,
-      "phcs": 57,
-      "chcs": 9,
-      "subCentres": 370,
-      "doctorsAtPHC": 86,
-      "doctorsPer10K": 6.4
-    },
-    {
-      "id": "SK",
-      "name": "Sikkim",
-      "bedsPerLakh": 54,
-      "phcs": 24,
-      "chcs": 2,
-      "subCentres": 147,
-      "doctorsAtPHC": 48,
-      "doctorsPer10K": 8.8
+      "bedsPerLakh": 97,
+      "phcs": 1703,
+      "chcs": 173,
+      "subCentres": 11086,
+      "doctorsAtPHC": 2689,
+      "govtDoctorsPerLakh": 15.3
     },
     {
       "id": "AR",
       "name": "Arunachal Pradesh",
-      "bedsPerLakh": 14,
-      "phcs": 118,
-      "chcs": 62,
-      "subCentres": 404,
-      "doctorsAtPHC": 142,
-      "doctorsPer10K": 3.2
+      "bedsPerLakh": 205,
+      "phcs": 135,
+      "chcs": 57,
+      "subCentres": 436,
+      "doctorsAtPHC": 123,
+      "govtDoctorsPerLakh": 45.6
+    },
+    {
+      "id": "AS",
+      "name": "Assam",
+      "bedsPerLakh": 86,
+      "phcs": 1017,
+      "chcs": 221,
+      "subCentres": 4874,
+      "doctorsAtPHC": 1346,
+      "govtDoctorsPerLakh": 16.1
+    },
+    {
+      "id": "BR",
+      "name": "Bihar",
+      "bedsPerLakh": 31,
+      "phcs": 1818,
+      "chcs": 312,
+      "subCentres": 10854,
+      "doctorsAtPHC": 1470,
+      "govtDoctorsPerLakh": 4.3
+    },
+    {
+      "id": "CG",
+      "name": "Chhattisgarh",
+      "bedsPerLakh": 88,
+      "phcs": 828,
+      "chcs": 184,
+      "subCentres": 5537,
+      "doctorsAtPHC": 561,
+      "govtDoctorsPerLakh": 11.0
+    },
+    {
+      "id": "CH",
+      "name": "Chandigarh",
+      "bedsPerLakh": 327,
+      "phcs": 29,
+      "chcs": 2,
+      "subCentres": 19,
+      "doctorsAtPHC": 29,
+      "govtDoctorsPerLakh": null
+    },
+    {
+      "id": "DL",
+      "name": "Delhi",
+      "bedsPerLakh": 89,
+      "phcs": 420,
+      "chcs": 0,
+      "subCentres": 3,
+      "doctorsAtPHC": 652,
+      "govtDoctorsPerLakh": null
+    },
+    {
+      "id": "DN",
+      "name": "Dadra & Nagar Haveli and Daman & Diu",
+      "bedsPerLakh": 91,
+      "phcs": 14,
+      "chcs": 1,
+      "subCentres": 72,
+      "doctorsAtPHC": 19,
+      "govtDoctorsPerLakh": 10.8
+    },
+    {
+      "id": "GA",
+      "name": "Goa",
+      "bedsPerLakh": 195,
+      "phcs": 28,
+      "chcs": 6,
+      "subCentres": 223,
+      "doctorsAtPHC": 81,
+      "govtDoctorsPerLakh": 47.1
+    },
+    {
+      "id": "GJ",
+      "name": "Gujarat",
+      "bedsPerLakh": 72,
+      "phcs": 1920,
+      "chcs": 382,
+      "subCentres": 9870,
+      "doctorsAtPHC": 1903,
+      "govtDoctorsPerLakh": 9.2
+    },
+    {
+      "id": "HP",
+      "name": "Himachal Pradesh",
+      "bedsPerLakh": 171,
+      "phcs": 581,
+      "chcs": 107,
+      "subCentres": 2129,
+      "doctorsAtPHC": 485,
+      "govtDoctorsPerLakh": 34.6
+    },
+    {
+      "id": "HR",
+      "name": "Haryana",
+      "bedsPerLakh": 57,
+      "phcs": 511,
+      "chcs": 156,
+      "subCentres": 2773,
+      "doctorsAtPHC": 568,
+      "govtDoctorsPerLakh": 14.5
+    },
+    {
+      "id": "JH",
+      "name": "Jharkhand",
+      "bedsPerLakh": 45,
+      "phcs": 397,
+      "chcs": 197,
+      "subCentres": 3992,
+      "doctorsAtPHC": 307,
+      "govtDoctorsPerLakh": 6.1
+    },
+    {
+      "id": "JK",
+      "name": "Jammu & Kashmir",
+      "bedsPerLakh": 137,
+      "phcs": 977,
+      "chcs": 82,
+      "subCentres": 2500,
+      "doctorsAtPHC": 1191,
+      "govtDoctorsPerLakh": 35.5
+    },
+    {
+      "id": "KA",
+      "name": "Karnataka",
+      "bedsPerLakh": 96,
+      "phcs": 2529,
+      "chcs": 212,
+      "subCentres": 9790,
+      "doctorsAtPHC": 2205,
+      "govtDoctorsPerLakh": 11.0
+    },
+    {
+      "id": "KL",
+      "name": "Kerala",
+      "bedsPerLakh": 122,
+      "phcs": 951,
+      "chcs": 231,
+      "subCentres": 5701,
+      "doctorsAtPHC": 2201,
+      "govtDoctorsPerLakh": 23.5
+    },
+    {
+      "id": "LA",
+      "name": "Ladakh",
+      "bedsPerLakh": 327,
+      "phcs": 34,
+      "chcs": 7,
+      "subCentres": 288,
+      "doctorsAtPHC": 47,
+      "govtDoctorsPerLakh": 60.9
+    },
+    {
+      "id": "LD",
+      "name": "Lakshadweep",
+      "bedsPerLakh": 429,
+      "phcs": 4,
+      "chcs": 3,
+      "subCentres": 11,
+      "doctorsAtPHC": 10,
+      "govtDoctorsPerLakh": 120.3
+    },
+    {
+      "id": "MH",
+      "name": "Maharashtra",
+      "bedsPerLakh": 59,
+      "phcs": 2745,
+      "chcs": 410,
+      "subCentres": 11451,
+      "doctorsAtPHC": 4940,
+      "govtDoctorsPerLakh": 13.0
+    },
+    {
+      "id": "ML",
+      "name": "Meghalaya",
+      "bedsPerLakh": 161,
+      "phcs": 135,
+      "chcs": 28,
+      "subCentres": 503,
+      "doctorsAtPHC": 175,
+      "govtDoctorsPerLakh": 21.9
+    },
+    {
+      "id": "MN",
+      "name": "Manipur",
+      "bedsPerLakh": 167,
+      "phcs": 96,
+      "chcs": 17,
+      "subCentres": 427,
+      "doctorsAtPHC": 317,
+      "govtDoctorsPerLakh": 40.7
+    },
+    {
+      "id": "MP",
+      "name": "Madhya Pradesh",
+      "bedsPerLakh": 74,
+      "phcs": 1930,
+      "chcs": 348,
+      "subCentres": 10157,
+      "doctorsAtPHC": 1596,
+      "govtDoctorsPerLakh": 9.2
+    },
+    {
+      "id": "MZ",
+      "name": "Mizoram",
+      "bedsPerLakh": 234,
+      "phcs": 66,
+      "chcs": 9,
+      "subCentres": 383,
+      "doctorsAtPHC": 62,
+      "govtDoctorsPerLakh": 44.7
+    },
+    {
+      "id": "NL",
+      "name": "Nagaland",
+      "bedsPerLakh": 129,
+      "phcs": 139,
+      "chcs": 26,
+      "subCentres": 478,
+      "doctorsAtPHC": 90,
+      "govtDoctorsPerLakh": 24.9
+    },
+    {
+      "id": "OD",
+      "name": "Odisha",
+      "bedsPerLakh": 85,
+      "phcs": 1406,
+      "chcs": 386,
+      "subCentres": 6688,
+      "doctorsAtPHC": 1213,
+      "govtDoctorsPerLakh": 19.1
+    },
+    {
+      "id": "PB",
+      "name": "Punjab",
+      "bedsPerLakh": 57,
+      "phcs": 521,
+      "chcs": 163,
+      "subCentres": 2951,
+      "doctorsAtPHC": 601,
+      "govtDoctorsPerLakh": 10.5
+    },
+    {
+      "id": "PY",
+      "name": "Puducherry",
+      "bedsPerLakh": 294,
+      "phcs": 47,
+      "chcs": 4,
+      "subCentres": 83,
+      "doctorsAtPHC": 98,
+      "govtDoctorsPerLakh": null
+    },
+    {
+      "id": "RJ",
+      "name": "Rajasthan",
+      "bedsPerLakh": 108,
+      "phcs": 2781,
+      "chcs": 834,
+      "subCentres": 15169,
+      "doctorsAtPHC": 2349,
+      "govtDoctorsPerLakh": 12.7
+    },
+    {
+      "id": "SK",
+      "name": "Sikkim",
+      "bedsPerLakh": 124,
+      "phcs": 26,
+      "chcs": 2,
+      "subCentres": 157,
+      "doctorsAtPHC": 36,
+      "govtDoctorsPerLakh": 29.8
+    },
+    {
+      "id": "TN",
+      "name": "Tamil Nadu",
+      "bedsPerLakh": 166,
+      "phcs": 1859,
+      "chcs": 427,
+      "subCentres": 9213,
+      "doctorsAtPHC": 2940,
+      "govtDoctorsPerLakh": 19.7
+    },
+    {
+      "id": "TR",
+      "name": "Tripura",
+      "bedsPerLakh": 127,
+      "phcs": 121,
+      "chcs": 21,
+      "subCentres": 1027,
+      "doctorsAtPHC": 216,
+      "govtDoctorsPerLakh": 22.2
+    },
+    {
+      "id": "TS",
+      "name": "Telangana",
+      "bedsPerLakh": 76,
+      "phcs": 880,
+      "chcs": 89,
+      "subCentres": 5149,
+      "doctorsAtPHC": 1135,
+      "govtDoctorsPerLakh": 12.3
+    },
+    {
+      "id": "UK",
+      "name": "Uttarakhand",
+      "bedsPerLakh": 102,
+      "phcs": 612,
+      "chcs": 82,
+      "subCentres": 1873,
+      "doctorsAtPHC": 582,
+      "govtDoctorsPerLakh": 20.5
+    },
+    {
+      "id": "UP",
+      "name": "Uttar Pradesh",
+      "bedsPerLakh": 40,
+      "phcs": 3740,
+      "chcs": 958,
+      "subCentres": 26662,
+      "doctorsAtPHC": 2233,
+      "govtDoctorsPerLakh": 4.2
+    },
+    {
+      "id": "WB",
+      "name": "West Bengal",
+      "bedsPerLakh": 70,
+      "phcs": 1384,
+      "chcs": 351,
+      "subCentres": 13366,
+      "doctorsAtPHC": 1711,
+      "govtDoctorsPerLakh": 9.5
     }
   ],
-  "source": "World Bank + National Health Profile 2022"
+  "stateAsOn": "31 March 2025",
+  "source": "World Health Organization + Health Dynamics of India 2024-25 (health ministry)"
 }

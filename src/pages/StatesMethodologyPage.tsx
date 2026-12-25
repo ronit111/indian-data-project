@@ -22,7 +22,7 @@ const SECTIONS = [
               >
                 RBI Handbook of Statistics on Indian States
               </a>{' '}
-              — The definitive compilation of state-level economic data published annually by the Reserve Bank. Covers GSDP (current and constant prices), per capita income, and growth rates. Tables 19, 21, and 22 are the primary sources for GSDP data.
+              — The definitive compilation of state-level economic data published annually by the Reserve Bank. GSDP at current and constant prices comes from Tables 21 and 22 (December 2025 edition). Income per person comes from RBI’s Handbook of Statistics on Indian Economy, Table 9 (31 July 2026).
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -37,7 +37,7 @@ const SECTIONS = [
               >
                 RBI State Finances: A Study of Budgets
               </a>{' '}
-              — Annual analysis of state government finances. Provides revenue composition (own tax, central transfers), fiscal deficit, and outstanding debt data. Annex II.1 and Statement 20 are the key tables for fiscal indicators.
+              — Annual analysis of state government finances. Provides each state’s own tax revenue, central transfers and total revenue.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -76,7 +76,7 @@ const SECTIONS = [
               </tr>
             </thead>
             <tbody style={{ color: 'var(--text-secondary)' }}>
-              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Per Capita NSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 19</td><td className="py-2">Rs/person</td></tr>
+              <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">Per Capita NSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Indian Economy Handbook, Table 9</td><td className="py-2">Rs/person</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GSDP (Current Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 21</td><td className="py-2">Rs crore</td></tr>
               <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}><td className="py-2 pr-4">GSDP (Constant 2011-12 Prices)</td><td className="py-2 pr-4 font-mono text-xs">Table 22</td><td className="py-2">Rs crore</td></tr>
               <tr><td className="py-2 pr-4">GSDP Growth Rate</td><td className="py-2 pr-4 font-mono text-xs">Derived</td><td className="py-2">%</td></tr>
@@ -124,7 +124,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Fiscal Deficit (% of GSDP)</strong> — The gap between total expenditure and total revenue (excluding borrowings). The FRBM Act targets below 3% for states. Negative values indicate a surplus.
+              <strong>Fiscal Deficit (% of GSDP)</strong> — The gap between total expenditure and total revenue (excluding borrowings). State fiscal laws generally target a deficit of 3% of GSDP, and the Centre can allow more in a given year. Negative values indicate a surplus.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -148,7 +148,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>RBI Handbook</strong> — Published annually; the latest edition is November 2026. GSDP, per capita NSDP, deficit and debt figures come from the Handbook tables. There is a 1-2 year lag because state GDP estimates require compilation from all 36 states/UTs.
+              <strong>RBI Handbook</strong> — Published annually. GSDP is shown as published in December 2025. States have since revised some 2022-23 figures; the newer edition is PDF-only and cannot be read automatically.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -174,13 +174,13 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            State-level data typically lags national data by 1-2 years. Some smaller UTs (Andaman & Nicobar, Chandigarh, Lakshadweep, Ladakh) may have incomplete data.
+            State-level data typically lags national data by 1-2 years.
           </span>
         </li>
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            Five small UTs (Andaman & Nicobar, Chandigarh, Dadra & Nagar Haveli and Daman & Diu, Ladakh, Lakshadweep) have zero or incomplete entries due to unavailability of separate economic accounts.
+            Five small UTs (Andaman & Nicobar, Chandigarh, Dadra & Nagar Haveli and Daman & Diu, Ladakh, Lakshadweep) are left out. They have no legislature of their own, so they have no state budget accounts to compare.
           </span>
         </li>
         <li className="flex gap-3 items-start">
@@ -192,13 +192,13 @@ const SECTIONS = [
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            <strong>Data vintage:</strong> All state-level economic data is FY 2022-23 vintage from the RBI Handbook. The directory path says "2025-26" but reflects the latest available data year, not projections.
+            <strong>Data vintage:</strong> GSDP, growth, revenue, deficit and debt are for FY 2022-23, the latest year with a figure for every state in the edition used. Income per person is for FY 2023-24. The directory path says "2025-26" but reflects the latest available data year, not projections.
           </span>
         </li>
         <li className="flex gap-3 items-start">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
           <span>
-            <strong>Per capita values are NSDP, not GSDP.</strong> RBI Table 19 reports Net State Domestic Product per capita. NSDP = GSDP minus depreciation of capital assets. The derived population figures (GSDP / per-capita-NSDP) are approximate and inflate true population by ~14%.
+            <strong>Per capita values are NSDP, not GSDP.</strong> NSDP = GSDP minus depreciation of capital assets. The all-state average weights each state by its official projected population on 1 October 2023 (Technical Group on Population Projections, July 2020).
           </span>
         </li>
         <li className="flex gap-3 items-start">

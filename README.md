@@ -21,7 +21,7 @@ India publishes vast amounts of government data — budgets, economic surveys, R
 | Census & Demographics | `/census` | Census 2011, NFHS-6 (2023-24), SRS 2024, World Bank |
 | Education | `/education` | UDISE+ 2024-25, ASER 2024, World Bank |
 | Employment | `/employment` | PLFS 2025, World Bank |
-| Healthcare | `/healthcare` | NHP 2022, NFHS-6 (2023-24), World Bank |
+| Healthcare | `/healthcare` | WHO, Health Dynamics of India 2024-25, NFHS-6 (2023-24), World Bank |
 | Environment | `/environment` | CPCB, MOEFCC, CEA, CWC, World Bank |
 | Elections | `/elections` | ECI, TCPD Lok Dhaba, ADR/MyNeta |
 | Crime & Safety | `/crime` | NCRB, MoRTH, BPRD, World Bank |
@@ -32,7 +32,7 @@ Each domain has a scrollytelling narrative, interactive explorer, methodology pa
 
 - **11 cross-domain topics** weaving data across multiple domains into thematic narratives (`/topics`)
 - **3 personalization calculators** — tax breakdown, EMI impact, cost-of-living deflator
-- **State report card** — your state ranked across 28 metrics from 12 domains (`/states/your-state`)
+- **State report card** — your state ranked across 27 metrics from 12 domains (`/states/your-state`)
 - **161 citizen questions** searchable via Cmd+K ("Why are prices rising?", "How safe is my city?")
 - **80 open JSON endpoints** — no API key, no rate limit, CORS enabled (`/open-data`)
 - **Journalist toolkit** — chart gallery, story kits, embed builder (`/for-journalists`)

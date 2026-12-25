@@ -79,7 +79,7 @@ const VARIANTS = [
   {
     filename: 'og-states.png',
     title: 'State Finances',
-    tagline: 'GSDP, revenue, fiscal health across 31 of 36 states and UTs',
+    tagline: 'GSDP, revenue, fiscal health across 28 states and 3 union territories',
     accentFrom: '#4ADE80',
     accentTo: '#86EFAC',
     cornerTL: 'rgba(74,222,128,0.25)',
@@ -149,7 +149,7 @@ const VARIANTS = [
   {
     filename: 'og-crime.png',
     title: 'Crime & Safety',
-    tagline: '62.4 lakh crimes, 24 convictions per 100 IPC cases, 474 road deaths daily',
+    tagline: '484 road deaths a day. 58.9 lakh crimes in 2024.',
     accentFrom: '#DC2626',
     accentTo: '#EF4444',
     cornerTL: 'rgba(220,38,38,0.25)',

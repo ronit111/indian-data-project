@@ -7,7 +7,7 @@ export const CLASS10_ECONOMICS_BUDGET: LessonPlanDef = {
   accent: 'var(--saffron)',
   subject: 'economics',
   class: 10,
-  chapter: 'Chapter 3: Money and Credit / Chapter on Government Budget (NCERT Economics)',
+  chapter: 'Enrichment, alongside Chapter 2: Sectors of the Indian Economy (NCERT Economics)',
   learningObjectives: [
     'Understand the difference between revenue receipts and capital receipts',
     'Identify major sources of government income (tax vs. non-tax)',
@@ -33,7 +33,7 @@ export const CLASS10_ECONOMICS_BUDGET: LessonPlanDef = {
     },
     {
       registryKey: 'budget/deficit',
-      teachingNote: 'Explain fiscal deficit as the gap between income and spending. Use the analogy: if your family earns ₹50,000 but spends ₹65,000, the deficit is ₹15,000. The FRBM Act says deficit should be below 3% of GDP.',
+      teachingNote: 'Explain fiscal deficit as the gap between income and spending. Use the analogy: if your family earns ₹50,000 but spends ₹65,000, the deficit is ₹15,000. The FRBM Act’s original mark was 3% of GDP.',
       discussionQuestions: [
         'Is it always bad for a government to run a deficit? When might it be necessary?',
         'How does the fiscal deficit affect future generations?',

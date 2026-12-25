@@ -44,11 +44,11 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong style={{ color: 'var(--indigo)' }}>Lok Sabha Secretariat + PRS Legislative Research</strong> — Women's representation data.{' '}
-              <a href="https://prsindia.org/" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
-                prsindia.org
+              <strong style={{ color: 'var(--indigo)' }}>Election Commission of India, Atlas 2024</strong> — Turnout and women's representation.{' '}
+              <a href="https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page127.html" target="_blank" rel="noopener noreferrer" className="font-medium link-hover" style={{ color: 'var(--indigo)' }}>
+                eci.gov.in
               </a>{' '}
-              — Women MPs elected per Lok Sabha from 1957 to 2024. Historical data from Lok Sabha Secretariat publications, recent data from PRS compilations.
+              — Women elected per Lok Sabha from 1957 to 2024 (Table 41.2), turnout and electors at each election (Annexure I), and turnout by state in 2024 (Table 29.2). Turnout counts postal votes, and Gujarat leaves out Surat, which was uncontested.
             </span>
           </li>
         </ul>
@@ -65,7 +65,7 @@ const SECTIONS = [
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>INC (Congress)</strong> — Indian National Congress and its historical factions (Congress(I), Congress(O) etc.).</span>
+            <span><strong>INC (Congress)</strong> — Indian National Congress, including Congress(I). Breakaways such as Congress(O) are not counted here.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -73,7 +73,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Left</strong> — CPI, CPI(M), RSP, Forward Bloc, and other Left parties.</span>
+            <span><strong>Left</strong> — CPI, CPI(M), RSP, Forward Bloc and CPI(ML)(L).</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
@@ -81,15 +81,15 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Regional</strong> — DMK, AIADMK, TMC, TDP, BJD, Shiv Sena, YSRCP, NCP, TRS/BRS, AGP, etc. Parties with strong state-level bases.</span>
+            <span><strong>Regional</strong> — Every other party, for example DMK, AIADMK, TMC, TDP, BJD, Shiv Sena, YSRCP, TRS/BRS and AGP.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Others</strong> — Independents and smaller unrecognized parties.</span>
+            <span><strong>Others</strong> — Independents, and other parties recognised as national at that election.</span>
           </li>
         </ul>
         <p className="mt-4">
-          Seat counts may differ by 1-3 from some sources due to by-election results, redistribution of split-party seats, and nomination conventions. The narrative trend is robust across all sources.
+          Counts are seats won at the general election, not later by-elections. The same rule is used for every year, and each year adds up to its total. 1984 includes the 1985 polls in Assam and Punjab, and 1991 the 1992 polls in Punjab, as the Election Commission counts them. Vote shares for 2024 are shares of valid votes, leaving out NOTA.
         </p>
       </>
     ),
@@ -99,7 +99,7 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          All candidate-level data comes from self-sworn affidavits filed under Section 33A of the Representation of People Act, 1951, as mandated by the Supreme Court in <em>Union of India v. ADR</em> (2003).
+          All candidate-level data comes from self-sworn affidavits filed under Section 33A of the Representation of People Act, 1951, after Supreme Court rulings in 2002 and 2003.
         </p>
         <ul className="mt-4 space-y-2">
           <li className="flex gap-3 items-start">
@@ -108,11 +108,11 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Assets</strong> — Self-declared total assets (movable + immovable) of the candidate and spouse. Does not include assets of other family members. Actual wealth may differ significantly from declared figures.</span>
+            <span><strong>Assets</strong> — Self-declared total assets (movable + immovable) of the candidate, spouse and dependents. Actual wealth may differ significantly from declared figures.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Education</strong> — Self-declared highest educational qualification. Categories: Post-graduate and above, Graduate, and Below graduate.</span>
+            <span><strong>Education</strong> — Self-declared highest educational qualification. Categories: Post-graduate and above, Graduate, and Below graduate (which includes 17 diploma holders).</span>
           </li>
         </ul>
       </>
@@ -125,19 +125,19 @@ const SECTIONS = [
         <ul className="space-y-2">
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Turnout and seat data: 2nd Lok Sabha (1957) to 18th Lok Sabha (2024). The 1st Lok Sabha (1951-52) is excluded because it was India's first-ever general election with different constituency structures.</span>
+            <span>Turnout and seat data: 2nd Lok Sabha (1957) to 18th Lok Sabha (2024). The series starts in 1957, so the first election (1951-52, turnout 45.7%) is not shown.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>ADR candidate analysis: 18th Lok Sabha (2024) only. Historical affidavit data is less reliable and inconsistently digitized.</span>
+            <span>ADR candidate analysis: 18th Lok Sabha (2024) only.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Women MPs data: 1957-2024 (17 elections). Source: Lok Sabha Secretariat statistical handbook + PRS compilations.</span>
+            <span>Women MPs data: 1957-2024 (17 elections). Source: Election Commission of India, Atlas 2024.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span>Total constituencies changed over time: 494 (1957), 520 (1967), 542 (1977), 529 (1989), 521 (1991), 543 (1996 onward). Seat counts in the evolution chart reflect actual totals per election.</span>
+            <span>Total constituencies changed over time: 494 (1957 and 1962), 520 (1967), 518 (1971), 542 (1977), 529 (1980 and 1989), 541 (1984), 534 (1991) and 543 (1996 onward). Where a poll was not completed, the seat is left out.</span>
           </li>
         </ul>
       </>
@@ -154,7 +154,7 @@ const SECTIONS = [
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
-            <span><strong>Criminal cases ≠ convictions</strong> — Many cases are politically motivated or languish in courts for decades. A declared criminal case does not mean the MP is guilty. India's conviction rate for politicians is notably low.</span>
+            <span><strong>Criminal cases ≠ convictions</strong> — A declared criminal case is not a conviction.</span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />

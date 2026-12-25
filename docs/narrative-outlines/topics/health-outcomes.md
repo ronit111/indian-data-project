@@ -1,5 +1,7 @@
 # Health Outcomes -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several were wrong or have been replaced (beds, doctors, spending and the "WHO norms"). Take every number from `public/data/healthcare/` and the live page.
+
 ## Thesis
 India's health system serves 1.4 billion people with fewer resources per capita than most peer nations. Progress is real -- infant mortality halved in 20 years, immunisation above 90% -- but the infrastructure deficit and the out-of-pocket burden mean that for most Indians, getting sick is a financial crisis before it is a medical one.
 

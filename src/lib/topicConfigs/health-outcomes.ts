@@ -22,8 +22,8 @@ export const healthOutcomes: TopicDef = {
       const h = hcSummary(bag);
       return h ? `${h.hospitalBedsPer1000}` : '—';
     },
-    label: 'Government hospital beds per 1,000 people',
-    context: 'About 1.6 per 1,000 counting private hospitals. WHO recommends 3.5.',
+    label: 'Government beds per 1,000 people',
+    context: 'Beds anyone can use, 31 March 2025. Private beds are not regularly counted.',
   },
 
   takeaways: [
@@ -57,9 +57,9 @@ export const healthOutcomes: TopicDef = {
       id: 'infrastructure-gap',
       sectionNumber: 2,
       title: 'Infrastructure Gap',
-      annotation: 'With 0.5 government beds (~1.6 counting private, World Bank 2021) and 0.7 doctors per 1,000 people, India\'s health infrastructure falls short of WHO norms. Rural areas fare worse — driving millions to seek private care they can barely afford.',
+      annotation: 'India has 0.75 government beds for every 1,000 people, and roughly 1 registered doctor. The world has 1.8 doctors. Bihar has 31 government beds per lakh people and Tamil Nadu has 166.',
       domains: ['healthcare'],
-      sources: ['NHP 2022 (CBHI)'],
+      sources: ['Health Dynamics of India 2024-25', 'WHO'],
       charts: [{
         chartType: 'stat-row', chartTitle: 'Infrastructure Snapshot',
         extractData: (bag) => {
@@ -67,7 +67,7 @@ export const healthOutcomes: TopicDef = {
           if (!h) return null;
           return [
             { label: 'Govt Beds / 1,000', value: `${h.hospitalBedsPer1000}`, accent: 'var(--rose)' },
-            { label: 'Physicians / 1,000', value: `${h.physiciansPer1000}`, accent: 'var(--rose)' },
+            { label: 'Physicians / 1,000', value: h.physiciansPer1000.toFixed(1), accent: 'var(--rose)' },
             { label: 'Health Spend (% GDP)', value: `${h.healthExpGDP}%`, accent: 'var(--violet)' },
             { label: 'Out-of-Pocket', value: `${h.outOfPocketPct}%`, accent: 'var(--amber)' },
           ];
@@ -79,9 +79,9 @@ export const healthOutcomes: TopicDef = {
       id: 'spending-gap',
       sectionNumber: 3,
       title: 'Who Pays?',
-      annotation: 'About 44% of all health spending in India comes out of patients\' pockets. Total health expenditure is ~3.3% of GDP, about a third of the 10% spent worldwide. Ayushman Bharat has expanded coverage, but the financing gap persists.',
+      annotation: 'Patients paid about half of India\'s running health costs from their own pockets in 2024 (WHO). India\'s own accounts, which also count buildings and equipment, put it at 42.7% for 2023-24. All health spending comes to 2.9% of GDP; the average country spends 6.7%.',
       domains: ['healthcare', 'budget'],
-      sources: ['NHP 2022', 'World Bank'],
+      sources: ['WHO', 'National Health Accounts 2023-24'],
       charts: [{
         chartType: 'line', chartTitle: 'Government Health Expenditure (% of GDP)', unit: '%', accent: 'var(--violet)',
         extractData: (bag) => {

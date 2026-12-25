@@ -14,6 +14,8 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
 
   const punjabDebt = Math.round(data.states.find((s) => s.id === 'PB')?.debtToGsdp ?? 0);
 
+  const above = data.states.filter((s) => s.fiscalDeficitPctGsdp > 3).length;
+
   const scatterData: ScatterDataPoint[] = useMemo(() => {
     // Find top 3 most stressed states for annotation
     const sorted = [...data.states]
@@ -49,7 +51,7 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Each dot is a state. The FRBM (Fiscal Responsibility and Budget Management) Act caps state borrowing at 3% of GSDP — that vertical line. States to the right ignore it. States high up carry crushing debt loads: Punjab at {punjabDebt}% debt-to-GSDP spends more on interest payments than on schools or hospitals. Money that goes to interest cannot go to roads, schools or hospitals, and slower growth then makes the debt harder to repay.
+          Each dot is a state. State fiscal laws generally target a deficit of 3% of GSDP: the vertical line. The Centre can allow more in a given year, and {above} of {data.states.length} were above 3% in 2022-23. States high up owe the most for their size: Punjab’s debt is {punjabDebt}% of its GSDP. Money that goes to interest cannot go to roads, schools or hospitals.
         </p>
         </div>
         <div className="story-body">
@@ -65,7 +67,7 @@ export function FiscalHealthSection({ data }: FiscalHealthSectionProps) {
             yLabel="Debt-to-GSDP (%)"
             xFormat={(v) => `${v.toFixed(1)}%`}
             yFormat={(v) => `${v.toFixed(0)}%`}
-            xReferenceLine={{ value: 3, label: 'FRBM 3%', color: 'var(--saffron)' }}
+            xReferenceLine={{ value: 3, label: '3% target', color: 'var(--saffron)' }}
             isVisible={isVisible}
           />
         </ChartActionsWrapper>

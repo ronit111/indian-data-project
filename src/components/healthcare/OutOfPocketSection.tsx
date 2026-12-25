@@ -26,6 +26,9 @@ export function OutOfPocketSection({ data }: OutOfPocketSectionProps) {
     return series;
   }, [data]);
 
+  const latest = data.outOfPocketTimeSeries[data.outOfPocketTimeSeries.length - 1];
+  const paise = latest ? Math.round(latest.value) : '—';
+
   return (
     <section ref={ref} id="oop" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -33,13 +36,13 @@ export function OutOfPocketSection({ data }: OutOfPocketSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          44 paise of every health rupee
+          {paise} paise of every health rupee
         </h2>
 
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          44 paise of every health rupee comes from patients' own pockets. Not the government. Not an insurer. You. This out-of-pocket rate is among the highest in the world, and it has real consequences: a 2018 study in BMJ Open estimated that health costs pushed about 5.5 crore Indians into poverty in 2011-12. Families skip treatment, sell assets, borrow money. The rate has improved from over 70 paise in 2000, but remains far above the global average. Ayushman Bharat covers hospitalization for 55 crore citizens — but the everyday doctor visit, the medicines, the outpatient care remain largely uncovered.
+          {paise} paise of every rupee spent on healthcare in {latest?.year} came straight from patients. The average across 194 countries was 30, and only 26 countries had a higher share. A 2018 study in BMJ Open estimated that health costs pushed about 5.5 crore Indians into poverty in 2011-12. The share was over 70 paise in 2000. Ayushman Bharat pays for hospital stays for about 12 crore families, but not for ordinary doctor visits or the medicines that follow.
         </p>
         </div>
         <div className="story-body">
@@ -47,7 +50,7 @@ export function OutOfPocketSection({ data }: OutOfPocketSectionProps) {
         {oopSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Out-of-pocket expenditure as % of total health spending
+              Out-of-pocket share of running health costs (%)
             </p>
             <ChartActionsWrapper registryKey="healthcare/oop" data={data}>
               <LineChart
@@ -57,6 +60,9 @@ export function OutOfPocketSection({ data }: OutOfPocketSectionProps) {
               unit=""
             />
             </ChartActionsWrapper>
+            <p className="text-xs mt-3 max-w-lg" style={{ color: 'var(--text-muted)' }}>
+              This is WHO's measure: the share of running health costs. India's National Health Accounts divide by total spending, buildings and equipment included, and put it at 42.7% for 2023-24.
+            </p>
           </div>
         )}
 

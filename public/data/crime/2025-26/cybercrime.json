@@ -24,7 +24,7 @@
     {
       "year": "2021",
       "cases": 52974,
-      "rate": 3.8
+      "rate": 3.9
     },
     {
       "year": "2022",
@@ -35,32 +35,37 @@
       "year": "2023",
       "cases": 86420,
       "rate": 6.2
+    },
+    {
+      "year": "2024",
+      "cases": 101928,
+      "rate": 7.3
     }
   ],
   "crimeTypes": [
     {
       "id": "fraud",
       "name": "Fraud",
-      "cases": 59526,
-      "pct": 68.9
+      "cases": 73987,
+      "pct": 72.6
     },
     {
       "id": "sexual",
       "name": "Sexual Exploitation",
-      "cases": 4199,
-      "pct": 4.9
+      "cases": 3190,
+      "pct": 3.1
     },
     {
       "id": "extortion",
       "name": "Extortion",
-      "cases": 3326,
-      "pct": 3.8
+      "cases": 2536,
+      "pct": 2.5
     },
     {
       "id": "other-cyber",
       "name": "Other Motives",
-      "cases": 19369,
-      "pct": 22.4
+      "cases": 22215,
+      "pct": 21.8
     }
   ],
   "i4cPeriod": "2021–2025",
@@ -69,5 +74,5 @@
   "i4cFinancialLossCrore": 55050,
   "i4cNote": "Financial fraud only, reported by citizens to the national portal (cybercrime.gov.in) and helpline 1930. NCRB counts FIRs for every kind of cybercrime, one year at a time, so the two should not be compared.",
   "i4cSourceUrl": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU251_hTDkTd.pdf",
-  "source": "NCRB Crime in India 2023; Ministry of Home Affairs reply to Lok Sabha question 251, 21 July 2026 (portal complaints)"
+  "source": "NCRB Crime in India 2024; Ministry of Home Affairs reply to Lok Sabha question 251, 21 July 2026 (portal complaints)"
 }

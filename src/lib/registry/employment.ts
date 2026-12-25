@@ -1,4 +1,5 @@
 import { registerChart } from '../chartRegistry.ts';
+import { byYear } from './byYear.ts';
 import type { ParticipationData, SectoralData, UnemploymentData } from '../data/schema.ts';
 
 const DOMAIN = 'employment';
@@ -18,12 +19,7 @@ registerChart({
     const d = data as ParticipationData;
     return {
       headers: ['Year', 'LFPR Total (%)', 'LFPR Male (%)', 'LFPR Female (%)'],
-      rows: d.lfprTotalTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.lfprMaleTimeSeries[i]?.value ?? '',
-        d.lfprFemaleTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.lfprTotalTimeSeries, d.lfprMaleTimeSeries, d.lfprFemaleTimeSeries),
     };
   },
   heroStat: (data) => {
@@ -50,12 +46,7 @@ registerChart({
     const d = data as SectoralData;
     return {
       headers: ['Year', 'Agriculture (%)', 'Industry (%)', 'Services (%)'],
-      rows: d.agricultureTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.industryTimeSeries[i]?.value ?? '',
-        d.servicesTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.agricultureTimeSeries, d.industryTimeSeries, d.servicesTimeSeries),
     };
   },
 });
@@ -72,11 +63,7 @@ registerChart({
     const d = data as UnemploymentData;
     return {
       headers: ['Year', 'Total Unemployment (%)', 'Youth Unemployment (%)'],
-      rows: d.totalTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.youthTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.totalTimeSeries, d.youthTimeSeries),
     };
   },
 });
@@ -93,7 +80,7 @@ registerChart({
     const d = data as ParticipationData;
     return {
       headers: ['Year', 'Men (%)', 'Women (%)'],
-      rows: d.lfprMaleTimeSeries.map((p, i) => [p.year, p.value, d.lfprFemaleTimeSeries[i]?.value ?? '']),
+      rows: byYear(d.lfprMaleTimeSeries, d.lfprFemaleTimeSeries),
     };
   },
 });
@@ -110,11 +97,7 @@ registerChart({
     const d = data as SectoralData;
     return {
       headers: ['Year', 'Self-Employed, ILO modelled estimate (%)', 'Vulnerable Employment, ILO modelled estimate (%)'],
-      rows: d.selfEmployedTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.vulnerableTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.selfEmployedTimeSeries, d.vulnerableTimeSeries),
     };
   },
 });

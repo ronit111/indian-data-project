@@ -60,7 +60,7 @@ export function PopulationSection({ data }: PopulationSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India overtook China as the world's most populous country in 2023. But India is not growing fast anymore — the growth rate has halved, from 1.9% in 2000 to under 0.9% today. The real story is not the size of the population. It's the shape: who these {people} people are, and how old they are.
+          India overtook China as the world's most populous country around 2022-23. But India is not growing fast anymore — the growth rate has halved, from 1.9% in 2000 to under 0.9% today. The real story is not the size of the population. It's the shape: who these {people} people are, and how old they are.
         </p>
         </div>
         <div className="story-body">

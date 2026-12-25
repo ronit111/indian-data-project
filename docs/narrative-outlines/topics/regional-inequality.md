@@ -1,5 +1,7 @@
 # Regional Inequality -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 A child born in Kerala and a child born in Bihar hold the same passport but will live in statistically different countries. Per capita income, education access, healthcare infrastructure, and life expectancy diverge so sharply across states that "India's average" is a fiction that obscures more than it reveals.
 

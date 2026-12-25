@@ -234,10 +234,10 @@
     {
       "id": "AP",
       "name": "Andhra Pradesh",
-      "overallRate": 67.02,
-      "maleRate": 74.88,
-      "femaleRate": 59.15,
-      "genderGap": 15.73
+      "overallRate": 67.41,
+      "maleRate": 74.83,
+      "femaleRate": 60.01,
+      "genderGap": 14.82
     },
     {
       "id": "OD",
@@ -258,9 +258,9 @@
     {
       "id": "KL",
       "name": "Kerala",
-      "overallRate": 93.91,
-      "maleRate": 96.02,
-      "femaleRate": 91.98,
+      "overallRate": 94.0,
+      "maleRate": 96.11,
+      "femaleRate": 92.07,
       "genderGap": 4.04
     },
     {
@@ -339,16 +339,16 @@
       "id": "ML",
       "name": "Meghalaya",
       "overallRate": 74.43,
-      "maleRate": 76.0,
+      "maleRate": 75.95,
       "femaleRate": 72.89,
-      "genderGap": 3.11
+      "genderGap": 3.06
     },
     {
       "id": "MN",
       "name": "Manipur",
-      "overallRate": 79.85,
-      "maleRate": 86.49,
-      "femaleRate": 73.17,
+      "overallRate": 76.94,
+      "maleRate": 83.58,
+      "femaleRate": 70.26,
       "genderGap": 13.32
     },
     {
@@ -411,17 +411,17 @@
       "id": "CH",
       "name": "Chandigarh",
       "overallRate": 86.05,
-      "maleRate": 90.54,
-      "femaleRate": 81.38,
-      "genderGap": 9.16
+      "maleRate": 89.99,
+      "femaleRate": 81.19,
+      "genderGap": 8.8
     },
     {
       "id": "AN",
       "name": "Andaman & Nicobar",
-      "overallRate": 86.27,
-      "maleRate": 90.11,
-      "femaleRate": 81.84,
-      "genderGap": 8.27
+      "overallRate": 86.63,
+      "maleRate": 90.27,
+      "femaleRate": 82.43,
+      "genderGap": 7.84
     },
     {
       "id": "DN",
@@ -434,10 +434,10 @@
     {
       "id": "DD",
       "name": "Daman & Diu",
-      "overallRate": 87.07,
-      "maleRate": 91.48,
-      "femaleRate": 79.59,
-      "genderGap": 11.89
+      "overallRate": 87.1,
+      "maleRate": 91.54,
+      "femaleRate": 79.55,
+      "genderGap": 11.99
     },
     {
       "id": "LD",

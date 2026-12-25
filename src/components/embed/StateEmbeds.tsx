@@ -109,7 +109,7 @@ export function LiteracyEmbed({ data }: { data: LiteracyData }) {
       <Panel caption="Overall Literacy Rate by State — Census 2011">
         <GenericChoropleth
           data={states.map((s) => ({ id: s.id, name: s.name, value: s.overallRate }))}
-          colorScaleType="sequential" accentColor="var(--violet)" formatValue={percent} legendLabel="Literacy Rate" nationalAvg={74.04} isVisible
+          colorScaleType="sequential" accentColor="var(--violet)" formatValue={percent} legendLabel="Literacy Rate" nationalAvg={72.98} isVisible
         />
       </Panel>
     </>
@@ -167,17 +167,16 @@ export function UnemploymentEmbed({ data }: { data: UnemploymentData }) {
 export function InfrastructureEmbed({ data }: { data: InfrastructureData }) {
   return (
     <>
-      <Panel caption="Health workforce & infrastructure (per 1,000 people)">
+      <Panel caption="Registered doctors, and nurses and midwives, per 1,000 people">
         <LineChart
           series={[
-            { id: 'beds', name: 'Hospital Beds', color: 'var(--rose)', data: data.hospitalBedsTimeSeries },
-            { id: 'physicians', name: 'Physicians', color: 'var(--rose-light)', data: data.physiciansTimeSeries },
+            { id: 'physicians', name: 'Doctors', color: 'var(--rose)', data: data.physiciansTimeSeries },
             { id: 'nurses', name: 'Nurses', color: 'var(--saffron)', data: data.nursesTimeSeries },
           ]}
           isVisible formatValue={(v) => v.toFixed(2)} unit="per 1,000"
         />
       </Panel>
-      <Panel caption="Government hospital beds per lakh population, by state">
+      <Panel caption="Government beds per lakh people, by state">
         <StateBars states={data.stateInfrastructure} value={(s) => s.bedsPerLakh} color="var(--rose)" format={(v) => v.toFixed(0)} unit="per lakh" />
       </Panel>
     </>
@@ -206,7 +205,7 @@ export function ImmunizationEmbed({ data }: { data: DiseaseData }) {
 export function RoadAccidentsEmbed({ data }: { data: RoadAccidentData }) {
   return (
     <>
-      <Panel caption="Road accident deaths and injuries, 2014–2023">
+      <Panel caption={`Road accident deaths and injuries, ${data.nationalTrend[0].year}–${data.nationalTrend[data.nationalTrend.length - 1].year}`}>
         <AreaChart
           series={[
             { id: 'killed', name: 'Killed', color: 'var(--crimson)', data: data.nationalTrend.map((t) => ({ year: t.year, value: t.killed })) },

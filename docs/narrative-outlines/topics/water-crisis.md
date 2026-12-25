@@ -1,5 +1,7 @@
 # Water Crisis -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 India has 18% of the world's population and 4% of its freshwater. The gap is worsening: groundwater depletion is irreversible on human timescales, agriculture consumes 80% of freshwater, and contaminated water kills an estimated 4 lakh people per year. This is not a future crisis -- it is a present one that most citizens cannot see.
 

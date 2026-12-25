@@ -1,11 +1,12 @@
 {
   "year": "2025-26",
-  "hospitalBedsPer1000": 0.5,
-  "physiciansPer1000": 0.7,
-  "healthExpGDP": 3.3,
-  "outOfPocketPct": 43.9,
-  "dptImmunization": 94.0,
-  "tbIncidence": 187.0,
-  "lastUpdated": "2026-12-24",
-  "source": "World Bank + National Health Profile 2022 + NFHS-6 (2023-24)"
+  "hospitalBedsPer1000": 0.75,
+  "physiciansPer1000": 0.955,
+  "physiciansPer1000World": 1.83,
+  "healthExpGDP": 2.9,
+  "outOfPocketPct": 50.1,
+  "dptImmunization": 94,
+  "tbIncidence": 187,
+  "lastUpdated": "2026-12-25",
+  "source": "World Health Organization + World Bank + Health Dynamics of India 2024-25 + NFHS-6 (2023-24)"
 }

@@ -85,6 +85,8 @@ class FuelCapacityEntry(BaseModel):
     wind: float
     biomass: float
     smallHydro: float
+    diesel: float
+    total: float
 
 
 class EnergyData(BaseModel):
@@ -105,8 +107,27 @@ class EnergyData(BaseModel):
 class ReservoirEntry(BaseModel):
     region: str
     storagePct: float
+    lastYearPct: float
+    normalPct: float
     reservoirCount: int
     capacityBCM: float
+
+
+class ReservoirAllIndia(BaseModel):
+    storagePct: float
+    lastYearPct: float
+    normalPct: float
+    capacityBCM: float
+
+
+class GroundwaterNational(BaseModel):
+    stagePct: float
+    rechargeBCM: float
+    extractableBCM: float
+    extractionBCM: float
+    irrigationBCM: float
+    units: int
+    overExploitedUnits: int
 
 
 class StateGroundwaterEntry(BaseModel):
@@ -118,7 +139,11 @@ class StateGroundwaterEntry(BaseModel):
 
 class WaterData(BaseModel):
     year: str
+    reservoirAsOn: str
+    reservoirAllIndia: ReservoirAllIndia
     reservoirStorage: list[ReservoirEntry]
+    groundwaterYear: str
+    groundwaterNational: GroundwaterNational
     groundwaterStage: list[StateGroundwaterEntry]
     source: str
 

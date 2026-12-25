@@ -1,14 +1,11 @@
 name: Data Freshness Monitor
 
-# ── Runs weekly to detect stale data and create reminders ───────────
-# This is the safety net. Even if pipeline runs succeed, the *curated*
-# data (MPC decisions, Economic Survey figures) requires human updates.
-# This workflow:
-#   1. Checks if any domain's JSON files are stale beyond their threshold
-#   2. Creates reminder issues for upcoming government data releases
-#   3. Every week: fails, and opens an issue, if a scheduled RBI meeting has passed
-#      and its rate decision has not been entered
-# Checks 1 and 2 only run in the first week of the month.
+# ── Weekly safety net ───────────────────────────────────────────────
+#   1. Opens an issue if a data pipeline has not run successfully for too long
+#   2. Opens an issue, and fails, if a scheduled RBI meeting has passed and its
+#      decision is not on the site (the RBI pipeline normally reads it by itself)
+#   3. Reminds in January about the Economic Survey and the Budget
+# Issues 1 and 2 close themselves once the problem is over.
 
 on:
   schedule:
@@ -19,6 +16,7 @@ on:
 permissions:
   issues: write
   contents: read
+  actions: read
 
 jobs:
   check-freshness:
@@ -34,17 +32,14 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const path = require('path');
 
             const now = new Date();
             const today = now.toISOString().slice(0, 10);
             const currentMonth = now.getMonth() + 1; // 1-indexed
             const currentYear = now.getFullYear();
 
-            const issues = [];
-
-            // The run is weekly for the RBI check; the monthly checks keep their old pace
-            const monthlyRun = now.getUTCDate() <= 7 || context.eventName === 'workflow_dispatch';
+            const tracker = require('./.github/scripts/issues.cjs');
+            const ctx = { github, context };
 
             // ── Helper: read lastUpdated from JSON file ──
             function getLastUpdated(filePath) {
@@ -62,48 +57,51 @@ jobs:
               return Math.floor((now - d) / (1000 * 60 * 60 * 24));
             }
 
-            // ── Check each domain's summary.json ──
+            // ── Is every pipeline still running? ──
+            // A run that finds nothing new leaves the files alone, so their date alone
+            // cannot tell old data from a broken job. Count from the last successful run.
+            // staleAfterDays is a little more than the longest gap in that job's schedule.
             const domains = [
               {
                 name: 'Budget',
                 file: 'public/data/budget/2026-27/summary.json',
-                staleAfterDays: 60,   // Budget data is annual, 60 days is generous
+                staleAfterDays: 60,
                 pipelineWorkflow: 'data-pipeline.yml',
               },
               {
                 name: 'Economy',
                 file: 'public/data/economy/2025-26/summary.json',
-                staleAfterDays: 120,  // Quarterly refresh cycle
+                staleAfterDays: 200,
                 pipelineWorkflow: 'economy-pipeline.yml',
               },
               {
                 name: 'RBI',
                 file: 'public/data/rbi/2025-26/summary.json',
-                staleAfterDays: 75,   // Bi-monthly refresh cycle (~60 days + buffer)
+                staleAfterDays: 21,
                 pipelineWorkflow: 'rbi-pipeline.yml',
               },
               {
                 name: 'Census',
                 file: 'public/data/census/2025-26/summary.json',
-                staleAfterDays: 120,  // Quarterly refresh — mostly static data
+                staleAfterDays: 120,
                 pipelineWorkflow: 'census-pipeline.yml',
               },
               {
                 name: 'Education',
                 file: 'public/data/education/2025-26/summary.json',
-                staleAfterDays: 120,  // Quarterly refresh — UDISE+/ASER + WB data
+                staleAfterDays: 120,
                 pipelineWorkflow: 'education-pipeline.yml',
               },
               {
                 name: 'Employment',
                 file: 'public/data/employment/2025-26/summary.json',
-                staleAfterDays: 120,  // Quarterly refresh — PLFS + WB data
+                staleAfterDays: 120,
                 pipelineWorkflow: 'employment-pipeline.yml',
               },
               {
                 name: 'Healthcare',
                 file: 'public/data/healthcare/2025-26/summary.json',
-                staleAfterDays: 120,  // Quarterly refresh — NHP/NFHS + WB data
+                staleAfterDays: 120,
                 pipelineWorkflow: 'healthcare-pipeline.yml',
               },
               {
@@ -115,88 +113,84 @@ jobs:
               {
                 name: 'Elections',
                 file: 'public/data/elections/2025-26/summary.json',
-                staleAfterDays: 200,  // Semi-annual refresh — event-driven data
+                staleAfterDays: 200,
                 pipelineWorkflow: 'elections-pipeline.yml',
+              },
+              {
+                name: 'Crime & Safety',
+                file: 'public/data/crime/2025-26/summary.json',
+                staleAfterDays: 200,
+                pipelineWorkflow: 'crime-pipeline.yml',
+              },
+              {
+                name: 'States',
+                file: 'public/data/states/2025-26/summary.json',
+                staleAfterDays: 200,
+                pipelineWorkflow: 'states-pipeline.yml',
               },
             ];
 
-            for (const domain of monthlyRun ? domains : []) {
-              const lastUpdated = getLastUpdated(domain.file);
-              const age = daysSince(lastUpdated);
+            for (const domain of domains) {
+              const { data } = await github.rest.actions.listWorkflowRuns({
+                ...context.repo, workflow_id: domain.pipelineWorkflow, status: 'success', branch: 'main', per_page: 1,
+              });
+              const lastRun = data.workflow_runs[0]?.created_at.slice(0, 10) ?? '';
+              const lastUpdated = getLastUpdated(domain.file) ?? '';
+              const lastGood = lastRun > lastUpdated ? lastRun : lastUpdated;
+              const age = daysSince(lastGood);
+              const title = `Stale data: ${domain.name}`;
 
-              if (age > domain.staleAfterDays) {
-                issues.push({
-                  title: `Stale data: ${domain.name} domain (${age} days old)`,
-                  body: `## ${domain.name} Data Staleness Alert\n\n` +
-                        `**Last updated:** ${lastUpdated || 'unknown'}\n` +
-                        `**Age:** ${age} days (threshold: ${domain.staleAfterDays})\n` +
-                        `**File:** \`${domain.file}\`\n\n` +
-                        `### Action needed\n` +
-                        `1. Check if the \`${domain.pipelineWorkflow}\` workflow has been running successfully\n` +
-                        `2. Try a manual workflow dispatch to force-refresh\n` +
-                        `3. If the pipeline ran but data didn't change, check if the upstream source (World Bank API, CKAN) has new data\n\n` +
-                        `_Automated freshness check — ${today}_`,
-                  labels: ['data-freshness', 'automated'],
-                });
+              if (age <= domain.staleAfterDays) {
+                await tracker.clear(ctx, title, `Refreshed on ${lastGood}.`);
+                continue;
               }
+              await tracker.raise(ctx, {
+                title,
+                body: `The ${domain.name} pipeline has not run successfully since ${lastGood || 'it was set up'} ` +
+                      `(${age} days, limit ${domain.staleAfterDays}).\n\n` +
+                      `Check the \`${domain.pipelineWorkflow}\` runs under Actions.\n\n` +
+                      `_This issue closes itself once a run succeeds._`,
+                labels: ['data-freshness'],
+              });
             }
 
-            // ── RBI rate decisions (checked every week) ──
-            // Decisions are entered by hand. `lastMeetingReviewed` is moved forward after
-            // every meeting, holds included, so a scheduled meeting later than it was missed.
-            // A miss opens an issue AND fails this run, every week until it is entered.
+            // ── RBI rate decisions ──
+            // The RBI pipeline reads each decision and moves `lastMeetingReviewed` forward,
+            // holds included. A scheduled meeting later than that was missed.
             const problems = [];
+            const missedTitle = 'RBI rate decision missing';
             try {
               const mp = JSON.parse(fs.readFileSync('public/data/rbi/2025-26/monetary-policy.json', 'utf-8'));
               if (!mp.lastMeetingReviewed || !Array.isArray(mp.meetingSchedule) || mp.meetingSchedule.length === 0) {
                 throw new Error('lastMeetingReviewed or meetingSchedule is missing');
               }
-              const latest = mp.decisions[0]; // newest first
-
               // The decision is announced on the last day, so count a meeting from the day after
-              for (const meeting of mp.meetingSchedule) {
-                if (meeting >= today || meeting <= mp.lastMeetingReviewed) continue;
-                problems.push(`RBI rate decision of ${meeting} has not been entered`);
-                issues.push({
-                  title: `RBI rate decision missing: meeting of ${meeting}`,
-                  body: `## The RBI met on ${meeting} and the site has not been updated\n\n` +
-                        `**The site still shows:** ${latest.rate}%, decided ${latest.date} (${latest.stance})\n` +
-                        `**Last meeting checked:** ${mp.lastMeetingReviewed}\n\n` +
-                        `### To update\n` +
-                        `1. Read the Governor's Statement in [RBI press releases](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx)\n` +
-                        `2. In \`pipeline/src/rbi/transform/monetary_policy.py\`:\n` +
-                        `   - rate or stance changed: add it to \`REPO_RATE_DECISIONS\` and update \`CURRENT_RATES\`\n` +
-                        `   - always, even if the rate was held: set \`LAST_MEETING_REVIEWED\` to \`${meeting}\`\n` +
-                        `3. Run the RBI pipeline (Actions → RBI Data Pipeline → Run workflow)\n\n` +
-                        `_Automated check, ${today}. This workflow fails every week until the meeting is entered._`,
-                  labels: ['data-freshness', 'rbi', 'automated'],
-                });
-              }
-
-              // Without future dates the check above can never fire. The RBI publishes them in
-              // late March, about 50 days after the February meeting.
-              const lastScheduled = mp.meetingSchedule[mp.meetingSchedule.length - 1];
-              if (daysSince(lastScheduled) > 50) {
-                problems.push(`RBI meeting dates after ${lastScheduled} have not been entered`);
-                issues.push({
-                  title: `RBI meeting dates needed after ${lastScheduled}`,
-                  body: `## No future RBI meeting dates are listed\n\n` +
-                        `The RBI publishes the next year's dates in a press release, usually in late March ` +
-                        `([last one](${mp.meetingScheduleSource})).\n\n` +
-                        `Add them to \`MPC_MEETING_SCHEDULE\` in \`pipeline/src/rbi/transform/monetary_policy.py\`. ` +
-                        `Until then a missed rate decision cannot be spotted.\n\n` +
-                        `_Automated check, ${today}_`,
-                  labels: ['data-freshness', 'rbi', 'automated'],
+              const missed = mp.meetingSchedule.filter((m) => m < today && m > mp.lastMeetingReviewed);
+              if (missed.length === 0) {
+                await tracker.clear(ctx, missedTitle, `Decisions up to ${mp.lastMeetingReviewed} are on the site.`);
+              } else {
+                const latest = mp.decisions[0]; // newest first
+                problems.push(`RBI rate decision of ${missed.join(', ')} is not on the site`);
+                await tracker.raise(ctx, {
+                  title: missedTitle,
+                  body: `The RBI met on ${missed.join(', ')} and the site still shows ${latest.rate}%, decided ${latest.date} (${latest.stance}).\n\n` +
+                        `Run the RBI Data Pipeline under Actions. If it fails, the wording or layout on rbi.org.in has changed: ` +
+                        `see \`pipeline/src/rbi/sources/rbi_policy.py\`.\n\n` +
+                        `_This issue closes itself once the decision is on the site._`,
+                  labels: ['data-freshness', 'rbi'],
                 });
               }
             } catch (e) {
               problems.push(`Could not check RBI rate decisions: ${e.message}`);
             }
 
+            // Once a year, on the first Monday of January
+            const reminderDay = currentMonth === 1 && now.getUTCDate() <= 7;
+
             // ── Economic Survey reminder (January) ──
-            if (monthlyRun && currentMonth === 1) {
-              issues.push({
-                title: `Economic Survey release expected — prepare economy pipeline update`,
+            if (reminderDay) {
+              await tracker.raise(ctx, {
+                title: `Economic Survey ${currentYear}: update the economy pipeline`,
                 body: `## Annual Economic Survey Reminder\n\n` +
                       `The Economic Survey is typically released in the last week of January (Jan 29-31),\n` +
                       `ahead of the Union Budget on Feb 1.\n\n` +
@@ -217,9 +211,9 @@ jobs:
             }
 
             // ── Budget reminder (January) ──
-            if (monthlyRun && currentMonth === 1) {
-              issues.push({
-                title: `Union Budget expected Feb 1 — verify budget pipeline readiness`,
+            if (reminderDay) {
+              await tracker.raise(ctx, {
+                title: `Union Budget ${currentYear}: update the budget pipeline`,
                 body: `## Annual Budget Reminder\n\n` +
                       `The Union Budget is typically presented on Feb 1.\n` +
                       `Budget figures are curated by hand: the pipeline cannot publish a new year by itself.\n\n` +
@@ -233,39 +227,6 @@ jobs:
                       `_Automated Budget reminder — ${today}_`,
                 labels: ['data-freshness', 'budget', 'automated'],
               });
-            }
-
-            // ── Create issues (skip duplicates) ──
-            if (issues.length === 0) {
-              console.log('No issues to create.');
-              if (problems.length) core.setFailed(problems.join('; '));
-              return;
-            }
-
-            // Check for existing open issues to avoid duplicates
-            const existingIssues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              state: 'open',
-              labels: 'automated',
-              per_page: 100,
-            });
-            const existingTitles = new Set(existingIssues.data.map(i => i.title));
-
-            for (const issue of issues) {
-              if (existingTitles.has(issue.title)) {
-                console.log(`Skipping duplicate: "${issue.title}"`);
-                continue;
-              }
-
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title: issue.title,
-                body: issue.body,
-                labels: issue.labels,
-              });
-              console.log(`Created issue: "${issue.title}"`);
             }
 
             if (problems.length) core.setFailed(problems.join('; '));

@@ -61,7 +61,7 @@ const SOURCES: Record<DomainId, { edition: string; notWith: string; from: [name:
   healthcare: {
     edition: 'Healthcare 2025-26', notWith: 'GoI',
     from: [
-      ['NHP (CBHI)', 'https://cbhidghs.mohfw.gov.in/'],
+      ['Health Dynamics of India', 'https://www.mohfw-dohfw.gov.in/static/uploads/2026/10/ad371537b4765ba9d19b44c338e099d6.pdf'],
       ['NFHS-6', 'https://rchiips.org/nfhs/'],
       ['World Bank', 'https://data.worldbank.org/'],
     ],
@@ -85,11 +85,11 @@ const SOURCES: Record<DomainId, { edition: string; notWith: string; from: [name:
     ],
   },
   crime: {
-    edition: 'Crime & Safety 2023', notWith: 'GoI',
+    edition: 'Crime & Safety 2024', notWith: 'GoI',
     from: [
       ['NCRB', 'https://ncrb.gov.in/'],
-      ['MoRTH', 'https://morth.nic.in/'],
-      ['BPRD', 'https://bprd.nic.in/'],
+      ['MoRTH', 'https://morth.gov.in/'],
+      ['BPRD', 'https://bprd.mha.gov.in/'],
       ['World Bank', 'https://data.worldbank.org/'],
     ],
   },

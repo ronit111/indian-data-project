@@ -1,5 +1,7 @@
 # Census & Demographics -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 India has the world's largest young population, but the window to convert that into prosperity is closing fast -- and it's already shut in some states.
 

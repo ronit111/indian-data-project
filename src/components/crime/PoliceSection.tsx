@@ -16,6 +16,8 @@ export function PoliceSection({ data }: PoliceSectionProps) {
     [...data.stateRatios].sort((a, b) => b.actual - a.actual),
   [data]);
 
+  const sanctioned = Math.round(data.sanctionedRatePerLakh);
+
   return (
     <section ref={ref} id="police-infrastructure" className="composition" style={{ background: 'var(--bg-surface)' }}>
       <div className="story-section">
@@ -30,24 +32,24 @@ export function PoliceSection({ data }: PoliceSectionProps) {
           className="text-annotation mb-8 max-w-xl"
         >
           {data.actualStrength.toLocaleString('en-IN')} police personnel for 140 crore people — a ratio of {data.actualRatePerLakh} per lakh population,
-          well below the UN-recommended {data.unRecommended} per lakh. {data.vacancyPct}% of sanctioned posts lie vacant.
+          against the {sanctioned} per lakh that states have sanctioned. {data.vacancyPct}% of sanctioned posts lie vacant.
           Women make up just {data.womenPolicePct}% of the force.
         </p>
         </div>
         <div className="story-body">
 
-        {/* Bullet: Actual vs UN recommended */}
+        {/* Bullet: actual vs sanctioned */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Police-population ratio: India vs UN recommendation
+            Police per lakh people: in place, against posts sanctioned
           </p>
           <ChartActionsWrapper registryKey="crime/police" data={data}>
             <HorizontalBarChart
               items={[{ id: 'police', label: 'Police per lakh people', value: data.actualRatePerLakh, color: 'var(--crimson)' }]}
-              target={{ value: data.unRecommended, label: `UN recommends ${data.unRecommended}`, color: 'var(--text-primary)' }}
+              target={{ value: data.sanctionedRatePerLakh, label: `Sanctioned ${sanctioned}`, color: 'var(--text-primary)' }}
               isVisible={isVisible}
               unit=""
-              ariaLabel={`${data.actualRatePerLakh} police per lakh people. The UN recommends ${data.unRecommended}`}
+              ariaLabel={`${data.actualRatePerLakh} police per lakh people. States have sanctioned ${sanctioned}`}
             />
           </ChartActionsWrapper>
         </div>
@@ -63,13 +65,13 @@ export function PoliceSection({ data }: PoliceSectionProps) {
                 id: s.id,
                 label: s.name,
                 value: s.actual,
-                color: s.actual >= data.unRecommended ? 'var(--mark)' : 'color-mix(in srgb, var(--mark) 55%, var(--ground))',
+                color: s.actual >= data.actualRatePerLakh ? 'var(--mark)' : 'color-mix(in srgb, var(--mark) 55%, var(--ground))',
               }))}
-              target={{ value: data.unRecommended, label: `UN recommends ${data.unRecommended}`, color: 'var(--ink)' }}
+              target={{ value: data.actualRatePerLakh, label: `India ${Math.round(data.actualRatePerLakh)}`, color: 'var(--ink)' }}
               isVisible={isVisible}
               formatValue={(v) => v.toFixed(0)}
               unit=""
-              ariaLabel="Police per lakh people by state, against the UN recommendation"
+              ariaLabel="Police per lakh people by state, against the national figure"
             />
           </ChartActionsWrapper>
         </div>

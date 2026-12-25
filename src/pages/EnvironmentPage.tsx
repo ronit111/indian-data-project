@@ -41,8 +41,8 @@ export default function EnvironmentPage() {
       exit={{ opacity: 0 }}
     >
       <SEOHead
-        title="Environment — 53 μg/m³ PM2.5 | Indian Data Project"
-        description="India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, CPCB, FSI, CEA, and CGWB data."
+        title="Environment — 54 μg/m³ PM2.5 | Indian Data Project"
+        description="India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, FSI, CEA, CWC and CGWB data."
         path="/environment"
         image="/og-environment.png"
       />
@@ -51,7 +51,7 @@ export default function EnvironmentPage() {
 
       <KeyTakeaways
         pills={[
-          { value: `${summary?.pm25?.toFixed(0) ?? '—'} μg/m³`, label: 'PM2.5 — 10× the WHO safe limit', sectionId: 'air-quality' },
+          { value: `${summary?.pm25?.toFixed(0) ?? '—'} μg/m³`, label: 'PM2.5 — nearly 11× the WHO safe limit', sectionId: 'air-quality' },
           { value: `${summary?.forestPct?.toFixed(1) ?? '—'}%`, label: 'Forest cover (target: 33%)', sectionId: 'forest-cover' },
           { value: `${summary?.renewablesPct?.toFixed(0) ?? '—'}%`, label: `Renewable installed capacity (coal is still ${summary?.coalPct?.toFixed(0) ?? '—'}% of capacity)`, sectionId: 'energy-transition' },
           { value: `${summary?.co2PerCapita?.toFixed(1) ?? '—'}t`, label: 'CO₂ per capita (US: 14t)', sectionId: 'carbon-footprint' },
@@ -59,7 +59,7 @@ export default function EnvironmentPage() {
       />
 
       <NarrativeBridge
-        text="Every breath a Delhi resident takes in winter contains 10× the safe limit. The invisible crisis is worse."
+        text="The air an average Indian breathes holds more than 10 times the WHO's limit of fine particles. The next crisis is harder to see."
       />
 
       {airQuality && <AirQualitySection data={airQuality} />}
@@ -71,7 +71,7 @@ export default function EnvironmentPage() {
       {forest && <ForestCoverSection data={forest} />}
 
       <NarrativeBridge
-        text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity grew 22 times in nine years. But coal has not shrunk. India is adding clean on top of dirty."
+        text="If forests are the ground-level balance sheet, energy is the industrial one. India's transformation is unmistakable — solar capacity grew about seven times in eight years. But coal has not shrunk. India is adding clean on top of dirty."
       />
 
       {energy && <EnergyTransitionSection data={energy} />}

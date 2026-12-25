@@ -31,7 +31,8 @@ from src.states.sources.curated import (
 from src.states.sources.rbi_handbook_states import (
     fetch_handbook_gsdp,
 )
-from src.states.transform.gsdp import build_gsdp
+from src.states.sources.population import weighted_per_capita
+from src.states.transform.gsdp import add_population, build_gsdp, latest_per_capita
 from src.states.transform.revenue import build_revenue
 from src.states.transform.fiscal_health import build_fiscal_health, fiscal_ratios
 from src.states.validate.schemas import (
@@ -77,9 +78,13 @@ def run_states_pipeline():
         base_year = BASE_YEAR
         logger.info(f"  Using curated GSDP fallback: {len(gsdp_source)} entries")
 
+    gsdp_source = add_population(gsdp_source, data_year)
+    gsdp_source, per_capita_year = latest_per_capita(gsdp_source, data_year)
+    logger.info(f"  Income per person: {per_capita_year}")
+
     fiscal_source = fiscal_ratios(STATE_FISCAL_DATA, gsdp_source)
 
-    # Revenue data remains curated (Handbook doesn't have Tables 24-28 in a clean format)
+    # Revenue data remains curated (read by hand from the State Finances report)
     revenue_source = STATE_REVENUE_DATA
     logger.info(f"  Revenue: curated ({len(revenue_source)} entries)")
 
@@ -87,11 +92,12 @@ def run_states_pipeline():
     logger.info("Stage 2: TRANSFORM")
 
     gsdp_data = build_gsdp(gsdp_source, SURVEY_YEAR, base_year,
-                            gsdp_history_source if handbook_gsdp else STATE_GSDP_HISTORY)
+                            gsdp_history_source if handbook_gsdp else STATE_GSDP_HISTORY,
+                            gsdp_year=data_year, per_capita_year=per_capita_year)
     revenue_data = build_revenue(revenue_source, SURVEY_YEAR)
     fiscal_data = build_fiscal_health(fiscal_source, SURVEY_YEAR)
-    summary_data = _build_summary(gsdp_source)
-    indicators_data = _build_indicators(gsdp_source, revenue_source, fiscal_source)
+    summary_data = _build_summary(gsdp_source, data_year, per_capita_year)
+    indicators_data = _build_indicators(gsdp_source, revenue_source, fiscal_source, data_year, per_capita_year)
 
     # ── Stage 3: VALIDATE ──────────────────────────────────────
     logger.info("Stage 3: VALIDATE")
@@ -141,7 +147,7 @@ def run_states_pipeline():
     logger.info("=" * 60)
 
 
-def _build_summary(gsdp_data: list[dict]) -> dict:
+def _build_summary(gsdp_data: list[dict], gsdp_year: str, per_capita_year: str) -> dict:
     """Build summary.json for the hub page card."""
     sorted_states = sorted(gsdp_data, key=lambda s: s["gsdp"], reverse=True)
     top = sorted_states[0]
@@ -150,8 +156,7 @@ def _build_summary(gsdp_data: list[dict]) -> dict:
     valid_states = [s for s in gsdp_data if s["gsdp"] > 0]
     growth_rates = [s["growthRate"] for s in valid_states if s["growthRate"] > 0]
     total_gsdp = sum(s["gsdp"] for s in valid_states)
-    total_population = sum(s["population"] for s in valid_states)
-    avg_per_capita = round(total_gsdp * 100 / total_population) if total_population > 0 else 0
+    avg_per_capita = round(weighted_per_capita(valid_states))
 
     return {
         "year": SURVEY_YEAR,
@@ -160,13 +165,15 @@ def _build_summary(gsdp_data: list[dict]) -> dict:
         "nationalGsdpTotal": round(total_gsdp / 100000, 2),
         "growthRange": f"{min(growth_rates):.1f}% – {max(growth_rates):.1f}%" if growth_rates else "N/A",
         "averagePerCapita": avg_per_capita,
+        "gsdpYear": gsdp_year,
+        "perCapitaYear": per_capita_year,
         "totalStatesAndUTs": 36,
         "statesWithData": len(valid_states),
         "stateCount": len(valid_states),  # kept for backward compat
         "lastUpdated": date.today().isoformat(),
         "source": "RBI Handbook of Statistics on Indian States",
         "note": "India has 28 states and 8 union territories (36 total). Data covers "
-                f"{len(valid_states)}; remaining UTs have incomplete state accounts in the RBI Handbook.",
+                f"{len(valid_states)}: all states and the 3 UTs with their own legislatures.",
     }
 
 
@@ -174,6 +181,8 @@ def _build_indicators(
     gsdp_data: list[dict],
     revenue_data: list[dict],
     fiscal_data: list[dict],
+    gsdp_year: str,
+    per_capita_year: str,
 ) -> dict:
     """Build indicators.json for the explorer page."""
     indicators = []
@@ -203,7 +212,7 @@ def _build_indicators(
         "category": "percapita",
         "unit": "Rs",
         "states": [{"id": s["id"], "name": s["name"], "value": s["perCapitaNsdp"]} for s in gsdp_data if s["perCapitaNsdp"] > 0],
-        "source": "RBI Handbook of Statistics on Indian States",
+        "source": "RBI Handbook of Statistics on Indian Economy",
     })
 
     # Revenue category
@@ -252,6 +261,9 @@ def _build_indicators(
         "states": [{"id": s["id"], "name": s["name"], "value": s["debtToGsdp"]} for s in fiscal_data if s["debtToGsdp"] > 0],
         "source": "RBI Handbook of Statistics on Indian States",
     })
+
+    for ind in indicators:
+        ind["dataYear"] = per_capita_year if ind["id"] == "per_capita_nsdp" else gsdp_year
 
     return {
         "year": SURVEY_YEAR,

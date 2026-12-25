@@ -24,12 +24,12 @@ def build_representation(women_trend: list[dict], survey_year: str) -> dict:
     target = {
         "label": "33% Reservation (2023 Act)",
         "pct": 33,
-        "note": "Nari Shakti Vandan Adhiniyam passed Sep 2023. Effective after delimitation based on first Census post-Act.",
+        "note": "Nari Shakti Vandan Adhiniyam passed Sep 2023. It applies after the next delimitation, which a December 2026 amendment set in motion.",
     }
 
     return {
         "year": survey_year,
         "trend": trend,
         "target": target,
-        "source": "Lok Sabha Secretariat + PRS Legislative Research",
+        "source": "Election Commission of India, Atlas 2024",
     }

@@ -7,7 +7,7 @@ export const CLASS10_POLSCI_ELECTIONS: LessonPlanDef = {
   accent: 'var(--indigo)',
   subject: 'political-science',
   class: 10,
-  chapter: 'Chapter 4: Gender, Religion and Caste / Chapter 3: Democracy and Diversity (NCERT Political Science)',
+  chapter: 'Chapter 3: Gender, Religion and Caste / Chapter 4: Political Parties (NCERT Political Science)',
   learningObjectives: [
     'Understand how voter turnout has evolved since 1957',
     'Analyze party competition and the shift from one-party dominance to multi-party system',
@@ -25,7 +25,7 @@ export const CLASS10_POLSCI_ELECTIONS: LessonPlanDef = {
     },
     {
       registryKey: 'elections/party-landscape',
-      teachingNote: 'The stacked area chart shows how India moved from Congress dominance (1957-1977) to a fragmented multi-party system. This directly relates to the textbook chapter on challenges to democracy.',
+      teachingNote: 'The chart shows how India moved from Congress dominance (1957-1977) to a fragmented multi-party system. This directly relates to the textbook chapter on political parties.',
       discussionQuestions: [
         'Is a multi-party system better than a two-party system? Why?',
         'What events in Indian history caused the party landscape to change?',
@@ -33,7 +33,7 @@ export const CLASS10_POLSCI_ELECTIONS: LessonPlanDef = {
     },
     {
       registryKey: 'elections/gender-gap',
-      teachingNote: 'Only ~14% of Lok Sabha MPs are women. Connect to the Gender, Religion and Caste chapter. The Women\'s Reservation Bill (2023) reserves 33% seats but awaits delimitation. Ask students what they think about reservation.',
+      teachingNote: 'Only ~14% of Lok Sabha MPs are women. Connect to the Gender, Religion and Caste chapter. The Women\'s Reservation Act (2023) reserves 33% seats but awaits delimitation. Ask students what they think about reservation.',
       discussionQuestions: [
         'Why are there so few women in the Lok Sabha?',
         'Do you think reservation for women in parliament is a good idea? Argue both sides.',

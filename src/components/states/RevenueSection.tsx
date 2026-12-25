@@ -41,7 +41,7 @@ export function RevenueSection({ data }: RevenueSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Fiscal independence determines a state's agency. Maharashtra, Tamil Nadu, and Karnataka raise most of their own revenue — they can invest where they choose. Bihar, UP, and Jharkhand depend heavily on central transfers. They cannot set their own priorities without Delhi's approval. For some states the transfers bar is the longer one. That is a power dynamic.
+          Fiscal independence determines a state's agency. Maharashtra, Tamil Nadu, and Karnataka raise most of their own revenue — they can invest where they choose. Bihar, UP, and Jharkhand depend heavily on central transfers. For some states the transfers bar is the longer one.
         </p>
         </div>
         <div className="story-body">

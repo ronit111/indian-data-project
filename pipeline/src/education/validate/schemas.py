@@ -52,6 +52,12 @@ class StateEnrollment(BaseModel):
     dropoutSecondary: float
 
 
+class NationalDropout(BaseModel):
+    primary: float
+    upperPrimary: float
+    secondary: float
+
+
 class EnrollmentData(BaseModel):
     year: str
     primaryTimeSeries: list[TimeSeriesPoint]
@@ -60,6 +66,7 @@ class EnrollmentData(BaseModel):
     femaleSecondary: list[TimeSeriesPoint]
     maleSecondary: list[TimeSeriesPoint]
     primaryCompletion: list[TimeSeriesPoint]
+    dropoutNational: NationalDropout
     states: list[StateEnrollment]
     source: str
 

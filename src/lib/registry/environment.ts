@@ -1,4 +1,5 @@
 import { registerChart } from '../chartRegistry.ts';
+import { byYear } from './byYear.ts';
 import type { AirQualityData, ForestData, EnergyData, WaterData } from '../data/schema.ts';
 
 const DOMAIN = 'environment';
@@ -71,9 +72,9 @@ registerChart({
   toTabular: (data) => {
     const d = data as EnergyData;
     return {
-      headers: ['Year', 'Coal (MW)', 'Gas (MW)', 'Nuclear (MW)', 'Hydro (MW)', 'Solar (MW)', 'Wind (MW)', 'Biomass (MW)', 'Small Hydro (MW)'],
+      headers: ['Year', 'Coal and lignite (MW)', 'Gas (MW)', 'Nuclear (MW)', 'Hydro (MW)', 'Solar (MW)', 'Wind (MW)', 'Biomass and waste (MW)', 'Small Hydro (MW)', 'Diesel (MW)', 'Total (MW)'],
       rows: d.fuelCapacityMix.map((e) => [
-        e.year, e.coal, e.gas, e.nuclear, e.hydro, e.solar, e.wind, e.biomass, e.smallHydro,
+        e.year, e.coal, e.gas, e.nuclear, e.hydro, e.solar, e.wind, e.biomass, e.smallHydro, e.diesel, e.total,
       ]),
     };
   },
@@ -81,12 +82,11 @@ registerChart({
     const d = data as EnergyData;
     const latest = d.fuelCapacityMix[d.fuelCapacityMix.length - 1];
     if (!latest) return null;
-    const total = latest.coal + latest.gas + latest.nuclear + latest.hydro + latest.solar + latest.wind + latest.biomass + latest.smallHydro;
-    const renewableShare = ((latest.solar + latest.wind + latest.hydro + latest.biomass + latest.smallHydro) / total * 100);
+    const renewableShare = ((latest.solar + latest.wind + latest.hydro + latest.biomass + latest.smallHydro) / latest.total * 100);
     return {
       label: 'Renewable Installed Capacity Share',
       value: `${renewableShare.toFixed(1)}%`,
-      context: `Share of India's installed electricity capacity from renewable sources (${latest.year}). Coal still generates 70%+ of actual electricity.`,
+      context: `Share of India's installed electricity capacity from renewable sources, large hydro included (March ${latest.year}). Coal still generates 70%+ of actual electricity.`,
     };
   },
 });
@@ -103,9 +103,7 @@ registerChart({
     const d = data as EnergyData;
     return {
       headers: ['Year', 'Coal Electricity (%)', 'CO₂ per Capita (tonnes)'],
-      rows: d.coalElecTimeSeries.map((p, i) => [
-        p.year, p.value, d.co2PerCapitaTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.coalElecTimeSeries, d.co2PerCapitaTimeSeries),
     };
   },
 });
@@ -121,8 +119,8 @@ registerChart({
   toTabular: (data) => {
     const d = data as WaterData;
     return {
-      headers: ['State', 'Groundwater Stage (%)'],
-      rows: d.groundwaterStage.map((s) => [s.name, s.stagePct]),
+      headers: ['State', 'Groundwater drawn (% of what can be drawn in a year)', 'Class'],
+      rows: d.groundwaterStage.map((s) => [s.name, s.stagePct, s.stage]),
     };
   },
   heroStat: (data) => {
@@ -131,7 +129,7 @@ registerChart({
     return {
       label: 'Over-Exploited States',
       value: `${overExploited}`,
-      context: `States where annual groundwater extraction exceeds annual recharge (>100%).`,
+      context: `States that draw more groundwater in a year than can safely be drawn (over 100%).`,
     };
   },
 });

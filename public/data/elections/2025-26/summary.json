@@ -1,7 +1,7 @@
 {
   "year": "2025-26",
-  "turnout2024": 65.8,
-  "totalElectorsCrore": 96.88,
+  "turnout2024": 66.1,
+  "totalElectorsCrore": 97.98,
   "bjpSeats2024": 240,
   "incSeats2024": 99,
   "ndaSeats2024": 293,
@@ -12,6 +12,6 @@
   "seriousCriminalPct": 31,
   "avgAssetsCrore": 46.34,
   "totalConstituencies": 543,
-  "lastUpdated": "2026-07-15",
+  "lastUpdated": "2026-12-25",
   "source": "ECI + ADR / MyNeta"
 }

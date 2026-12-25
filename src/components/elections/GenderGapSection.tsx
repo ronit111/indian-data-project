@@ -53,7 +53,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Half the voters. {latest.womenMPs} out of {latest.totalSeats} MPs — just {latest.pct}%. In {data.trend[0].year} it was {data.trend[0].pct}%. The highest was {peak.pct}% in {peak.year}. The 33% reservation law passed in 2023 after 27 years of failed attempts — but it won't take effect until after delimitation and a new Census, conditions that may not be met for a decade. The 33% mark sits {gap.toFixed(1)} percentage points above where India actually is. That distance is not a gap. It is a structural failure.
+          Half the voters. {latest.womenMPs} out of {latest.totalSeats} MPs — just {latest.pct}%. In {data.trend[0].year} it was {data.trend[0].pct}%. The highest was {peak.pct}% in {peak.year}. The 33% reservation law passed in 2023, but it takes effect only after constituencies are redrawn. A December 2026 amendment removed the wait for a new census. The 33% mark sits {gap.toFixed(1)} percentage points above where India actually is. That distance is not a gap. It is a structural failure.
         </p>
         </div>
         <div className="story-body">
@@ -83,7 +83,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
             {data.target.note}
           </p>
           <p className="text-xs font-mono mt-3" style={{ color: 'var(--text-muted)' }}>
-            Global average: ~27% women in national parliaments. India: {latest.pct}%.
+            {latest.womenMPs} women in a house of {latest.totalSeats}: {latest.pct}%.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export function GenderGapSection({ data }: GenderGapSectionProps) {
           className="text-annotation mt-8 max-w-xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          96.88 crore people are eligible to choose their representatives. They show up in extraordinary numbers. What they get in return — a Parliament where nearly half the members face criminal cases and 6 in 7 are men — is the gap between India's democratic ambition and its democratic reality. The ballot box works. Everything around it needs work.
+          98 crore people are registered to choose their representatives. They show up in extraordinary numbers. What they get in return — a Parliament where nearly half the members face criminal cases and 6 in 7 are men — is the gap between India's democratic ambition and its democratic reality. The ballot box works. Everything around it needs work.
         </p>
 
         <RelatedTopics sectionId="representation" domain="elections" />

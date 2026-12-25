@@ -97,9 +97,10 @@ function startServer() {
 
 async function prerender() {
   const server = await startServer();
-  const browser = await puppeteer.launch({ headless: true });
+  let browser;
 
   try {
+    browser = await puppeteer.launch({ headless: true });
     for (const route of ROUTES) {
       const page = await browser.newPage();
       const url = `http://localhost:${PORT}${route}`;
@@ -144,7 +145,7 @@ async function prerender() {
 
     console.log(`[prerender] Done. ${ROUTES.length} routes prerendered.`);
   } finally {
-    await browser.close();
+    await browser?.close();
     server.close();
   }
 }

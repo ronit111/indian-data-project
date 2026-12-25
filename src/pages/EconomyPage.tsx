@@ -72,7 +72,7 @@ export default function EconomyPage() {
 
       {/* 01 Growth — the GDP headline vs your headline */}
       <NarrativeBridge
-        text="India's GDP crossed ₹300 lakh crore. Your salary didn't notice. 7% growth is real — but per-capita income grows slower because population grows too, and gains concentrate in specific sectors and geographies."
+        text="India's GDP is about ₹345 lakh crore. Your salary didn't notice. 7% growth is real — but per-capita income grows slower because population grows too, and gains concentrate in specific sectors and geographies."
       />
 
       <GrowthSection gdp={gdpGrowth} />
@@ -93,7 +93,7 @@ export default function EconomyPage() {
 
       {/* 04 External — India and the world */}
       <NarrativeBridge
-        text="The domestic picture is one half. India's position in the world — what it buys, what it sells, what it holds in foreign currency — is the other half. A persistent trade deficit means your petrol price is set in Houston as much as New Delhi."
+        text="The domestic picture is one half. India's position in the world — what it buys, what it sells, what it holds in foreign currency — is the other half. A persistent trade deficit means your petrol price depends on world oil prices as well as New Delhi."
       />
 
       <ExternalSection external={external} />

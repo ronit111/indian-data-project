@@ -133,7 +133,7 @@ const ROUTES = [
   {
     path: '/states',
     title: "State Finances — India's Federal Mosaic | Indian Data Project",
-    description: "State-wise GDP, growth rates, revenue self-sufficiency, fiscal health, and per capita income across 31 of India's 36 states and UTs — visualized from RBI Handbook data.",
+    description: "State-wise GDP, growth rates, revenue self-sufficiency, fiscal health, and per capita income across 28 states and 3 union territories — visualized from RBI Handbook data.",
     image: '/og-states.png',
   },
   {
@@ -216,7 +216,7 @@ const ROUTES = [
   // ── Employment ──────────────────────────────────────────────────
   {
     path: '/employment',
-    title: 'Employment — 57 Crore Workers | Indian Data Project',
+    title: 'Employment — 62 Crore Workers | Indian Data Project',
     description: "Labour force participation, unemployment, sectoral shifts, gender gaps, and informality across India's 62-crore workforce — visualized from PLFS and World Bank data.",
     image: '/og-employment.png',
   },
@@ -242,8 +242,8 @@ const ROUTES = [
   // ── Healthcare ──────────────────────────────────────────────────
   {
     path: '/healthcare',
-    title: 'Healthcare — 0.7 Doctors per 1,000 | Indian Data Project',
-    description: "India's healthcare infrastructure, spending, immunization coverage, and disease burden — visualized from World Bank, NHP, and NFHS data across all states.",
+    title: 'Healthcare — 10 Doctors per 10,000 People | Indian Data Project',
+    description: "India's healthcare infrastructure, spending, immunization coverage, and disease burden — from WHO, health ministry and NFHS data across all states.",
     image: '/og-healthcare.png',
   },
   {
@@ -255,7 +255,7 @@ const ROUTES = [
   {
     path: '/healthcare/methodology',
     title: 'Methodology — Healthcare — Indian Data Project',
-    description: 'Data sources, indicator definitions, vintage transparency, and limitations for healthcare data. World Bank, NHP 2022, NFHS-6 (2023-24).',
+    description: 'Data sources, indicator definitions, vintage transparency, and limitations for healthcare data. WHO, health ministry, NFHS-6 (2023-24) and World Bank.',
     image: '/og-healthcare.png',
   },
   {
@@ -268,14 +268,14 @@ const ROUTES = [
   // ── Environment ─────────────────────────────────────────────────
   {
     path: '/environment',
-    title: 'Environment — 53 \u03BCg/m\u00B3 PM2.5 | Indian Data Project',
-    description: "India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, CPCB, FSI, CEA, and CGWB data.",
+    title: 'Environment — 54 \u03BCg/m\u00B3 PM2.5 | Indian Data Project',
+    description: "India's air quality, forest cover, energy transition, carbon footprint, and water stress — visualized from World Bank, FSI, CEA, and CGWB data.",
     image: '/og-environment.png',
   },
   {
     path: '/environment/explore',
     title: 'Explore Environment Data — Indian Data Project',
-    description: 'Browse and compare state-wise air quality, forest cover, and water stress indicators across all Indian states.',
+    description: 'Browse and compare forest cover and water stress indicators across all Indian states.',
     image: '/og-environment.png',
   },
   {
@@ -294,7 +294,7 @@ const ROUTES = [
   // ── Elections ───────────────────────────────────────────────────
   {
     path: '/elections',
-    title: 'Elections — 96.88 Crore Voters | Indian Data Project',
+    title: 'Elections — 98 Crore Voters | Indian Data Project',
     description: "India's Lok Sabha elections from 1957 to 2024 — turnout trends, party landscape shifts, candidate wealth and criminal records, and women's representation. Data from ECI, TCPD, and ADR.",
     image: '/og-elections.png',
   },
@@ -320,8 +320,8 @@ const ROUTES = [
   // ── Crime & Safety ─────────────────────────────────────────────
   {
     path: '/crime',
-    title: 'Crime & Safety — 62.4 Lakh Crimes in 2023 | Indian Data Project',
-    description: "India's crime landscape in data — IPC crimes, crimes against women, road accidents, cybercrime, police infrastructure, and conviction rates. Source: NCRB, MoRTH, BPRD.",
+    title: 'Crime & Safety — 58.9 Lakh Crimes in 2024 | Indian Data Project',
+    description: "India's crime landscape in data — crimes under the IPC and BNS, crimes against women, road accidents, cybercrime, police infrastructure, and conviction rates. Source: NCRB, MoRTH, BPRD.",
     image: '/og-crime.png',
   },
   {
@@ -383,7 +383,7 @@ const ROUTES = [
   {
     path: '/topics/regional-inequality',
     title: 'Regional Inequality — Indian Data Project',
-    description: "Goa's per capita income is nearly 10x Bihar's. What does the data reveal about India's geographic divide?",
+    description: "Sikkim's per capita income is about 9x Bihar's. What does the data reveal about India's geographic divide?",
     image: '/og-topics.png',
   },
   {
@@ -395,7 +395,7 @@ const ROUTES = [
   {
     path: '/topics/youth-jobs',
     title: 'Youth & Jobs — Indian Data Project',
-    description: "India's demographic dividend is a ticking clock — 65% of the population is under 35. Are there enough jobs?",
+    description: "India's demographic dividend is a ticking clock — about 58% of the population is under 35. Are there enough jobs?",
     image: '/og-topics.png',
   },
   {

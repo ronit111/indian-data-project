@@ -17,9 +17,9 @@
     {
       "id": "per-capita-nsdp",
       "term": "Per Capita NSDP",
-      "simple": "A state's net domestic product divided by its population. NSDP = GSDP minus depreciation, so it reflects the income actually available to residents.",
-      "detail": "Per capita NSDP adjusts for population size and capital depreciation, revealing which states are truly wealthier per person. A state with high total GSDP but a huge population (like Uttar Pradesh) may have low per capita income. Smaller states like Goa and Sikkim often top per capita rankings because their economies are decent but populations are small. Source: RBI Handbook Table 19.",
-      "inContext": "Goa and Sikkim lead with per capita NSDP several times the national average",
+      "simple": "A state's net domestic product divided by its population. NSDP = GSDP minus depreciation, so it is a closer measure of income than GSDP.",
+      "detail": "Per capita NSDP adjusts for population size and capital depreciation, revealing which states are truly wealthier per person. A state with high total GSDP but a huge population (like Uttar Pradesh) may have low per capita income. Small states like Sikkim and Goa top the ranking. Source: RBI Handbook of Statistics on Indian Economy, Table 9 (2023-24).",
+      "inContext": "Sikkim leads with ₹5.85 lakh a person (2023-24), about nine times Bihar's ₹62,204",
       "relatedTerms": [
         "gsdp",
         "gsdp-growth-rate"
@@ -71,7 +71,7 @@
     {
       "id": "self-sufficiency-ratio",
       "term": "Self-Sufficiency Ratio",
-      "simple": "What percentage of a state's total revenue comes from its own sources — a measure of fiscal independence.",
+      "simple": "What percentage of a state's total revenue comes from its own taxes — a measure of fiscal independence.",
       "detail": "Calculated as (own tax revenue ÷ total revenue) × 100. A high ratio (like Maharashtra at ~70%) means the state funds most of its spending from its own taxes. A low ratio (like Bihar at ~25%) means heavy dependence on Central transfers. Neither is inherently good or bad — poorer states genuinely need more Central support — but it shapes a state's policy autonomy.",
       "inContext": "Ranges from about 76% (Delhi) to about 9% (Arunachal Pradesh)",
       "relatedTerms": [
@@ -83,8 +83,8 @@
       "id": "fiscal-deficit",
       "term": "Fiscal Deficit (% of GSDP)",
       "simple": "How much more a state spends than it earns in a year, expressed as a percentage of its economy.",
-      "detail": "Fiscal deficit = total expenditure minus total revenue (excluding borrowings). When a state runs a deficit, it borrows to cover the gap. A 3% fiscal deficit means borrowing equal to 3% of the state's GSDP that year. The FRBM Act recommends states keep this below 3%, though many exceed it during crises or when investing heavily in infrastructure.",
-      "inContext": "Most states are near or above the 3% FRBM limit",
+      "detail": "Fiscal deficit = total expenditure minus total revenue (excluding borrowings). When a state runs a deficit, it borrows to cover the gap. A 3% fiscal deficit means borrowing equal to 3% of the state's GSDP that year. State fiscal laws generally target 3% or less, and the Centre can allow more in a given year.",
+      "inContext": "16 of 31 were above 3% in 2022-23",
       "relatedTerms": [
         "frbm-act",
         "debt-to-gsdp"
@@ -95,7 +95,7 @@
       "term": "Debt-to-GSDP Ratio",
       "simple": "A state's total outstanding debt as a share of its economy — the accumulated result of years of borrowing.",
       "detail": "While fiscal deficit measures the annual flow of new borrowing, debt-to-GSDP measures the total stock of accumulated debt. A state with 30% debt-to-GSDP owes an amount equal to 30% of one year's economic output. The N.K. Singh committee recommended states target 20% by 2022-23, but many exceed 30%. High debt means more revenue goes to interest payments instead of public services.",
-      "inContext": "Ranges from about 18% to over 50% across states",
+      "inContext": "From about 2% in Delhi to about 51% in Arunachal Pradesh. Maharashtra has the lowest among full states, about 18%",
       "relatedTerms": [
         "fiscal-deficit",
         "frbm-act"
@@ -104,8 +104,8 @@
     {
       "id": "frbm-act",
       "term": "FRBM Act",
-      "simple": "The law that says governments should not borrow too much — it caps fiscal deficit at 3% of GDP/GSDP.",
-      "detail": "The Fiscal Responsibility and Budget Management Act (2003, amended multiple times) requires the Centre and states to progressively reduce deficits and debt. For states, the key target is fiscal deficit below 3% of GSDP. States that comply get more borrowing headroom from the Centre. During COVID-19, these limits were temporarily relaxed. The Act aims to ensure governments don't pass excessive debt to future generations.",
+      "simple": "The law that sets limits on how much the government borrows. States have their own versions, which generally target a deficit of 3% of GSDP.",
+      "detail": "The Fiscal Responsibility and Budget Management Act (2003, amended multiple times) sets deficit and debt targets for the Centre. Each state has its own fiscal responsibility law, generally with a target of 3% of GSDP. The Centre sets how much each state may borrow in a year and can allow more, as it did during COVID-19.",
       "relatedTerms": [
         "fiscal-deficit",
         "debt-to-gsdp"
@@ -114,8 +114,8 @@
     {
       "id": "devolution",
       "term": "Devolution",
-      "simple": "The Centre's sharing of its tax collections with states — currently 41% of the divisible pool goes to states collectively.",
-      "detail": "The Finance Commission recommends what share of Central taxes goes to states (the 'vertical share') and how it's divided among them (the 'horizontal share'). The 15th Finance Commission set the vertical share at 41%. The horizontal formula considers each state's population, area, income distance (poorer states get more), forest cover, and demographic performance. This is the single largest source of revenue for most states.",
+      "simple": "The Centre's sharing of its tax collections with states — 41% of the divisible pool goes to states collectively.",
+      "detail": "The Finance Commission recommends what share of Central taxes goes to states (the 'vertical share') and how it's divided among them (the 'horizontal share'). The 15th Finance Commission set the vertical share at 41%. The horizontal formula considers each state's population, area, income distance (poorer states get more), forest cover, and demographic performance. It is a major source of revenue for every state, and the largest for some poorer ones.",
       "relatedTerms": [
         "central-transfers",
         "finance-commission"

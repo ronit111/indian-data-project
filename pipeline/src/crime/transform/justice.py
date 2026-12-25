@@ -35,12 +35,7 @@ def build_justice(
         "pendencyRate": pipeline["pendencyRate"],
     }
 
-    duration = {
-        "avgYears": trial_duration["avgYears"],
-        "casesOver5Years": trial_duration["casesOver5Years"],
-        "casesOver10Years": trial_duration["casesOver10Years"],
-        "judgesPerMillion": trial_duration["judgesPerMillionPopulation"],
-    }
+    duration = dict(trial_duration)
 
     return {
         "year": survey_year,

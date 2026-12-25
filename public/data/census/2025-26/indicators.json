@@ -254,7 +254,7 @@
         {
           "id": "TS",
           "name": "Telangana",
-          "value": 312
+          "value": 306
         },
         {
           "id": "KL",
@@ -289,7 +289,7 @@
         {
           "id": "JK",
           "name": "Jammu & Kashmir",
-          "value": 56
+          "value": 124
         },
         {
           "id": "UK",
@@ -349,7 +349,7 @@
         {
           "id": "PY",
           "name": "Puducherry",
-          "value": 2598
+          "value": 2547
         },
         {
           "id": "CH",
@@ -369,12 +369,12 @@
         {
           "id": "DD",
           "name": "Daman & Diu",
-          "value": 2169
+          "value": 2191
         },
         {
           "id": "LD",
           "name": "Lakshadweep",
-          "value": 2013
+          "value": 2149
         }
       ],
       "source": "Census of India 2011"
@@ -433,7 +433,7 @@
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 11.1
+          "value": 9.21
         },
         {
           "id": "OD",
@@ -503,7 +503,7 @@
         {
           "id": "MN",
           "name": "Manipur",
-          "value": 18.65
+          "value": 24.5
         },
         {
           "id": "NL",
@@ -622,7 +622,7 @@
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 993
+          "value": 996
         },
         {
           "id": "OD",
@@ -771,17 +771,17 @@
         {
           "id": "MH",
           "name": "Maharashtra",
-          "value": 45.23
+          "value": 45.22
         },
         {
           "id": "BR",
           "name": "Bihar",
-          "value": 11.3
+          "value": 11.29
         },
         {
           "id": "WB",
           "name": "West Bengal",
-          "value": 31.89
+          "value": 31.87
         },
         {
           "id": "MP",
@@ -791,42 +791,42 @@
         {
           "id": "TN",
           "name": "Tamil Nadu",
-          "value": 48.45
+          "value": 48.4
         },
         {
           "id": "RJ",
           "name": "Rajasthan",
-          "value": 24.89
+          "value": 24.87
         },
         {
           "id": "KA",
           "name": "Karnataka",
-          "value": 38.57
+          "value": 38.67
         },
         {
           "id": "GJ",
           "name": "Gujarat",
-          "value": 42.58
+          "value": 42.6
         },
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 29.47
+          "value": 29.58
         },
         {
           "id": "OD",
           "name": "Odisha",
-          "value": 16.68
+          "value": 16.69
         },
         {
           "id": "TS",
           "name": "Telangana",
-          "value": 38.89
+          "value": 38.67
         },
         {
           "id": "KL",
           "name": "Kerala",
-          "value": 47.72
+          "value": 47.7
         },
         {
           "id": "JH",
@@ -836,12 +836,12 @@
         {
           "id": "AS",
           "name": "Assam",
-          "value": 14.08
+          "value": 14.1
         },
         {
           "id": "PB",
           "name": "Punjab",
-          "value": 37.49
+          "value": 37.48
         },
         {
           "id": "CG",
@@ -851,42 +851,42 @@
         {
           "id": "HR",
           "name": "Haryana",
-          "value": 34.79
+          "value": 34.88
         },
         {
           "id": "JK",
           "name": "Jammu & Kashmir",
-          "value": 27.21
+          "value": 27.38
         },
         {
           "id": "UK",
           "name": "Uttarakhand",
-          "value": 30.55
+          "value": 30.23
         },
         {
           "id": "HP",
           "name": "Himachal Pradesh",
-          "value": 10.04
+          "value": 10.03
         },
         {
           "id": "TR",
           "name": "Tripura",
-          "value": 26.18
+          "value": 26.17
         },
         {
           "id": "ML",
           "name": "Meghalaya",
-          "value": 20.08
+          "value": 20.07
         },
         {
           "id": "MN",
           "name": "Manipur",
-          "value": 32.45
+          "value": 29.21
         },
         {
           "id": "NL",
           "name": "Nagaland",
-          "value": 28.97
+          "value": 28.86
         },
         {
           "id": "GA",
@@ -896,7 +896,7 @@
         {
           "id": "AR",
           "name": "Arunachal Pradesh",
-          "value": 22.67
+          "value": 22.94
         },
         {
           "id": "MZ",
@@ -906,7 +906,7 @@
         {
           "id": "SK",
           "name": "Sikkim",
-          "value": 24.97
+          "value": 25.15
         },
         {
           "id": "DL",
@@ -916,7 +916,7 @@
         {
           "id": "PY",
           "name": "Puducherry",
-          "value": 68.31
+          "value": 68.33
         },
         {
           "id": "CH",
@@ -936,7 +936,7 @@
         {
           "id": "DD",
           "name": "Daman & Diu",
-          "value": 75.16
+          "value": 75.17
         },
         {
           "id": "LD",
@@ -1000,7 +1000,7 @@
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 67.02
+          "value": 67.41
         },
         {
           "id": "OD",
@@ -1015,7 +1015,7 @@
         {
           "id": "KL",
           "name": "Kerala",
-          "value": 93.91
+          "value": 94.0
         },
         {
           "id": "JH",
@@ -1070,7 +1070,7 @@
         {
           "id": "MN",
           "name": "Manipur",
-          "value": 79.85
+          "value": 76.94
         },
         {
           "id": "NL",
@@ -1115,7 +1115,7 @@
         {
           "id": "AN",
           "name": "Andaman & Nicobar",
-          "value": 86.27
+          "value": 86.63
         },
         {
           "id": "DN",
@@ -1125,7 +1125,7 @@
         {
           "id": "DD",
           "name": "Daman & Diu",
-          "value": 87.07
+          "value": 87.1
         },
         {
           "id": "LD",
@@ -1189,7 +1189,7 @@
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 74.88
+          "value": 74.83
         },
         {
           "id": "OD",
@@ -1204,7 +1204,7 @@
         {
           "id": "KL",
           "name": "Kerala",
-          "value": 96.02
+          "value": 96.11
         },
         {
           "id": "JH",
@@ -1254,12 +1254,12 @@
         {
           "id": "ML",
           "name": "Meghalaya",
-          "value": 76.0
+          "value": 75.95
         },
         {
           "id": "MN",
           "name": "Manipur",
-          "value": 86.49
+          "value": 83.58
         },
         {
           "id": "NL",
@@ -1299,12 +1299,12 @@
         {
           "id": "CH",
           "name": "Chandigarh",
-          "value": 90.54
+          "value": 89.99
         },
         {
           "id": "AN",
           "name": "Andaman & Nicobar",
-          "value": 90.11
+          "value": 90.27
         },
         {
           "id": "DN",
@@ -1314,7 +1314,7 @@
         {
           "id": "DD",
           "name": "Daman & Diu",
-          "value": 91.48
+          "value": 91.54
         },
         {
           "id": "LD",
@@ -1378,7 +1378,7 @@
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 59.15
+          "value": 60.01
         },
         {
           "id": "OD",
@@ -1393,7 +1393,7 @@
         {
           "id": "KL",
           "name": "Kerala",
-          "value": 91.98
+          "value": 92.07
         },
         {
           "id": "JH",
@@ -1448,7 +1448,7 @@
         {
           "id": "MN",
           "name": "Manipur",
-          "value": 73.17
+          "value": 70.26
         },
         {
           "id": "NL",
@@ -1488,12 +1488,12 @@
         {
           "id": "CH",
           "name": "Chandigarh",
-          "value": 81.38
+          "value": 81.19
         },
         {
           "id": "AN",
           "name": "Andaman & Nicobar",
-          "value": 81.84
+          "value": 82.43
         },
         {
           "id": "DN",
@@ -1503,7 +1503,7 @@
         {
           "id": "DD",
           "name": "Daman & Diu",
-          "value": 79.59
+          "value": 79.55
         },
         {
           "id": "LD",
@@ -1567,7 +1567,7 @@
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 15.73
+          "value": 14.82
         },
         {
           "id": "OD",
@@ -1632,7 +1632,7 @@
         {
           "id": "ML",
           "name": "Meghalaya",
-          "value": 3.11
+          "value": 3.06
         },
         {
           "id": "MN",
@@ -1677,12 +1677,12 @@
         {
           "id": "CH",
           "name": "Chandigarh",
-          "value": 9.16
+          "value": 8.8
         },
         {
           "id": "AN",
           "name": "Andaman & Nicobar",
-          "value": 8.27
+          "value": 7.84
         },
         {
           "id": "DN",
@@ -1692,7 +1692,7 @@
         {
           "id": "DD",
           "name": "Daman & Diu",
-          "value": 11.89
+          "value": 11.99
         },
         {
           "id": "LD",

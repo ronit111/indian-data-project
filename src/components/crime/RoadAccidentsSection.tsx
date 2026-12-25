@@ -1,4 +1,4 @@
-import { formatCount } from '../../lib/format.ts';
+import { daysInYear, formatCount } from '../../lib/format.ts';
 import { useMemo } from 'react';
 import { useScrollTrigger } from '../../hooks/useScrollTrigger.ts';
 import { RelatedTopics } from '../ui/RelatedTopics.tsx';
@@ -33,6 +33,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
 
   const causesBars = useMemo(() =>
     data.causes
+      .slice()
       .sort((a, b) => b.pct - a.pct)
       .map((c) => ({
         id: c.id,
@@ -51,7 +52,9 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
   [data]);
 
   const latest = data.nationalTrend[data.nationalTrend.length - 1];
-  const perDay = latest ? Math.round(latest.killed / 365) : null;
+  const before = data.nationalTrend[data.nationalTrend.length - 2];
+  const speeding = data.causes.find((c) => c.id === 'overspeeding');
+  const perDay = latest ? Math.round(latest.killed / daysInYear(latest.year)) : null;
 
   return (
     <section ref={ref} id="road-accidents" className="composition" style={{ background: 'var(--bg-surface)' }}>
@@ -66,9 +69,9 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          {latest ? `${formatCount(latest.killed)} people` : '—'} died on Indian roads in 2023 — {perDay ?? '—'} every day.
-          India has 1% of the world's vehicles but 11% of global road deaths.
-          Over-speeding alone causes 68% of accidents.
+          {latest ? `${formatCount(latest.killed)} people` : '—'} died on Indian roads in {latest?.year} — {perDay ?? '—'} every day.
+          That is {latest && before ? `${formatCount(latest.killed - before.killed)} more than in ${before.year}, and the most in any year shown here` : '—'}.
+          Over-speeding was recorded in {speeding ? Math.round(speeding.pct) : '—'}% of accidents.
         </p>
         </div>
         <div className="story-body">
@@ -76,7 +79,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
         {/* Killed + Injured trend */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Road accident deaths and injuries, 2014–2023
+            Road accident deaths and injuries, {data.nationalTrend[0]?.year}–{latest?.year}
           </p>
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
             <AreaChart
@@ -91,7 +94,7 @@ export function RoadAccidentsSection({ data }: RoadAccidentsSectionProps) {
         {/* Causes breakdown — waffle */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            What causes fatal accidents
+            Traffic rule broken, as a share of all accidents
           </p>
           <ChartActionsWrapper registryKey="crime/road-accidents" data={data}>
             <HorizontalBarChart

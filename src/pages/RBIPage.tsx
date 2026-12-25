@@ -68,7 +68,7 @@ export default function RBIPage() {
 
       {/* 02 The inflation target — what RBI answers to */}
       <NarrativeBridge
-        text="But the RBI doesn't set rates freely. Since 2016 it is legally required to keep CPI inflation between 2–6%, with 4% as the target. Miss it for three consecutive quarters and the Governor must write a letter to the government explaining why. The target band makes every rate decision an accountability moment."
+        text="But the RBI doesn't set rates freely. Since 2016 it is legally required to keep CPI inflation between 2–6%, with 4% as the target. Miss it for three consecutive quarters and the RBI must report to the government, explaining why. The target band makes every rate decision an accountability moment."
       />
 
       <InflationTargetSection monetaryPolicy={monetaryPolicy} />

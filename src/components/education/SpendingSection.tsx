@@ -54,7 +54,7 @@ export function SpendingSection({ data }: SpendingSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India spent about 4.2% of GDP on education (2023) — still below the NEP 2020 target of 6%. Most major economies spend 4-6%.
+          India spent about 4.2% of GDP on education (2023) — still below the NEP 2020 target of 6%. The OECD average is about 5%.
         </p>
         </div>
         <div className="story-body">

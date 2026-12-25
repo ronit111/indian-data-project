@@ -1,7 +1,7 @@
 {
   "domain": "environment",
   "year": "2025-26",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "spec": 1,
   "figures": {
     "summary.forestPct": {
@@ -19,7 +19,7 @@
           "kind": "curation",
           "name": "Curated from ISFR 2023; forest cover only",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "kind": "check",
@@ -48,9 +48,9 @@
         },
         {
           "kind": "curation",
-          "name": "Curated at the 2021 vintage",
+          "name": "Latest point of the World Bank series",
           "publisher": "Indian Data Project pipeline",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "kind": "check",
@@ -58,7 +58,67 @@
           "status": "pass"
         }
       ],
-      "basis": "About 10× the WHO guideline of 5 µg/m³."
+      "basis": "Nearly 11× the WHO guideline of 5 µg/m³."
+    },
+    "summary.renewablesPct": {
+      "value": 51.6,
+      "unit": "%",
+      "label": "Renewable share of installed capacity",
+      "chain": [
+        {
+          "kind": "document",
+          "name": "All India Installed Capacity, 31 March 2026",
+          "publisher": "Central Electricity Authority",
+          "url": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/MAR/capacity1-2026-03.pdf"
+        },
+        {
+          "kind": "curation",
+          "name": "Transcribed from the All India total row and the renewable break-up",
+          "publisher": "Indian Data Project pipeline",
+          "published": "2026-12-25"
+        },
+        {
+          "kind": "check",
+          "name": "Fuels add up to CEA's printed grand total in every year",
+          "status": "pass"
+        },
+        {
+          "kind": "check",
+          "name": "Share recomputes from the published table",
+          "status": "pass"
+        }
+      ],
+      "basis": "Large hydro included. Capacity, not electricity generated."
+    },
+    "groundwaterNational.stagePct": {
+      "value": 60.63,
+      "unit": "%",
+      "label": "Stage of groundwater extraction, India",
+      "chain": [
+        {
+          "kind": "document",
+          "name": "National Compilation on Dynamic Ground Water Resources of India, 2025",
+          "publisher": "Central Ground Water Board",
+          "url": "https://cgwb.gov.in/cgwbpnm/download/1741"
+        },
+        {
+          "kind": "curation",
+          "name": "Transcribed from Annexure I, page 143",
+          "publisher": "Indian Data Project pipeline",
+          "published": "2026-12-25"
+        },
+        {
+          "kind": "check",
+          "name": "Extraction over extractable water gives the printed stage",
+          "status": "pass"
+        },
+        {
+          "kind": "check",
+          "name": "All 36 states and union territories are present",
+          "status": "pass"
+        }
+      ],
+      "basis": "Water drawn as a share of what can safely be drawn in a year."
     }
   }
 }

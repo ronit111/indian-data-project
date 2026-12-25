@@ -7,17 +7,17 @@ export const CLASS11_ECONOMICS_GDP: LessonPlanDef = {
   accent: 'var(--cyan)',
   subject: 'economics',
   class: 11,
-  chapter: 'Chapter 2: Indian Economy 1950-1990 / National Income Accounting (NCERT Economics)',
+  chapter: 'Chapter 2: Indian Economy 1950-1990 (Class 11, Indian Economic Development) / Chapter 2: National Income Accounting (Class 12, Introductory Macroeconomics)',
   learningObjectives: [
     'Define GDP, GNP, and national income in the Indian context',
     'Read and interpret GDP growth rate charts',
     'Understand the composition of GDP by sectors (agriculture, industry, services)',
-    'Analyze India\'s growth trajectory from 1991 liberalization to present',
+    'Analyze India\'s growth trajectory from 2012-13 to the present',
   ],
   charts: [
     {
       registryKey: 'economy/growth',
-      teachingNote: 'Show the GDP growth trend. Highlight key events: 1991 crisis, 2003-08 boom, 2008 global crisis, COVID crash, and recovery. Ask students to connect events to growth rate changes.',
+      teachingNote: 'Show the GDP growth trend. The chart starts in 2012-13. Highlight the COVID crash of 2020-21 and the recovery. Ask students to connect events to growth rate changes.',
       discussionQuestions: [
         'What happened to India\'s GDP growth in 2020? Why?',
         'Why do economists say 7%+ growth is necessary for India to become a developed country?',
@@ -41,7 +41,7 @@ export const CLASS11_ECONOMICS_GDP: LessonPlanDef = {
     },
   ],
   wrapUpQuestions: [
-    'India\'s GDP is the 5th largest in the world. But its per-capita income is 140th. Why?',
+    'India has one of the largest economies in the world, but its income per person is well below the world average. Why?',
     'Does GDP growth alone mean development? What\'s missing?',
     'How would you explain the difference between GDP and well-being to a friend?',
   ],

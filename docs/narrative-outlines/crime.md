@@ -1,5 +1,7 @@
 # Crime -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Headline Thesis
 
 India's criminal justice system is a pipeline with holes at every stage: too much crime, too few police, and a court system so slow that justice deferred becomes justice denied for 31 lakh families.

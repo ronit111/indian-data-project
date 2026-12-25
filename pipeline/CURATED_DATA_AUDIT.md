@@ -143,7 +143,7 @@ Checks include:
 - All population figures (36 states/UTs) — EXACT MATCH with Census 2011 PCA
 - NPC 2026 projections (35 entries) — EXACT MATCH
 - NFHS-5 national averages (TFR 2.0, IMR 35, U5MR 42) — VERIFIED
-- Literacy 74.04%, sex ratio 943 — VERIFIED
+- Literacy 72.98% (final; 74.04% was provisional), sex ratio 943 — VERIFIED
 
 ### Crime (headline numbers)
 - Total cognizable crimes 58,24,946 — EXACT MATCH with NCRB 2022

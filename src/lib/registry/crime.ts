@@ -1,4 +1,4 @@
-import { formatCount } from '../format.ts';
+import { daysInYear, formatCount } from '../format.ts';
 import { registerChart } from '../chartRegistry.ts';
 import type {
   CrimeOverviewData,
@@ -18,15 +18,15 @@ const base = `/data/crime/${YEAR}`;
 registerChart({
   domain: DOMAIN,
   sectionId: 'overview',
-  title: 'Crime Overview — IPC & SLL Trends 2014–2023',
-  source: 'NCRB Crime in India 2023',
+  title: 'Crime Overview — IPC/BNS & SLL Trends 2014–2024',
+  source: 'NCRB Crime in India 2024',
   accentColor: ACCENT,
   dataFiles: [`${base}/overview.json`],
   chartType: 'line',
   toTabular: (data) => {
     const d = data as CrimeOverviewData;
     return {
-      headers: ['Year', 'Total', 'IPC', 'SLL', 'Rate per Lakh'],
+      headers: ['Year', 'Total', 'IPC/BNS', 'SLL', 'Rate per Lakh'],
       rows: d.nationalTrend.map((t) => [t.year, t.total, t.ipc, t.sll, t.rate]),
     };
   },
@@ -35,9 +35,9 @@ registerChart({
     const latest = d.nationalTrend[d.nationalTrend.length - 1];
     if (!latest) return null;
     return {
-      label: 'Total Crimes 2023',
+      label: `Total Crimes ${latest.year}`,
       value: formatCount(latest.total),
-      context: `Crime rate: ${latest.rate} per lakh population. IPC: ${formatCount(latest.ipc)}, SLL: ${formatCount(latest.sll)}.`,
+      context: `Crime rate: ${latest.rate} per lakh population. IPC/BNS: ${formatCount(latest.ipc)}, SLL: ${formatCount(latest.sll)}.`,
     };
   },
 });
@@ -46,7 +46,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'crimes-against-women',
   title: 'Crimes Against Women — Types & State Rates',
-  source: 'NCRB Crime in India 2023',
+  source: 'NCRB Crime in India 2024',
   accentColor: ACCENT,
   dataFiles: [`${base}/women-safety.json`],
   chartType: 'horizontal-bar',
@@ -64,7 +64,7 @@ registerChart({
     return {
       label: 'Crimes Against Women',
       value: formatCount(latest.total),
-      context: `Rate: ${latest.rate} per lakh women. ${Math.round(latest.total / 365)} cases reported every day.`,
+      context: `Rate: ${latest.rate} per lakh women. ${Math.round(latest.total / daysInYear(latest.year))} cases reported every day.`,
     };
   },
 });
@@ -73,7 +73,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'road-accidents',
   title: 'Road Accident Deaths & Causes',
-  source: 'MoRTH Road Accidents in India 2023',
+  source: 'MoRTH Road Accidents in India 2024',
   accentColor: ACCENT,
   dataFiles: [`${base}/road-accidents.json`],
   chartType: 'area',
@@ -89,9 +89,9 @@ registerChart({
     const latest = d.nationalTrend[d.nationalTrend.length - 1];
     if (!latest) return null;
     return {
-      label: 'Road Deaths 2023',
+      label: `Road Deaths ${latest.year}`,
       value: formatCount(latest.killed),
-      context: `${Math.round(latest.killed / 365)} deaths per day. Over-speeding causes 68% of accidents.`,
+      context: `${Math.round(latest.killed / daysInYear(latest.year))} deaths per day. Over-speeding was recorded in ${d.causes.find((c) => c.id === 'overspeeding')?.pct ?? '—'}% of accidents.`,
     };
   },
 });
@@ -127,7 +127,7 @@ registerChart({
   domain: DOMAIN,
   sectionId: 'police',
   title: 'Police Infrastructure — Strength & Ratios',
-  source: 'BPRD Data on Police Organisations (as on 01.01.2023)',
+  source: 'BPRD Data on Police Organisations (as on 01.01.2024)',
   accentColor: ACCENT,
   dataFiles: [`${base}/police.json`],
   chartType: 'horizontal-bar',
@@ -143,7 +143,7 @@ registerChart({
     return {
       label: 'Police per Lakh',
       value: `${d.actualRatePerLakh}`,
-      context: `UN recommended: ${d.unRecommended}. Vacancy: ${d.vacancyPct}%. Women: ${d.womenPolicePct}%.`,
+      context: `Sanctioned: ${d.sanctionedRatePerLakh}. Vacancy: ${d.vacancyPct}%. Women: ${d.womenPolicePct}%.`,
     };
   },
 });
@@ -151,8 +151,8 @@ registerChart({
 registerChart({
   domain: DOMAIN,
   sectionId: 'justice',
-  title: 'Justice Pipeline — 2023 Police & Court Disposals',
-  source: 'NCRB Crime in India 2023',
+  title: 'Justice Pipeline — 2024 Police & Court Disposals',
+  source: 'NCRB Crime in India 2024',
   accentColor: ACCENT,
   dataFiles: [`${base}/justice.json`],
   chartType: 'horizontal-bar',
@@ -174,7 +174,7 @@ registerChart({
     return {
       label: 'Conviction Rate',
       value: `${d.funnel.convictionRate}%`,
-      context: `For every 100 IPC cases registered in 2023, courts delivered ${d.funnel.convictionsPer100IpcCases} same-year convictions. Average trial: ${d.trialDuration.avgYears} years.`,
+      context: `For every 100 IPC/BNS cases registered in 2024, courts delivered ${d.funnel.convictionsPer100IpcCases} same-year convictions. ${d.trialDuration.completedOver1YearPct}% of completed trials took over a year.`,
     };
   },
 });
@@ -193,9 +193,10 @@ registerChart({
     const first = d.indicators[0];
     return {
       headers: ['State', ...d.indicators.map((ind) => ind.name)],
-      rows: first.states.map((s, si) => [
+      // Each indicator is sorted by its own value, so match states by id, never by position.
+      rows: first.states.map((s) => [
         s.name,
-        ...d.indicators.map((ind) => ind.states[si]?.value ?? ''),
+        ...d.indicators.map((ind) => ind.states.find((x) => x.id === s.id)?.value ?? ''),
       ]),
     };
   },

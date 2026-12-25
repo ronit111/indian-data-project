@@ -40,7 +40,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         <h2
           className="text-composition mb-2"
         >
-          The road ahead
+          Where India stands
         </h2>
 
         <p
@@ -61,7 +61,7 @@ export function OutlookSection({ summary }: OutlookSectionProps) {
         </div>
 
         <p className="source-attribution">
-          Source: {summary.source}
+          Source: MoSPI (GDP, August 2026), RBI (inflation and current account), Union Budget 2026-27 (fiscal deficit)
         </p>
         </div>
       </div>

@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 # https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62890
 CAD_PCT_GDP = {
     "2018-19": -2.1,
-    "2019-20": -0.9,
+    "2019-20": -0.8,
     "2020-21": 0.9,
     "2021-22": -1.2,
     "2022-23": -2.0,

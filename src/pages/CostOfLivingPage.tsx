@@ -153,7 +153,7 @@ export default function CostOfLivingPage() {
           )}
         </div>
         <p className="source-attribution">
-          Source: CPI by category from IMF (to 2018-19) and MoSPI (from 2019-20); overall CPI from RBI.
+          Source: CPI by category from MoSPI; overall CPI from RBI (CPI for Industrial Workers up to 2011-12).
           Where a category has no figure, the overall rate is used.
         </p>
       </div>

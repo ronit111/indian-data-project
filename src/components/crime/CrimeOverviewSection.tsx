@@ -24,13 +24,13 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
     },
     {
       id: 'ipc',
-      name: 'IPC Crimes',
+      name: 'IPC/BNS crimes',
       color: 'var(--crimson)',
       data: data.nationalTrend.map((t) => ({ year: t.year, value: t.ipc })),
     },
     {
       id: 'sll',
-      name: 'SLL Crimes',
+      name: 'SLL crimes',
       color: 'var(--crimson-light)',
       data: data.nationalTrend.map((t) => ({ year: t.year, value: t.sll })),
     },
@@ -77,7 +77,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         >
           {latest ? formatCount(latest.total) : '—'} cognizable crimes in {latest?.year ?? '—'} — up {growth}% since {data.nationalTrend[0]?.year ?? '2014'}. Cognizable means crimes where police must register an FIR (First Information Report).
           {covidSpike && <> The 2020 spike to {formatCount(covidSpike.total)} reflects COVID-era enforcement — mass registrations under lockdown and disaster-management provisions — not a surge in conventional crime.</>}
-          {' '}IPC (Indian Penal Code) crimes cover everyday offences (theft, assault, murder, fraud). SLL (Special & Local Laws) cover specific acts like drug offences and cybercrime. IPC makes up {latest ? Math.round(latest.ipc / latest.total * 100) : 61}% of the total. Note: IPC was replaced by BNS (Bharatiya Nyaya Sanhita) in July 2024; this data uses the IPC-era classification.
+          {' '}IPC/BNS crimes fall under the general criminal law and cover offences like theft, assault, murder and fraud. SLL (Special & Local Laws) cover specific acts like drug offences and cybercrime. IPC/BNS crimes make up {latest ? Math.round(latest.ipc / latest.total * 100) : 60}% of the total.
         </p>
         </div>
         <div className="story-body">
@@ -85,7 +85,7 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         {/* Trend chart */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Cognizable crimes, 2014–2023: all, and the two kinds that make them up
+            Cognizable crimes, {data.nationalTrend[0]?.year}–{latest?.year}: all, and the two kinds that make them up
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
             <LineChart
@@ -100,11 +100,16 @@ export function CrimeOverviewSection({ data }: CrimeOverviewSectionProps) {
         {/* IPC composition, largest first */}
         <div className="mb-10">
           <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-            Cases registered under the IPC by type, largest first
+            Main types of IPC/BNS case in {latest?.year}, largest first
           </p>
           <ChartActionsWrapper registryKey="crime/overview" data={data}>
             <HorizontalBarChart items={typeItems} isVisible={isVisible} formatValue={formatCount} unit="" />
           </ChartActionsWrapper>
+          <p className="text-xs mt-3 max-w-xl" style={{ color: 'var(--text-muted)' }}>
+            The Bharatiya Nyaya Sanhita (BNS) replaced the Indian Penal Code (IPC) on 1 July 2024, so this year
+            counts both. Hurt, theft and kidnapping are not comparable with 2023: simple hurt is no longer counted
+            from July, and snatching and abduction to compel marriage are now counted separately.
+          </p>
         </div>
 
         {/* State choropleth */}

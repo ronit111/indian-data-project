@@ -109,7 +109,7 @@
         },
         {
           "id": "JK",
-          "name": "Jammu & Kashmir*",
+          "name": "Jammu & Kashmir",
           "value": 209815.52
         },
         {
@@ -163,7 +163,8 @@
           "value": 30184.18
         }
       ],
-      "source": "RBI Handbook of Statistics on Indian States"
+      "source": "RBI Handbook of Statistics on Indian States",
+      "dataYear": "2022-23"
     },
     {
       "id": "gsdp_growth",
@@ -273,7 +274,7 @@
         },
         {
           "id": "JK",
-          "name": "Jammu & Kashmir*",
+          "name": "Jammu & Kashmir",
           "value": 11.27
         },
         {
@@ -327,7 +328,8 @@
           "value": 13.07
         }
       ],
-      "source": "RBI Handbook of Statistics on Indian States"
+      "source": "RBI Handbook of Statistics on Indian States",
+      "dataYear": "2022-23"
     },
     {
       "id": "per_capita_nsdp",
@@ -338,160 +340,161 @@
         {
           "id": "MH",
           "name": "Maharashtra",
-          "value": 252289
+          "value": 285290
         },
         {
           "id": "TN",
           "name": "Tamil Nadu",
-          "value": 275272
+          "value": 313329
         },
         {
           "id": "KA",
           "name": "Karnataka",
-          "value": 310325
+          "value": 346737
         },
         {
           "id": "UP",
           "name": "Uttar Pradesh",
-          "value": 84640
+          "value": 98048
         },
         {
           "id": "GJ",
           "name": "Gujarat",
-          "value": 272451
+          "value": 299861
         },
         {
           "id": "WB",
           "name": "West Bengal",
-          "value": 137909
+          "value": 150221
         },
         {
           "id": "RJ",
           "name": "Rajasthan",
-          "value": 150020
+          "value": 167027
         },
         {
           "id": "TS",
           "name": "Telangana",
-          "value": 312046
+          "value": 346165
         },
         {
           "id": "AP",
           "name": "Andhra Pradesh",
-          "value": 219917
+          "value": 239311
         },
         {
           "id": "MP",
           "name": "Madhya Pradesh",
-          "value": 127947
+          "value": 141756
         },
         {
           "id": "KL",
           "name": "Kerala",
-          "value": 257307
+          "value": 281269
         },
         {
           "id": "DL",
           "name": "Delhi",
-          "value": 417217
+          "value": 457708
         },
         {
           "id": "HR",
           "name": "Haryana",
-          "value": 289213
+          "value": 319363
         },
         {
           "id": "BR",
           "name": "Bihar",
-          "value": 54637
+          "value": 62204
         },
         {
           "id": "OD",
           "name": "Odisha",
-          "value": 134612
+          "value": 155125
         },
         {
           "id": "PB",
           "name": "Punjab",
-          "value": 185802
+          "value": 201062
         },
         {
           "id": "AS",
           "name": "Assam",
-          "value": 121573
+          "value": 143852
         },
         {
           "id": "CG",
           "name": "Chhattisgarh",
-          "value": 134996
+          "value": 149781
         },
         {
           "id": "JH",
           "name": "Jharkhand",
-          "value": 95839
+          "value": 106529
         },
         {
           "id": "UK",
           "name": "Uttarakhand",
-          "value": 219850
+          "value": 232457
         },
         {
           "id": "JK",
-          "name": "Jammu & Kashmir*",
-          "value": 123614
+          "name": "Jammu & Kashmir",
+          "value": 139468
         },
         {
           "id": "HP",
           "name": "Himachal Pradesh",
-          "value": 214952
+          "value": 234436
         },
         {
           "id": "GA",
           "name": "Goa",
-          "value": 532854
+          "value": 542341
         },
         {
           "id": "TR",
           "name": "Tripura",
-          "value": 153584
+          "value": 169418
         },
         {
           "id": "ML",
           "name": "Meghalaya",
-          "value": 124673
+          "value": 141195
         },
         {
           "id": "SK",
           "name": "Sikkim",
-          "value": 520466
+          "value": 585295
         },
         {
           "id": "PY",
           "name": "Puducherry",
-          "value": 231231
+          "value": 252164
         },
         {
           "id": "MN",
           "name": "Manipur",
-          "value": 107133
+          "value": 119967
         },
         {
           "id": "AR",
           "name": "Arunachal Pradesh",
-          "value": 204469
+          "value": 212363
         },
         {
           "id": "NL",
           "name": "Nagaland",
-          "value": 138889
+          "value": 154828
         },
         {
           "id": "MZ",
           "name": "Mizoram",
-          "value": 213665
+          "value": 234996
         }
       ],
-      "source": "RBI Handbook of Statistics on Indian States"
+      "source": "RBI Handbook of Statistics on Indian Economy",
+      "dataYear": "2023-24"
     },
     {
       "id": "own_tax_revenue",
@@ -655,7 +658,8 @@
           "value": 4297
         }
       ],
-      "source": "RBI Handbook, Finance Commission"
+      "source": "RBI Handbook, Finance Commission",
+      "dataYear": "2022-23"
     },
     {
       "id": "self_sufficiency",
@@ -819,7 +823,8 @@
           "value": 44.6
         }
       ],
-      "source": "RBI Handbook, Finance Commission"
+      "source": "RBI Handbook, Finance Commission",
+      "dataYear": "2022-23"
     },
     {
       "id": "central_transfers",
@@ -983,7 +988,8 @@
           "value": 3374
         }
       ],
-      "source": "RBI Handbook, Finance Commission"
+      "source": "RBI Handbook, Finance Commission",
+      "dataYear": "2022-23"
     },
     {
       "id": "fiscal_deficit_pct",
@@ -1147,7 +1153,8 @@
           "value": -0.8
         }
       ],
-      "source": "RBI Handbook of Statistics on Indian States"
+      "source": "RBI Handbook of Statistics on Indian States",
+      "dataYear": "2022-23"
     },
     {
       "id": "debt_to_gsdp",
@@ -1311,7 +1318,8 @@
           "value": 29.0
         }
       ],
-      "source": "RBI Handbook of Statistics on Indian States"
+      "source": "RBI Handbook of Statistics on Indian States",
+      "dataYear": "2022-23"
     }
   ]
 }

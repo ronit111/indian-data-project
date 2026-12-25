@@ -25,16 +25,16 @@ export const YOUTH_EMPLOYMENT: StoryKitDef = {
     },
     {
       registryKey: 'education/spending',
-      caption: 'Education spending as % of GDP: are we investing enough to close the skills gap? India spends less than the global average.',
+      caption: 'Education spending as % of GDP: are we investing enough to close the skills gap? India spends about the global average, and less than its own 6% target.',
     },
   ],
   suggestedAngles: [
     "Beyond the headline rate: what India's unemployment number doesn't tell you about job quality.",
     "The informal economy trap: 80%+ of workers without contracts, insurance, or pensions.",
-    "Engineering graduates driving Ubers: the education-employment mismatch in numbers.",
+    "Educated and out of work: how unemployment differs by level of education.",
     "Rural employment guarantee (MGNREGA) demand as an economic distress indicator.",
     "Which states are creating the most — and fewest — formal sector jobs?",
   ],
   dataSources: ['PLFS (MoSPI)', 'World Bank', 'UDISE+'],
-  lastUpdated: '2025-07',
+  lastUpdated: '2026-12',
 };

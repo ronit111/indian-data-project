@@ -2,10 +2,10 @@
   "year": "2025-26",
   "co2PerCapita": 2.2,
   "forestPct": 21.76,
-  "renewablesPct": 43.4,
+  "renewablesPct": 51.6,
   "pm25": 54.1,
-  "coalPct": 47.73,
+  "coalPct": 42.9,
   "ghgTotal": 3720.9,
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "source": "World Bank + ISFR 2023 + CEA + CWC + CGWB"
 }

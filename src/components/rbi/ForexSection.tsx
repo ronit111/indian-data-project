@@ -39,7 +39,7 @@ export function ForexSection({ data }: ForexSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          Forex reserves — foreign currency assets, gold, and IMF holdings — are India's insurance policy against the world. The RBI counted them as around 10 months of imports in December 2026: even if India earned nothing from exports for that long, it could still pay for oil, electronics, and essentials. These reserves exist because of 1991, when India ran out of foreign currency and had to pledge its gold to the Bank of England to avoid default. That crisis built the institutional determination to never be that exposed again.
+          Forex reserves — foreign currency assets, gold, and IMF holdings — are India's insurance policy against the world. The RBI counted them as around 10 months of imports in December 2026: even if India earned nothing from exports for that long, it could still pay for oil, electronics, and essentials. These reserves exist because of 1991, when India ran out of foreign currency and had to pledge gold abroad to avoid default. That crisis built the institutional determination to never be that exposed again.
         </p>
         </div>
         <div className="story-body">

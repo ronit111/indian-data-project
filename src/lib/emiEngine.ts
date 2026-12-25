@@ -5,7 +5,7 @@
  * where r = annual rate / 12 / 100, n = tenure in months.
  *
  * Source: Standard reducing-balance amortization used by all Indian banks.
- * Spread data from SBI/HDFC/ICICI published EBLR rate cards.
+ * Spreads: SBI (home), BankBazaar and Paisabazaar listings (car, personal), March 2026.
  */
 
 export interface LoanSpreadsData {

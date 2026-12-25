@@ -189,7 +189,6 @@ class PoliceData(BaseModel):
     vacancyPct: float
     sanctionedRatePerLakh: float
     actualRatePerLakh: float
-    unRecommended: int
     womenPolicePct: float
     womenPoliceTotal: int
     stateRatios: list[StatePoliceRatio]
@@ -217,10 +216,13 @@ class JusticeFunnel(BaseModel):
 
 
 class TrialDuration(BaseModel):
-    avgYears: float
-    casesOver5Years: float
-    casesOver10Years: float
-    judgesPerMillion: float
+    completedOver1YearPct: float
+    completedOver3YearsPct: float
+    pendingOver3YearsPct: float
+    pendingOver5YearsPct: float
+    pendingOver10YearsPct: float
+    judgesPerMillion: int
+    judgesPerMillionTarget: int
 
 
 class JusticeData(BaseModel):

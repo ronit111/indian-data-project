@@ -1,5 +1,7 @@
 # Climate & Energy Transition -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 India is simultaneously the world's 3rd largest emitter and the country with the lowest per capita carbon footprint among major economies. The energy transition is real and accelerating, but coal is not declining -- clean energy is being added *on top of* fossil fuels, not replacing them. The math of net-zero by 2070 requires both to be true at once.
 

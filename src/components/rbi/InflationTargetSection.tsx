@@ -62,7 +62,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% signals a sluggish economy; above 6% means your grocery bill is rising too fast. Stay outside the band for three quarters and the RBI has failed its mandate. The target took effect in 2016, so the shaded band starts there. The dashed line is the repo rate, the RBI's main tool for getting back inside it.
+          The MPC — six experts voting on rates every two months — is legally bound to keep CPI inflation (how much prices are rising) between 2–6%, targeting 4%. Below 2% can signal weak demand; above 6% means your grocery bill is rising too fast. Stay outside the band for three quarters and the RBI has failed its mandate. The target took effect in 2016, so the shaded band starts there. The dashed line is the repo rate, the RBI's main tool for getting back inside it.
         </p>
         </div>
         <div className="story-body">
@@ -80,7 +80,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
               aim: 4,
             }}
             isVisible={isVisible}
-            formatValue={(v) => v.toFixed(1)}
+            formatValue={(v) => v.toFixed(Number.isInteger(Math.round(v * 100) / 10) ? 1 : 2)}
             unit="%"
           />
           </ChartActionsWrapper>
@@ -89,7 +89,7 @@ export function InflationTargetSection({ monetaryPolicy }: InflationTargetSectio
         <CrossDomainLink domain="rbi" sectionId="inflation-target" />
 
         <p className="source-attribution">
-          Source: World Bank, RBI Monetary Policy Statements
+          Source: RBI Handbook of Statistics on Indian Economy (all-India CPI from 2012-13, CPI for Industrial Workers before that), RBI Monetary Policy Statements
         </p>
         </div>
       </div>

@@ -67,25 +67,31 @@ def _fetch_month(year: int, month: int) -> dict[tuple[str, str], dict[str, Any]]
 
 def _compute_fy_averages(
     monthly_data: dict[str, dict[tuple[str, str], dict[str, Any]]],
+    previous_year: dict[str, dict[tuple[str, str], dict[str, Any]]] | None = None,
 ) -> dict[tuple[str, str], float]:
-    """Average the monthly year-on-year rates for a finished financial year.
+    """Inflation for a finished financial year: the rise in the year's average index.
 
-    January to March must be present. The 2012-base index stopped in December
-    2025, so 2025-26 has only nine months on it; averaging those and calling it
-    2025-26 showed food at -0.8%. A few missing months are allowed because
-    prices were not collected for some groups in the April-May 2020 lockdown.
+    This is how RBI works out its yearly figures, so food here equals the food
+    inflation in RBI Handbook Table 236. Where MoSPI left an index out (housing in
+    2018 and 2019), the published monthly rates are averaged instead; January to
+    March must be among them. The 2012-base index stopped in December 2025, so
+    2025-26 has only nine months and is left out.
     """
+    def values(data: dict | None, key: tuple[str, str], field: str) -> list[float]:
+        points = (month.get(key, {}).get(field) for month in (data or {}).values())
+        return [p for p in points if p is not None]
+
     averages: dict[tuple[str, str], float] = {}
     for key in TARGET_GROUPS:
-        by_month = {
-            month_key: data[key]["inflation"]
-            for month_key, data in monthly_data.items()
-            if key in data and data[key].get("inflation") is not None
-        }
-        has_last_quarter = {m[-2:] for m in by_month} >= {"01", "02", "03"}
-        values = list(by_month.values())
-        if has_last_quarter and len(values) >= 9:
-            averages[key] = round(sum(values) / len(values), 1)
+        now, before = values(monthly_data, key, "index"), values(previous_year, key, "index")
+        if len(now) == 12 and len(before) == 12:
+            averages[key] = round((sum(now) / sum(before) - 1) * 100, 1)
+            continue
+        rates = values(monthly_data, key, "inflation")
+        last_quarter = {m[-2:] for m, d in monthly_data.items()
+                        if d.get(key, {}).get("inflation") is not None}
+        if last_quarter >= {"01", "02", "03"} and len(rates) >= 9:
+            averages[key] = round(sum(rates) / len(rates), 1)
     return averages
 
 
@@ -97,7 +103,7 @@ def _fiscal_year_months(fy: str) -> list[tuple[int, int]]:
     return months
 
 
-def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
+def fetch_cpi_by_category(start_fy: str = "2018-19") -> list[dict] | None:
     """
     Fetch group-wise CPI inflation from the eSankhyiki API and compute
     fiscal year annual averages.
@@ -106,8 +112,8 @@ def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
     or None if the API is unreachable.
 
     Args:
-        start_fy: First fiscal year to fetch (default: 2019-20, where our
-                  IMF/DBnomics data ends).
+        start_fy: First fiscal year to fetch. It serves as the base for the next
+                  one; earlier years are stored in transform/inflation.py.
     """
     now = datetime.now()
     current_fy_start = now.year if now.month >= 4 else now.year - 1
@@ -123,6 +129,7 @@ def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
     # Collect all fiscal year averages
     all_fy_averages: dict[str, dict[tuple[str, str], float]] = {}
     api_reachable = False
+    previous_year: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
 
     for fy in fiscal_years:
         months = _fiscal_year_months(fy)
@@ -142,7 +149,8 @@ def fetch_cpi_by_category(start_fy: str = "2019-20") -> list[dict] | None:
             monthly_data[month_key] = data
             time.sleep(1)  # Conservative rate limiting
 
-        fy_avg = _compute_fy_averages(monthly_data)
+        fy_avg = _compute_fy_averages(monthly_data, previous_year)
+        previous_year = monthly_data
         if fy_avg:
             all_fy_averages[fy] = fy_avg
             logger.info(f"  FY {fy}: {len(fy_avg)} divisions averaged")

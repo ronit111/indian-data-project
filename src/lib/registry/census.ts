@@ -1,3 +1,4 @@
+import { byYear } from './byYear.ts';
 import { registerChart } from '../chartRegistry.ts';
 import type { PopulationData, DemographicsData, HealthData, LiteracyData } from '../data/schema.ts';
 
@@ -18,11 +19,7 @@ registerChart({
     const d = data as PopulationData;
     return {
       headers: ['Year', 'Population', 'Growth Rate (%)'],
-      rows: d.nationalTimeSeries.map((p, i) => [
-        p.year,
-        p.value,
-        d.growthTimeSeries[i]?.value ?? '',
-      ]),
+      rows: byYear(d.nationalTimeSeries, d.growthTimeSeries),
     };
   },
   heroStat: (data) => {
@@ -49,12 +46,7 @@ registerChart({
     const d = data as DemographicsData;
     return {
       headers: ['Year', 'Young 0-14 (%)', 'Working 15-64 (%)', 'Elderly 65+ (%)'],
-      rows: d.ageStructure.young.map((p, i) => [
-        p.year,
-        p.value,
-        d.ageStructure.working[i]?.value ?? '',
-        d.ageStructure.elderly[i]?.value ?? '',
-      ]),
+      rows: byYear(d.ageStructure.young, d.ageStructure.working, d.ageStructure.elderly),
     };
   },
 });
@@ -71,13 +63,7 @@ registerChart({
     const d = data as DemographicsData;
     return {
       headers: ['Year', 'Birth Rate', 'Death Rate', 'Fertility Rate', 'Life Expectancy'],
-      rows: d.vitalStats.birthRate.map((p, i) => [
-        p.year,
-        p.value,
-        d.vitalStats.deathRate[i]?.value ?? '',
-        d.vitalStats.fertilityRate[i]?.value ?? '',
-        d.vitalStats.lifeExpectancy[i]?.value ?? '',
-      ]),
+      rows: byYear(d.vitalStats.birthRate, d.vitalStats.deathRate, d.vitalStats.fertilityRate, d.vitalStats.lifeExpectancy),
     };
   },
 });
@@ -94,12 +80,7 @@ registerChart({
     const d = data as HealthData;
     return {
       headers: ['Year', 'IMR, UN estimate (per 1000)', 'Under-5 Mortality, UN estimate', 'Life Expectancy'],
-      rows: d.imrNational.map((p, i) => [
-        p.year,
-        p.value,
-        d.under5[i]?.value ?? '',
-        d.lifeExpectancy[i]?.value ?? '',
-      ]),
+      rows: byYear(d.imrNational, d.under5, d.lifeExpectancy),
     };
   },
 });

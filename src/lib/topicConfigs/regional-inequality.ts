@@ -11,7 +11,7 @@ const censusSummary = (bag: TopicDataBag) => bag['census/summary'] as CensusSumm
 export const regionalInequality: TopicDef = {
   id: 'regional-inequality',
   title: 'Regional Inequality',
-  subtitle: 'Delhi\'s per capita income is nearly 8x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
+  subtitle: 'Delhi\'s per capita income is about 7x Bihar\'s — and within each state, the city-village gap adds another layer to the divide.',
   accent: 'var(--violet)',
   contributingDomains: ['states', 'budget', 'census', 'education', 'healthcare'],
   requiredData: [
@@ -27,14 +27,14 @@ export const regionalInequality: TopicDef = {
       return s ? `₹${formatCount(s.averagePerCapita)}` : '—';
     },
     label: 'Average Per Capita NSDP',
-    context: 'The average hides a nearly 10x gap between richest and poorest states',
+    context: 'The average hides a gap of about 9x between richest and poorest states',
   },
 
   takeaways: [
     { value: (bag) => { const s = statesSummary(bag); return s ? `${s.statesWithData}` : '—'; }, label: 'States with data', sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s?.topGsdpState ? formatLakhCroreShort(s.topGsdpValue) : '—'; }, label: `Top state GSDP`, sectionId: 'income-divide' },
     { value: (bag) => { const s = statesSummary(bag); return s ? s.growthRange : '—'; }, label: 'GSDP growth range', sectionId: 'income-divide' },
-    { value: '7.6x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
+    { value: '7.4x', label: 'Per capita gap: Delhi vs Bihar', sectionId: 'income-divide' },
   ],
 
   narrativeBridge: 'India is not one economy — it is many. A child born in Kerala has a fundamentally different life trajectory than one born in Bihar. Per capita income, education access, healthcare infrastructure, and the city-village divide within each state all compound to make "India\'s average" a fiction that obscures more than it reveals.',
@@ -44,7 +44,7 @@ export const regionalInequality: TopicDef = {
       id: 'income-divide',
       sectionNumber: 1,
       title: 'The Income Divide',
-      annotation: 'Per capita NSDP ranges from ₹54,637 in Bihar to ₹5.33 lakh in Goa, with Delhi at ₹4.17 lakh. Southern and western states cluster near the top; Bihar, UP, and Jharkhand lag.',
+      annotation: 'Per capita NSDP in 2023-24 ranged from ₹62,204 in Bihar to ₹5.85 lakh in Sikkim, with Delhi at ₹4.58 lakh. Southern and western states cluster near the top; Bihar, UP, and Jharkhand lag.',
       domains: ['states'],
       sources: ['RBI Handbook'],
       charts: [{
@@ -82,9 +82,9 @@ export const regionalInequality: TopicDef = {
       id: 'urban-rural-access',
       sectionNumber: 3,
       title: 'Within States: The City-Village Gap',
-      annotation: 'The state-level divide is only half the story. Within each state, urban areas have roughly 3x more hospital beds per capita than rural areas. A citizen in rural Bihar faces a double disadvantage — the poorest state, and the rural side of it. Urbanisation is not solving this gap; it is shifting its location.',
+      annotation: 'The gap between states is only half the story. A rural primary health centre is meant to serve 30,000 people, or 20,000 in hilly and tribal areas. In rural Jharkhand one serves about 93,000, and in rural Bihar about 67,000. The national average is about 35,000.',
       domains: ['census', 'healthcare'],
-      sources: ['NHP 2022', 'Census 2011'],
+      sources: ['Health Dynamics of India 2024-25', 'Census 2011'],
       charts: [{
         chartType: 'stat-row', chartTitle: 'Urban vs Rural Snapshot',
         extractData: (bag) => {
@@ -94,7 +94,7 @@ export const regionalInequality: TopicDef = {
           return [
             { label: 'Urban Share', value: c ? `${c.urbanizationRate}%` : '—', accent: 'var(--indigo)' },
             { label: 'Rural Share', value: c ? `${(100 - c.urbanizationRate).toFixed(1)}%` : '—', accent: 'var(--violet)' },
-            { label: 'Govt Hospital Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: 'var(--rose)' },
+            { label: 'Govt Beds / 1,000', value: h ? `${h.hospitalBedsPer1000}` : '—', accent: 'var(--rose)' },
             { label: 'Literacy Rate', value: c ? `${c.literacyRate}%` : '—', accent: 'var(--emerald)' },
           ];
         },
@@ -108,7 +108,7 @@ export const regionalInequality: TopicDef = {
       id: 'transfer-mechanism',
       sectionNumber: 4,
       title: 'Fiscal Transfers',
-      annotation: 'The Finance Commission is the primary mechanism for redistribution — poorer states receive more per capita from the central budget. But the mechanism is slow and formulaic. Money flows, but the administrative capacity to spend it well does not automatically follow.',
+      annotation: 'The Finance Commission is the primary mechanism for redistribution — poorer states receive more per capita from the central budget.',
       domains: ['budget', 'states'],
       sources: ['Union Budget', 'Finance Commission'],
       charts: [{

@@ -9,6 +9,9 @@ import { ChartActionsWrapper } from '../share/ChartActionsWrapper.tsx';
 
 const MIN_POINTS = 3;
 
+/** One hospital swings the rate in places this small, so the bars leave them out. The explorer has all 36. */
+const UNDER_ONE_CRORE = new Set(['AN', 'AR', 'CH', 'DN', 'GA', 'HP', 'LA', 'LD', 'ML', 'MN', 'MZ', 'NL', 'PY', 'SK', 'TR']);
+
 interface InfrastructureSectionProps {
   data: InfrastructureData;
 }
@@ -18,19 +21,11 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
 
   const timeSeriesSeries: LineSeries[] = useMemo(() => {
     const series: LineSeries[] = [];
-    if (data.hospitalBedsTimeSeries.length >= MIN_POINTS) {
-      series.push({
-        id: 'beds',
-        name: 'Hospital Beds',
-        color: 'var(--rose)',
-        data: data.hospitalBedsTimeSeries,
-      });
-    }
     if (data.physiciansTimeSeries.length >= MIN_POINTS) {
       series.push({
         id: 'physicians',
-        name: 'Physicians',
-        color: 'var(--rose-light)',
+        name: 'Doctors',
+        color: 'var(--rose)',
         data: data.physiciansTimeSeries,
       });
     }
@@ -47,9 +42,8 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
 
   const stateBarItems: BarItem[] = useMemo(() => {
     return [...data.stateInfrastructure]
-      .filter((s) => s.bedsPerLakh > 0)
+      .filter((s) => !UNDER_ONE_CRORE.has(s.id))
       .sort((a, b) => b.bedsPerLakh - a.bedsPerLakh)
-      .slice(0, 15)
       .map((s) => ({
         id: s.id,
         label: s.name,
@@ -71,7 +65,7 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
         <p
           className="text-annotation mb-8 max-w-xl"
         >
-          India has about 1.6 hospital beds per 1,000 people (public and private combined, World Bank 2021; 0.5 in government hospitals). The WHO recommends 3.5 — we are not even halfway there.
+          India has about 0.75 government beds for every 1,000 people that anyone can use. Tamil Nadu has more than five times as many per person as Bihar. Nobody publishes a regular count of private beds.
         </p>
         </div>
         <div className="story-body">
@@ -79,7 +73,7 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
         {timeSeriesSeries.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Health workforce &amp; infrastructure (per 1,000 people)
+              Registered doctors, and nurses and midwives, per 1,000 people
             </p>
             <ChartActionsWrapper registryKey="healthcare/infrastructure" data={data}>
               <LineChart
@@ -95,7 +89,7 @@ export function InfrastructureSection({ data }: InfrastructureSectionProps) {
         {stateBarItems.length > 0 && (
           <div className="mt-10">
             <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
-              Government hospital beds per lakh people, 15 highest states (National Health Profile 2022). 100 per lakh is 1 per 1,000.
+              Government beds per lakh people, states with more than 1 crore people ({data.stateAsOn}). 100 per lakh is 1 per 1,000.
             </p>
             <ChartActionsWrapper registryKey="healthcare/infrastructure" data={data}>
               <HorizontalBarChart

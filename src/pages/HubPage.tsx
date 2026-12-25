@@ -6,7 +6,7 @@ import {
   loadEmploymentSummary, loadHealthcareSummary, loadEnvironmentSummary, loadElectionsSummary, loadCrimeSummary,
 } from '../lib/dataLoader.ts';
 import { BUDGET_YEAR } from '../lib/budgetYear.ts';
-import { formatIndianNumber, formatCount } from '../lib/format.ts';
+import { daysInYear, formatIndianNumber, formatCount } from '../lib/format.ts';
 import type {
   BudgetSummary, EconomySummary, RBISummary, StatesSummary, CensusSummary, EducationSummary,
   EmploymentSummary, HealthcareSummary, EnvironmentSummary, ElectionsSummary, CrimeSummary,
@@ -62,7 +62,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
     },
     {
       id: 'states', title: 'State Finances',
-      about: "GSDP, growth, revenue self-sufficiency, fiscal health, and per capita income across 31 of India's 36 states and UTs.",
+      about: "GSDP, growth, revenue self-sufficiency, fiscal health, and per capita income across 28 states and 3 union territories.",
       figures: [
         { value: '36', label: 'states and UTs' },
         { value: v(states, (d) => d.topGsdpState), label: 'Largest economy' },
@@ -100,7 +100,7 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
       id: 'healthcare', title: 'Healthcare',
       about: 'Infrastructure deficits, spending gaps, out-of-pocket burden, immunization, and disease.',
       figures: [
-        { value: v(healthcare, (d) => `${d.physiciansPer1000.toFixed(1)}`), label: 'doctors per 1,000 people' },
+        { value: v(healthcare, (d) => `${Math.round(d.physiciansPer1000 * 10)}`), label: 'doctors per 10,000 people' },
         { value: v(healthcare, (d) => `${d.healthExpGDP}% GDP`), label: 'Health spending' },
         { value: v(healthcare, (d) => `${d.outOfPocketPct}%`), label: 'Out-of-pocket' },
       ],
@@ -125,11 +125,11 @@ function bandsFrom(s: Partial<Summaries>): Band[] {
     },
     {
       id: 'crime', title: 'Crime & Safety',
-      about: 'One crime recorded every 5 seconds. Courts deliver about 24 same-year convictions per 100 IPC cases registered.',
+      about: 'One crime recorded every 5 seconds. Courts deliver about 24 same-year convictions per 100 IPC/BNS cases registered.',
       figures: [
-        { value: v(crime, (d) => formatCount(d.totalCrimes)), label: `crimes recorded in ${crime?.dataYear ?? '2023'}` },
+        { value: v(crime, (d) => formatCount(d.totalCrimes)), label: `crimes recorded in ${crime?.dataYear ?? '2024'}` },
         { value: v(crime, (d) => `${d.convictionRatePct}%`), label: 'Conviction rate' },
-        { value: v(crime, (d) => `${Math.round(d.roadDeaths / 365)}`), label: 'Road deaths a day' },
+        { value: v(crime, (d) => `${Math.round(d.roadDeaths / daysInYear(d.dataYear))}`), label: 'Road deaths a day' },
       ],
     },
   ];

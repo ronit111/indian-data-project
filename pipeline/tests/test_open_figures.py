@@ -26,6 +26,25 @@ def test_convictions_and_registrations_are_the_same_kind_and_year():
     assert round(JUSTICE_PIPELINE["convicted"] / latest["ipc"] * 100) == 24
 
 
+def test_crime_totals_add_up():
+    from src.crime.sources import curated as c
+
+    assert all(t["ipc"] + t["sll"] == t["total"] for t in c.NATIONAL_CRIME_TREND)
+    assert sum(x["cases"] for x in c.IPC_CRIME_COMPOSITION) == c.NATIONAL_CRIME_TREND[-1]["ipc"]
+    assert sum(x["cases"] for x in c.WOMEN_CRIME_TYPES) == c.WOMEN_CRIME_TREND[-1]["total"]
+    assert sum(x["cases"] for x in c.CYBERCRIME_TYPES) == c.CYBERCRIME_TREND[-1]["cases"]
+    j = c.JUSTICE_PIPELINE
+    assert j["convicted"] + j["acquitted"] + j["discharged"] == j["casesTrialCompleted"]
+    assert sum(c.PENDING_TRIALS_BY_AGE.values()) == j["pendingTrial"]
+
+
+def test_every_crime_series_ends_in_the_same_year():
+    from src.crime.sources import curated as c
+
+    series = (c.NATIONAL_CRIME_TREND, c.WOMEN_CRIME_TREND, c.ROAD_ACCIDENT_TREND, c.CYBERCRIME_TREND)
+    assert {t[-1]["year"] for t in series} == {c.JUSTICE_PIPELINE["year"]}
+
+
 def test_m3_does_not_use_the_handbook_figure_with_the_moved_date():
     assert M3_GROWTH["2025-26"] == 10.7
 
@@ -78,3 +97,21 @@ def test_month_with_a_rate_but_no_index_counts(monkeypatch):
     monkeypatch.setattr(mospi, "fetch_single_page", lambda *a, page, **k: ([row] if page == 1 else [], {}))
     month = mospi._fetch_month(2019, 4)
     assert month[("Housing", "Housing-Overall")]["inflation"] == 4.76
+
+
+def test_state_populations_add_up_to_the_official_total():
+    """Table 14 prints India at 1,381,005 thousand on 1 October 2022."""
+    from src.states.sources.population import _THOUSANDS, population_lakh
+
+    assert len(_THOUSANDS) == 36
+    assert abs(sum(population_lakh(s, "2022-23") for s in _THOUSANDS) - 13810.05) < 0.5
+
+
+def test_a_wrong_state_population_stops_the_states_pipeline():
+    import pytest
+    from src.states.transform.gsdp import add_population
+
+    row = {"id": "BR", "name": "Bihar", "gsdp": 763164.72, "perCapitaNsdp": 54637}
+    assert add_population([row], "2022-23")[0]["population"] == 1259.91
+    with pytest.raises(ValueError):
+        add_population([{**row, "id": "UP"}], "2022-23")

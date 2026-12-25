@@ -1,5 +1,7 @@
 # Inflation & Cost of Living -- Narrative Outline
 
+> **Planning notes, not a source.** The figures below are from the first draft and several have since been corrected. Take every number from `public/data/` and the live page.
+
 ## Thesis
 Inflation is the invisible tax that no one votes for. The intersection of price data, RBI policy, and budget spending reveals a triangle where each lever affects the other two -- and the citizen's wallet sits at the centre.
 

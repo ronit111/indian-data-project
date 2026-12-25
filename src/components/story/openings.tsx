@@ -8,16 +8,15 @@ import type {
   MonetaryPolicyData, RBISummary, StatesSummary,
 } from '../../lib/data/schema.ts';
 import { shareOut } from '../../lib/hemicycle.ts';
-import { formatIndianNumber, formatCount } from '../../lib/format.ts';
+import { daysInYear, formatIndianNumber, formatCount } from '../../lib/format.ts';
 import { SourceChain } from '../ui/SourceChain.tsx';
 import { StoryOpening } from './StoryOpening.tsx';
 import { AirSamples, Chamber, Classroom, Columns, Crowd, DotGrid, Steps } from './marks.tsx';
 
 const last = <T,>(a: T[]) => a[a.length - 1];
 
-/** WHO guideline for a year's average PM2.5 (2021), and its doctors-per-10,000 norm: both already cited in the stories */
+/** WHO guideline for a year's average PM2.5 (2021), already cited in the story */
 const WHO_PM25 = 5;
-const WHO_DOCTORS = 10;
 
 export function EconomyOpening({ summary, growth }: { summary: EconomySummary; growth: GDPGrowthData }) {
   const s = [...growth.earlierSeries.series, ...growth.series];
@@ -29,7 +28,7 @@ export function EconomyOpening({ summary, growth }: { summary: EconomySummary; g
       domain="economy" title="Economic Survey 2025-26" year={summary.year}
       figure={`${summary.realGDPGrowth}%`} figureKey="summary.realGDPGrowth"
       caption={`real GDP growth${own ? ` in ${own.year}` : ''}`}
-      lede="India's GDP crossed ₹300 lakh crore. Your salary didn't notice."
+      lede="India's GDP is about ₹345 lakh crore. Your salary didn't notice."
       facts={[`₹${formatIndianNumber(summary.perCapitaGDP)} per capita GDP`]}
     >
       <Columns
@@ -84,7 +83,7 @@ export function StatesOpening({ summary, gsdp }: { summary: StatesSummary; gsdp:
         name={[ranked[0].id, last(ranked).id]}
         format={(v) => `₹${formatIndianNumber(v)}`}
         label={`Income per person in ${ranked.length} states, highest to lowest: ${ranked[0].name} ₹${formatIndianNumber(ranked[0].perCapitaNsdp)}, ${last(ranked).name} ₹${formatIndianNumber(last(ranked).perCapitaNsdp)}.`}
-        note={`Income per person in a year (per capita NSDP). One column for each of the ${ranked.length} states and UTs with data.`}
+        note={`Income per person in ${gsdp.perCapitaYear} (per capita NSDP). One column for each of the ${ranked.length} states and UTs with data.`}
       />
     </StoryOpening>
   );
@@ -158,14 +157,15 @@ export function EmploymentOpening({ summary }: { summary: EmploymentSummary }) {
 
 export function HealthcareOpening({ summary }: { summary: HealthcareSummary }) {
   const doctors = Math.round(summary.physiciansPer1000 * 10);
+  const world = Math.round(summary.physiciansPer1000World * 10);
   return (
     <StoryOpening
       domain="healthcare" title="Healthcare" year={summary.year}
-      figure={String(doctors)} figureKey="summary.physiciansPer1000" caption="doctors per 10,000 people"
-      lede="The world's most populous nation, with one of the lowest doctor-to-population ratios."
-      facts={[`Govt beds ${summary.hospitalBedsPer1000.toFixed(1)} per 1,000 people`, `Health spending ${summary.healthExpGDP.toFixed(1)}% of GDP`, `${summary.outOfPocketPct.toFixed(0)}% paid out of pocket`]}
+      figure={String(doctors)} figureKey="summary.physiciansPer1000" caption="registered doctors per 10,000 people"
+      lede="The world as a whole has nearly twice as many doctors for each person."
+      facts={[`Govt beds ${summary.hospitalBedsPer1000} per 1,000 people`, `Health spending ${summary.healthExpGDP.toFixed(1)}% of GDP`, `${summary.outOfPocketPct.toFixed(0)}% paid out of pocket`]}
     >
-      <Crowd picked={doctors} wanted={Math.max(doctors, WHO_DOCTORS)} label={`Ten thousand people with ${doctors} doctors among them. The WHO norm is ${WHO_DOCTORS}.`} />
+      <Crowd picked={doctors} wanted={Math.max(doctors, world)} label={`Ten thousand people with ${doctors} doctors among them. The world figure is ${world}.`} />
     </StoryOpening>
   );
 }
@@ -176,7 +176,7 @@ export function EnvironmentOpening({ summary }: { summary: EnvironmentSummary })
     <StoryOpening
       domain="environment" title="Environment" year={summary.year}
       figure={summary.pm25.toFixed(1)} figureKey="summary.pm25"
-      caption={`micrograms per m³ of PM2.5 — tiny lung-damaging particles, ${Math.floor(summary.pm25 / WHO_PM25)}× the WHO safe limit`}
+      caption={`micrograms per m³ of PM2.5 — tiny lung-damaging particles, more than ${Math.floor(summary.pm25 / WHO_PM25)}× the WHO safe limit`}
       lede="Air, forests, energy, water — India's environmental balance sheet."
       facts={[`Forest ${summary.forestPct.toFixed(1)}%`, `Renewables ${summary.renewablesPct.toFixed(1)}% (capacity)`, `CO₂ ${summary.co2PerCapita.toFixed(1)} tonnes/person`]}
     >
@@ -219,9 +219,9 @@ export function CrimeOpening({ summary, overview }: { summary: CrimeSummary; ove
     <StoryOpening
       domain="crime" title="Crime & Safety" year={summary.year}
       figure={formatCount(summary.totalCrimes)} figureKey="summary.totalCrimes"
-      caption="crimes recorded in 2023 — roughly one every 5 seconds"
-      lede={`For every 100 Indian Penal Code (IPC) cases registered in 2023, courts delivered ${summary.convictionsPer100IpcCases} convictions that same year. This is that story.`}
-      facts={[`Rate ${summary.crimeRate} per lakh people`, `Conviction ${summary.convictionRatePct}%`, `${Math.round(summary.roadDeaths / 365)} road deaths a day`]}
+      caption={`crimes recorded in ${summary.dataYear} — roughly one every 5 seconds`}
+      lede={`For every 100 IPC/BNS cases registered in ${summary.dataYear}, courts delivered ${summary.convictionsPer100IpcCases} convictions that same year. This is that story.`}
+      facts={[`Rate ${summary.crimeRate} per lakh people`, `Conviction ${summary.convictionRatePct}%`, `${Math.round(summary.roadDeaths / daysInYear(summary.dataYear))} road deaths a day`]}
     >
       <Columns
         items={t.map((p) => ({ id: p.year, label: p.year, value: p.rate }))}

@@ -63,7 +63,7 @@ const SECTIONS = [
             <span>
               <strong style={{ color: 'var(--violet)' }}>Tier 2 — SRS 2024</strong> (state-level, 2024, curated).{' '}
               <a
-                href="https://censusindia.gov.in/nada/index.php/catalog/46172"
+                href="https://censusindia.gov.in/nada/index.php/catalog/47152"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium link-hover"
@@ -87,7 +87,7 @@ const SECTIONS = [
               >
                 censusindia.gov.in
               </a>{' '}
-              — The last complete enumeration of India's population. Provides the baseline for state-level density, literacy (gender-wise), sex ratio, and urbanization. Primary Census Abstract (Table C-01, C-08).
+              — The last complete enumeration of India's population. Provides the baseline for state-level density, literacy (gender-wise), sex ratio, and urbanization. Primary Census Abstract, with growth from Table A-2 and density from Table A-1.
             </span>
           </li>
         </ul>
@@ -168,13 +168,13 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Literacy Rate</strong> — Percentage of persons aged 7+ who can read and write with understanding in any language (Census definition). National: 74.04% (2011). World Bank indicator SE.ADT.LITR.ZS uses 15+ definition.
+              <strong>Literacy Rate</strong> — Percentage of persons aged 7+ who can read and write with understanding in any language (Census definition). National: 72.98% (2011), from the final Primary Census Abstract. The often quoted 74.04% is the provisional figure of March 2011. World Bank indicator SE.ADT.LITR.ZS uses 15+ definition.
             </span>
           </li>
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.68pp (2011), down from 21.59pp (2001). These are Census figures for ages 7 and over. The literacy story also uses World Bank figures for ages 15 and over, where the 2001 gap was 26 points.
+              <strong>Gender Gap</strong> — Male literacy rate minus female literacy rate, in percentage points. National gap: 16.25pp (2011), down from 21.59pp (2001). These are Census figures for ages 7 and over. The literacy story also uses World Bank figures for ages 15 and over, where the 2001 gap was 26 points.
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -192,7 +192,7 @@ const SECTIONS = [
     content: (
       <>
         <p>
-          India's last census was in 2011. Census 2021 was never conducted — first delayed by COVID-19, then by administrative and political factors. Census 2027 was scheduled to begin houselisting in April 2026, with enumeration in February 2027. This creates a 16-year data gap for state-level population counts.
+          India's last census was in 2011. Census 2021 was postponed after COVID-19 and not held. Census 2027 was scheduled to begin houselisting in April 2026, with enumeration in February 2027. This creates a 16-year data gap for state-level population counts.
         </p>
         <p className="mt-4">
           We bridge this gap with a multi-vintage approach:
@@ -239,7 +239,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>SRS data</strong> — Updated manually when the Registrar General publishes the annual SRS Statistical Report (typically mid-year following the reference year).
+              <strong>SRS data</strong> — Updated manually when the Registrar General publishes the annual SRS Statistical Report (the 2024 report came out in May 2026).
             </span>
           </li>
           <li className="flex gap-3 items-start">
@@ -251,7 +251,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>Census data</strong> — Static until Census 2027 results are published (expected 2028-29).
+              <strong>Census data</strong> — Static until Census 2027 results are published (enumeration is due in February 2027).
             </span>
           </li>
         </ul>
@@ -296,7 +296,7 @@ const SECTIONS = [
           <li className="flex gap-3 items-start">
             <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--ink)' }} />
             <span>
-              <strong>SRS is sample-based.</strong> Unlike the Census which is a complete enumeration, SRS is a dual-record system using a sample of ~8.5 million people. State-level estimates have confidence intervals that are not shown here.
+              <strong>SRS is sample-based.</strong> Unlike the Census which is a complete enumeration, SRS is a dual-record system using a sample of about 8.9 million people. State-level estimates have confidence intervals that are not shown here.
             </span>
           </li>
         </ul>

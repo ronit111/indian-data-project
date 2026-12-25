@@ -440,7 +440,7 @@ export interface StateGSDPEntry {
   gsdpConstant: number | null; // Rs crore, constant prices (2011-12 base)
   growthRate: number;         // % annual growth
   perCapitaNsdp: number;      // Rs (Per Capita NSDP from RBI Table 19)
-  population: number;         // lakhs
+  population: number;         // lakhs, official projection for the data year
 }
 
 export interface StateGSDPHistoryPoint {
@@ -457,6 +457,8 @@ export interface StateGSDPHistory {
 export interface GSDPData {
   year: string;
   baseYear: string;
+  gsdpYear: string;
+  perCapitaYear: string;
   states: StateGSDPEntry[];
   gsdpHistory?: StateGSDPHistory[];
   populationNote: string;
@@ -498,6 +500,8 @@ export interface StatesSummary {
   nationalGsdpTotal: number;  // Rs lakh crore
   growthRange: string;        // e.g. "3.2% – 14.1%"
   averagePerCapita: number;   // Rs
+  gsdpYear: string;
+  perCapitaYear: string;
   totalStatesAndUTs: number;  // 36 (28 states + 8 UTs)
   statesWithData: number;     // typically 31 (5 small UTs lack complete data)
   stateCount: number;         // backward compat alias for statesWithData
@@ -517,6 +521,7 @@ export interface StatesIndicator {
   name: string;
   category: string;           // 'gsdp' | 'revenue' | 'fiscal' | 'percapita'
   unit: string;
+  dataYear: string;
   states: StateValue[];
   source: string;
 }
@@ -683,6 +688,8 @@ export interface EnrollmentData {
   femaleSecondary: TimeSeriesPoint[];
   maleSecondary: TimeSeriesPoint[];
   primaryCompletion: TimeSeriesPoint[];
+  /** All India, UDISE+; not an average of the states */
+  dropoutNational: { primary: number; upperPrimary: number; secondary: number };
   states: StateEnrollment[];
   source: string;
 }
@@ -804,6 +811,7 @@ export interface HealthcareSummary {
   year: string;
   hospitalBedsPer1000: number;
   physiciansPer1000: number;
+  physiciansPer1000World: number;
   healthExpGDP: number;
   outOfPocketPct: number;
   dptImmunization: number;
@@ -814,10 +822,10 @@ export interface HealthcareSummary {
 
 export interface InfrastructureData {
   year: string;
-  hospitalBedsTimeSeries: TimeSeriesPoint[];
   physiciansTimeSeries: TimeSeriesPoint[];
   nursesTimeSeries: TimeSeriesPoint[];
   stateInfrastructure: StateHealthInfra[];
+  stateAsOn: string;
   source: string;
 }
 
@@ -829,7 +837,8 @@ export interface StateHealthInfra {
   chcs: number;
   subCentres: number;
   doctorsAtPHC: number;
-  doctorsPer10K: number;
+  /** Null where central hospitals hold most of the government doctors (Delhi, Chandigarh, Puducherry) */
+  govtDoctorsPerLakh: number | null;
 }
 
 export interface HealthSpendingData {
@@ -965,6 +974,8 @@ export interface FuelCapacityEntry {
   wind: number;
   biomass: number;
   smallHydro: number;
+  diesel: number;
+  total: number;
 }
 
 export interface EnergyData {
@@ -983,6 +994,8 @@ export interface EnergyData {
 export interface ReservoirEntry {
   region: string;
   storagePct: number;
+  lastYearPct: number;
+  normalPct: number;
   reservoirCount: number;
   capacityBCM: number;
 }
@@ -996,7 +1009,19 @@ export interface StateGroundwaterEntry {
 
 export interface WaterData {
   year: string;
+  reservoirAsOn: string;
+  reservoirAllIndia: { storagePct: number; lastYearPct: number; normalPct: number; capacityBCM: number };
   reservoirStorage: ReservoirEntry[];
+  groundwaterYear: string;
+  groundwaterNational: {
+    stagePct: number;
+    rechargeBCM: number;
+    extractableBCM: number;
+    extractionBCM: number;
+    irrigationBCM: number;
+    units: number;
+    overExploitedUnits: number;
+  };
   groundwaterStage: StateGroundwaterEntry[];
   source: string;
 }
@@ -1327,7 +1352,6 @@ export interface PoliceData {
   vacancyPct: number;
   sanctionedRatePerLakh: number;
   actualRatePerLakh: number;
-  unRecommended: number;
   womenPolicePct: number;
   womenPoliceTotal: number;
   stateRatios: StatePoliceRatio[];
@@ -1353,10 +1377,13 @@ export interface JusticeFunnel {
 }
 
 export interface TrialDuration {
-  avgYears: number;
-  casesOver5Years: number;
-  casesOver10Years: number;
+  completedOver1YearPct: number;
+  completedOver3YearsPct: number;
+  pendingOver3YearsPct: number;
+  pendingOver5YearsPct: number;
+  pendingOver10YearsPct: number;
   judgesPerMillion: number;
+  judgesPerMillionTarget: number;
 }
 
 export interface JusticeData {

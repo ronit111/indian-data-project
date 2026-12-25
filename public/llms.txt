@@ -59,7 +59,7 @@ This is an independent civic project built by one person, not affiliated with or
 - /budget/glossary — Plain-language definitions of budget terms: fiscal deficit, revenue deficit, capital expenditure, cess, surcharge, devolution, FRBM, GDP, crore/lakh.
 
 ### Economy Domain
-- /economy — Scrollytelling visual breakdown: GDP growth trend (line chart), inflation tracking (CPI/WPI line chart), trade balance (area chart), fiscal position, sectoral composition (horizontal bar chart with annotations)
+- /economy — Scrollytelling visual breakdown: GDP growth trend (line chart), inflation tracking (CPI line chart), trade balance (area chart), fiscal position, sectoral composition (horizontal bar chart with annotations)
 - /economy/explore — Searchable table of all economic indicators with year-over-year comparisons
 - /economy/methodology — Data sources, indicator definitions, survey methodology, limitations
 - /economy/glossary — Plain-language definitions of economic terms: GDP, inflation, CPI, WPI, trade deficit, current account, FDI, sectoral composition, base year, advance estimates.
@@ -67,13 +67,13 @@ This is an independent civic project built by one person, not affiliated with or
 ### RBI Data Domain
 - /rbi — Scrollytelling narrative: repo rate hero, monetary policy trajectory (line chart), inflation targeting vs 4% mandate (line chart with band), M3 money supply growth, credit expansion (two-series line chart), forex reserves (area chart), exchange rate INR/USD
 - /rbi/explore — Browseable indicator explorer with categories: monetary, liquidity, credit, external. Select any indicator to see full time series.
-- /rbi/methodology — Data sources (RBI DBIE, World Bank, MPC press releases), indicator definitions, WB codes, data freshness, limitations
+- /rbi/methodology — Data sources (RBI Handbook, World Bank, MPC press releases), indicator definitions, WB codes, data freshness, limitations
 - /rbi/glossary — Plain-language definitions of RBI terms: repo rate, CRR, SLR, MPC, monetary policy stance, inflation targeting, M3 money supply, forex reserves, basis points.
 
 ### State Finances Domain
-- /states — Scrollytelling narrative: state GSDP landscape (horizontal bar chart), growth leaders, revenue self-sufficiency (stacked bars showing own tax vs central transfers), fiscal health (debt-to-GSDP with FRBM 3% reference line), per capita NSDP
-- /states/explore — Browseable indicator explorer with categories: GSDP, Revenue, Fiscal, Per Capita. Select any indicator to compare across 31 of 36 states/UTs (5 small UTs have incomplete accounts).
-- /states/methodology — Data sources (RBI Handbook, State Finances report, Finance Commission), indicator definitions, data freshness (FY 2022-23 vintage), limitations
+- /states — Scrollytelling narrative: state GSDP landscape (horizontal bar chart), growth leaders, revenue self-sufficiency (stacked bars showing own tax vs central transfers), fiscal health (deficit and debt with a 3% reference line), per capita NSDP
+- /states/explore — Browseable indicator explorer with categories: GSDP, Revenue, Fiscal, Per Capita. Select any indicator to compare across 28 states and 3 union territories (those with their own legislatures).
+- /states/methodology — Data sources (RBI Handbook, State Finances report, Finance Commission), indicator definitions, data freshness (GSDP, revenue, deficit and debt FY 2022-23; income per person FY 2023-24), limitations
 - /states/glossary — Plain-language definitions of state finance terms: GSDP, per capita income, own tax revenue, central transfers, devolution, FRBM Act, fiscal deficit, debt-to-GSDP, Finance Commission, self-sufficiency ratio.
 
 ### Census & Demographics Domain
@@ -95,13 +95,13 @@ This is an independent civic project built by one person, not affiliated with or
 - /employment/glossary — Plain-language definitions of employment terms: LFPR, unemployment rate, PLFS, informal sector, gig economy, structural transformation, and more.
 
 ### Healthcare Domain
-- /healthcare — Scrollytelling narrative: infrastructure deficit (0.5 govt hospital beds per 1,000, ~1.6 incl. private, vs WHO 3.5), health spending (3.3% GDP), out-of-pocket burden (44% of health spending), immunization coverage, disease burden (TB, NCDs), doctor gap across states
+- /healthcare — Scrollytelling narrative: infrastructure (0.75 government beds per 1,000), health spending (2.9% GDP), out-of-pocket burden (50% of running health costs), immunization coverage, disease burden (TB, NCDs), doctor gap across states
 - /healthcare/explore — Browseable indicator explorer with categories: infrastructure, spending, immunization, disease. Select any indicator to compare across states.
-- /healthcare/methodology — Data sources (NHP 2022, NFHS-6 2023-24, World Bank), indicator definitions, limitations
+- /healthcare/methodology — Data sources (WHO, Health Dynamics of India 2024-25, NFHS-6 2023-24, World Bank), indicator definitions, limitations
 - /healthcare/glossary — Plain-language definitions of healthcare terms: PHC, CHC, out-of-pocket spending, immunization, TB incidence, hospital beds per 1000, and more.
 
 ### Environment Domain
-- /environment — Scrollytelling narrative (5 sections): PM2.5 air quality trends and city AQI rankings, forest cover from ISFR 2023, installed electricity capacity mix (coal to solar transition 2015-2024), CO₂ per capita with global peers, groundwater stress and reservoir storage
+- /environment — Scrollytelling narrative (5 sections): national PM2.5 air quality trends, forest cover from ISFR 2023, installed electricity capacity mix (coal to solar transition 2018-2026), CO₂ per capita with global peers, groundwater stress and reservoir storage
 - /environment/explore — Browseable indicator explorer with categories: air, forest, water. Select any indicator to compare across states.
 - /environment/methodology — Data sources (CPCB, ISFR 2023, CEA, CWC, CGWB, World Bank), indicator definitions, limitations
 - /environment/glossary — Plain-language definitions of environment terms: AQI, PM2.5, NAAQS, forest cover, groundwater stress, renewable energy, CO₂ emissions, and more.
@@ -109,18 +109,18 @@ This is an independent civic project built by one person, not affiliated with or
 ### Elections Domain
 - /elections — Scrollytelling narrative (5 sections): voter turnout trends 1957-2024 with event annotations, party landscape evolution (stacked area chart of 8 party groups across 17 elections), Lok Sabha 2024 verdict (Parliament hemicycle visualization of 543 seats), money & muscle (criminal cases, assets, education of MPs from ADR data), women in Parliament (trend with 33% reservation target line)
 - /elections/explore — Browseable indicator explorer with state-level election data (voter turnout 2024 by state)
-- /elections/methodology — Data sources (ECI, TCPD Lok Dhaba, ADR/MyNeta, Lok Sabha Secretariat), party grouping methodology, data vintage, limitations
+- /elections/methodology — Data sources (ECI, TCPD Lok Dhaba, ADR/MyNeta), party grouping methodology, data vintage, limitations
 - /elections/glossary — Plain-language definitions of election terms: Lok Sabha, FPTP, constituency, EVM, NOTA, ECI, MCC, affidavit, ADR, delimitation, coalition, Nari Shakti Vandan Adhiniyam.
 
 ### Crime & Safety Domain
-- /crime — Scrollytelling narrative (6 sections): crime overview (IPC/SLL split, national trend, state choropleth), crimes against women (4.48 lakh cases, cruelty and kidnapping lead), road accidents (1.73 lakh killed, 474 daily, over-speeding 68%), cybercrime (4x growth since 2017, 3 in 100 online fraud complaints became FIRs), police infrastructure (155 per lakh vs UN 222, 12.3% women), justice pipeline (funnel from FIR to conviction, 54% of completed trials convict, 3.5 year avg trial)
+- /crime — Scrollytelling narrative (6 sections): crime overview (IPC/BNS and SLL split, national trend, state choropleth), crimes against women (4.42 lakh cases, cruelty and assault lead), road accidents (1.77 lakh killed in 2024, 484 daily, over-speeding 71%), cybercrime (4.7x growth since 2017, 3 in 100 online fraud complaints became FIRs), police infrastructure (155 per lakh vs 197 sanctioned, 12.6% women), justice pipeline (funnel from FIR to conviction, 53% of completed trials convict, 54% of completed trials took over a year)
 - /crime/explore — State-wise crime indicators: overall rates, women crime rates, road fatalities, police-population ratio, vacancies
-- /crime/methodology — NCRB methodology (FIR-based, cognizable only), underreporting caveats, Kerala paradox, MoRTH road data, World Bank homicide data, 2023 data vintage
+- /crime/methodology — NCRB methodology (FIR-based, cognizable only), underreporting caveats, Kerala paradox, MoRTH road data, World Bank homicide data, 2024 data vintage
 - /crime/glossary — Plain-language definitions: FIR, chargesheet, cognizable offence, IPC, SLL, conviction rate, cybercrime, and more.
 
 ### Cross-Domain Topics
 - /topics — Hub page with 11 curated cross-domain topic cards. Each topic weaves data from 2-5 domains into a narrative view.
-- /topics/women-in-india — Women in India: political voice (women MPs 1957-2024), economic participation (female LFPR), education & health gaps, safety & violence (4.48L crimes against women). Domains: Elections, Employment, Education, Census, Healthcare, Crime.
+- /topics/women-in-india — Women in India: political voice (women MPs 1957-2024), economic participation (female LFPR), education & health gaps, safety & violence (4.42L crimes against women). Domains: Elections, Employment, Education, Census, Healthcare, Crime.
 - /topics/fiscal-health — India's Fiscal Health: GDP growth engine, spending vs borrowing (fiscal deficit % GDP), RBI monetary policy lever. Domains: Budget, Economy, RBI, States.
 - /topics/inflation-cost — Inflation & Cost of Living: CPI price trajectory, RBI rate response, fiscal connection. Domains: Economy, RBI, Budget.
 - /topics/education-employment — Education to Employment Pipeline: enrollment scale (secondary GER), jobs gap (unemployment rate), education spending. Domains: Education, Employment, Census, Budget.
@@ -154,7 +154,7 @@ This is an independent civic project built by one person, not affiliated with or
 - Per capita GDP: Rs 2,35,929 (2025-26)
 
 ### RBI Data (2025-26)
-- Repo rate: 6.00% (calibrated tightening, as of December 4, 2026)
+- Repo rate: 6.00% (calibrated tightening, as of 4 December 2026)
 - CRR: 3.00%, SLR: 18.00%
 - CPI inflation: 6.17% (November 2026, provisional, MoSPI); 2.1% average for 2025-26 (RBI)
 - Forex reserves: $691 billion (end of March 2026, RBI)
@@ -166,14 +166,14 @@ This is an independent civic project built by one person, not affiliated with or
 - Top GSDP: Maharashtra Rs 36.42 lakh crore
 - National combined state GDP: Rs 272.2 lakh crore
 - Growth range: 2.8% to 18.1%
-- Data across 31 of 36 states/UTs (remaining UTs have incomplete accounts)
-- Average per capita NSDP: Rs 1,74,343
+- Data across 28 states and 3 union territories (those with their own legislatures)
+- Average per capita NSDP: Rs 1,94,868 (2023-24)
 - Data source: RBI Handbook of Statistics on Indian States
 
 ### Census & Demographics
 - Total population: ~1.46 billion (2025 estimate)
 - Population growth rate: ~0.9% (decelerating from 1.9% in 2001)
-- Literacy rate: 74.04% (Census 2011; male 82.14%, female 65.46%)
+- Literacy rate: 72.98% (Census 2011, final; male 80.88%, female 64.63%)
 - Sex ratio: 943 females per 1000 males (Census 2011)
 - Total fertility rate: 1.96 (World Bank 2024, below replacement level of 2.1)
 - Infant mortality rate: 24 per 1000 live births (SRS 2024, the official figure; the trend series is the UN modelled estimate, 23.3 for 2024)
@@ -198,44 +198,43 @@ This is an independent civic project built by one person, not affiliated with or
 - Data sources: PLFS Quarterly Bulletin, PLFS Annual Report 2025, World Bank
 
 ### Healthcare
-- Hospital beds: 0.5 per 1,000 in government hospitals, ~1.6 including private (World Bank 2021; WHO recommends 3.5)
-- Physicians: 0.7 per 1,000
-- Health expenditure: 3.3% of GDP (US: 17%, UK: 11%; World Bank 2023)
-- Out-of-pocket spending: 43.9% of total health expenditure (World Bank 2023, declining from 67% in 2014)
+- Government beds: 0.75 per 1,000 people (31 March 2025). Private beds are not regularly counted
+- Doctors: 9.55 registered per 10,000 people; world 18.3 (WHO, 2024)
+- Health expenditure: 2.9% of GDP (US: 17.2%, UK: 11.1%, average country: 6.7%; WHO, 2024). India's National Health Accounts, which add capital spending: 3.29% for 2023-24
+- Out-of-pocket spending: 50.1% of current health expenditure (WHO, 2024; 67.0% in 2014). India's National Health Accounts: 42.7% of total health expenditure in 2023-24
 - DPT immunization: 94% (2024), Measles: 97% (2024)
 - TB incidence: 187 per 100,000 (2024, WHO-derived World Bank series; highest global burden)
-- Data sources: NHP 2022 (CBHI), NFHS-6 (2023-24), World Bank Open Data
+- Data sources: WHO Global Health Observatory, Health Dynamics of India 2024-25 (health ministry), NFHS-6 (2023-24), World Bank Open Data
 
-### Crime & Safety (NCRB 2023)
-- Total cognizable crimes 2023: 62,41,569
-- Crime rate: 448.3 per lakh population
-- Crimes against women: 4,48,211 (rate: 66.2 per lakh women)
-- Road accident deaths: 1,72,890 (474 per day)
-- Conviction rate: 54% of completed trials (about 24 same-year convictions per 100 IPC cases registered)
-- Chargesheet rate: 72.7%
-- Cybercrime FIRs: 86,420 in 2023 (NCRB). Separately, 65.89 lakh financial fraud complaints on the national portal in 2021–2025 led to 1.96 lakh FIRs (Home Ministry, July 2026)
-- Police-population ratio: 154.8 per lakh (UN recommended: 222)
-- Women in police: 12.3% (2,63,762)
-- Average trial duration: 3.5 years
-- Data sources: NCRB "Crime in India" 2023, MoRTH 2023, BPRD 2023, I4C, World Bank
+### Crime & Safety (NCRB 2024)
+- Total cognizable crimes 2024: 58,85,867
+- Crime rate: 418.9 per lakh population
+- Crimes against women: 4,41,534 (rate: 64.6 per lakh women)
+- Road accident deaths: 1,77,175 (484 per day)
+- Conviction rate: 53.3% of completed trials (about 24 same-year convictions per 100 IPC/BNS cases registered)
+- Chargesheet rate: 72.1%
+- Cybercrime FIRs: 1,01,928 in 2024 (NCRB). Separately, 65.89 lakh financial fraud complaints on the national portal in 2021–2025 led to 1.96 lakh FIRs (Home Ministry, July 2026)
+- Police-population ratio: 155 per lakh (197 sanctioned)
+- Women in police: 12.6% (2,72,535)
+- Trials completed in 2024 that took over a year (IPC/BNS and special and local laws): 53.9%
+- Data sources: NCRB "Crime in India" 2024, MoRTH 2024, BPRD (as on 01.01.2024), I4C, World Bank
 
 ### Elections (Lok Sabha 1957-2024)
-- Total electors 2024: 96.88 crore (968.8 million)
-- Voter turnout 2024: 65.8% (18th Lok Sabha)
+- Total electors 2024: 97.98 crore (979.8 million)
+- Voter turnout 2024: 66.1% (18th Lok Sabha)
 - Highest ever turnout: 67.4% (2019)
-- BJP seats 2024: 240 (36.6% vote share), INC seats: 99 (21.2%)
+- BJP seats 2024: 240 (36.9% of valid votes), INC seats: 99 (21.4%)
 - NDA total: 293 seats, INDIA bloc: 234 seats
 - MPs with criminal cases: 46% (251 out of 543), Serious charges: 31%
 - Average MP assets: ₹46.34 crore (ADR analysis of affidavits)
 - Women MPs: 74 out of 543 (13.6%), Nari Shakti Vandan Adhiniyam targets 33%
-- Data sources: Election Commission of India, TCPD Lok Dhaba (Ashoka University), ADR/MyNeta.info, Lok Sabha Secretariat
+- Data sources: Election Commission of India, TCPD Lok Dhaba (Ashoka University), ADR/MyNeta.info
 
 ## Data sources
 
 - Union Budget documents (indiabudget.gov.in) — Budget at a Glance, Receipt Budget, Expenditure Profile, Demands for Grants
 - Economic Survey of India (indiabudget.gov.in/economicsurvey/) — annual economic review
 - National Commission on Population projections for population
-- RBI DBIE (data.rbi.org.in) — Database on Indian Economy
 - RBI Monetary Policy Statements — repo rate decisions, stance changes
 - World Bank Open Data API — monetary, liquidity, credit, and external indicators
 - RBI Handbook of Statistics on Indian States — state-level GSDP, per capita, growth rates
@@ -249,15 +248,15 @@ This is an independent civic project built by one person, not affiliated with or
 - ASER 2024 (asercentre.org) — learning outcomes and foundational skills assessment
 - PLFS Quarterly Bulletin (mospi.gov.in) — unemployment, LFPR, worker population ratio
 - PLFS Annual Report 2025 — state-wise employment indicators
-- National Health Profile 2022 (cbhidghs.mohfw.gov.in) — hospital infrastructure, PHCs, CHCs, doctors
+- Health Dynamics of India 2024-25 (health ministry) — government beds, PHCs, CHCs, doctors by state
+- WHO Global Health Observatory (who.int/data/gho) — national doctors, nurses, health spending
 - NFHS-6 (rchiips.org/nfhs) — immunization coverage, health indicators by state
 - MOSPI eSankhyiki CPI API (api.mospi.gov.in/api/cpi/getCPIIndex) — group-wise monthly CPI indices and YoY inflation rates, Base 2012=100. Primary source for CPI by COICOP division (FY 2019+)
-- IMF CPI dataset via DBnomics (db.nomics.world/IMF/CPI) — historical CPI by COICOP division (Food, Housing, Health, Transport, Education) for India, CY 2014-2018
-- SBI/HDFC/ICICI published rate cards — loan spreads over repo rate (home, car, personal loans)
+- SBI home loan rates; BankBazaar and Paisabazaar listings for car and personal loans (read March 2026) — typical loan spreads over repo rate (home, car, personal loans)
 - Election Commission of India (eci.gov.in) — constituency results, turnout data, election schedule
 - TCPD Lok Dhaba (lokdhaba.ashoka.edu.in) — Trivedi Centre for Political Data, Ashoka University — historical Lok Sabha results 1957-2024
 - ADR / MyNeta (adrindia.org, myneta.info) — Association for Democratic Reforms — MP criminal records, assets, education from affidavits
-- Lok Sabha Secretariat — Women MPs count per election, parliamentary composition data
+- Election Commission of India, Atlas 2024 — turnout by election and state, women elected per election
 - NCRB "Crime in India" (ncrb.gov.in) — cognizable crime statistics by IPC/SLL, crimes against women, state-wise breakdowns
 - MoRTH Road Transport & Highways Annual Report — road accidents, causes, fatalities by state
 - Bureau of Police Research & Development (BPRD) — police strength, vacancies, infrastructure
@@ -282,7 +281,7 @@ This is an independent civic project built by one person, not affiliated with or
 ### Economy
 - /data/economy/2025-26/summary.json — Economic headline numbers
 - /data/economy/2025-26/gdp-growth.json — GDP growth time series
-- /data/economy/2025-26/inflation.json — CPI and WPI inflation data + CPI by COICOP division (Food, Housing, Health, Transport, Education)
+- /data/economy/2025-26/inflation.json — CPI inflation data + CPI by COICOP division (Food, Housing, Health, Transport, Education)
 - /data/economy/2025-26/fiscal.json — Fiscal deficit and government finances
 - /data/economy/2025-26/external.json — Trade balance, exports, imports
 - /data/economy/2025-26/sectors.json — Sectoral GDP composition
@@ -292,7 +291,7 @@ This is an independent civic project built by one person, not affiliated with or
 - /data/rbi/2025-26/summary.json — RBI headline numbers (repo rate, stance, forex, M3)
 - /data/rbi/2025-26/monetary-policy.json — Repo rate decision history, CRR time series
 - /data/rbi/2025-26/liquidity.json — Broad money growth and M3 % GDP
-- /data/rbi/2025-26/credit.json — Domestic and private credit, lending/deposit rates
+- /data/rbi/2025-26/credit.json — Private credit, lending/deposit rates
 - /data/rbi/2025-26/forex.json — Forex reserves and INR/USD exchange rate
 - /data/rbi/2025-26/indicators.json — All RBI indicators across 4 categories
 
@@ -336,14 +335,14 @@ This is an independent civic project built by one person, not affiliated with or
 - /data/elections/2025-26/summary.json — Elections headline numbers (turnout, electors, BJP/INC seats, women MPs, criminal cases %)
 - /data/elections/2025-26/turnout.json — National turnout trend 1957-2024 (17 elections) + event annotations + state-wise 2024 breakdown
 - /data/elections/2025-26/results.json — Party-wise seat evolution across 17 elections (stacked area format) + Lok Sabha 2024 party results + alliance totals
-- /data/elections/2025-26/candidates.json — ADR data: criminal cases breakdown, assets distribution, education levels, top 20 wealthiest MPs, top 15 MPs by criminal cases
+- /data/elections/2025-26/candidates.json — ADR data: criminal cases breakdown, assets distribution, education levels, top 10 wealthiest MPs, top 10 MPs by criminal cases
 - /data/elections/2025-26/representation.json — Women MPs trend 1957-2024 with 33% reservation target
 - /data/elections/2025-26/indicators.json — State-level election indicators
 - /data/elections/2025-26/glossary.json — 15 election terms with plain-language definitions
 
 ### Crime
 - /data/crime/2025-26/summary.json — Crime headline numbers (total crimes, crime rate, conviction rate, road deaths, cybercrime)
-- /data/crime/2025-26/overview.json — National crime trend 2014-2022, IPC composition, state crime rates
+- /data/crime/2025-26/overview.json — National crime trend 2014-2024, IPC/BNS cases by type, state crime rates
 - /data/crime/2025-26/women-safety.json — Crimes against women trend, crime types, state rates
 - /data/crime/2025-26/road-accidents.json — Road accident trend, causes, state fatality rates
 - /data/crime/2025-26/cybercrime.json — NCRB FIR trend, I4C complaints, crime types
@@ -356,7 +355,7 @@ This is an independent civic project built by one person, not affiliated with or
 - /data/questions.json — 161 curated citizen questions across 11 domains with answers and section anchors. Used by Cmd+K search.
 
 ### EMI Calculator
-- /data/emi/loan-spreads.json — Curated loan spreads over repo rate for home (2.75%), car (3.5%), personal (8%) loans. Sources: SBI EBLR, HDFC, ICICI published rate cards.
+- /data/emi/loan-spreads.json — Curated loan spreads over repo rate for home (2.75%), car (3.5%), personal (8%) loans. Sources: SBI for home loans, BankBazaar and Paisabazaar listings for car and personal loans (March 2026).
 
 ## Key Takeaways & Question-First Search (Phase 9)
 
@@ -367,11 +366,11 @@ Examples:
 - Budget: "₹103/day — What govt. spends on you, daily", "32 paise — Of every rupee spent, borrowed"
 - Economy: "7.2% — How fast the economy grew in 2024-25", "2.1% — How much prices rose in 2025-26 (inflation)"
 - RBI: "6% — The rate that decides your EMI", "$691B — India's forex safety net"
-- States: "₹1.74L — Average state income per person", "36 — States and UTs, 36 different economies"
+- States: "₹1.95L — Average state income per person", "36 — States and UTs, 36 different economies"
 - Census: "943 — Females per 1,000 males", "1 in 4 — Indians who can't read or write"
 - Education: "24.7 Cr — Students, more than Brazil's population", "24:1 — Students per teacher"
 - Employment: "9.9% — Youth unemployment, over 3× the national rate", "40% — Female LFPR, below the global average"
-- Healthcare: "~44% — You pay nearly half your medical bills from your pocket", "0.5 beds — Govt beds per 1,000, ~1.6 incl. private (WHO says 3.5)"
+- Healthcare: "50 paise — Of every health rupee from your pocket", "0.75 beds — Government beds per 1,000 people"
 
 ### Question-First Search
 The Cmd+K search overlay indexes 161 curated citizen questions across all 11 domains. Questions are phrased in natural language ("Why are prices rising?", "How much does the government spend on me per day?") and map to specific story page sections with one-sentence answers.
@@ -408,7 +407,7 @@ Available embed URLs (examples):
 - /embed/employment/participation — Labour Force Participation
 - /embed/healthcare/infrastructure — Healthcare Infrastructure
 - /embed/elections/turnout — Voter Turnout Trends
-- /embed/crime/overview — Crime Overview (national trend, IPC composition)
+- /embed/crime/overview — Crime Overview (national trend, IPC/BNS cases by type)
 
 Embed pages render with minimal chrome (no header/footer), responsive to container width, dark background, source attribution, and a link back to the full portal.
 

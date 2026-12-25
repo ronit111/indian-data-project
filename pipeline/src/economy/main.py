@@ -10,7 +10,7 @@ Stages:
 Data source priority:
   - GDP and sectoral GVA: MoSPI NAS API, 2022-23 base → the same release's published
     figures if the API is down. Never the World Bank, whose series is on another base.
-  - CPI inflation: World Bank (headline) + MOSPI CPI (by category)
+  - CPI inflation: RBI (headline) + MOSPI CPI (by category)
   - WPI inflation: MOSPI WPI API (new indicator)
   - Fiscal: Curated from Budget/Survey documents
   - External: World Bank (exports/imports)
@@ -92,7 +92,6 @@ def run_economy_pipeline():
     logger.info("  Fetching World Bank indicators...")
     wb_data = fetch_multiple(
         [
-            "inflation_cpi",
             "exports_pct_gdp",
             "imports_pct_gdp",
             "agri_va_pct_gdp",
@@ -121,13 +120,13 @@ def run_economy_pipeline():
 
     # 2b. Inflation (+ MOSPI group-wise CPI for cost-of-living calculator)
     logger.info("  Fetching MOSPI eSankhyiki CPI by category...")
-    mospi_cpi = fetch_cpi_by_category(start_fy="2019-20")
+    mospi_cpi = fetch_cpi_by_category(start_fy="2018-19")
     if mospi_cpi:
         logger.info(f"  MOSPI CPI: {len(mospi_cpi)} COICOP divisions fetched from API")
     else:
         logger.info("  MOSPI CPI: API unavailable, using curated fallback")
     inflation_data = build_inflation(
-        wb_data.get("inflation_cpi", []), SURVEY_YEAR, mospi_cpi, wpi_data
+        SURVEY_YEAR, mospi_cpi, wpi_data
     )
     logger.info(f"  inflation.json: {len(inflation_data['series'])} data points")
 
@@ -266,7 +265,7 @@ def _build_indicators(
     # CPI Inflation
     indicators.append({
         "id": "cpi-inflation",
-        "name": "CPI Inflation (Annual Average)",
+        "name": "CPI Inflation (Industrial Workers to 2011-12, all India after)",
         "category": "prices",
         "unit": "percent",
         "series": [{"year": s["period"], "value": s["cpiHeadline"]} for s in inflation["series"]],

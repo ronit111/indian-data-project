@@ -13,11 +13,11 @@ export const WOMEN_DATA: StoryKitDef = {
     },
     {
       registryKey: 'elections/gender-gap',
-      caption: 'Women MPs in the Lok Sabha: still under 15% despite the 2023 Women\'s Reservation Bill (which awaits delimitation before implementation).',
+      caption: 'Women MPs in the Lok Sabha: still under 15% despite the 2023 Women\'s Reservation Act (which waits for constituencies to be redrawn).',
     },
     {
       registryKey: 'education/gender',
-      caption: 'Female enrollment parity: India has reached near-parity in primary enrollment, but the gap widens in secondary and higher education.',
+      caption: 'Female enrollment parity: girls now match or lead boys at school, and women slightly lead men in higher education enrolment rates.',
     },
     {
       registryKey: 'census/vital-stats',
@@ -26,7 +26,7 @@ export const WOMEN_DATA: StoryKitDef = {
   ],
   suggestedAngles: [
     "The missing workers: why did millions of Indian women leave the workforce between 2004-2018, and are they coming back?",
-    "Women's Reservation Bill: a 30-year journey. What would parliament look like with 33% reservation?",
+    "Women's reservation: a 30-year journey. What would parliament look like with 33% reservation?",
     "Education parity, employment disparity: why Indian women's rising education hasn't translated to jobs.",
     "The care economy gap: unpaid domestic work, childcare, and its economic cost.",
   ],

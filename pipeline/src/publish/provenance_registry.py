@@ -13,6 +13,7 @@ Never declare a chain the code doesn't implement.
 from typing import Any, Callable
 
 from src.extract.curated import load_budget
+from src.healthcare.sources.health_dynamics import national_beds_per_1000
 
 # ── shared step factories ─────────────────────────────────────────────
 
@@ -147,7 +148,7 @@ def economy_figures(files: dict[str, dict]) -> dict[str, dict]:
     _figure(figures, files, "summary.realGDPGrowth", "Real GDP growth (FY2024-25)",
             "%", s["realGDPGrowth"],
             [MOSPI_API("National Accounts", published),
-             doc("National Accounts Statistics 2026 (press note of 31 August 2026)",
+             doc("National Accounts Statistics 2026 (PIB explainer, 1 September 2026)",
                  "National Statistical Office, MoSPI",
                  "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/"
                  "doc_9759_20260901_14422101.pdf"),
@@ -194,8 +195,8 @@ def rbi_figures(files: dict[str, dict]) -> dict[str, dict]:
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.repoRate", "Policy repo rate", "%",
             s["repoRate"],
-            [mps, curation("Curated from each MPC statement; primary-confirmed "
-                           "against the RBI Monetary Policy Report, April 2026",
+            [mps, curation("Read from each Governor's Statement and matched to the "
+                           "rate shown on the RBI homepage",
                            published)],
             [Check("Equals the newest decision in the published MPC history",
                    lambda f: f["monetary-policy.json"]["decisions"][0]["rate"]
@@ -232,27 +233,27 @@ def rbi_figures(files: dict[str, dict]) -> dict[str, dict]:
 def crime_figures(files: dict[str, dict]) -> dict[str, dict]:
     s = files["summary.json"]
     published = s.get("lastUpdated")
-    ncrb = doc("NCRB — Crime in India 2023 (published October 2025)",
+    ncrb = doc("NCRB — Crime in India 2024",
                "National Crime Records Bureau, Ministry of Home Affairs",
                "https://www.ncrb.gov.in/")
-    cur = curation("Hand-curated from the printed tables; refreshed June 2026 "
+    cur = curation("Hand-curated from the printed tables; refreshed December 2026 "
                    "against the primary PDFs", published)
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.totalCrimes",
-            "Cognizable crimes registered (2023)", "cases", s["totalCrimes"],
+            "Cognizable crimes registered (2024)", "cases", s["totalCrimes"],
             [ncrb, cur],
             [Check("IPC + SLL equals the total for every year of the trend",
                    lambda f: all(p["ipc"] + p["sll"] == p["total"]
                                  for p in f["overview.json"]["nationalTrend"])),
-             Check("2023 trend point equals the summary total",
+             Check("2024 trend point equals the summary total",
                    lambda f: next(p["total"] for p in f["overview.json"]["nationalTrend"]
-                                  if p["year"] == "2023")
+                                  if p["year"] == "2024")
                    == f["summary.json"]["totalCrimes"])],
-            basis="NCRB Table 1.1: IPC 37,63,102 + SLL 24,78,467.")
+            basis="NCRB Table 1.1: IPC/BNS 35,44,608 + SLL 23,41,259.")
     _figure(figures, files, "summary.convictionRatePct",
-            "IPC conviction rate (of completed trials)", "%",
+            "IPC/BNS conviction rate (of completed trials)", "%",
             s["convictionRatePct"],
-            [doc("NCRB — Crime in India 2023, Part III (court disposal, Table 18A.1)",
+            [doc("NCRB — Crime in India 2024, Volume III (court disposal, Table 18A.1)",
                  "National Crime Records Bureau", "https://www.ncrb.gov.in/"), cur],
             [Check("Recomputes from the published justice funnel",
                    lambda f: round(f["justice.json"]["funnel"]["convicted"]
@@ -261,21 +262,25 @@ def crime_figures(files: dict[str, dict]) -> dict[str, dict]:
                    == f["summary.json"]["convictionRatePct"])],
             basis="Convicted ÷ trials completed — not convictions per crime reported.")
     _figure(figures, files, "summary.convictionsPer100IpcCases",
-            "IPC convictions per 100 IPC cases registered in the same year (2023)",
+            "IPC/BNS convictions per 100 IPC/BNS cases registered in the same year (2024)",
             "per 100", s["convictionsPer100IpcCases"],
             [ncrb, cur],
-            [Check("Recomputes from convictions and the 2023 IPC cases in the trend",
+            [Check("Recomputes from convictions and the 2024 IPC/BNS cases in the trend",
                    lambda f: round(f["justice.json"]["funnel"]["convicted"]
                                    / next(p["ipc"] for p in f["overview.json"]["nationalTrend"]
-                                          if p["year"] == "2023") * 100)
+                                          if p["year"] == "2024") * 100)
                    == f["summary.json"]["convictionsPer100IpcCases"])],
-            basis="9,07,028 IPC convictions ÷ 37,63,102 IPC cases registered. "
+            basis="8,45,098 convictions ÷ 35,44,608 IPC/BNS cases registered. "
                   "Most convictions close cases from earlier years.")
-    _figure(figures, files, "summary.roadDeaths", "Road accident deaths (2023)",
+    _figure(figures, files, "summary.roadDeaths", "Road accident deaths (2024)",
             "deaths", s["roadDeaths"],
-            [doc("MoRTH — Road Accidents in India 2023",
+            [doc("MoRTH — Road Accidents in India 2024",
                  "Ministry of Road Transport & Highways", "https://morth.gov.in/"),
-             cur], [])
+             cur],
+            [Check("Matches the 2024 point of the published road trend",
+                   lambda f: next(p["killed"] for p in f["road-accidents.json"]["nationalTrend"]
+                                  if p["year"] == "2024")
+                   == f["summary.json"]["roadDeaths"])])
     return figures
 
 
@@ -309,8 +314,8 @@ def elections_figures(files: dict[str, dict]) -> dict[str, dict]:
             [Check("Turnout × electors is consistent with ~64 crore votes cast",
                    lambda f: 60 < f["summary.json"]["turnout2024"] / 100
                    * f["summary.json"]["totalElectorsCrore"] < 68)],
-            basis="96.88 crore registered voters — the largest electorate ever "
-                  "assembled for a democratic election.")
+            basis="97.98 crore registered voters, from ECI's statistical report "
+                  "on the 2024 general election.")
     _figure(figures, files, "summary.criminalPct",
             "Winning MPs with declared criminal cases", "%", s["criminalPct"],
             [adr, cur],
@@ -456,44 +461,46 @@ def employment_figures(files: dict[str, dict]) -> dict[str, dict]:
 
 # ── healthcare ────────────────────────────────────────────────────────
 
+WHO_API = lambda when=None: api("WHO Global Health Observatory", "World Health Organization",
+                                "https://www.who.int/data/gho", when)
+
+
 def healthcare_figures(files: dict[str, dict]) -> dict[str, dict]:
     s = files["summary.json"]
     published = s.get("lastUpdated")
     figures: dict[str, dict] = {}
     _figure(figures, files, "summary.outOfPocketPct",
             "Health spending paid out of pocket", "%", s["outOfPocketPct"],
-            [WB_API(), curation("World Bank SH.XPD.OOPC.CH.ZS, latest year (2023)",
-                                published)],
+            [WHO_API(published)],
             [Check("Matches the latest point of the published out-of-pocket series",
                    lambda f: round(f["spending.json"]["outOfPocketTimeSeries"][-1]["value"], 1)
-                   == f["summary.json"]["outOfPocketPct"])])
+                   == f["summary.json"]["outOfPocketPct"])],
+            basis="Share of running health costs. India's National Health Accounts divide by "
+                  "total spending, buildings and equipment included, and give 42.7% for 2023-24.")
     _figure(figures, files, "summary.tbIncidence", "Tuberculosis incidence", "per 100,000",
             s["tbIncidence"],
-            [WB_API(), curation("WHO-derived World Bank estimates (SH.TBS.INCD); "
-                                "headline pinned to the latest published series point "
-                                "(July 2026)", published)],
+            [WB_API(published)],
             [Check("Equals the latest point of the published TB incidence series",
                    lambda f: f["disease.json"]["tbIncidenceTimeSeries"][-1]["value"]
-                   == f["summary.json"]["tbIncidence"])])
-    _figure(figures, files, "summary.physiciansPer1000", "Physician density",
+                   == f["summary.json"]["tbIncidence"])],
+            basis="A WHO estimate, copied by the World Bank.")
+    _figure(figures, files, "summary.physiciansPer1000", "Doctors",
             "per 1,000 people", s["physiciansPer1000"],
-            [WB_API(), curation("Curated from the World Bank series; latest "
-                                "published point is 2020", published)],
-            [Check("Rounds from the latest point of the published physicians series",
-                   lambda f: round(f["infrastructure.json"]
-                                   ["physiciansTimeSeries"][-1]["value"], 1)
+            [WHO_API(published)],
+            [Check("Equals the latest point of the published doctors series",
+                   lambda f: f["infrastructure.json"]["physiciansTimeSeries"][-1]["value"]
                    == f["summary.json"]["physiciansPer1000"])],
-            basis="Registered allopathic physicians; AYUSH practitioners not counted.")
-    _figure(figures, files, "summary.hospitalBedsPer1000", "Government hospital beds",
+            basis="Registered allopathic doctors. Some no longer practise in India.")
+    _figure(figures, files, "summary.hospitalBedsPer1000", "Government beds",
             "per 1,000 people", s["hospitalBedsPer1000"],
-            [doc("National Health Profile 2022",
-                 "Central Bureau of Health Intelligence, MoHFW",
-                 "https://cbhidghs.mohfw.gov.in/"),
-             curation("Corrected against the primary PDF (June 2026)", published)],
-            [Check("Positive and below the all-beds World Bank series",
-                   lambda f: 0 < f["summary.json"]["hospitalBedsPer1000"] < 3)],
-            basis="Government hospitals only — the World Bank all-beds figure "
-                  "(~1.6/1000) counts private beds too.")
+            [doc("Health Dynamics of India 2024-25, Tables 6, 7 and 136",
+                 "Ministry of Health and Family Welfare",
+                 "https://www.mohfw-dohfw.gov.in/static/uploads/2026/10/ad371537b4765ba9d19b44c338e099d6.pdf"),
+             derivation("beds on 31 March 2025 ÷ projected population on that date")],
+            [Check("Equals the ministry's bed tables ÷ projected population, recomputed",
+                   lambda f: f["summary.json"]["hospitalBedsPer1000"] == national_beds_per_1000())],
+            basis="Beds anyone can use, in state and central government facilities. "
+                  "Railways, armed police, ESI and CGHS hospitals are not counted.")
     return figures
 
 
@@ -520,11 +527,41 @@ def environment_figures(files: dict[str, dict]) -> dict[str, dict]:
             [WB_API(), doc("WHO Global Air Quality Database",
                            "World Health Organization",
                            "https://www.who.int/data/gho/data/themes/air-pollution"),
-             curation("Curated at the 2021 vintage", published)],
+             curation("Latest point of the World Bank series", published)],
             [Check("Air-quality file carries no fabricated AQI tables",
                    lambda f: f["air-quality.json"]["stateAQI"] == []
                    and f["air-quality.json"]["cityAQI"] == [])],
-            basis="About 10× the WHO guideline of 5 µg/m³.")
+            basis="Nearly 11× the WHO guideline of 5 µg/m³.")
+
+    def _mix(f: dict) -> dict:
+        return f["energy.json"]["fuelCapacityMix"][-1]
+
+    _figure(figures, files, "summary.renewablesPct", "Renewable share of installed capacity", "%",
+            s["renewablesPct"],
+            [doc("All India Installed Capacity, 31 March 2026", "Central Electricity Authority",
+                 "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/MAR/capacity1-2026-03.pdf"),
+             curation("Transcribed from the All India total row and the renewable break-up", published)],
+            [Check("Fuels add up to CEA's printed grand total in every year",
+                   lambda f: all(abs(sum(v for k, v in y.items() if k not in ("year", "total"))
+                                     - y["total"]) < 0.1
+                                 for y in f["energy.json"]["fuelCapacityMix"])),
+             Check("Share recomputes from the published table",
+                   lambda f: abs(sum(_mix(f)[k] for k in ("hydro", "smallHydro", "solar", "wind", "biomass"))
+                                 / _mix(f)["total"] * 100 - f["summary.json"]["renewablesPct"]) < 0.06)],
+            basis="Large hydro included. Capacity, not electricity generated.")
+    national = files["water.json"]["groundwaterNational"]
+    _figure(figures, files, "groundwaterNational.stagePct", "Stage of groundwater extraction, India", "%",
+            national["stagePct"],
+            [doc("National Compilation on Dynamic Ground Water Resources of India, 2025",
+                 "Central Ground Water Board", "https://cgwb.gov.in/cgwbpnm/download/1741"),
+             curation("Transcribed from Annexure I, page 143", published)],
+            [Check("Extraction over extractable water gives the printed stage",
+                   lambda f: abs(f["water.json"]["groundwaterNational"]["extractionBCM"]
+                                 / f["water.json"]["groundwaterNational"]["extractableBCM"] * 100
+                                 - f["water.json"]["groundwaterNational"]["stagePct"]) < 0.05),
+             Check("All 36 states and union territories are present",
+                   lambda f: len(f["water.json"]["groundwaterStage"]) == 36)],
+            basis="Water drawn as a share of what can safely be drawn in a year.")
     return figures
 
 
@@ -534,7 +571,8 @@ DOMAIN_REGISTRIES: dict[str, tuple[list[str], Callable]] = {
     "budget": (["summary.json", "sankey.json"], budget_figures),
     "economy": (["summary.json", "gdp-growth.json", "sectors.json", "inflation.json"], economy_figures),
     "rbi": (["summary.json", "monetary-policy.json", "forex.json"], rbi_figures),
-    "crime": (["summary.json", "overview.json", "justice.json"], crime_figures),
+    "crime": (["summary.json", "overview.json", "justice.json", "road-accidents.json"],
+              crime_figures),
     "elections": (["summary.json", "results.json", "turnout.json", "candidates.json"],
                   elections_figures),
     "census": (["summary.json", "population.json", "demographics.json"], census_figures),
@@ -544,6 +582,6 @@ DOMAIN_REGISTRIES: dict[str, tuple[list[str], Callable]] = {
                     "sectoral.json"], employment_figures),
     "healthcare": (["summary.json", "spending.json", "infrastructure.json", "disease.json"],
                    healthcare_figures),
-    "environment": (["summary.json", "forest.json", "air-quality.json"],
+    "environment": (["summary.json", "forest.json", "air-quality.json", "energy.json", "water.json"],
                     environment_figures),
 }
